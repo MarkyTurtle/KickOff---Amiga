@@ -1,0 +1,228 @@
+name 1b01c start
+name 1b454 menu_vars_reset
+name 1b496 game_init
+note 1b496 Forbid(), wait for top of frame, sprites off, open DOS, load everything, then loop forever on main_menu
+name 1b022 main_menu
+name 1b55c team_make_stats
+note 1b55c D0 = class -6..+1 (row of team_class_table). Copies speed/accuracy/stamina/aggression per player, each +/- 10 at random
+name 1b7fa frontend_load
+name 1b938 rnd_bell
+note 1b938 sum of five rnd(400) minus 1000: bell-shaped, -1000..+995
+name 1b9be match_random_wind
+note 1b9be rolls the match wind: wind_x/y = rnd_bell * 100 (16.16), i.e. up to about +/-1.5 px per frame
+name 1bf26 menu_select
+name 1c0c2 referee_choose
+name 1d628 save_exit_sp
+name 1d63c note_ball_owner
+name 1d666 fatal_exit
+name 1d674 engine_load
+note 1d672 load pitch, sounds, player sheets, fonts, corner selector
+name 1d6a6 match_run
+note 1d6a6 one whole match (or practice). Sets up display, then runs the 50 Hz loop below until match_over is set
+name 1d736 match_frame
+note 1d736 per-frame order: scroll, ball, radar ball, joysticks, players, rules, name panel, keyboard
+note 1d770 keys (raw $BFEC01 >> 1): $4C=C, $6F=Q sound on/off, $66=P pause, $4D=X radar size, $5D=D radar on/off, $3A=Esc quit
+name 1d830 ball_draw_xor
+name 1d864 player_draw_xor
+note 1d864 D0,D1 = screen x,y  D3 = frame  A3 = blit record. Waits while the beam is within 24 lines above the object, erases the old image, draws the new
+name 1d8d6 xor_blit
+note 1d8d6 A->D XOR C (minterm $5A), 48 lines x 2 words = 16 lines x 3 interleaved planes, 42-byte rows. Record keeps dest/source/shift for the erase
+name 1d952 xor_erase
+note 1d952 repeats the recorded blit: a second XOR restores the background
+name 1d9d4 load_player_sheets
+name 1dac0 load_font
+name 1dffe print_string
+name 1e012 print_number
+name 1e1be scroll_sync
+note 1e1be waits for line 268 ($10C), moves the view by D0,D1 (16.16), draws the tile column/row that came into view, patches the copper list
+name 1e5fe load_pitch
+note 1e5fe PITCH.DAT = width.w, height.w, then width*height tile numbers (1-based). Tiles are 16x16 from FBGRAPH4.IFF
+name 1e888 display_init
+note 1e888 BPLCON0 $6600 = dual playfield, 3+3 planes. Front: players+ball. Back: pitch
+name 1eb3c draw_tile_row
+name 1ec00 draw_tile_column
+name 1ece6 camera_update
+note 1ece6 camera moves 1/8 of the distance to its target per frame, limited to 16 px
+name 1ed88 ball_reset
+name 1edf8 ball_draw
+note 1edf8 ball drawn at y - z/2, shadow offset right by z/2; larger frames when high
+name 1eede ball_hide
+name 1ef0a ball_move
+note 1ef0a swerve added to vy and decays 1/16 per frame; gravity $D84; drag 1/128 towards wind (airborne) or 0 (on ground)
+note 1ef90 bounce: vz = -vz * 3/4, vx and vy lose 1/32
+note 1f112 post and bar: reflect using the angle table at $2A858 (sin,cos * 10000), then halve all speeds
+note 1f248 ball over the line between posts and under the bar = goal
+name 1f754 teams_build
+name 1f8e8 tactic_load
+note 1f8e8 TACTxxx.DAT: 10 outfield players, 64 bytes each = 16 (x,y) targets. Slots 0-11 = pitch zone of the ball, 12-15 = set pieces. Last 60 bytes of each file are never read
+name 1f8a8 tactic_mirror
+name 1f9be teams_update
+name 1fa0e team_update
+note 1fa4c tiring: once every 51 frames speed -= speed / (stamina*80 + 2000)
+name 1fb70 player_update
+name 1fbf6 state_table_other
+note 1fbf6 44 states for players not under joystick control
+name 1fd16 state_table_controlled
+note 1fd16 the same 44 states for the joystick-controlled player
+name 203d4 throw_in_state
+name 214d4 goal_direction_zone
+name 21590 direction_to
+note 21590 D0,D1 = target -> D4 = compass direction 0-7
+name 219b2 ball_distance_sq
+name 219be distance_sq
+name 219ce isqrt
+note 219ce Newton square root, about 1 DIVU per step
+name 21850 scan_neighbours
+note 21850 nearest player of each team in each of the 8 directions round the ball carrier
+name 21ad6 pass_to_player
+name 21b80 choose_pass
+name 21c06 throw_in
+name 21c82 keeper_throw
+name 21d06 keeper_kick
+name 21e26 dribble
+name 21f5c shoot_at_goal
+name 21f64 shoot
+note 21f64 sideways error = 4 random terms, range (110 - accuracy)
+name 221d8 corner_kick
+note 221d8 five corner types from the table at $2226E: lift (vz) and swerve
+name 222e6 run_to
+name 22326 choose_controlled_player
+name 2244c radar_init
+name 224bc radar_place
+name 22712 radar_ball
+name 22774 load_corner_selector
+name 22856 joystick_read
+note 22856 both ports to direction 0-7 or -1, and fire flag
+name 22b74 halves_setup
+name 22c0c match_setup
+name 2340e rules_update
+note 2340e match clock, then a jump through rule_table on the current phase
+note 23498 36 phase handlers, indexed by the current match phase
+name 23498 rule_table
+name 2403a panel_update
+name 241cc panel_score_left
+name 241ee panel_score_right
+name 24268 panel_player_number
+name 242dc player_run_draw
+name 25046 foul_check
+name 25474 draw_card_totals
+name 254f4 load_sounds
+note 254f4 SOUNDS: long offset to table; table = count.w, offsets.l; sample = period.w, length.l, 8-bit signed data
+name 255dc audio_irq
+note 255dc level 4 handler for all four channels, installed directly at $70
+name 2563a sfx_ch0_if_free
+name 25646 sfx_ch0
+name 2587c sfx_ch1
+name 25ab2 sfx_ch2
+name 25ce8 sfx_ch3
+name 25ef4 keeper_update
+name 26008 keeper_save_roll
+name 26df8 dos_open_library
+name 26e16 dos_open
+name 26e2a dos_read
+name 26e3e dos_write
+name 26e52 dos_close
+note 26e52 also writes $FF then $F7 to CIA-B PRB: drive motor off behind trackdisk.device's back
+name 26e76 wait_vblank
+name 26e8c wait_top
+name 26e98 show_screen_4pl
+name 27034 iff_palette
+name 2705c iff_unpack
+name 27086 key_wait
+name 270a6 key_poll
+name 270d0 key_to_ascii
+name 270ec rnd_seed
+name 270f2 random
+note 270f2 shift-register generator, result in rnd_seed
+name 2739a team_class_table
+name 2793a referee_table
+note 2793a 16 pointers. Each referee: booking.w, added after a yellow, added after a let-off, chance % of giving the foul, name. Card if rnd(booking) <= the offender's running total, so a bigger first number means a softer referee
+name 28d38 game_block
+note 28d38 A6 base shared by front end and match engine
+name 28d4e team_a
+name 28d86 team_b
+name 28dd6 match_clock
+name 28de4 match_over
+name 28e28 wind_x
+name 28e2c wind_y
+name 2aad8 direction_vectors
+name 2b3b4 view_x
+name 2b3b8 view_y
+name 2b4f0 ball_x
+name 2b4f4 ball_y
+name 2b4f8 ball_z
+name 2b4fc ball_vx
+name 2b500 ball_vy
+name 2b504 ball_vz
+name 2b508 ball_swerve
+name 2b518 ball_out_state
+name 2b51a ball_zone
+# --- raw floppy driver (league saves) ---
+name 27ea4 disk_rw
+note 27ea4 the game's own floppy driver. League saves are raw sectors on a data disk, not AmigaDOS files
+name 27f40 disk_fill_gap
+name 27f5a disk_read_track
+name 27f8c disk_encode_sectors
+name 27ffa disk_mfm_encode_blit
+name 280b6 disk_decode_sectors
+name 2810c disk_mfm_decode_blit
+name 284e8 disk_wait_blit
+name 2850e disk_dma_read
+name 28556 disk_dma_write
+name 285a4 disk_wait_dma
+name 285d2 disk_motor_off
+name 285ea disk_motor_on
+name 2861c disk_seek
+name 28672 disk_seek_track0
+name 286a6 disk_step
+name 25f28 keeper_state_table
+note 25f28 54 goalkeeper states
+name 27270 menu_actions
+name 28ede text_tables
+note 28ede five languages x 65 string pointers, after five table pointers
+name 2ad54 animation_actions
+# --- code that nothing calls (left over from development), so tracing never reaches it ---
+code 1d8c2
+code 1d94e
+code 1d9bc
+code 1db32
+code 1e08c
+code 1e1a0
+code 1e564
+code 1f870
+code 219f6
+code 23ea8
+code 23eb6
+code 24168
+code 24172
+code 250ca
+code 256b8
+code 258ee
+code 25b24
+code 25d5a
+code 26e3e
+code 1c672
+code 1cf86
+code 1dfe4
+code 1e1a6
+code 20a0c
+code 21450
+code 250e0
+code 25104
+code 2511c
+code 25870
+code 25aa6
+code 25cdc
+code 25ee6
+code 25eec
+code 26454
+name 250ca st_bell
+note 250ca never called. Atari ST: TRAP #1 is GEMDOS, function 6 = Crawio (raw console I/O), here printing a bell
+name 250e0 st_flash_player
+note 250e0 never called. Atari ST: TRAP #14 is XBIOS, function $25 = Vsync. XOR-flashes the player in A2
+name 25104 st_print_digit
+note 25104 never called. Atari ST: prints D0 as a digit through GEMDOS Crawio
+name 1db32 test_hello
+note 1db32 never called. Prints HELLO THERE!!! and the font
+code 1dfce
+note 1dfce skipped by the BRA above. Atari ST: GEMDOS function 5 (Cprnout) sends the character to the printer

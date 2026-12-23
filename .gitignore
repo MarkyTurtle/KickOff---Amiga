@@ -1,0 +1,5 @@
+original/build/
+enhanced/build/
+__pycache__/
+# the original disk image is not committed
+*.ipf
