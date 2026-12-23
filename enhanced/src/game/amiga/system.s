@@ -1,43 +1,5 @@
-; system.s - DOS calls, screens, IFF unpacking, keyboard, random numbers
+; system.s - screens, IFF unpacking, keyboard, random numbers
 
-
-dos_open_library:
-	movea.l	$4.w,a6                             	; 26df8
-	lea.l	dat_2ae74,a1                        	; 26dfc
-	clr.l	d0                                  	; 26e02
-	jsr	-$198(a6)                           	; 26e04
-	move.l	d0,dat_2badc                        	; 26e08
-	jsr	sub_27084                           	; 26e0e
-	rts	                                    	; 26e14
-
-dos_open:
-	movem.l	d1-d7/a0-a6,-(a7)                   	; 26e16
-	movea.l	dat_2badc,a6                        	; 26e1a
-	jsr	-$1e(a6)                            	; 26e20
-	movem.l	(a7)+,d1-d7/a0-a6                   	; 26e24
-	rts	                                    	; 26e28
-
-dos_read:
-	movem.l	d1-d7/a0-a6,-(a7)                   	; 26e2a
-	movea.l	dat_2badc,a6                        	; 26e2e
-	jsr	-$2a(a6)                            	; 26e34
-	movem.l	(a7)+,d1-d7/a0-a6                   	; 26e38
-	rts	                                    	; 26e3c
-
-dos_write:
-	movem.l	d1-d7/a0-a6,-(a7)                   	; 26e3e
-	movea.l	dat_2badc,a6                        	; 26e42
-	jsr	-$30(a6)                            	; 26e48
-	movem.l	(a7)+,d1-d7/a0-a6                   	; 26e4c
-	rts	                                    	; 26e50
-
-dos_close:
-	movem.l	d1-d7/a0-a6,-(a7)                   	; 26e52
-	movea.l	dat_2badc,a6                        	; 26e56
-	jsr	-$24(a6)                            	; 26e5c
-	jsr	drive_motor_off
-	movem.l	(a7)+,d1-d7/a0-a6                   	; 26e70
-	rts	                                    	; 26e74
 
 wait_vblank:
 	cmpi.b	#$f4,$dff006.l                      	; 26e76
@@ -218,8 +180,6 @@ loc_2707e:
 	blt.s	loc_2705e                           	; 27080
 	rts	                                    	; 27082
 
-sub_27084:
-	rts	                                    	; 27084
 
 key_wait:
 	moveq	#0,d0                               	; 27086

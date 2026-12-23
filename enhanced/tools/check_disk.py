@@ -21,7 +21,7 @@ def walk(b,path):
                     for q in reversed(y[6:78]):
                         if q: assert sum(W(q))&0xffffffff==0; o+=B(q)[24:24+W(q)[3]]
                     k=y[126]
-                p=os.path.join(build if nm=='kick-off' else OWN if nm[:2]=='s/' else files,nm)
+                p=os.path.join(build if nm in ('kick-off','RESIDENT.DAT') else OWN if nm[:2]=='s/' else files,nm)
                 assert o==open(p,'rb').read(),nm; n[0]+=1; n[1]+=len(o)
             h=x[124]
 walk(880,'')

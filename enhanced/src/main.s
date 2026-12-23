@@ -32,7 +32,8 @@ STACK_SIZE	equ	8192		; AmigaDOS calls run on this stack too
 	include	"game/engine/animate.s"	; player movement, animation, tackles and fouls
 	include	"game/engine/sound.s"	; sound effects, four channels, audio interrupt
 	include	"game/engine/keeper.s"	; goalkeeper states
-	include	"game/amiga/system.s"	; DOS calls, screens, IFF unpacking, keyboard, random numbers
+	include	"game/amiga/files.s"	; new: files, from memory or from AmigaDOS
+	include	"game/amiga/system.s"	; screens, IFF unpacking, keyboard, random numbers
 	include	"game/data/frontend_data.s"	; menus, team classes, referees, file names, fixtures, countries
 	include	"game/amiga/floppy.s"	; raw floppy driver for league saves
 	include	"game/data/engine_vars.s"	; floppy variables, left-over data, shared game block

@@ -43,13 +43,13 @@ program_entry:
 	jsr	_LVOOldOpenLibrary(a6)
 	tst.l	d0
 	beq.s	.no_graphics
+	move.l	d0,graphics_base
 	move.l	d0,a6
 	sub.l	a1,a1
 	jsr	_LVOLoadView(a6)
 	jsr	_LVOWaitTOF(a6)
 	jsr	_LVOWaitTOF(a6)
-	jsr	_LVOOwnBlitter(a6)		; keep it: the system must not start a blit during ours
-	jsr	_LVOWaitBlit(a6)
+	jsr	blitter_settle
 .no_graphics:
 
 ; the game was written for OCS. These registers do nothing there, and make later chips behave like it
@@ -88,7 +88,7 @@ read_vbr:
 	dc.w	$4e7a,$0801			; movec vbr,d0
 	rte
 
-; Stop the motor after loading. The match runs with task switching off, so the system never gets round
+; Stop the motor after loading. The game runs with task switching off, so the system never gets round
 ; to it. The original wrote to the drive port itself; asking trackdisk.device keeps the two in step.
 drive_motor_off:
 	tst.b	motor_ready

@@ -34,6 +34,7 @@ engine_load:
 	jsr	load_player_sheets                  	; 1d68c
 	jsr	load_font                           	; 1d692
 	jsr	load_corner_selector                	; 1d698
+	jsr	resident_load				; while the title picture is up
 	jsr	sub_1f74e                           	; 1d69e
 	rts	                                    	; 1d6a4
 

@@ -267,6 +267,7 @@ loc_1b49e:
 	jsr	save_exit_sp                        	; 1b4b0
 	jsr	dos_open_library                    	; 1b4b6
 	jsr	frontend_load                       	; 1b4bc
+	jsr	loading_done
 	move.l	a5,dat_2b330                        	; 1b4c2
 	jsr	sub_1bd9c                           	; 1b4c8
 	clr.w	dat_2b3a2                           	; 1b4ce
