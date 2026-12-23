@@ -182,24 +182,22 @@ loc_1f936:
 	lea.l	dat_2a8d4,a2                        	; 1f936
 
 loc_1f93c:
-	move.l	#$3ed,d2                            	; 1f93c
-	move.l	a2,d1                               	; 1f942
-	jsr	dos_open                            	; 1f944
-	move.l	d0,dat_2b6ce                        	; 1f94a
-	movea.l	0(a1),a5                            	; 1f950
-	adda.l	#$172,a5                            	; 1f954
-	move.w	#$9,d7                              	; 1f95a
+	move.l	a2,d1
+	move.l	#tactic_buffer,d2
+	jsr	load_file
+	movea.l	d2,a3
+	movea.l	0(a1),a5
+	adda.l	#$172,a5
+	move.w	#$9,d7
 
 loc_1f95e:
-	lea.l	$46(a5),a2                          	; 1f95e
-	move.l	a2,d2                               	; 1f962
-	move.l	#$40,d3                             	; 1f964
-	move.l	dat_2b6ce,d1                        	; 1f96a
-	jsr	dos_read                            	; 1f970
-	adda.l	#$172,a5                            	; 1f976
-	dbra	d7,loc_1f95e                        	; 1f97c
-	move.l	dat_2b6ce,d1                        	; 1f980
-	jsr	dos_close                           	; 1f986
+	lea.l	$46(a5),a2
+	moveq	#$3f,d3
+.copy:
+	move.b	(a3)+,(a2)+
+	dbra	d3,.copy
+	adda.l	#$172,a5
+	dbra	d7,loc_1f95e
 	move.w	d4,$24(a1)                          	; 1f98c
 	move.w	#$46,d0                             	; 1f990
 	movea.l	0(a1),a5                            	; 1f994

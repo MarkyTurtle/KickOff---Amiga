@@ -5,12 +5,15 @@
 ;   copper_menu  menu copper list        chip
 ;   match_dma    sprites, copper list    chip
 ;   chip_heap    graphics and sound      chip    HEAP_SIZE
-;   stack                                any     STACK_SIZE
+;   disk_dma     disk buffer             chip    DOS_WORKSPACE
+;   stack        stack, formations       any
 ;
 ; Labels such as sub_1b8a6 keep the address the routine has in the original game.
 
 HEAP_SIZE	equ	292312+1024	; the game fills 292,310 bytes (map in README.md) and never checks; 1K to spare
-STACK_SIZE	equ	8192		; AmigaDOS calls run on this stack too
+STACK_SIZE	equ	4096
+DOS_WORKSPACE	equ	$4d00		; for dosio, chip memory
+	include	"pack_sizes.i"		; made by tools/pack_files.py
 
 	section	program,code
 	include	"game/amiga/startup.s"	; new: take over the machine, whichever it is
@@ -32,10 +35,9 @@ STACK_SIZE	equ	8192		; AmigaDOS calls run on this stack too
 	include	"game/engine/animate.s"	; player movement, animation, tackles and fouls
 	include	"game/engine/sound.s"	; sound effects, four channels, audio interrupt
 	include	"game/engine/keeper.s"	; goalkeeper states
-	include	"game/amiga/files.s"	; new: files, from memory or from AmigaDOS
+	include	"game/amiga/files.s"	; new: files, from memory or from an AmigaDOS disk
 	include	"game/amiga/system.s"	; screens, IFF unpacking, keyboard, random numbers
 	include	"game/data/frontend_data.s"	; menus, team classes, referees, file names, fixtures, countries
-	include	"game/amiga/floppy.s"	; raw floppy driver for league saves
 	include	"game/data/engine_vars.s"	; floppy variables, left-over data, shared game block
 	include	"game/data/text.s"	; the five languages
 	include	"game/data/match_data.s"	; file names, copper lists, animation, formation and sound tables
@@ -45,7 +47,16 @@ STACK_SIZE	equ	8192		; AmigaDOS calls run on this stack too
 chip_heap:
 	ds.b	HEAP_SIZE
 
+	section	disk_dma,bss_c
+dos_workspace:
+	ds.b	DOS_WORKSPACE
+
 	section	stack,bss
+formations:
+	ds.b	FORMATION_PACK_SIZE
+tactic_buffer:
+	ds.b	1024
+	cnop	0,4
 stack:
 	ds.b	STACK_SIZE
 stack_top:

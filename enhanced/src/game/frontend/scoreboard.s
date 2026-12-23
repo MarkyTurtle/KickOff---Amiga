@@ -177,18 +177,10 @@ sub_1bcfe:
 
 loc_1bd18:
 	move.l	a2,d1                               	; 1bd18
-	move.l	#$3ed,d2                            	; 1bd1a
-	jsr	dos_open                            	; 1bd20
-	move.l	d0,dat_2af1e                        	; 1bd26
-	beq.s	loc_1bd18                           	; 1bd2c
 	movea.l	dat_2b4e4,a4                        	; 1bd2e
 	adda.l	#$9c40,a4                           	; 1bd34
 	move.l	a4,d2                               	; 1bd3a
-	move.l	#$80e8,d3                           	; 1bd3c
-	move.l	dat_2af1e,d1                        	; 1bd42
-	jsr	dos_read                            	; 1bd48
-	move.l	dat_2af1e,d1                        	; 1bd4e
-	jsr	dos_close                           	; 1bd54
+	jsr	load_file
 	movea.l	a4,a2                               	; 1bd5a
 	move.w	#$f,d3                              	; 1bd5c
 	lea.l	dat_2af3c,a3                        	; 1bd60

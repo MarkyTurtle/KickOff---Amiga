@@ -6,20 +6,12 @@ load_font:
 	clr.w	dat_2b396                           	; 1dac6
 	move.w	#$f,dat_2b398                       	; 1dacc
 	move.l	a5,dat_2b390                        	; 1dad4
-	move.l	#$3ed,d2                            	; 1dada
 	lea.l	dat_28ed4,a2                        	; 1dae0
 	move.l	a2,d1                               	; 1dae6
-	jsr	dos_open                            	; 1dae8
-	move.l	d0,dat_2b38c                        	; 1daee
-	beq.w	loc_1e194                           	; 1daf4
 	movea.l	a5,a4                               	; 1daf8
 	adda.l	#$1fa6,a4                           	; 1dafa
 	move.l	a4,d2                               	; 1db00
-	move.l	#$1fa4,d3                           	; 1db02
-	move.l	dat_2b38c,d1                        	; 1db08
-	jsr	dos_read                            	; 1db0e
-	move.l	dat_2b38c,d1                        	; 1db14
-	jsr	dos_close                           	; 1db1a
+	jsr	load_file
 	adda.l	#$3e,a4                             	; 1db20
 	move.w	#$fa0,d0                            	; 1db26
 

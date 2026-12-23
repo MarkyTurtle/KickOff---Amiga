@@ -1,111 +1,66 @@
-; files.s - file access. New in the enhanced version; replaces the original's bare DOS calls.
+; files.s - file access. New in the enhanced version.
 ;
-; The game holds Forbid() and spins on the hardware, so after start-up AmigaDOS and the trackdisk task only
-; get to run when the game calls them. The original loaded formations at kick-off, with the match screen up
-; and the whistle playing. Instead, resident_load reads every file the game wants after start-up in one go
-; (RESIDENT.DAT, packed by tools/build_disk.py), and dos_open/dos_read serve them from memory. With enough
-; memory AmigaDOS is not called again once the language menu is up.
+; By the time any of this runs the operating system is switched off (startup.s). Rob Northen's DOSIO reads and
+; writes AmigaDOS disks by driving the hardware itself: DF0:, OFS. It calls no system code, does not use the
+; blitter, and times itself with timer A of CIA B.
 ;
-; RESIDENT.DAT: total.l, formations.l (bytes up to the end of the formations), count.w, then
-; count * (name 16 bytes, offset.l, length.l), then the files. Offsets are from the start of RESIDENT.DAT.
+; DOSIO takes about a second to find a file, so the small ones are in packs, made by tools/pack_files.py:
+;   START.DAT       small start-up files. Loaded first, at the end of the heap, which the game fills last
+;   FORMATIONS.DAT  the four TACT files, out of START.DAT. Kept, so that kick-off does not need the disk
+;   LEAGUE.DAT      the league pictures. Kept if there was memory; otherwise they load when they are shown
+; A pack: count.w, then count * (name 16 bytes, offset.l, length.l), then the files.
 
-_LVOAllocMem		equ	-198
-_LVOFreeMem		equ	-210
-_LVOAvailMem		equ	-216
-_LVODisownBlitter	equ	-462
-_LVOOpen		equ	-30
-_LVOClose		equ	-36
-_LVORead		equ	-42
+DOS_LOAD		equ	0		; functions of dosio
+DOS_SAVE		equ	1
+DOS_DIRECTORY		equ	3
 
-RES_NAME		equ	16
-RES_ENTRY		equ	RES_NAME+8
-MEMORY_TO_LEAVE		equ	32768		; for AmigaDOS, which still has files to load
+PACK_NAME		equ	16
+PACK_ENTRY		equ	PACK_NAME+8
 
-dos_open_library:
-	movea.l	$4.w,a6
-	lea.l	dat_2ae74,a1
-	jsr	_LVOOldOpenLibrary(a6)
-	move.l	d0,dat_2badc
-	rts
-
-; D1 = name, D2 = mode. Returns a handle in D0, 0 if there is no such file
-dos_open:
+; D1 = name, D2 = buffer. Loads the whole file, from memory or disk, and returns its length in D0. The game
+; cannot go on without the file, so this tries again until the disk is there
+load_file:
 	movem.l	d1-d7/a0-a6,-(a7)
-	bsr.w	resident_find
-	move.l	d0,resident_file
-	bne.s	.done
-	movea.l	dat_2badc,a6
-	jsr	_LVOOpen(a6)
-	bsr.w	blitter_settle
-.done:
-	movem.l	(a7)+,d1-d7/a0-a6
-	rts
-
-; D1 = handle, D2 = buffer, D3 = most bytes to read. Returns the number read in D0, -1 on error
-dos_read:
-	movem.l	d1-d7/a0-a6,-(a7)
-	moveq	#-1,d0
-	tst.l	d1				; the original does not always check that dos_open worked, and
-	beq.s	.done				; reading from handle 0 makes AmigaDOS wait forever
-	cmp.l	resident_file,d1
-	bne.s	.disk
-	movea.l	d1,a0				; entry in the directory of RESIDENT.DAT
-	move.l	RES_NAME+4(a0),d0
-	sub.l	resident_pos,d0			; bytes left in the file
-	cmp.l	d3,d0
-	ble.s	.length
-	move.l	d3,d0
-.length:
-	movea.l	resident_data,a1
-	adda.l	RES_NAME(a0),a1
-	adda.l	resident_pos,a1
-	add.l	d0,resident_pos
-	movea.l	d2,a2
-	move.l	d0,d1
-	bra.s	.next
-.copy:
-	move.b	(a1)+,(a2)+
-.next:
-	subq.l	#1,d1
-	bpl.s	.copy
-	bra.s	.done
+	lea	packs,a4
+	moveq	#2,d7
+.pack:
+	move.l	(a4)+,d0
+	beq.s	.not_loaded
+	movea.l	d0,a2
+	bsr.s	pack_find
+	bne.s	.copy
+.not_loaded:
+	dbra	d7,.pack
 .disk:
-	movea.l	dat_2badc,a6
-	jsr	_LVORead(a6)
-	bsr.w	blitter_settle
+	movea.l	d1,a0
+	movea.l	d2,a1
+	moveq	#DOS_LOAD,d0
+	movem.l	d1-d2,-(a7)
+	bsr.w	dos_call
+	movem.l	(a7)+,d1-d2
+	bne.s	.disk
+	move.l	dos_length,d0
+	tst.b	loading_over
+	beq.s	.done				; more to come: leave the motor running
+	bsr.w	dos_motor_off
+	bra.s	.done
+.copy:
+	movea.l	d2,a1
+	move.l	d0,d3
+	bra.s	.next
+.byte:
+	move.b	(a3)+,(a1)+
+.next:
+	subq.l	#1,d3
+	bpl.s	.byte
 .done:
 	movem.l	(a7)+,d1-d7/a0-a6
 	rts
 
-; D1 = handle
-dos_close:
-	movem.l	d0-d7/a0-a6,-(a7)
-	tst.l	d1
-	beq.s	.done
-	cmp.l	resident_file,d1
-	beq.s	.resident
-	movea.l	dat_2badc,a6
-	jsr	_LVOClose(a6)
-	bsr.w	blitter_settle
-	tst.b	loading_over
-	beq.s	.done
-	jsr	drive_motor_off			; only when short of memory: a file loaded after start-up
-	bra.s	.done
-.resident:
-	clr.l	resident_file
-.done:
-	movem.l	(a7)+,d0-d7/a0-a6
-	rts
-
-; D1 = name. Returns its directory entry in D0, 0 if it is not in memory. Ignores case, like AmigaDOS
-resident_find:
-	clr.l	resident_pos
-	moveq	#0,d0
-	move.l	resident_data,d3
-	beq.s	.done
-	movea.l	d3,a2
-	move.w	8(a2),d4
-	lea	10(a2),a2
+; D1 = name, A2 = pack. Returns the length in D0 and the data in A3, or 0 if it is not there. Ignores case
+pack_find:
+	movea.l	a2,a3
+	move.w	(a2)+,d4
 	bra.s	.next
 .entry:
 	movea.l	d1,a0
@@ -118,114 +73,130 @@ resident_find:
 	bne.s	.skip
 	tst.b	d5
 	bne.s	.char
-	move.l	RES_NAME(a2),d5			; found, but was there room to load it?
-	add.l	RES_NAME+4(a2),d5
-	cmp.l	resident_size,d5
-	bgt.s	.done
-	move.l	a2,d0
-.done:
+	adda.l	PACK_NAME(a2),a3
+	move.l	PACK_NAME+4(a2),d0
 	rts
 .skip:
-	lea	RES_ENTRY(a2),a2
+	lea	PACK_ENTRY(a2),a2
 .next:
 	dbra	d4,.entry
-	bra.s	.done
-
-; read RESIDENT.DAT: all of it, or just the formations if memory is short. If that fails too, or the file is
-; missing, everything still loads from disk when it is needed, as in the original
-resident_load:
-	movem.l	d0-d7/a0-a6,-(a7)
-	move.l	#resident_name,d1
-	move.l	#1005,d2
-	jsr	dos_open
-	move.l	d0,d7
-	beq.w	.done
-	move.l	d7,d1				; first the two sizes
-	move.l	#resident_sizes,d2
-	moveq	#8,d3
-	jsr	dos_read
-	subq.l	#8,d0
-	bne.s	.close
-	movea.l	$4.w,a6
-	moveq	#0,d1
-	jsr	_LVOAvailMem(a6)
-	subi.l	#MEMORY_TO_LEAVE,d0
-	move.l	resident_sizes,d6
-	cmp.l	d6,d0
-	bge.s	.allocate
-	move.l	resident_sizes+4,d6
-.allocate:
-	move.l	d6,d0
-	moveq	#0,d1				; any memory
-	jsr	_LVOAllocMem(a6)
-	move.l	d0,d5
-	beq.s	.close
-	movea.l	d5,a0
-	move.l	resident_sizes,(a0)+
-	move.l	resident_sizes+4,(a0)+
-	move.l	d7,d1
-	move.l	a0,d2
-	move.l	d6,d3
-	subq.l	#8,d3
-	move.l	d3,d4
-	jsr	dos_read
-	cmp.l	d4,d0
-	bne.s	.free
-	move.l	d6,resident_size
-	move.l	d5,resident_data
-	bra.s	.close
-.free:
-	movea.l	d5,a1
-	move.l	d6,d0
-	jsr	_LVOFreeMem(a6)
-.close:
-	move.l	d7,d1
-	jsr	dos_close
-.done:
-	movem.l	(a7)+,d0-d7/a0-a6
+	moveq	#0,d0
 	rts
 
-; everything is in: stop the drive
-loading_done:
-	movem.l	d0-d1/a0-a1/a6,-(a7)
-	st	loading_over
-	jsr	drive_motor_off
-	movem.l	(a7)+,d0-d1/a0-a1/a6
+load_start_pack:
+	move.l	#start_name,d1
+	move.l	#chip_heap+HEAP_SIZE-START_PACK_SIZE,d2
+	bsr.w	load_file
+	move.l	d2,start_pack
 	rts
 
-; Kickstart 1.x decodes disk tracks with the blitter, so the game must not own it during a DOS call, and must
-; not start a blit of its own until the system's are finished. Nothing else can start one: the game is in Forbid()
-blitter_settle:
-	move.l	d0,-(a7)
-	move.l	graphics_base,d0
+load_kept_packs:
+	movem.l	d0-d2,-(a7)
+	move.l	#formations_name,d1
+	move.l	#formations,d2
+	bsr.w	load_file
+	move.l	d2,formation_pack
+	clr.l	start_pack			; the menu picture goes there next
+	move.l	league_memory,d2
 	beq.s	.done
-	movea.l	d0,a6
-	jsr	_LVOOwnBlitter(a6)
-	jsr	_LVOWaitBlit(a6)
-	jsr	_LVODisownBlitter(a6)
+	move.l	#league_name,d1
+	bsr.w	load_file
+	move.l	d2,league_pack
 .done:
-	tst.b	loading_over
-	bne.s	.shown
-	move.w	#0,$dff180.l			; the system ran during the DOS call: keep the background black
-.shown:
-	move.l	(a7)+,d0
+	movem.l	(a7)+,d0-d2
+	rts
+
+; D0 = function, D1, A0, A1 as in dosio.s. Returns the error in D0 and dos_error, with the flags set for it.
+; dos_length is the length of the file, or the number of names in a directory
+dos_call:
+	move.l	a2,-(a7)
+	lea	dos_workspace,a2
+	jsr	dosio
+	move.l	d1,dos_length
+	movea.l	(a7)+,a2
+	move.l	d0,dos_error
+	rts
+
+; all of the start-up files are in
+loading_done:
+	st	loading_over
+dos_motor_off:
+	movem.l	d0-d3,-(a7)
+	moveq	#0,d0
+	moveq	#0,d1
+	moveq	#0,d2				; no blocks
+	move.w	#$8000,d3			; motor off
+	jsr	diskio
+	movem.l	(a7)+,d0-d3
+	rts
+
+; DOSIO only knows the old file system (OFS), and writes damaged files on an FFS disk without noticing. This looks
+; before a disk is used. A0 = 512-byte buffer. Returns the error in D0 and dos_error, with the flags set for it
+ERROR_NOT_DOS		equ	225		; as in dosio
+ERROR_NOT_OFS		equ	1225		; ours
+check_disk:
+	moveq	#0,d1				; the boot block
+	bsr.s	read_block
+	bne.s	.done
+	move.l	(a0),d1
+	cmpi.l	#'DOS'<<8,d1
+	beq.s	.done
+	move.w	#ERROR_NOT_OFS,d0
+	clr.b	d1
+	cmpi.l	#'DOS'<<8,d1
+	beq.s	.done
+	move.w	#ERROR_NOT_DOS,d0
+.done:
+	move.l	d0,dos_error
+	rts
+
+; is the disk in DF0: the game's? build_disk.py signs block 2. A0 = 512-byte buffer. Returns EQ if it is
+program_disk:
+	moveq	#2,d1
+	bsr.s	read_block
+	bne.s	.done
+	cmpi.l	#'KICK',(a0)
+	bne.s	.done
+	cmpi.l	#' OFF',4(a0)
+.done:
+	rts
+
+; D1 = block on DF0:, A0 = 512-byte buffer. Error in D0, with the flags set for it
+read_block:
+	movem.l	d1-d3/a1,-(a7)
+	moveq	#0,d0				; DF0:
+	moveq	#1,d2				; one block
+	moveq	#0,d3				; read
+	lea	dos_workspace,a1
+	jsr	diskio
+	jsr	dos_motor_off
+	movem.l	(a7)+,d1-d3/a1
+	tst.l	d0
 	rts
 
 	cnop	0,4
-resident_data:
-	dc.l	0				; RESIDENT.DAT in memory, or 0
-resident_size:
-	dc.l	0				; how much of it was loaded
-resident_file:
-	dc.l	0				; the open file's entry, or 0. The game opens one at a time
-resident_pos:
+league_memory:
+	dc.l	0				; where LEAGUE.DAT will go, or 0 if memory is short (startup.s)
+packs:						; where they are, 0 = not loaded
+start_pack:
 	dc.l	0
-resident_sizes:
-	dc.l	0,0
-graphics_base:
+formation_pack:
+	dc.l	0
+league_pack:
+	dc.l	0
+dos_error:
+	dc.l	0
+dos_length:
 	dc.l	0
 loading_over:
 	dc.b	0
-resident_name:
-	dc.b	'RESIDENT.DAT',0
+start_name:
+	dc.b	'START.DAT',0
+formations_name:
+	dc.b	'FORMATIONS.DAT',0
+league_name:
+	dc.b	'LEAGUE.DAT',0
 	even
+
+	include	"rnc/dosio.s"
+	cnop	0,4

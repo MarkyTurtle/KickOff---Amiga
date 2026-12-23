@@ -266,7 +266,6 @@ loc_1e5b6:
 
 loc_1e5b8:
 	lea.l	chip_heap,a5                        	; 1e5b8
-	jsr	dos_open_library                    	; 1e5be
 	jsr	load_pitch                          	; 1e5c4
 	jsr	display_init                        	; 1e5ca
 
@@ -290,35 +289,21 @@ loc_1e5f0:
 
 ; PITCH.DAT = width.w, height.w, then width*height tile numbers (1-based). Tiles are 16x16 from FBGRAPH4.IFF
 load_pitch:
-	move.l	#$3ed,d2                            	; 1e5fe
 	lea.l	dat_2a2d3,a2                        	; 1e604
 	move.l	a2,d1                               	; 1e60a
-	jsr	dos_open                            	; 1e60c
-	move.l	d0,dat_2b3a8                        	; 1e612
 	move.l	a5,d2                               	; 1e618
-	move.l	#$7530,d3                           	; 1e61a
-	move.l	dat_2b3a8,d1                        	; 1e620
-	jsr	dos_read                            	; 1e626
-	move.l	dat_2b3a8,d1                        	; 1e62c
-	jsr	dos_close                           	; 1e632
+	jsr	load_file
 	move.w	(a5),d0                             	; 1e638
 	mulu.w	$2(a5),d0                           	; 1e63a
 	move.w	(a5)+,dat_2b3c8                     	; 1e63e
 	move.w	(a5)+,dat_2b3ca                     	; 1e644
 	move.l	a5,dat_2b4dc                        	; 1e64a
 	adda.l	d0,a5                               	; 1e650
-	move.l	#$3ed,d2                            	; 1e652
 	lea.l	dat_2a2bc,a2                        	; 1e658
 	move.l	a2,d1                               	; 1e65e
-	jsr	dos_open                            	; 1e660
-	move.l	d0,dat_2b3a8                        	; 1e666
 	move.l	a5,d2                               	; 1e66c
 	addi.l	#$7530,d2                           	; 1e66e
-	move.l	#$80e8,d3                           	; 1e674
-	move.l	dat_2b3a8,d1                        	; 1e67a
-	jsr	dos_read                            	; 1e680
-	move.l	dat_2b3a8,d1                        	; 1e686
-	jsr	dos_close                           	; 1e68c
+	jsr	load_file
 	movea.l	d2,a2                               	; 1e692
 	lea.l	dat_2b494,a3                        	; 1e694
 	move.w	#$7,d3                              	; 1e69a
@@ -337,18 +322,11 @@ load_pitch:
 	adda.l	#$7e00,a5                           	; 1e6da
 	adda.l	#$2710,a5                           	; 1e6e0
 	move.l	a5,dat_2b4e0                        	; 1e6e6
-	move.l	#$3ed,d2                            	; 1e6ec
 	lea.l	dat_2a2c9,a2                        	; 1e6f2
 	move.l	a2,d1                               	; 1e6f8
-	jsr	dos_open                            	; 1e6fa
-	move.l	d0,dat_2b3a8                        	; 1e700
 	move.l	a5,d2                               	; 1e706
 	addi.l	#$1770,d2                           	; 1e708
-	move.l	#$1770,d3                           	; 1e70e
-	move.l	dat_2b3a8,d1                        	; 1e714
-	jsr	dos_read                            	; 1e71a
-	move.l	dat_2b3a8,d1                        	; 1e720
-	jsr	dos_close                           	; 1e726
+	jsr	load_file
 	movea.l	d2,a2                               	; 1e72c
 	lea.l	dat_2b4b4,a3                        	; 1e72e
 	move.w	#$7,d3                              	; 1e734

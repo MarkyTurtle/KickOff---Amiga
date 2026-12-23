@@ -140,20 +140,12 @@ loc_1d9c4:
 
 load_player_sheets:
 	move.l	a5,dat_2b388                        	; 1d9d4
-	move.l	#$3ed,d2                            	; 1d9da
 	lea.l	dat_28ea0,a2                        	; 1d9e0
 	move.l	a2,d1                               	; 1d9e6
-	jsr	dos_open                            	; 1d9e8
-	move.l	d0,dat_2b384                        	; 1d9ee
-	beq.w	loc_1dab8                           	; 1d9f4
 	movea.l	a5,a4                               	; 1d9f8
 	adda.l	#$7918,a4                           	; 1d9fa
 	move.l	a4,d2                               	; 1da00
-	move.l	#$80e8,d3                           	; 1da02
-	move.l	dat_2b384,d1                        	; 1da08
-	jsr	dos_read                            	; 1da0e
-	move.l	dat_2b384,d1                        	; 1da14
-	jsr	dos_close                           	; 1da1a
+	jsr	load_file
 	movea.l	a4,a2                               	; 1da20
 	lea.l	dat_28e08,a3                        	; 1da22
 	move.w	#$7,d3                              	; 1da28
@@ -163,20 +155,12 @@ load_player_sheets:
 	adda.l	#$100,a4                            	; 1da3a
 	jsr	iff_unpack                          	; 1da40
 	movea.l	a3,a5                               	; 1da46
-	move.l	#$3ed,d2                            	; 1da48
 	lea.l	dat_28eac,a2                        	; 1da4e
 	move.l	a2,d1                               	; 1da54
-	jsr	dos_open                            	; 1da56
-	move.l	d0,dat_2b384                        	; 1da5c
-	beq.w	loc_1dab8                           	; 1da62
 	movea.l	a5,a4                               	; 1da66
 	adda.l	#$7918,a4                           	; 1da68
 	move.l	a4,d2                               	; 1da6e
-	move.l	#$80e8,d3                           	; 1da70
-	move.l	dat_2b384,d1                        	; 1da76
-	jsr	dos_read                            	; 1da7c
-	move.l	dat_2b384,d1                        	; 1da82
-	jsr	dos_close                           	; 1da88
+	jsr	load_file
 	movea.l	a4,a2                               	; 1da8e
 	lea.l	dat_28e08,a3                        	; 1da90
 	move.w	#$7,d3                              	; 1da96

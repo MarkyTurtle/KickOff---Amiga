@@ -7,40 +7,24 @@ load_corner_selector:
 	clr.w	dat_2b892                           	; 22784
 	clr.w	dat_2b896                           	; 2278a
 	move.l	a5,dat_2b960                        	; 22790
-	move.l	#$3ed,d2                            	; 22796
 	lea.l	dat_2aa04,a2                        	; 2279c
 	move.l	a2,d1                               	; 227a2
-	jsr	dos_open                            	; 227a4
-	move.l	d0,dat_2b88c                        	; 227aa
-	beq.w	loc_22a52                           	; 227b0
 	movea.l	a5,a4                               	; 227b4
 	adda.l	#$177a,a4                           	; 227b6
 	move.l	a4,d2                               	; 227bc
-	move.l	#$1770,d3                           	; 227be
-	move.l	dat_2b88c,d1                        	; 227c4
-	jsr	dos_read                            	; 227ca
-	move.l	dat_2b88c,d1                        	; 227d0
-	jsr	dos_close                           	; 227d6
+	jsr	load_file
 	movea.l	a5,a3                               	; 227dc
 	adda.l	#$9c,a4                             	; 227de
 	move.l	#$d7f,d3                            	; 227e4
 	jsr	iff_unpack                          	; 227ea
 	movea.l	a3,a5                               	; 227f0
 	move.l	a5,dat_2b964                        	; 227f2
-	move.l	#$3ed,d2                            	; 227f8
 	lea.l	dat_2aa11,a2                        	; 227fe
 	move.l	a2,d1                               	; 22804
-	jsr	dos_open                            	; 22806
-	move.l	d0,dat_2b88c                        	; 2280c
-	beq.w	loc_22a52                           	; 22812
 	movea.l	a5,a4                               	; 22816
 	adda.l	#$177a,a4                           	; 22818
 	move.l	a4,d2                               	; 2281e
-	move.l	#$1770,d3                           	; 22820
-	move.l	dat_2b88c,d1                        	; 22826
-	jsr	dos_read                            	; 2282c
-	move.l	dat_2b88c,d1                        	; 22832
-	jsr	dos_close                           	; 22838
+	jsr	load_file
 	movea.l	a5,a3                               	; 2283e
 	adda.l	#$9c,a4                             	; 22840
 	move.l	#$d7f,d3                            	; 22846
