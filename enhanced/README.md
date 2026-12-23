@@ -3,24 +3,10 @@
 `build.sh` makes `build/KickOff_enhanced.adf`, a bootable AmigaDOS (OFS) disk for WinUAE or a real floppy. The source
 in `src/` is edited by hand; labels such as `sub_1b8a6` keep the address the routine has in the original.
 
-The game plays as it did in 1989. What has changed is where it will run.
+The game plays as it did in 1989. What has changed is where it runs, how it loads and how leagues are saved.
 
-## Any Amiga with enough memory
-
-| Original | Now |
-|---|---|
-| `kload` reserves 400,000 bytes at exactly `$1B000`, all chip memory | A normal relocatable program. AmigaDOS puts it wherever there is room |
-| Code, graphics and sound in one block | Only graphics, sound and the disk buffer need chip memory (315K). Code and the rest (76K) go in fast memory if there is some |
-| Audio interrupt vector written to `$70` | Goes through the vector base register, which can move on a 68010 or better |
-| Assumes the old chipset and a PAL screen | Sets the AGA and ECS registers back, and asks ECS and AGA machines for PAL |
-| AmigaDOS stays alive underneath and does the loading | AmigaDOS only starts the program, which then switches the system off for good (`amiga/startup.s`). Files are loaded by Rob Northen's DOSIO, from the hardware (`amiga/files.s`, `rnc/`) |
-| Relies on the system to answer the keyboard | Has its own keyboard interrupt |
-| Checks "busy" the moment a blit starts | Allows for the busy flag being late |
-| Loads the formation at kick-off, and the league pictures when a league is opened | Read once at start-up and kept in memory (3K, and 70K if there is room, of any memory) |
-| Leaves Workbench's background colour on the screen until the loading picture appears | Black |
-| Loads files without checking for errors | Tries again until the file is read |
-| Leagues saved to raw sectors, with a disk driver timed by CPU loops | Leagues saved as AmigaDOS files, timed by a CIA timer |
-| Writes to address `$1E` when a player takes a loose ball | Fixed (`animate.s`, `loc_24dfa`). Harmless on a 68000, fatal where low memory is protected |
+* [ENHANCEMENTS.md](ENHANCEMENTS.md): what has changed, and why
+* [TODO.md](TODO.md): what is next, what is not tested, known limits and ideas
 
 ## Where the memory goes
 
@@ -45,24 +31,18 @@ but it had no reason to: the target was a 512K machine with nothing else running
 
 ## Tested
 
-FS-UAE with the AROS ROM: a match on each of A500 (512K chip + 512K slow), A600, A1200, A3000 and A4000/040. Leagues on the
-A500 and A1200: save, disk swap and load, a disk with other files on it, the game disk, unformatted and FFS disks, and with
-the league pictures not in memory; the disks'
-block checksums and free-block maps were checked afterwards.
+With the AROS ROM in FS-UAE: a match on each of A500 (512K chip + 512K slow), A600, A1200, A3000 and A4000/040. Leagues on
+the A500 and A1200: save, disk swap and load, on a disk with other files, on the game disk, with unformatted and FFS
+disks, and with the league pictures not in memory. The disks' block checksums and free-block maps were checked too.
 
-Not tested yet: this loader on Commodore Kickstart ROMs (the version before it, which still used AmigaDOS, works in
-WinUAE as an A500 and an A1200), real hardware, and a 512K machine with no expansion.
-
-Two lessons from the versions that used AmigaDOS: Kickstart 1.3 decodes disk tracks with the blitter, so a program that
-owns the blitter during a DOS call hangs; and AROS does not, so testing on AROS alone does not show it.
-
-An NTSC machine with the original chipset is not supported: the game waits for a screen line that it does not have.
+AROS does not behave like a Commodore ROM everywhere, so a change is only finished when it works in WinUAE with a real
+Kickstart. TODO.md lists what is waiting for that.
 
 ## Files and disks
 
 The game reads from DF0: only, so it cannot be run from a hard disk. Disks must be plain AmigaDOS (OFS), which is what
-Kickstart 1.3 formats; DOSIO cannot use FFS disks, so the game refuses
-them for leagues.
+Kickstart 1.3 formats; DOSIO cannot use FFS disks, so the game
+refuses them for leagues.
 
 DOSIO takes about a second to find a file, so `tools/pack_files.py` puts the small start-up files in `START.DAT` and the
 league pictures in `LEAGUE.DAT`. The separate league pictures are on the disk too, for machines short of memory.
