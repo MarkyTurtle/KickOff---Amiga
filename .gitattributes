@@ -3,3 +3,4 @@
 *.png binary
 *.wav binary
 original/data/files/** binary
+*.ipf binary

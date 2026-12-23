@@ -14,4 +14,7 @@ Dino Dini / Anco, 1989, version 1.1: a disassembly of the original Amiga disk.
 original/build.sh
 ```
 
+`original/disk/KickOff.ipf` is the original disk image and is the one to play. The ADF that `build.sh` makes is a
+byte-for-byte check of the data: it lacks the protection track, so it does not start the game.
+
 The Rob Northen Copylock protection on the original disk is out of scope and is not analysed.

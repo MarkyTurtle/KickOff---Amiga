@@ -52,3 +52,9 @@ Files in `data/disk/`: `layout.json` (blocks of each file), `slack.bin` (unused 
 
 These are not AmigaDOS files. The game has its own floppy driver (`src/game/amiga/floppy.s`), which encodes
 and decodes MFM with the blitter and writes raw sectors to a data disk.
+
+## The rebuilt disk image does not start the game
+
+`build/KickOff.adf` matches the original data, but an ADF cannot hold the protection track. Booted in FS-UAE it
+gets as far as `kload` and `kick-off`; the Copylock wrapper then unpacks to garbage and the machine crashes on a
+blank screen. To play the original, use `disk/KickOff.ipf`, which includes that track.
