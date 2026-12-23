@@ -1,0 +1,1368 @@
+; rules.s - match phases: kick-off, goals, fouls, cards, throw-ins, corners, half time
+
+	move.w	dat_2b96a,d1                        	; 229b2
+	jsr	sub_228ce(pc)                       	; 229b8
+	jsr	ball_hide                           	; 229bc
+	clr.l	dat_2b898                           	; 229c2
+	move.w	#$ffff,d4                           	; 229c8
+
+loc_229cc:
+	jsr	joystick_read(pc)                   	; 229cc
+	move.w	dat_2b968,d0                        	; 229d0
+	move.w	dat_2b96a,d1                        	; 229d6
+	movea.l	$12(a0),a2                          	; 229dc
+	move.w	(a2),d2                             	; 229e0
+	addi.w	#$1,d2                              	; 229e2
+	cmp.w	d2,d4                               	; 229e6
+	beq.w	loc_22a1a                           	; 229e8
+	lea.l	dat_2b898,a3                        	; 229ec
+	jsr	xor_erase                           	; 229f2
+	move.w	d2,d4                               	; 229f8
+	lsl.w	#$2,d2                              	; 229fa
+	lea.l	dat_2aa1e,a3                        	; 229fc
+	add.w	(a3,d2.w),d0                        	; 22a02
+	add.w	$2(a3,d2.w),d1                      	; 22a06
+	lea.l	dat_2b898,a3                        	; 22a0a
+	move.w	#$27c,d3                            	; 22a10
+	jsr	ball_draw_xor                       	; 22a14
+
+loc_22a1a:
+	tst.w	$2(a2)                              	; 22a1a
+	bpl.s	loc_229cc                           	; 22a1e
+	lea.l	dat_2b898,a3                        	; 22a20
+	jsr	xor_erase                           	; 22a26
+	move.w	dat_2b968,d0                        	; 22a2c
+	move.w	dat_2b96a,d1                        	; 22a32
+	jsr	sub_228ce(pc)                       	; 22a38
+	move.w	(a2),d0                             	; 22a3c
+	addi.w	#$1,d0                              	; 22a3e
+	move.w	d0,-(a7)                            	; 22a42
+	jsr	ball_draw                           	; 22a44
+	move.w	(a7)+,d0                            	; 22a4a
+	movem.l	(a7)+,d1-d7/a0-a6                   	; 22a4c
+	rts	                                    	; 22a50
+
+loc_22a52:
+	jmp	fatal_exit                          	; 22a52
+
+sub_22a58:
+	clr.w	dat_28df2                           	; 22a58
+	clr.w	dat_2b96c                           	; 22a5e
+	clr.l	dat_28dde                           	; 22a64
+	rts	                                    	; 22a6a
+
+sub_22a6c:
+	move.l	#$1c80000,ball_x                    	; 22a6c
+	move.l	#$2b80000,ball_y                    	; 22a76
+	move.l	#$20,ball_z                         	; 22a80
+	jsr	random                              	; 22a8a
+	move.w	rnd_seed,d0                         	; 22a90
+	andi.l	#$ffff,d0                           	; 22a96
+	divu.w	#$7d0,d0                            	; 22a9c
+	swap	d0                                  	; 22aa0
+	jsr	random                              	; 22aa2
+	move.w	rnd_seed,d1                         	; 22aa8
+	andi.l	#$ffff,d1                           	; 22aae
+	divu.w	#$7d0,d1                            	; 22ab4
+	swap	d1                                  	; 22ab8
+	subi.w	#$3e8,d0                            	; 22aba
+	subi.w	#$3e8,d1                            	; 22abe
+	ext.l	d0                                  	; 22ac2
+	ext.l	d1                                  	; 22ac4
+	move.l	d0,ball_vx                          	; 22ac6
+	move.l	d1,ball_vy                          	; 22acc
+	clr.l	ball_vz                             	; 22ad2
+	clr.w	ball_out_state                      	; 22ad8
+	lea.l	ball_x,a2                           	; 22ade
+	move.l	a2,dat_2b3bc                        	; 22ae4
+	tst.w	dat_2b4ec                           	; 22aea
+	bne.w	loc_22afa                           	; 22af0
+	jsr	ball_draw                           	; 22af4
+
+loc_22afa:
+	rts	                                    	; 22afa
+
+sub_22afc:
+	lea.l	team_a,a0                           	; 22afc
+	lea.l	team_b,a1                           	; 22b02
+
+sub_22b08:
+	movea.l	0(a0),a5                            	; 22b08
+	move.w	#$a,d6                              	; 22b0c
+
+loc_22b10:
+	tst.w	$c(a5)                              	; 22b10
+	beq.w	loc_22b22                           	; 22b14
+	move.w	d0,$c(a5)                           	; 22b18
+	move.w	#$ffff,$12(a5)                      	; 22b1c
+
+loc_22b22:
+	adda.l	#$172,a5                            	; 22b22
+	dbra	d6,loc_22b10                        	; 22b28
+	movea.l	0(a1),a5                            	; 22b2c
+	move.w	#$a,d6                              	; 22b30
+
+loc_22b34:
+	tst.w	$c(a5)                              	; 22b34
+	beq.w	loc_22b46                           	; 22b38
+	move.w	d1,$c(a5)                           	; 22b3c
+	move.w	#$ffff,$12(a5)                      	; 22b40
+
+loc_22b46:
+	adda.l	#$172,a5                            	; 22b46
+	dbra	d6,loc_22b34                        	; 22b4c
+	rts	                                    	; 22b50
+
+sub_22b52:
+	movea.l	team_a,a2                           	; 22b52
+	move.w	#$15,d6                             	; 22b58
+
+loc_22b5c:
+	tst.w	$c(a2)                              	; 22b5c
+	beq.w	loc_22b68                           	; 22b60
+	tst.w	$a(a2)                              	; 22b64
+
+loc_22b68:
+	adda.l	#$172,a2                            	; 22b68
+	dbne	d6,loc_22b5c                        	; 22b6e
+	rts	                                    	; 22b72
+
+halves_setup:
+	move.w	dat_28dd2,d1                        	; 22b74
+	eori.w	#$1,d1                              	; 22b7a
+	move.w	#$0,d2                              	; 22b7e
+	move.l	dat_28dc2,d3                        	; 22b82
+	move.w	dat_28dca,d4                        	; 22b88
+	jsr	sub_1f7de                           	; 22b8e
+	tst.w	dat_28d4c                           	; 22b94
+	bne.w	loc_22bba                           	; 22b9a
+	move.w	dat_28dd2,d1                        	; 22b9e
+	move.w	#$1,d2                              	; 22ba4
+	move.l	dat_28dc6,d3                        	; 22ba8
+	move.w	dat_28dcc,d4                        	; 22bae
+	jsr	sub_1f7de                           	; 22bb4
+
+loc_22bba:
+	tst.w	dat_28e34                           	; 22bba
+	beq.w	loc_22c0a                           	; 22bc0
+	movea.l	team_a,a5                           	; 22bc4
+	move.w	#$9,d0                              	; 22bca
+	adda.l	#$172,a5                            	; 22bce
+
+loc_22bd4:
+	clr.w	$c(a5)                              	; 22bd4
+	adda.l	#$172,a5                            	; 22bd8
+	dbra	d0,loc_22bd4                        	; 22bde
+	movea.l	team_b,a5                           	; 22be2
+	clr.w	$c(a5)                              	; 22be8
+	adda.l	#$172,a5                            	; 22bec
+	adda.l	#$172,a5                            	; 22bf2
+	move.w	#$8,d0                              	; 22bf8
+
+loc_22bfc:
+	clr.w	$c(a5)                              	; 22bfc
+	adda.l	#$172,a5                            	; 22c00
+	dbra	d0,loc_22bfc                        	; 22c06
+
+loc_22c0a:
+	rts	                                    	; 22c0a
+
+match_setup:
+	tst.w	dat_28e34                           	; 22c0c
+	bne.w	loc_22cba                           	; 22c12
+	jsr	sub_23e56                           	; 22c16
+	jsr	sub_22a6c(pc)                       	; 22c1c
+	move.l	#$300000,dat_2b978                  	; 22c20
+	move.l	#$2b80000,dat_2b97c                 	; 22c2a
+	lea.l	dat_2b978,a2                        	; 22c34
+	move.l	a2,dat_2b3bc                        	; 22c3a
+	jsr	halves_setup(pc)                    	; 22c40
+	move.w	#$a,dat_2b96c                       	; 22c44
+	clr.w	match_over                          	; 22c4c
+	clr.w	dat_2b984                           	; 22c52
+	tst.l	match_clock                         	; 22c58
+	beq.w	loc_22c6a                           	; 22c5e
+	move.w	#$1,dat_2b984                       	; 22c62
+
+loc_22c6a:
+	clr.w	dat_2b986                           	; 22c6a
+	movea.l	team_a,a4                           	; 22c70
+	move.w	#$15,d7                             	; 22c76
+
+loc_22c7a:
+	cmpi.w	#$2,$96(a4)                         	; 22c7a
+	blt.w	loc_22c8a                           	; 22c80
+	jsr	sub_23dcc                           	; 22c84
+
+loc_22c8a:
+	adda.l	#$172,a4                            	; 22c8a
+	dbra	d7,loc_22c7a                        	; 22c90
+	rts	                                    	; 22c94
+
+sub_22c96:
+	move.w	#$28,dat_2b394                      	; 22c96
+	move.w	#$be,dat_2b396                      	; 22c9e
+	move.w	#$1,dat_2b398                       	; 22ca6
+	move.w	dat_2b994,d0                        	; 22cae
+	jmp	print_number                        	; 22cb4
+
+loc_22cba:
+	move.w	#$0,dat_2b994                       	; 22cba
+	jsr	halves_setup(pc)                    	; 22cc2
+	jsr	sub_22cce                           	; 22cc6
+	rts	                                    	; 22ccc
+
+sub_22cce:
+	addi.w	#$1,dat_2b994                       	; 22cce
+	jsr	sub_22c96(pc)                       	; 22cd6
+	clr.w	match_over                          	; 22cda
+	clr.w	dat_2b984                           	; 22ce0
+	clr.w	dat_2b996                           	; 22ce6
+	movea.l	team_b,a5                           	; 22cec
+	adda.l	#$172,a5                            	; 22cf2
+	move.w	#$1c8,0(a5)                         	; 22cf8
+	move.w	#$f0,$4(a5)                         	; 22cfe
+	clr.w	$10(a5)                             	; 22d04
+	clr.w	$a(a5)                              	; 22d08
+	movea.l	team_a,a4                           	; 22d0c
+	move.w	#$1c8,0(a4)                         	; 22d12
+	move.w	#$20,$4(a4)                         	; 22d18
+	move.w	#$2b,$c(a4)                         	; 22d1e
+	clr.w	$9c(a4)                             	; 22d24
+	clr.w	$10(a4)                             	; 22d28
+	clr.w	$a(a4)                              	; 22d2c
+	move.l	a5,dat_28e00                        	; 22d30
+	move.w	#$1c8,ball_x                        	; 22d36
+	move.w	#$8c,ball_y                         	; 22d3e
+	clr.w	ball_z                              	; 22d46
+	clr.l	ball_vx                             	; 22d4c
+	clr.l	ball_vy                             	; 22d52
+	clr.l	ball_vz                             	; 22d58
+	jsr	ball_draw                           	; 22d5e
+	clr.w	ball_out_state                      	; 22d64
+	lea.l	team_a,a0                           	; 22d6a
+	tst.l	$12(a0)                             	; 22d70
+	beq.w	loc_22d80                           	; 22d74
+	move.l	team_a,$16(a0)                      	; 22d78
+
+loc_22d80:
+	tst.w	$8(a0)                              	; 22d80
+	beq.w	loc_22d9c                           	; 22d84
+	move.w	#$480,$4(a5)                        	; 22d88
+	move.w	#$550,$4(a4)                        	; 22d8e
+	move.w	#$4e4,ball_y                        	; 22d94
+
+loc_22d9c:
+	move.w	#$29,$c(a5)                         	; 22d9c
+	move.w	#$20,dat_2b96c                      	; 22da2
+	move.l	#$1c80000,dat_2b978                 	; 22daa
+	move.l	#$500000,dat_2b97c                  	; 22db4
+	cmpi.w	#$2b8,ball_y                        	; 22dbe
+	blt.w	loc_22dd4                           	; 22dc6
+	move.l	#$5200000,dat_2b97c                 	; 22dca
+
+loc_22dd4:
+	lea.l	dat_2b978,a2                        	; 22dd4
+	move.l	a2,dat_2b3bc                        	; 22dda
+	lea.l	dat_2aa44,a3                        	; 22de0
+	move.w	#$400,dat_2b398                     	; 22de6
+	movea.w	#$2,a4                              	; 22dee
+	jsr	sub_1e068                           	; 22df2
+	jsr	print_string                        	; 22df8
+	move.b	#$0,(a3)                            	; 22dfe
+	lea.l	dat_2aa44,a3                        	; 22e02
+	move.l	a3,dat_2b9ac                        	; 22e08
+	move.w	#$2710,dat_2b9b0                    	; 22e0e
+	move.w	#$64,dat_2b96e                      	; 22e16
+	rts	                                    	; 22e1e
+
+sub_22e20:
+	tst.w	dat_2b986                           	; 22e20
+	bne.w	loc_22e8a                           	; 22e26
+	jsr	sub_23e90                           	; 22e2a
+	move.w	#$1,dat_2b986                       	; 22e30
+	move.w	#$4,d0                              	; 22e38
+	move.w	#$4,d1                              	; 22e3c
+	jsr	sub_22afc(pc)                       	; 22e40
+	move.w	#$c,dat_2b96c                       	; 22e44
+	clr.w	dat_28de2                           	; 22e4c
+	move.w	#$64,dat_2b96e                      	; 22e52
+	movea.w	#$1a,a4                             	; 22e5a
+	jsr	sub_1e068                           	; 22e5e
+	movea.l	a4,a2                               	; 22e64
+	tst.w	dat_2b984                           	; 22e66
+	beq.w	loc_22e7c                           	; 22e6c
+	movea.w	#$19,a4                             	; 22e70
+	jsr	sub_1e068                           	; 22e74
+	movea.l	a4,a2                               	; 22e7a
+
+loc_22e7c:
+	move.l	a2,dat_2b9ac                        	; 22e7c
+	move.w	#$2710,dat_2b9b0                    	; 22e82
+
+loc_22e8a:
+	rts	                                    	; 22e8a
+
+sub_22e8c:
+	tst.w	dat_28df2                           	; 22e8c
+	beq.w	loc_22ea4                           	; 22e92
+	move.w	#$14,dat_2b96c                      	; 22e96
+	jmp	loc_23476                           	; 22e9e
+
+loc_22ea4:
+	tst.w	ball_out_state                      	; 22ea4
+	beq.w	loc_22f04                           	; 22eaa
+	cmpi.w	#$1,ball_out_state                  	; 22eae
+	beq.w	loc_22ef6                           	; 22eb6
+	cmpi.w	#$2,ball_out_state                  	; 22eba
+	beq.w	loc_22eee                           	; 22ec2
+	cmpi.w	#$3,ball_out_state                  	; 22ec6
+	beq.w	loc_22ee0                           	; 22ece
+	move.w	#$17,dat_2b96c                      	; 22ed2
+	jmp	loc_23476                           	; 22eda
+
+loc_22ee0:
+	move.w	#$16,dat_2b96c                      	; 22ee0
+	jmp	loc_23476                           	; 22ee8
+
+loc_22eee:
+	jsr	sub_22f06                           	; 22eee
+	rts	                                    	; 22ef4
+
+loc_22ef6:
+	move.w	#$15,dat_2b96c                      	; 22ef6
+	jmp	loc_23476                           	; 22efe
+
+loc_22f04:
+	rts	                                    	; 22f04
+
+sub_22f06:
+	movea.l	dat_28de6,a0                        	; 22f06
+	movea.l	dat_28dea,a1                        	; 22f0c
+	tst.l	dat_28dea                           	; 22f12
+	beq.w	loc_22f54                           	; 22f18
+	tst.w	dat_28d4c                           	; 22f1c
+	bne.w	loc_22f64                           	; 22f22
+	tst.l	dat_28de6                           	; 22f26
+	beq.w	loc_22f54                           	; 22f2c
+	tst.w	$8(a0)                              	; 22f30
+	beq.w	loc_22f46                           	; 22f34
+	tst.w	dat_2b516                           	; 22f38
+	ble.w	loc_22f56                           	; 22f3e
+	bra.w	loc_22f64                           	; 22f42
+
+loc_22f46:
+	tst.w	dat_2b516                           	; 22f46
+	bgt.w	loc_22f56                           	; 22f4c
+	bra.w	loc_22f64                           	; 22f50
+
+loc_22f54:
+	rts	                                    	; 22f54
+
+loc_22f56:
+	move.w	#$18,dat_2b96c                      	; 22f56
+	jmp	loc_23476                           	; 22f5e
+
+loc_22f64:
+	move.w	#$19,dat_2b96c                      	; 22f64
+	jmp	loc_23476                           	; 22f6c
+
+sub_22f72:
+	jsr	random                              	; 22f72
+	move.w	rnd_seed,d0                         	; 22f78
+	andi.l	#$ffff,d0                           	; 22f7e
+	divu.w	#$19,d0                             	; 22f84
+	swap	d0                                  	; 22f88
+	addi.w	#$32,d0                             	; 22f8a
+	move.w	d0,dat_2b96e                        	; 22f8e
+	movea.l	dat_28e04,a4                        	; 22f94
+	move.l	a4,dat_28dee                        	; 22f9a
+	jsr	random                              	; 22fa0
+	move.w	rnd_seed,d0                         	; 22fa6
+	andi.l	#$ffff,d0                           	; 22fac
+	divu.w	dat_2b998,d0                        	; 22fb2
+	swap	d0                                  	; 22fb8
+	addi.w	#$1,$94(a4)                         	; 22fba
+	cmp.w	$94(a4),d0                          	; 22fc0
+	bge.w	loc_22ffa                           	; 22fc4
+	addi.w	#$1,$96(a4)                         	; 22fc8
+	cmpi.w	#$2,$96(a4)                         	; 22fce
+	bne.w	loc_22fe4                           	; 22fd4
+	move.w	#$f,dat_2b96c                       	; 22fd8
+	bra.w	loc_23016                           	; 22fe0
+
+loc_22fe4:
+	move.w	dat_2b99a,d0                        	; 22fe4
+	add.w	d0,$94(a4)                          	; 22fea
+	move.w	#$10,dat_2b96c                      	; 22fee
+	bra.w	loc_23016                           	; 22ff6
+
+loc_22ffa:
+	move.w	dat_2b99c,d0                        	; 22ffa
+	add.w	d0,$94(a4)                          	; 23000
+	move.l	dat_28e00,dat_2b3bc                 	; 23004
+	move.w	#$6,dat_2b96c                       	; 2300e
+
+loc_23016:
+	move.l	match_clock,dat_2b980               	; 23016
+	move.w	#$400,dat_2b398                     	; 23020
+	lea.l	dat_2aa44,a3                        	; 23028
+	movea.w	#$16,a4                             	; 2302e
+	jsr	sub_1e068                           	; 23032
+	jsr	print_string                        	; 23038
+	movea.l	dat_28e04,a4                        	; 2303e
+	adda.l	#$36,a4                             	; 23044
+	jsr	print_string                        	; 2304a
+	move.b	#$0,(a3)                            	; 23050
+	lea.l	dat_2aa44,a3                        	; 23054
+	move.l	a3,dat_2b9ac                        	; 2305a
+	move.w	#$190,dat_2b9b0                     	; 23060
+	lea.l	dat_2aacc,a2                        	; 23068
+	jsr	sub_23ec4                           	; 2306e
+	tst.w	dat_2aad6                           	; 23074
+	bne.w	loc_2308a                           	; 2307a
+	lea.l	dat_2aa94,a2                        	; 2307e
+	jsr	sub_23ed6                           	; 23084
+
+loc_2308a:
+	rts	                                    	; 2308a
+
+sub_2308c:
+	addi.w	#$1,dat_28dbe                       	; 2308c
+	tst.w	dat_28d4c                           	; 23094
+	bne.w	loc_2311a                           	; 2309a
+	move.w	#$1,dat_28dd4                       	; 2309e
+	move.w	#$2,d1                              	; 230a6
+	move.w	#$3,d0                              	; 230aa
+	jsr	sub_22afc(pc)                       	; 230ae
+	move.w	#$96,dat_2b96e                      	; 230b2
+	move.w	#$1e,dat_2b96c                      	; 230ba
+	lea.l	dat_2aa44,a3                        	; 230c2
+	move.w	#$400,dat_2b398                     	; 230c8
+	movea.w	#$35,a4                             	; 230d0
+	jsr	sub_1e068                           	; 230d4
+	jsr	print_string                        	; 230da
+	lea.l	team_a,a0                           	; 230e0
+	lea.l	$26(a0),a4                          	; 230e6
+	jsr	print_string                        	; 230ea
+	move.b	#$0,(a3)                            	; 230f0
+	lea.l	dat_2aa44,a3                        	; 230f4
+	move.l	a3,dat_2b9ac                        	; 230fa
+	move.w	#$96,dat_2b9b0                      	; 23100
+	movea.l	dat_28e30,a2                        	; 23108
+	cmpa.l	team_b,a2                           	; 2310e
+	blt.w	loc_231c4                           	; 23114
+	rts	                                    	; 23118
+
+loc_2311a:
+	move.w	#$0,dat_28dd4                       	; 2311a
+	move.w	#$2,d0                              	; 23122
+	move.w	#$3,d1                              	; 23126
+	jsr	sub_22afc(pc)                       	; 2312a
+	move.w	#$12c,dat_2b96e                     	; 2312e
+	move.w	#$9,dat_2b96c                       	; 23136
+	rts	                                    	; 2313e
+
+sub_23140:
+	addi.w	#$1,dat_28dc0                       	; 23140
+	move.w	#$0,dat_28dd4                       	; 23148
+	move.w	#$2,d0                              	; 23150
+	move.w	#$3,d1                              	; 23154
+	jsr	sub_22afc(pc)                       	; 23158
+	move.w	#$96,dat_2b96e                      	; 2315c
+	move.w	#$1e,dat_2b96c                      	; 23164
+	lea.l	dat_2aa44,a3                        	; 2316c
+	move.w	#$400,dat_2b398                     	; 23172
+	movea.w	#$35,a4                             	; 2317a
+	jsr	sub_1e068                           	; 2317e
+	jsr	print_string                        	; 23184
+	lea.l	team_b,a0                           	; 2318a
+	lea.l	$26(a0),a4                          	; 23190
+	jsr	print_string                        	; 23194
+	move.b	#$0,(a3)                            	; 2319a
+	lea.l	dat_2aa44,a3                        	; 2319e
+	move.l	a3,dat_2b9ac                        	; 231a4
+	move.w	#$96,dat_2b9b0                      	; 231aa
+	movea.l	dat_28e30,a2                        	; 231b2
+	cmpa.l	team_b,a2                           	; 231b8
+	bge.w	loc_231c4                           	; 231be
+	rts	                                    	; 231c2
+
+loc_231c4:
+	move.w	#$23,$c(a2)                         	; 231c4
+	clr.w	$10(a2)                             	; 231ca
+	lea.l	dat_2aa78,a2                        	; 231ce
+	jsr	sub_23ec4                           	; 231d4
+	tst.w	dat_2aad6                           	; 231da
+	bne.w	loc_231f0                           	; 231e0
+	lea.l	dat_2aa9e,a2                        	; 231e4
+	jsr	sub_23ed6                           	; 231ea
+
+loc_231f0:
+	rts	                                    	; 231f0
+
+sub_231f2:
+	jsr	sub_23e78                           	; 231f2
+	cmpi.w	#$10,dat_2b516                      	; 231f8
+	bge.w	loc_2320c                           	; 23200
+	move.w	#$10,dat_2b516                      	; 23204
+
+loc_2320c:
+	cmpi.w	#$560,dat_2b516                     	; 2320c
+	ble.w	loc_23220                           	; 23214
+	move.w	#$560,dat_2b516                     	; 23218
+
+loc_23220:
+	movea.w	#$37,a4                             	; 23220
+	jsr	sub_1e068                           	; 23224
+	movea.l	a4,a2                               	; 2322a
+	move.l	a2,dat_2b9ac                        	; 2322c
+	move.w	#$96,dat_2b9b0                      	; 23232
+	movea.l	dat_28dea,a0                        	; 2323a
+	tst.l	dat_28dea                           	; 23240
+	beq.w	loc_23306                           	; 23246
+	movea.l	0(a0),a5                            	; 2324a
+	move.w	#$a,d6                              	; 2324e
+
+loc_23252:
+	tst.w	$c(a5)                              	; 23252
+	beq.w	loc_2329a                           	; 23256
+	cmpa.l	$a(a0),a5                           	; 2325a
+	bne.w	loc_23274                           	; 2325e
+	move.w	#$9,$c(a5)                          	; 23262
+	move.l	a5,dat_2b974                        	; 23268
+	jmp	loc_2329a                           	; 2326e
+
+loc_23274:
+	cmpi.l	#$1fa40,$16(a5)                     	; 23274
+	blt.w	loc_23288                           	; 2327c
+	cmpa.l	$e(a0),a5                           	; 23280
+	bne.w	loc_23294                           	; 23284
+
+loc_23288:
+	move.w	#$7,$c(a5)                          	; 23288
+	jmp	loc_2329a                           	; 2328e
+
+loc_23294:
+	move.w	#$5,$c(a5)                          	; 23294
+
+loc_2329a:
+	adda.l	#$172,a5                            	; 2329a
+	dbra	d6,loc_23252                        	; 232a0
+	tst.w	dat_28d4c                           	; 232a4
+	bne.w	loc_23306                           	; 232aa
+	movea.l	dat_28de6,a1                        	; 232ae
+	tst.l	dat_28de6                           	; 232b4
+	beq.w	loc_23306                           	; 232ba
+	movea.l	0(a1),a5                            	; 232be
+	move.w	#$a,d6                              	; 232c2
+
+loc_232c6:
+	tst.w	$c(a5)                              	; 232c6
+	beq.w	loc_232fc                           	; 232ca
+	cmpi.l	#$1fa40,$16(a5)                     	; 232ce
+	blt.w	loc_232ea                           	; 232d6
+	cmpa.l	$a(a1),a5                           	; 232da
+	beq.w	loc_232ea                           	; 232de
+	cmpa.l	$e(a1),a5                           	; 232e2
+	bne.w	loc_232f6                           	; 232e6
+
+loc_232ea:
+	move.w	#$8,$c(a5)                          	; 232ea
+	jmp	loc_232fc                           	; 232f0
+
+loc_232f6:
+	move.w	#$6,$c(a5)                          	; 232f6
+
+loc_232fc:
+	adda.l	#$172,a5                            	; 232fc
+	dbra	d6,loc_232c6                        	; 23302
+
+loc_23306:
+	move.w	#$3,dat_2b96c                       	; 23306
+	rts	                                    	; 2330e
+
+sub_23310:
+	jsr	sub_23e78                           	; 23310
+	movea.w	#$17,a4                             	; 23316
+	jsr	sub_1e068                           	; 2331a
+	movea.l	a4,a2                               	; 23320
+	move.l	a2,dat_2b9ac                        	; 23322
+	move.w	#$15e,dat_2b9b0                     	; 23328
+	move.w	#$11,d0                             	; 23330
+	move.w	#$10,d1                             	; 23334
+	jsr	sub_22b08(pc)                       	; 23338
+	move.w	#$5,dat_2b96c                       	; 2333c
+	rts	                                    	; 23344
+
+sub_23346:
+	jsr	sub_23e78                           	; 23346
+	movea.w	#$36,a4                             	; 2334c
+	jsr	sub_1e068                           	; 23350
+	movea.l	a4,a2                               	; 23356
+	move.l	a2,dat_2b9ac                        	; 23358
+	move.w	#$15e,dat_2b9b0                     	; 2335e
+	movea.l	0(a1),a5                            	; 23366
+	move.w	#$a,d6                              	; 2336a
+
+loc_2336e:
+	tst.w	$c(a5)                              	; 2336e
+	beq.w	loc_233d0                           	; 23372
+	cmpa.l	$a(a1),a5                           	; 23376
+	bne.w	loc_233ca                           	; 2337a
+	move.w	#$17,$c(a5)                         	; 2337e
+	clr.l	dat_28dee                           	; 23384
+	move.l	a5,dat_2b990                        	; 2338a
+	cmpi.w	#$1c8,dat_2b514                     	; 23390
+	blt.w	loc_233a6                           	; 23398
+	move.w	#$3bc,$8a(a5)                       	; 2339c
+	bra.w	loc_233ac                           	; 233a2
+
+loc_233a6:
+	move.w	#$ffd4,$8a(a5)                      	; 233a6
+
+loc_233ac:
+	tst.w	dat_2b516                           	; 233ac
+	bgt.w	loc_233c0                           	; 233b2
+	move.w	#$ffd4,$90(a5)                      	; 233b6
+	bra.w	loc_233c6                           	; 233bc
+
+loc_233c0:
+	move.w	#$59c,$90(a5)                       	; 233c0
+
+loc_233c6:
+	bra.w	loc_233d0                           	; 233c6
+
+loc_233ca:
+	move.w	#$15,$c(a5)                         	; 233ca
+
+loc_233d0:
+	adda.l	#$172,a5                            	; 233d0
+	dbra	d6,loc_2336e                        	; 233d6
+	tst.w	dat_28d4c                           	; 233da
+	bne.w	loc_23404                           	; 233e0
+	movea.l	0(a0),a5                            	; 233e4
+	move.w	#$a,d6                              	; 233e8
+
+loc_233ec:
+	tst.w	$c(a5)                              	; 233ec
+	beq.w	loc_233fa                           	; 233f0
+	move.w	#$16,$c(a5)                         	; 233f4
+
+loc_233fa:
+	adda.l	#$172,a5                            	; 233fa
+	dbra	d6,loc_233ec                        	; 23400
+
+loc_23404:
+	move.w	#$4,dat_2b96c                       	; 23404
+	rts	                                    	; 2340c
+
+; match clock, then a jump through rule_table on the current phase
+rules_update:
+	tst.w	dat_28de2                           	; 2340e
+	beq.w	loc_23422                           	; 23414
+	addi.l	#$1,match_clock                     	; 23418
+
+loc_23422:
+	jsr	panel_update                        	; 23422
+	move.l	match_clock,d0                      	; 23428
+	cmp.l	dat_28dda,d0                        	; 2342e
+	blt.w	loc_23476                           	; 23434
+	tst.l	dat_28dde                           	; 23438
+	beq.w	loc_23472                           	; 2343e
+	move.l	dat_28dde,d0                        	; 23442
+	add.l	d0,dat_28dda                        	; 23448
+	clr.l	dat_28dde                           	; 2344e
+	movea.w	#$18,a4                             	; 23454
+	jsr	sub_1e068                           	; 23458
+	movea.l	a4,a2                               	; 2345e
+	move.l	a2,dat_2b9ac                        	; 23460
+	move.w	#$7530,dat_2b9b0                    	; 23466
+	bra.w	loc_23476                           	; 2346e
+
+loc_23472:
+	jsr	sub_22e20(pc)                       	; 23472
+
+loc_23476:
+	move.w	dat_2b96c,d0                        	; 23476
+	movea.l	dat_28d44,a2                        	; 2347c
+	jsr	(a2)                                	; 23482
+	move.w	d0,dat_2b96c                        	; 23484
+	lsl.w	#$2,d0                              	; 2348a
+	lea.l	rule_table,a2                       	; 2348c
+	movea.l	(a2,d0.w),a2                        	; 23492
+	jmp	(a2)                                	; 23496
+
+; 36 phase handlers, indexed by the current match phase
+rule_table:
+	dc.l	sub_22e8c                           	; 23498
+	dc.l	sub_2352a                           	; 2349c
+	dc.l	sub_23544                           	; 234a0
+	dc.l	sub_235a0                           	; 234a4
+	dc.l	sub_235ce                           	; 234a8
+	dc.l	sub_235f4                           	; 234ac
+	dc.l	sub_23624                           	; 234b0
+	dc.l	sub_236a2                           	; 234b4
+	dc.l	sub_236d6                           	; 234b8
+	dc.l	sub_23726                           	; 234bc
+	dc.l	sub_23740                           	; 234c0
+	dc.l	sub_23790                           	; 234c4
+	dc.l	sub_237ea                           	; 234c8
+	dc.l	sub_23828                           	; 234cc
+	dc.l	sub_23852                           	; 234d0
+	dc.l	sub_23868                           	; 234d4
+	dc.l	sub_23968                           	; 234d8
+	dc.l	sub_23a68                           	; 234dc
+	dc.l	sub_23adc                           	; 234e0
+	dc.l	sub_23b04                           	; 234e4
+	dc.l	sub_22f72                           	; 234e8
+	dc.l	sub_231f2                           	; 234ec
+	dc.l	sub_2308c                           	; 234f0
+	dc.l	sub_23140                           	; 234f4
+	dc.l	sub_23310                           	; 234f8
+	dc.l	sub_23346                           	; 234fc
+	dc.l	sub_23528                           	; 23500
+	dc.l	sub_23528                           	; 23504
+	dc.l	sub_23528                           	; 23508
+	dc.l	sub_23528                           	; 2350c
+	dc.l	sub_23b26                           	; 23510
+	dc.l	sub_23b90                           	; 23514
+	dc.l	sub_23c4e                           	; 23518
+	dc.l	sub_23c84                           	; 2351c
+	dc.l	sub_23d02                           	; 23520
+	dc.l	sub_23d6a                           	; 23524
+
+sub_23528:
+	rts	                                    	; 23528
+
+sub_2352a:
+	jsr	sub_22b52(pc)                       	; 2352a
+	bne.w	loc_23542                           	; 2352e
+	move.w	#$2,dat_2b96c                       	; 23532
+	move.w	#$f,dat_2b96e                       	; 2353a
+
+loc_23542:
+	rts	                                    	; 23542
+
+sub_23544:
+	subi.w	#$1,dat_2b96e                       	; 23544
+	bgt.w	loc_2359e                           	; 2354c
+	move.w	#$1,d0                              	; 23550
+	move.w	#$1,d1                              	; 23554
+	jsr	sub_22afc(pc)                       	; 23558
+	move.w	#$0,dat_2b96c                       	; 2355c
+	lea.l	ball_x,a2                           	; 23564
+	move.l	a2,dat_2b3bc                        	; 2356a
+	lea.l	team_a,a2                           	; 23570
+	tst.w	dat_28dd4                           	; 23576
+	beq.w	loc_23586                           	; 2357c
+	lea.l	team_b,a2                           	; 23580
+
+loc_23586:
+	movea.l	$a(a2),a5                           	; 23586
+	move.w	#$1f,$c(a5)                         	; 2358a
+	move.w	#$1,dat_28de2                       	; 23590
+	jsr	sub_23e78                           	; 23598
+
+loc_2359e:
+	rts	                                    	; 2359e
+
+sub_235a0:
+	tst.w	ball_out_state                      	; 235a0
+	bne.w	loc_235cc                           	; 235a6
+	movea.l	dat_2b974,a2                        	; 235aa
+	move.w	$c(a2),d2                           	; 235b0
+	move.w	#$1,d0                              	; 235b4
+	move.w	#$1,d1                              	; 235b8
+	jsr	sub_22afc(pc)                       	; 235bc
+	move.w	d2,$c(a2)                           	; 235c0
+	move.w	#$0,dat_2b96c                       	; 235c4
+
+loc_235cc:
+	rts	                                    	; 235cc
+
+sub_235ce:
+	movea.l	dat_2b990,a2                        	; 235ce
+	cmpa.l	dat_28dee,a2                        	; 235d4
+	bne.w	loc_235f2                           	; 235da
+	move.w	#$1,d0                              	; 235de
+	move.w	#$1,d1                              	; 235e2
+	jsr	sub_22afc(pc)                       	; 235e6
+	move.w	#$0,dat_2b96c                       	; 235ea
+
+loc_235f2:
+	rts	                                    	; 235f2
+
+sub_235f4:
+	tst.w	ball_out_state                      	; 235f4
+	bne.w	loc_23622                           	; 235fa
+	move.w	ball_vy,d0                          	; 235fe
+	bpl.w	loc_2360a                           	; 23604
+	not.w	d0                                  	; 23608
+
+loc_2360a:
+	beq.w	loc_23622                           	; 2360a
+	move.w	#$1,d0                              	; 2360e
+	move.w	#$1,d1                              	; 23612
+	jsr	sub_22afc(pc)                       	; 23616
+	move.w	#$0,dat_2b96c                       	; 2361a
+
+loc_23622:
+	rts	                                    	; 23622
+
+sub_23624:
+	subi.w	#$1,dat_2b96e                       	; 23624
+	bgt.w	loc_236a0                           	; 2362c
+	movea.l	dat_28df8,a0                        	; 23630
+	movea.l	dat_28dfc,a1                        	; 23636
+	movea.l	dat_28e00,a2                        	; 2363c
+	move.w	$c(a2),d2                           	; 23642
+	move.w	#$1a,d0                             	; 23646
+	move.w	#$1b,d1                             	; 2364a
+	jsr	sub_22b08(pc)                       	; 2364e
+	move.w	d2,$c(a2)                           	; 23652
+	move.w	dat_28df4,ball_x                    	; 23656
+	move.w	dat_28df6,ball_y                    	; 23660
+	clr.w	ball_z                              	; 2366a
+	clr.l	ball_vx                             	; 23670
+	clr.l	ball_vy                             	; 23676
+	clr.l	ball_vz                             	; 2367c
+	clr.w	ball_out_state                      	; 23682
+	tst.w	dat_2b4ec                           	; 23688
+	bne.w	loc_23698                           	; 2368e
+	jsr	ball_draw                           	; 23692
+
+loc_23698:
+	move.w	#$7,dat_2b96c                       	; 23698
+
+loc_236a0:
+	rts	                                    	; 236a0
+
+sub_236a2:
+	jsr	sub_23df0                           	; 236a2
+	bne.w	loc_236cc                           	; 236a8
+	movea.l	dat_28e00,a4                        	; 236ac
+	cmpi.w	#$1,$c(a4)                          	; 236b2
+	bne.w	loc_236ca                           	; 236b8
+	move.w	#$1c,$c(a4)                         	; 236bc
+	move.w	#$8,dat_2b96c                       	; 236c2
+
+loc_236ca:
+	rts	                                    	; 236ca
+
+loc_236cc:
+	move.w	#$21,dat_2b96c                      	; 236cc
+	rts	                                    	; 236d4
+
+sub_236d6:
+	movea.l	dat_28e00,a2                        	; 236d6
+	cmpa.l	dat_28dee,a2                        	; 236dc
+	bne.w	loc_23724                           	; 236e2
+	move.w	$c(a2),d2                           	; 236e6
+	move.w	#$1,d0                              	; 236ea
+	move.w	#$1,d1                              	; 236ee
+	jsr	sub_22afc(pc)                       	; 236f2
+	move.w	d2,$c(a2)                           	; 236f6
+	lea.l	ball_x,a2                           	; 236fa
+	move.l	a2,dat_2b3bc                        	; 23700
+	clr.w	dat_28df2                           	; 23706
+	clr.w	dat_2b96c                           	; 2370c
+	move.l	match_clock,d0                      	; 23712
+	sub.l	dat_2b980,d0                        	; 23718
+	add.l	d0,dat_28dde                        	; 2371e
+
+loc_23724:
+	rts	                                    	; 23724
+
+sub_23726:
+	subi.w	#$1,dat_2b96e                       	; 23726
+	bgt.w	loc_2373e                           	; 2372e
+	move.w	#$1,dat_2b96c                       	; 23732
+	jsr	sub_22a6c(pc)                       	; 2373a
+
+loc_2373e:
+	rts	                                    	; 2373e
+
+sub_23740:
+	jsr	sub_22b52(pc)                       	; 23740
+	bne.w	loc_2375a                           	; 23744
+	move.w	#$b,dat_2b96c                       	; 23748
+	move.w	#$64,dat_2b96e                      	; 23750
+	rts	                                    	; 23758
+
+loc_2375a:
+	tst.w	dat_28dd4                           	; 2375a
+	beq.w	loc_2376e                           	; 23760
+	movea.l	team_b,a2                           	; 23764
+	bra.w	loc_23774                           	; 2376a
+
+loc_2376e:
+	movea.l	team_a,a2                           	; 2376e
+
+loc_23774:
+	adda.l	#$73a,a2                            	; 23774
+	move.l	dat_2b3bc,d0                        	; 2377a
+	cmp.l	0(a2),d0                            	; 23780
+	bgt.w	loc_2378e                           	; 23784
+	move.l	a2,dat_2b3bc                        	; 23788
+
+loc_2378e:
+	rts	                                    	; 2378e
+
+sub_23790:
+	subi.w	#$1,dat_2b96e                       	; 23790
+	bgt.w	loc_237e8                           	; 23798
+	move.w	#$2,d0                              	; 2379c
+	move.w	#$3,d1                              	; 237a0
+	tst.w	dat_28dd4                           	; 237a4
+	beq.w	loc_237b6                           	; 237aa
+	move.w	#$3,d0                              	; 237ae
+	move.w	#$2,d1                              	; 237b2
+
+loc_237b6:
+	jsr	sub_22afc(pc)                       	; 237b6
+	move.w	#$1,dat_2b96c                       	; 237ba
+	movea.l	team_a,a2                           	; 237c2
+	tst.w	dat_28dd4                           	; 237c8
+	beq.w	loc_237d8                           	; 237ce
+	movea.l	team_b,a2                           	; 237d2
+
+loc_237d8:
+	adda.l	#$d02,a2                            	; 237d8
+	lea.l	0(a2),a2                            	; 237de
+	move.l	a2,dat_2b3bc                        	; 237e2
+
+loc_237e8:
+	rts	                                    	; 237e8
+
+sub_237ea:
+	subi.w	#$1,dat_2b96e                       	; 237ea
+	bgt.w	loc_23826                           	; 237f2
+	move.l	#$700000,dat_2b978                  	; 237f6
+	move.l	#$2b80000,dat_2b97c                 	; 23800
+	lea.l	dat_2b978,a2                        	; 2380a
+	move.l	a2,dat_2b3bc                        	; 23810
+	move.w	#$d,dat_2b96c                       	; 23816
+	move.w	#$64,dat_2b96e                      	; 2381e
+
+loc_23826:
+	rts	                                    	; 23826
+
+sub_23828:
+	subi.w	#$1,dat_2b96e                       	; 23828
+	bgt.w	loc_23850                           	; 23830
+	move.w	#$4,d0                              	; 23834
+	move.w	#$4,d1                              	; 23838
+	jsr	sub_22afc(pc)                       	; 2383c
+	move.w	#$e,dat_2b96c                       	; 23840
+	move.w	#$64,dat_2b96e                      	; 23848
+
+loc_23850:
+	rts	                                    	; 23850
+
+sub_23852:
+	subi.w	#$1,dat_2b96e                       	; 23852
+	bgt.w	loc_23866                           	; 2385a
+	move.w	#$1,match_over                      	; 2385e
+
+loc_23866:
+	rts	                                    	; 23866
+
+sub_23868:
+	subi.w	#$1,dat_2b96e                       	; 23868
+	bgt.w	loc_23966                           	; 23870
+	movea.l	dat_28df8,a0                        	; 23874
+	movea.l	dat_28dfc,a1                        	; 2387a
+	movea.l	dat_28e00,a2                        	; 23880
+	move.w	$c(a2),d2                           	; 23886
+	move.w	#$1a,d0                             	; 2388a
+	move.w	#$1b,d1                             	; 2388e
+	jsr	sub_22b08(pc)                       	; 23892
+	move.w	d2,$c(a2)                           	; 23896
+	move.w	dat_28df4,ball_x                    	; 2389a
+	move.w	dat_28df6,ball_y                    	; 238a4
+	clr.w	ball_z                              	; 238ae
+	tst.w	dat_2b4ec                           	; 238b4
+	bne.w	loc_238c4                           	; 238ba
+	jsr	ball_draw                           	; 238be
+
+loc_238c4:
+	clr.l	ball_vx                             	; 238c4
+	clr.l	ball_vy                             	; 238ca
+	clr.l	ball_vz                             	; 238d0
+	clr.w	ball_out_state                      	; 238d6
+	move.l	dat_28e04,dat_2b3bc                 	; 238dc
+	move.w	#$400,dat_2b398                     	; 238e6
+	lea.l	dat_2aa44,a3                        	; 238ee
+	movea.w	#$1d,a4                             	; 238f4
+	jsr	sub_1e068                           	; 238f8
+	jsr	print_string                        	; 238fe
+	movea.l	dat_28e04,a4                        	; 23904
+	move.w	#$22,$c(a4)                         	; 2390a
+	adda.l	#$36,a4                             	; 23910
+	jsr	print_string                        	; 23916
+	move.b	#$0,(a3)                            	; 2391c
+	lea.l	dat_2aa44,a3                        	; 23920
+	move.l	a3,dat_2b9ac                        	; 23926
+	move.w	#$7530,dat_2b9b0                    	; 2392c
+	move.w	#$13,dat_2b96c                      	; 23934
+	move.w	#$96,dat_2b96e                      	; 2393c
+	lea.l	dat_2aaaa,a2                        	; 23944
+	jsr	sub_23ec4                           	; 2394a
+	tst.w	dat_2aad6                           	; 23950
+	bne.w	loc_23966                           	; 23956
+	lea.l	dat_2aab2,a2                        	; 2395a
+	jsr	sub_23ed6                           	; 23960
+
+loc_23966:
+	rts	                                    	; 23966
+
+sub_23968:
+	subi.w	#$1,dat_2b96e                       	; 23968
+	bgt.w	loc_23a66                           	; 23970
+	movea.l	dat_28df8,a0                        	; 23974
+	movea.l	dat_28dfc,a1                        	; 2397a
+	movea.l	dat_28e00,a2                        	; 23980
+	move.w	$c(a2),d2                           	; 23986
+	move.w	#$1a,d0                             	; 2398a
+	move.w	#$1b,d1                             	; 2398e
+	jsr	sub_22b08(pc)                       	; 23992
+	move.w	d2,$c(a2)                           	; 23996
+	move.w	dat_28df4,ball_x                    	; 2399a
+	move.w	dat_28df6,ball_y                    	; 239a4
+	clr.w	ball_z                              	; 239ae
+	tst.w	dat_2b4ec                           	; 239b4
+	bne.w	loc_239c4                           	; 239ba
+	jsr	ball_draw                           	; 239be
+
+loc_239c4:
+	clr.l	ball_vx                             	; 239c4
+	clr.l	ball_vy                             	; 239ca
+	clr.l	ball_vz                             	; 239d0
+	clr.w	ball_out_state                      	; 239d6
+	move.l	dat_28e04,dat_2b3bc                 	; 239dc
+	move.w	#$400,dat_2b398                     	; 239e6
+	lea.l	dat_2aa44,a3                        	; 239ee
+	movea.w	#$1c,a4                             	; 239f4
+	jsr	sub_1e068                           	; 239f8
+	jsr	print_string                        	; 239fe
+	movea.l	dat_28e04,a4                        	; 23a04
+	move.w	#$22,$c(a4)                         	; 23a0a
+	adda.l	#$36,a4                             	; 23a10
+	jsr	print_string                        	; 23a16
+	move.b	#$0,(a3)                            	; 23a1c
+	lea.l	dat_2aa44,a3                        	; 23a20
+	move.l	a3,dat_2b9ac                        	; 23a26
+	move.w	#$12c,dat_2b9b0                     	; 23a2c
+	move.w	#$96,dat_2b96e                      	; 23a34
+	move.w	#$12,dat_2b96c                      	; 23a3c
+	lea.l	dat_2aaba,a2                        	; 23a44
+	jsr	sub_23ec4                           	; 23a4a
+	tst.w	dat_2aad6                           	; 23a50
+	bne.w	loc_23a66                           	; 23a56
+	lea.l	dat_2aac0,a2                        	; 23a5a
+	jsr	sub_23ed6                           	; 23a60
+
+loc_23a66:
+	rts	                                    	; 23a66
+
+sub_23a68:
+	movea.l	dat_28e00,a3                        	; 23a68
+	move.w	#$e,$c(a3)                          	; 23a6e
+	move.w	#$a00,$10(a3)                       	; 23a74
+	movea.l	dat_28e04,a4                        	; 23a7a
+	cmpi.w	#$8c,0(a4)                          	; 23a80
+	bgt.w	loc_23aca                           	; 23a86
+	lea.l	dat_2b988,a2                        	; 23a8a
+	move.l	a2,dat_2b3bc                        	; 23a90
+	cmpi.w	#$ffc4,0(a4)                        	; 23a96
+	bge.w	loc_23ac8                           	; 23a9c
+	jsr	sub_23dcc                           	; 23aa0
+	move.l	dat_28e00,dat_2b3bc                 	; 23aa6
+	move.w	#$32,dat_2b96e                      	; 23ab0
+	move.w	#$7,dat_2b96c                       	; 23ab8
+	move.w	#$1,dat_2b9b0                       	; 23ac0
+
+loc_23ac8:
+	rts	                                    	; 23ac8
+
+loc_23aca:
+	move.l	0(a4),dat_2b988                     	; 23aca
+	move.l	$4(a4),dat_2b98c                    	; 23ad2
+	rts	                                    	; 23ada
+
+sub_23adc:
+	subi.w	#$1,dat_2b96e                       	; 23adc
+	bgt.w	loc_23b02                           	; 23ae4
+	move.l	dat_28e00,dat_2b3bc                 	; 23ae8
+	move.w	#$32,dat_2b96e                      	; 23af2
+	move.w	#$7,dat_2b96c                       	; 23afa
+
+loc_23b02:
+	rts	                                    	; 23b02
+
+sub_23b04:
+	subi.w	#$1,dat_2b96e                       	; 23b04
+	bgt.w	loc_23b24                           	; 23b0c
+	move.w	#$11,dat_2b96c                      	; 23b10
+	movea.l	dat_28e04,a4                        	; 23b18
+	move.w	#$4,$c(a4)                          	; 23b1e
+
+loc_23b24:
+	rts	                                    	; 23b24
+
+sub_23b26:
+	subi.w	#$1,dat_2b96e                       	; 23b26
+	bgt.w	loc_23b8e                           	; 23b2e
+	lea.l	dat_2aa44,a3                        	; 23b32
+	move.w	#$400,dat_2b398                     	; 23b38
+	movea.w	#$38,a4                             	; 23b40
+	jsr	sub_1e068                           	; 23b44
+	jsr	print_string                        	; 23b4a
+	movea.l	dat_28e30,a2                        	; 23b50
+	move.l	a2,dat_2b3bc                        	; 23b56
+	lea.l	$36(a2),a4                          	; 23b5c
+	jsr	print_string                        	; 23b60
+	move.b	#$0,(a3)                            	; 23b66
+	lea.l	dat_2aa44,a3                        	; 23b6a
+	move.l	a3,dat_2b9ac                        	; 23b70
+	move.w	#$96,dat_2b9b0                      	; 23b76
+	move.w	#$9,dat_2b96c                       	; 23b7e
+	move.w	#$96,dat_2b96e                      	; 23b86
+
+loc_23b8e:
+	rts	                                    	; 23b8e
+
+sub_23b90:
+	movea.l	dat_28e00,a4                        	; 23b90
+	cmpi.w	#$1,$c(a4)                          	; 23b96
+	bne.w	loc_23c4c                           	; 23b9c
+	move.w	#$29,$c(a4)                         	; 23ba0
+	move.w	#$20,dat_2b96c                      	; 23ba6
+	move.l	#$1c80000,dat_2b978                 	; 23bae
+	move.l	#$500000,dat_2b97c                  	; 23bb8
+	cmpi.w	#$2b8,ball_y                        	; 23bc2
+	blt.w	loc_23bd8                           	; 23bca
+	move.l	#$5200000,dat_2b97c                 	; 23bce
+
+loc_23bd8:
+	lea.l	dat_2b978,a2                        	; 23bd8
+	move.l	a2,dat_2b3bc                        	; 23bde
+	lea.l	dat_2aa44,a3                        	; 23be4
+	move.w	#$400,dat_2b398                     	; 23bea
+	movea.w	#$1f,a4                             	; 23bf2
+	jsr	sub_1e068                           	; 23bf6
+	jsr	print_string                        	; 23bfc
+	move.b	#$0,(a3)                            	; 23c02
+	move.w	#$1,dat_28de2                       	; 23c06
+	lea.l	dat_2aa44,a3                        	; 23c0e
+	move.l	a3,dat_2b9ac                        	; 23c14
+	move.w	#$1388,dat_2b9b0                    	; 23c1a
+	move.w	#$64,dat_2b96e                      	; 23c22
+	lea.l	dat_2aa88,a2                        	; 23c2a
+	jsr	sub_23ec4                           	; 23c30
+	tst.w	dat_2aad6                           	; 23c36
+	bne.w	loc_23c4c                           	; 23c3c
+	lea.l	dat_2aa8c,a2                        	; 23c40
+	jsr	sub_23ed6                           	; 23c46
+
+loc_23c4c:
+	rts	                                    	; 23c4c
+
+sub_23c4e:
+	jsr	sub_22b52(pc)                       	; 23c4e
+	bne.w	loc_23c82                           	; 23c52
+	subi.w	#$1,dat_2b96e                       	; 23c56
+	bge.w	loc_23c82                           	; 23c5e
+	movea.l	dat_28e00,a2                        	; 23c62
+	move.w	#$2a,$c(a2)                         	; 23c68
+	clr.w	dat_28df2                           	; 23c6e
+	move.w	#$22,dat_2b96c                      	; 23c74
+	clr.w	dat_28de2                           	; 23c7c
+
+loc_23c82:
+	rts	                                    	; 23c82
+
+sub_23c84:
+	movea.l	dat_28df8,a0                        	; 23c84
+	movea.l	dat_28dfc,a1                        	; 23c8a
+	movea.l	dat_28e00,a2                        	; 23c90
+	move.w	$c(a2),d2                           	; 23c96
+	move.w	#$2b,d0                             	; 23c9a
+	move.w	#$2b,d1                             	; 23c9e
+	jsr	sub_22b08(pc)                       	; 23ca2
+	move.w	d2,$c(a2)                           	; 23ca6
+	move.w	#$1c8,ball_x                        	; 23caa
+	move.w	#$8c,ball_y                         	; 23cb2
+	clr.l	ball_z                              	; 23cba
+	tst.w	$8(a0)                              	; 23cc0
+	bne.w	loc_23cd0                           	; 23cc4
+	move.w	#$4e4,ball_y                        	; 23cc8
+
+loc_23cd0:
+	clr.l	ball_vx                             	; 23cd0
+	clr.l	ball_vy                             	; 23cd6
+	clr.l	ball_vz                             	; 23cdc
+	clr.w	ball_out_state                      	; 23ce2
+	move.w	#$1f,dat_2b96c                      	; 23ce8
+	tst.w	dat_2b4ec                           	; 23cf0
+	bne.w	loc_23d00                           	; 23cf6
+	jsr	ball_draw                           	; 23cfa
+
+loc_23d00:
+	rts	                                    	; 23d00
+
+sub_23d02:
+	move.w	dat_2b97c,d0                        	; 23d02
+	cmpi.w	#$2b8,d0                            	; 23d08
+	blt.w	loc_23d18                           	; 23d0c
+	move.w	#$570,d1                            	; 23d10
+	sub.w	d0,d1                               	; 23d14
+	move.w	d1,d0                               	; 23d16
+
+loc_23d18:
+	move.w	ball_y,d1                           	; 23d18
+	cmpi.w	#$2b8,d1                            	; 23d1e
+	blt.w	loc_23d2e                           	; 23d22
+	move.w	#$570,d2                            	; 23d26
+	sub.w	d1,d2                               	; 23d2a
+	move.w	d2,d1                               	; 23d2c
+
+loc_23d2e:
+	sub.w	d0,d1                               	; 23d2e
+	bpl.w	loc_23d60                           	; 23d30
+	clr.w	dat_2b96c                           	; 23d34
+	lea.l	ball_x,a2                           	; 23d3a
+	move.l	a2,dat_2b3bc                        	; 23d40
+	tst.w	dat_28e34                           	; 23d46
+	beq.w	loc_23d60                           	; 23d4c
+	move.w	#$23,dat_2b96c                      	; 23d50
+	move.w	#$c8,dat_2b96e                      	; 23d58
+
+loc_23d60:
+	move.w	#$1,dat_28de2                       	; 23d60
+	rts	                                    	; 23d68
+
+sub_23d6a:
+	subi.w	#$1,dat_2b96e                       	; 23d6a
+	ble.w	loc_23d8e                           	; 23d72
+	cmpi.w	#$3,ball_out_state                  	; 23d76
+	blt.w	loc_23dca                           	; 23d7e
+	move.w	#$1,dat_2b996                       	; 23d82
+	bra.w	loc_23dca                           	; 23d8a
+
+loc_23d8e:
+	tst.w	dat_2b996                           	; 23d8e
+	beq.w	loc_23da6                           	; 23d94
+	addi.w	#$1,dat_28dc0                       	; 23d98
+	jsr	panel_update                        	; 23da0
+
+loc_23da6:
+	jsr	sub_22c96(pc)                       	; 23da6
+	cmpi.w	#$5,dat_2b994                       	; 23daa
+	beq.w	loc_23dba                           	; 23db2
+	jmp	sub_22cce(pc)                       	; 23db6
+
+loc_23dba:
+	move.w	#$e,dat_2b96c                       	; 23dba
+	move.w	#$64,dat_2b96e                      	; 23dc2
+
+loc_23dca:
+	rts	                                    	; 23dca
+
+sub_23dcc:
+	lea.l	$9e(a4),a3                          	; 23dcc
+	jsr	xor_erase                           	; 23dd0
+	move.w	#$ec78,0(a4)                        	; 23dd6
+	move.w	#$ec78,$4(a4)                       	; 23ddc
+	move.w	#$0,$c(a4)                          	; 23de2
+	move.w	#$0,$a(a4)                          	; 23de8
+	rts	                                    	; 23dee
+
+sub_23df0:
+	cmpi.w	#$d8,dat_28df6                      	; 23df0
+	blt.w	loc_23e08                           	; 23df8
+	cmpi.w	#$498,dat_28df6                     	; 23dfc
+	blt.w	loc_23e50                           	; 23e04
+
+loc_23e08:
+	cmpi.w	#$c0,dat_28df4                      	; 23e08
+	blt.w	loc_23e50                           	; 23e10
+	cmpi.w	#$2d0,dat_28df4                     	; 23e14
+	bgt.w	loc_23e50                           	; 23e1c
+	movea.l	dat_28df8,a2                        	; 23e20
+	tst.w	$8(a2)                              	; 23e26
+	bne.w	loc_23e3e                           	; 23e2a
+	cmpi.w	#$2b8,dat_28df6                     	; 23e2e
+	bgt.w	loc_23e4a                           	; 23e36
+	bra.w	loc_23e50                           	; 23e3a
+
+loc_23e3e:
+	cmpi.w	#$2b8,dat_28df6                     	; 23e3e
+	bgt.w	loc_23e50                           	; 23e46
+
+loc_23e4a:
+	move.w	#$ffff,d0                           	; 23e4a
+	rts	                                    	; 23e4e
+
+loc_23e50:
+	move.w	#$0,d0                              	; 23e50
+	rts	                                    	; 23e54
+
+sub_23e56:
+	tst.w	dat_28d4c                           	; 23e56
+	bne.w	loc_23e76                           	; 23e5c
+	tst.w	dat_2aad6                           	; 23e60
+	bne.w	loc_23e76                           	; 23e66
+	lea.l	dat_2aa7e,a2                        	; 23e6a
+	jsr	sfx_ch2                             	; 23e70
+
+loc_23e76:
+	rts	                                    	; 23e76
+
+sub_23e78:
+	tst.w	dat_28d4c                           	; 23e78
+	bne.w	loc_23e8e                           	; 23e7e
+	lea.l	dat_2aa72,a2                        	; 23e82
+	jsr	sfx_ch1                             	; 23e88
+
+loc_23e8e:
+	rts	                                    	; 23e8e
+
+sub_23e90:
+	tst.w	dat_28d4c                           	; 23e90
+	bne.w	loc_23ea6                           	; 23e96
+	lea.l	dat_2aa78,a2                        	; 23e9a
+	jsr	sfx_ch1                             	; 23ea0
+
+loc_23ea6:
+	rts	                                    	; 23ea6
+	lea.l	dat_2aa88,a2                        	; 23ea8
+	jsr	sfx_ch1                             	; 23eae
+	rts	                                    	; 23eb4
+	lea.l	dat_2aacc,a2                        	; 23eb6
+	jsr	sfx_ch1                             	; 23ebc
+	rts	                                    	; 23ec2
+
+sub_23ec4:
+	tst.w	dat_28d4c                           	; 23ec4
+	bne.w	loc_23ed4                           	; 23eca
+	jsr	sfx_ch1                             	; 23ece
+
+loc_23ed4:
+	rts	                                    	; 23ed4
+
+sub_23ed6:
+	tst.w	dat_28d4c                           	; 23ed6
+	bne.w	loc_23ee6                           	; 23edc
+	jsr	sfx_ch2                             	; 23ee0
+
+loc_23ee6:
+	rts	                                    	; 23ee6
+
+sub_23ee8:
+	clr.l	dat_2b9a0                           	; 23ee8
+	clr.l	dat_2b9ac                           	; 23eee
+	clr.b	dat_2b9b2                           	; 23ef4
+	clr.w	dat_2b9b0                           	; 23efa
+	rts	                                    	; 23f00

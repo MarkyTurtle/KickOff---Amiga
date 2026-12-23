@@ -1,0 +1,794 @@
+; scoreboard.s - menu scoreboard screen, menu selection, toss, referee and formation screens
+
+
+sub_1bb5a:
+	movem.l	d0-d2,-(a7)                         	; 1bb5a
+	move.w	#$104,dat_2b398                     	; 1bb5e
+	move.w	#$7,d2                              	; 1bb66
+
+loc_1bb6a:
+	move.w	#$0,d0                              	; 1bb6a
+	move.w	d2,d1                               	; 1bb6e
+	mulu.w	#$c,d0                              	; 1bb70
+	addi.w	#$15,d0                             	; 1bb74
+	mulu.w	#$10,d1                             	; 1bb78
+	addi.w	#$1c,d1                             	; 1bb7c
+	move.w	d0,dat_2b394                        	; 1bb80
+	move.w	d1,dat_2b396                        	; 1bb86
+	lea.l	loc_1bb9c,a4                        	; 1bb8c
+	jsr	print_string                        	; 1bb92
+	bra.w	loc_1bbb4                           	; 1bb98
+
+loc_1bb9c:
+	move.l	-(a3),-(a1)                         	; 1bb9c
+	move.l	-(a3),-(a1)                         	; 1bb9e
+	move.l	-(a3),-(a1)                         	; 1bba0
+	move.l	-(a3),-(a1)                         	; 1bba2
+	move.l	-(a3),-(a1)                         	; 1bba4
+	move.l	-(a3),-(a1)                         	; 1bba6
+	move.l	-(a3),-(a1)                         	; 1bba8
+	move.l	-(a3),-(a1)                         	; 1bbaa
+	move.l	-(a3),-(a1)                         	; 1bbac
+	move.l	-(a3),-(a1)                         	; 1bbae
+	move.l	-(a3),-(a1)                         	; 1bbb0
+	move.l	d0,-(a1)                            	; 1bbb2
+
+loc_1bbb4:
+	dbra	d2,loc_1bb6a                        	; 1bbb4
+	movem.l	(a7)+,d0-d2                         	; 1bbb8
+	rts	                                    	; 1bbbc
+
+sub_1bbbe:
+	movem.l	d0-d3,-(a7)                         	; 1bbbe
+	move.w	#$104,dat_2b398                     	; 1bbc2
+	move.w	d1,d2                               	; 1bbca
+	move.w	d0,d3                               	; 1bbcc
+
+loc_1bbce:
+	move.w	#$0,d0                              	; 1bbce
+	move.w	d3,d1                               	; 1bbd2
+	mulu.w	#$c,d0                              	; 1bbd4
+	addi.w	#$15,d0                             	; 1bbd8
+	mulu.w	#$10,d1                             	; 1bbdc
+	addi.w	#$1c,d1                             	; 1bbe0
+	move.w	d0,dat_2b394                        	; 1bbe4
+	move.w	d1,dat_2b396                        	; 1bbea
+	lea.l	loc_1bc00,a4                        	; 1bbf0
+	jsr	print_string                        	; 1bbf6
+	bra.w	loc_1bc18                           	; 1bbfc
+
+loc_1bc00:
+	move.l	-(a3),-(a1)                         	; 1bc00
+	move.l	-(a3),-(a1)                         	; 1bc02
+	move.l	-(a3),-(a1)                         	; 1bc04
+	move.l	-(a3),-(a1)                         	; 1bc06
+	move.l	-(a3),-(a1)                         	; 1bc08
+	move.l	-(a3),-(a1)                         	; 1bc0a
+	move.l	-(a3),-(a1)                         	; 1bc0c
+	move.l	-(a3),-(a1)                         	; 1bc0e
+	move.l	-(a3),-(a1)                         	; 1bc10
+	move.l	-(a3),-(a1)                         	; 1bc12
+	move.l	-(a3),-(a1)                         	; 1bc14
+	move.l	d0,-(a1)                            	; 1bc16
+
+loc_1bc18:
+	addq.w	#$1,d3                              	; 1bc18
+	dbra	d2,loc_1bbce                        	; 1bc1a
+	movem.l	(a7)+,d0-d3                         	; 1bc1e
+	rts	                                    	; 1bc22
+
+sub_1bc24:
+	move.w	d0,d6                               	; 1bc24
+	move.w	d5,d7                               	; 1bc26
+	andi.w	#$f,d6                              	; 1bc28
+	andi.w	#$f,d7                              	; 1bc2c
+	cmp.w	d6,d7                               	; 1bc30
+	beq.w	loc_1bc42                           	; 1bc32
+	bgt.w	loc_1bc40                           	; 1bc36
+	subq.w	#$1,d0                              	; 1bc3a
+	bra.w	loc_1bc42                           	; 1bc3c
+
+loc_1bc40:
+	addq.w	#$1,d0                              	; 1bc40
+
+loc_1bc42:
+	move.w	d0,d6                               	; 1bc42
+	move.w	d5,d7                               	; 1bc44
+	andi.w	#$f0,d6                             	; 1bc46
+	andi.w	#$f0,d7                             	; 1bc4a
+	cmp.w	d6,d7                               	; 1bc4e
+	beq.w	loc_1bc64                           	; 1bc50
+	bgt.w	loc_1bc60                           	; 1bc54
+	subi.w	#$10,d0                             	; 1bc58
+	bra.w	loc_1bc64                           	; 1bc5c
+
+loc_1bc60:
+	addi.w	#$10,d0                             	; 1bc60
+
+loc_1bc64:
+	move.w	d0,d6                               	; 1bc64
+	move.w	d5,d7                               	; 1bc66
+	andi.w	#$f00,d6                            	; 1bc68
+	andi.w	#$f00,d7                            	; 1bc6c
+	cmp.w	d6,d7                               	; 1bc70
+	beq.w	loc_1bc86                           	; 1bc72
+	bgt.w	loc_1bc82                           	; 1bc76
+	subi.w	#$100,d0                            	; 1bc7a
+	bra.w	loc_1bc86                           	; 1bc7e
+
+loc_1bc82:
+	addi.w	#$100,d0                            	; 1bc82
+
+loc_1bc86:
+	rts	                                    	; 1bc86
+
+sub_1bc88:
+	movem.l	d0-d7/a0-a3,-(a7)                   	; 1bc88
+	lea.l	dat_2af3c,a2                        	; 1bc8c
+	jsr	sub_1bc9e                           	; 1bc92
+	movem.l	(a7)+,d0-d7/a0-a3                   	; 1bc98
+	rts	                                    	; 1bc9c
+
+sub_1bc9e:
+	move.w	#$10,d2                             	; 1bc9e
+	move.w	#$f,d3                              	; 1bca2
+
+loc_1bca6:
+	lea.l	dat_2af5c,a3                        	; 1bca6
+	move.w	d3,d4                               	; 1bcac
+	lsl.w	#$1,d4                              	; 1bcae
+	move.w	(a2,d4.w),d5                        	; 1bcb0
+	move.w	(a3,d4.w),d0                        	; 1bcb4
+	jsr	sub_1bc24(pc)                       	; 1bcb8
+	cmp.w	d0,d5                               	; 1bcbc
+	bne.w	loc_1bcc4                           	; 1bcbe
+	subq.w	#$1,d2                              	; 1bcc2
+
+loc_1bcc4:
+	move.w	d0,(a3,d4.w)                        	; 1bcc4
+	lea.l	$dff180.l,a3                        	; 1bcc8
+	move.w	d0,(a3,d4.w)                        	; 1bcce
+	dbra	d3,loc_1bca6                        	; 1bcd2
+	move.w	dat_2af18,d4                        	; 1bcd6
+
+loc_1bcdc:
+	jsr	wait_vblank                         	; 1bcdc
+	dbra	d4,loc_1bcdc                        	; 1bce2
+	tst.w	d2                                  	; 1bce6
+	bne.s	sub_1bc9e                           	; 1bce8
+	rts	                                    	; 1bcea
+
+sub_1bcec:
+	move.w	#$f,d0                              	; 1bcec
+	lea.l	dat_2af3c,a3                        	; 1bcf0
+
+loc_1bcf6:
+	move.w	(a2)+,(a3)+                         	; 1bcf6
+	dbra	d0,loc_1bcf6                        	; 1bcf8
+	rts	                                    	; 1bcfc
+
+sub_1bcfe:
+	move.w	#$2,dat_2af18                       	; 1bcfe
+	move.l	a2,-(a7)                            	; 1bd06
+	lea.l	dat_278d0,a2                        	; 1bd08
+	jsr	sub_1bc9e(pc)                       	; 1bd0e
+	jsr	sub_1b928(pc)                       	; 1bd12
+	movea.l	(a7)+,a2                            	; 1bd16
+
+loc_1bd18:
+	move.l	a2,d1                               	; 1bd18
+	move.l	#$3ed,d2                            	; 1bd1a
+	jsr	dos_open                            	; 1bd20
+	move.l	d0,dat_2af1e                        	; 1bd26
+	beq.s	loc_1bd18                           	; 1bd2c
+	movea.l	dat_2b4e4,a4                        	; 1bd2e
+	adda.l	#$9c40,a4                           	; 1bd34
+	move.l	a4,d2                               	; 1bd3a
+	move.l	#$80e8,d3                           	; 1bd3c
+	move.l	dat_2af1e,d1                        	; 1bd42
+	jsr	dos_read                            	; 1bd48
+	move.l	dat_2af1e,d1                        	; 1bd4e
+	jsr	dos_close                           	; 1bd54
+	movea.l	a4,a2                               	; 1bd5a
+	move.w	#$f,d3                              	; 1bd5c
+	lea.l	dat_2af3c,a3                        	; 1bd60
+	jsr	iff_palette                         	; 1bd66
+	adda.l	#$118,a4                            	; 1bd6c
+	movea.l	dat_2b4e4,a3                        	; 1bd72
+	move.l	#$a000,d3                           	; 1bd78
+	jsr	iff_unpack                          	; 1bd7e
+	movea.l	dat_2b4e4,a2                        	; 1bd84
+	move.l	a2,$10(a6)                          	; 1bd8a
+	move.l	a2,dat_2b39e                        	; 1bd8e
+	jsr	show_screen_4pl                     	; 1bd94
+	rts	                                    	; 1bd9a
+
+sub_1bd9c:
+	lea.l	dat_278d0,a2                        	; 1bd9c
+	jsr	sub_1bc9e(pc)                       	; 1bda2
+	movea.l	dat_2af24,a2                        	; 1bda6
+	jsr	sub_1bcec(pc)                       	; 1bdac
+	move.l	a2,$10(a6)                          	; 1bdb0
+	move.l	a2,dat_2b39e                        	; 1bdb4
+	jsr	show_screen_4pl                     	; 1bdba
+	move.w	#$4881,$8e(a4)                      	; 1bdc0
+	move.w	#$10c1,$90(a4)                      	; 1bdc6
+	jsr	sub_1bb5a(pc)                       	; 1bdcc
+	jsr	sub_1bc88(pc)                       	; 1bdd0
+	rts	                                    	; 1bdd4
+
+sub_1bdd6:
+	move.w	dat_2af44,dat_2af40                 	; 1bdd6
+	move.w	dat_2af44,dat_2af42                 	; 1bde0
+	move.w	dat_2af44,dat_2af50                 	; 1bdea
+	jsr	sub_1bc88(pc)                       	; 1bdf4
+	rts	                                    	; 1bdf8
+
+sub_1bdfa:
+	moveq	#-1,d0                              	; 1bdfa
+	move.l	a4,-(a7)                            	; 1bdfc
+
+loc_1bdfe:
+	addq.w	#$1,d0                              	; 1bdfe
+	tst.b	(a4)+                               	; 1be00
+	bne.s	loc_1bdfe                           	; 1be02
+	movea.l	(a7)+,a4                            	; 1be04
+	move.w	#$17,d1                             	; 1be06
+	sub.w	d0,d1                               	; 1be0a
+	mulu.w	#$6,d1                              	; 1be0c
+	addi.w	#$15,d1                             	; 1be10
+	move.w	d1,dat_2b394                        	; 1be14
+	jsr	print_string                        	; 1be1a
+	rts	                                    	; 1be20
+
+sub_1be22:
+	movem.l	d0-d1/a2,-(a7)                      	; 1be22
+
+loc_1be26:
+	tst.w	d0                                  	; 1be26
+	beq.w	loc_1be34                           	; 1be28
+	addq.l	#$2,a2                              	; 1be2c
+	addq.l	#$1,a2                              	; 1be2e
+	subq.w	#$1,d0                              	; 1be30
+	bra.s	loc_1be26                           	; 1be32
+
+loc_1be34:
+	move.b	(a2)+,d0                            	; 1be34
+	move.b	(a2)+,d1                            	; 1be36
+	ext.w	d0                                  	; 1be38
+	ext.w	d1                                  	; 1be3a
+	tst.w	d0                                  	; 1be3c
+	bpl.w	loc_1be76                           	; 1be3e
+	move.w	d0,d0                               	; 1be42
+	move.w	d1,d1                               	; 1be44
+	mulu.w	#$c,d0                              	; 1be46
+	addi.w	#$15,d0                             	; 1be4a
+	mulu.w	#$10,d1                             	; 1be4e
+	addi.w	#$1c,d1                             	; 1be52
+	move.w	d0,dat_2b394                        	; 1be56
+	move.w	d1,dat_2b396                        	; 1be5c
+	move.b	(a2)+,d0                            	; 1be62
+	ext.w	d0                                  	; 1be64
+	movea.w	d0,a4                               	; 1be66
+	jsr	sub_1e068                           	; 1be68
+	jsr	sub_1bdfa(pc)                       	; 1be6e
+	bra.w	loc_1bea8                           	; 1be72
+
+loc_1be76:
+	move.w	d0,d0                               	; 1be76
+	move.w	d1,d1                               	; 1be78
+	mulu.w	#$c,d0                              	; 1be7a
+	addi.w	#$15,d0                             	; 1be7e
+	mulu.w	#$10,d1                             	; 1be82
+	addi.w	#$1c,d1                             	; 1be86
+	move.w	d0,dat_2b394                        	; 1be8a
+	move.w	d1,dat_2b396                        	; 1be90
+	move.b	(a2)+,d0                            	; 1be96
+	ext.w	d0                                  	; 1be98
+	movea.w	d0,a4                               	; 1be9a
+	jsr	sub_1e068                           	; 1be9c
+	jsr	print_string                        	; 1bea2
+
+loc_1bea8:
+	movea.l	d2,a4                               	; 1bea8
+	movem.l	(a7)+,d0-d1/a2                      	; 1beaa
+	rts	                                    	; 1beae
+
+sub_1beb0:
+	move.l	d0,-(a7)                            	; 1beb0
+	move.w	(a2)+,d7                            	; 1beb2
+
+loc_1beb4:
+	move.w	(a2)+,d2                            	; 1beb4
+	move.w	d2,d0                               	; 1beb6
+	move.w	(a2)+,d1                            	; 1beb8
+	mulu.w	#$c,d0                              	; 1beba
+	addi.w	#$15,d0                             	; 1bebe
+	mulu.w	#$10,d1                             	; 1bec2
+	addi.w	#$1c,d1                             	; 1bec6
+	move.w	d0,dat_2b394                        	; 1beca
+	move.w	d1,dat_2b396                        	; 1bed0
+	move.w	(a2)+,dat_2b398                     	; 1bed6
+	move.w	(a2)+,d0                            	; 1bedc
+	movea.w	d0,a4                               	; 1bede
+	jsr	sub_1e068                           	; 1bee0
+	tst.w	d2                                  	; 1bee6
+	bmi.w	loc_1bef6                           	; 1bee8
+	jsr	print_string                        	; 1beec
+	bra.w	loc_1befa                           	; 1bef2
+
+loc_1bef6:
+	jsr	sub_1bdfa(pc)                       	; 1bef6
+
+loc_1befa:
+	dbra	d7,loc_1beb4                        	; 1befa
+	move.w	#$f00,dat_2af40                     	; 1befe
+	jsr	sub_1bc88(pc)                       	; 1bf06
+	move.w	#$103,dat_2b398                     	; 1bf0a
+	move.l	a2,-(a7)                            	; 1bf12
+	move.b	(a2)+,d0                            	; 1bf14
+	ext.w	d0                                  	; 1bf16
+
+loc_1bf18:
+	jsr	sub_1be22(pc)                       	; 1bf18
+	dbra	d0,loc_1bf18                        	; 1bf1c
+	movea.l	(a7)+,a2                            	; 1bf20
+	move.l	(a7)+,d0                            	; 1bf22
+	rts	                                    	; 1bf24
+
+menu_select:
+	move.w	#$1,dat_2af18                       	; 1bf26
+	jsr	sub_1bdd6(pc)                       	; 1bf2e
+	jsr	sub_1bb5a(pc)                       	; 1bf32
+
+sub_1bf36:
+	jsr	sub_1beb0(pc)                       	; 1bf36
+	move.b	(a2)+,d7                            	; 1bf3a
+	ext.w	d7                                  	; 1bf3c
+	move.w	#$10a,dat_2b398                     	; 1bf3e
+	jsr	sub_1be22(pc)                       	; 1bf46
+	move.w	#$f0,dat_2af42                      	; 1bf4a
+	move.w	#$ff0,dat_2af50                     	; 1bf52
+	jsr	sub_1bc88(pc)                       	; 1bf5a
+	move.w	#$ffff,dat_2af22                    	; 1bf5e
+
+loc_1bf66:
+	jsr	random                              	; 1bf66
+	jsr	joystick_read                       	; 1bf6c
+	move.w	(a3),d1                             	; 1bf72
+	cmp.w	dat_2af22,d1                        	; 1bf74
+	beq.w	loc_1bfc2                           	; 1bf7a
+	move.w	d1,dat_2af22                        	; 1bf7e
+	move.w	d1,d2                               	; 1bf84
+	andi.w	#$3,d2                              	; 1bf86
+	bne.w	loc_1bfc2                           	; 1bf8a
+	move.w	#$103,dat_2b398                     	; 1bf8e
+	jsr	sub_1be22(pc)                       	; 1bf96
+	andi.w	#$4,d1                              	; 1bf9a
+	lsr.w	#$1,d1                              	; 1bf9e
+	subi.w	#$1,d1                              	; 1bfa0
+	add.w	d1,d0                               	; 1bfa4
+	bpl.w	loc_1bfae                           	; 1bfa6
+	move.w	#$0,d0                              	; 1bfaa
+
+loc_1bfae:
+	cmp.w	d7,d0                               	; 1bfae
+	ble.w	loc_1bfb6                           	; 1bfb0
+	move.w	d7,d0                               	; 1bfb4
+
+loc_1bfb6:
+	move.w	#$10a,dat_2b398                     	; 1bfb6
+	jsr	sub_1be22(pc)                       	; 1bfbe
+
+loc_1bfc2:
+	tst.w	$2(a3)                              	; 1bfc2
+	bpl.s	loc_1bf66                           	; 1bfc6
+	move.w	dat_2af44,dat_2af42                 	; 1bfc8
+	jsr	sub_1bc88(pc)                       	; 1bfd2
+	rts	                                    	; 1bfd6
+
+sub_1bfd8:
+	jsr	sub_1bdd6(pc)                       	; 1bfd8
+	jsr	sub_1bb5a(pc)                       	; 1bfdc
+	move.w	#$2,d0                              	; 1bfe0
+	move.w	#$0,d1                              	; 1bfe4
+	mulu.w	#$c,d0                              	; 1bfe8
+	addi.w	#$15,d0                             	; 1bfec
+	mulu.w	#$10,d1                             	; 1bff0
+	addi.w	#$1c,d1                             	; 1bff4
+	move.w	d0,dat_2b394                        	; 1bff8
+	move.w	d1,dat_2b396                        	; 1bffe
+	move.w	#$103,dat_2b398                     	; 1c004
+	movea.l	dat_2af2c,a4                        	; 1c00c
+	jsr	print_string                        	; 1c012
+	move.w	#$2,d0                              	; 1c018
+	move.w	#$1,d1                              	; 1c01c
+	mulu.w	#$c,d0                              	; 1c020
+	addi.w	#$15,d0                             	; 1c024
+	mulu.w	#$10,d1                             	; 1c028
+	addi.w	#$1c,d1                             	; 1c02c
+	move.w	d0,dat_2b394                        	; 1c030
+	move.w	d1,dat_2b396                        	; 1c036
+	movea.l	dat_2af30,a4                        	; 1c03c
+	jsr	print_string                        	; 1c042
+	move.w	#$11,d0                             	; 1c048
+	move.w	#$0,d1                              	; 1c04c
+	mulu.w	#$c,d0                              	; 1c050
+	addi.w	#$15,d0                             	; 1c054
+	mulu.w	#$10,d1                             	; 1c058
+	addi.w	#$1c,d1                             	; 1c05c
+	move.w	d0,dat_2b394                        	; 1c060
+	move.w	d1,dat_2b396                        	; 1c066
+	move.w	$86(a6),d0                          	; 1c06c
+	jsr	print_number                        	; 1c070
+	move.w	#$11,d0                             	; 1c076
+	move.w	#$1,d1                              	; 1c07a
+	mulu.w	#$c,d0                              	; 1c07e
+	addi.w	#$15,d0                             	; 1c082
+	mulu.w	#$10,d1                             	; 1c086
+	addi.w	#$1c,d1                             	; 1c08a
+	move.w	d0,dat_2b394                        	; 1c08e
+	move.w	d1,dat_2b396                        	; 1c094
+	move.w	$88(a6),d0                          	; 1c09a
+	jsr	print_number                        	; 1c09e
+	move.w	#$f00,dat_2af40                     	; 1c0a4
+	move.w	#$f0,dat_2af42                      	; 1c0ac
+	move.w	#$ff0,dat_2af50                     	; 1c0b4
+	jsr	sub_1bc88(pc)                       	; 1c0bc
+	rts	                                    	; 1c0c0
+
+referee_choose:
+	jsr	sub_1bdd6(pc)                       	; 1c0c2
+	jsr	sub_1bb5a(pc)                       	; 1c0c6
+	move.w	#$0,d0                              	; 1c0ca
+	move.w	#$0,d1                              	; 1c0ce
+	mulu.w	#$c,d0                              	; 1c0d2
+	addi.w	#$15,d0                             	; 1c0d6
+	mulu.w	#$10,d1                             	; 1c0da
+	addi.w	#$1c,d1                             	; 1c0de
+	move.w	d0,dat_2b394                        	; 1c0e2
+	move.w	d1,dat_2b396                        	; 1c0e8
+	move.w	#$102,dat_2b398                     	; 1c0ee
+	movea.w	#$32,a4                             	; 1c0f6
+	jsr	sub_1e068                           	; 1c0fa
+	jsr	sub_1bdfa(pc)                       	; 1c100
+	move.w	#$0,d0                              	; 1c104
+	move.w	#$1,d1                              	; 1c108
+	mulu.w	#$c,d0                              	; 1c10c
+	addi.w	#$15,d0                             	; 1c110
+	mulu.w	#$10,d1                             	; 1c114
+	addi.w	#$1c,d1                             	; 1c118
+	move.w	d0,dat_2b394                        	; 1c11c
+	move.w	d1,dat_2b396                        	; 1c122
+	move.w	#$103,dat_2b398                     	; 1c128
+	jsr	random                              	; 1c130
+	move.w	rnd_seed,d0                         	; 1c136
+	andi.l	#$ffff,d0                           	; 1c13c
+	divu.w	#$10,d0                             	; 1c142
+	swap	d0                                  	; 1c146
+	lsl.w	#$2,d0                              	; 1c148
+	lea.l	referee_table,a2                    	; 1c14a
+	movea.l	(a2,d0.w),a4                        	; 1c150
+	move.w	(a4)+,dat_2b998                     	; 1c154
+	move.w	(a4)+,dat_2b99a                     	; 1c15a
+	move.w	(a4)+,dat_2b99c                     	; 1c160
+	move.w	(a4)+,dat_2b99e                     	; 1c166
+	jsr	sub_1bdfa(pc)                       	; 1c16c
+	rts	                                    	; 1c170
+
+sub_1c172:
+	jsr	referee_choose(pc)                  	; 1c172
+	movea.l	dat_2af2c,a4                        	; 1c176
+	move.l	$8a(a6),d6                          	; 1c17c
+	move.w	#$0,d5                              	; 1c180
+	jsr	random                              	; 1c184
+	move.w	rnd_seed,d0                         	; 1c18a
+	andi.l	#$ffff,d0                           	; 1c190
+	divu.w	#$64,d0                             	; 1c196
+	swap	d0                                  	; 1c19a
+	cmpi.w	#$32,d0                             	; 1c19c
+	bge.w	loc_1c1b2                           	; 1c1a0
+	movea.l	dat_2af30,a4                        	; 1c1a4
+	move.l	$8e(a6),d6                          	; 1c1aa
+	move.w	#$1,d5                              	; 1c1ae
+
+loc_1c1b2:
+	move.w	#$2,d0                              	; 1c1b2
+	move.w	#$2,d1                              	; 1c1b6
+	mulu.w	#$c,d0                              	; 1c1ba
+	addi.w	#$15,d0                             	; 1c1be
+	mulu.w	#$10,d1                             	; 1c1c2
+	addi.w	#$1c,d1                             	; 1c1c6
+	move.w	d0,dat_2b394                        	; 1c1ca
+	move.w	d1,dat_2b396                        	; 1c1d0
+	move.w	#$102,dat_2b398                     	; 1c1d6
+	jsr	print_string                        	; 1c1de
+	move.w	#$2,d0                              	; 1c1e4
+	move.w	#$3,d1                              	; 1c1e8
+	mulu.w	#$c,d0                              	; 1c1ec
+	addi.w	#$15,d0                             	; 1c1f0
+	mulu.w	#$10,d1                             	; 1c1f4
+	addi.w	#$1c,d1                             	; 1c1f8
+	move.w	d0,dat_2b394                        	; 1c1fc
+	move.w	d1,dat_2b396                        	; 1c202
+	movea.w	#$13,a4                             	; 1c208
+	jsr	sub_1e068                           	; 1c20c
+	jsr	sub_1bdfa(pc)                       	; 1c212
+	tst.l	d6                                  	; 1c216
+	bne.w	loc_1c254                           	; 1c218
+	move.w	d5,$9c(a6)                          	; 1c21c
+	eori.w	#$1,$9c(a6)                         	; 1c220
+	jsr	random                              	; 1c226
+	move.w	rnd_seed,d0                         	; 1c22c
+	andi.l	#$ffff,d0                           	; 1c232
+	divu.w	#$2,d0                              	; 1c238
+	swap	d0                                  	; 1c23c
+	move.w	d0,$9a(a6)                          	; 1c23e
+	move.w	$9c(a6),dat_2af38                   	; 1c242
+	move.w	#$96,d2                             	; 1c24a
+	jsr	sub_1baf2(pc)                       	; 1c24e
+	rts	                                    	; 1c252
+
+loc_1c254:
+	lea.l	dat_278f0,a2                        	; 1c254
+	movea.l	d6,a3                               	; 1c25a
+	clr.w	d0                                  	; 1c25c
+	jsr	sub_1bf36(pc)                       	; 1c25e
+	move.w	d5,$9a(a6)                          	; 1c262
+	tst.w	d0                                  	; 1c266
+	beq.w	loc_1c272                           	; 1c268
+	eori.w	#$1,$9a(a6)                         	; 1c26c
+
+loc_1c272:
+	move.w	d5,$9c(a6)                          	; 1c272
+	eori.w	#$1,$9c(a6)                         	; 1c276
+	move.w	$9c(a6),dat_2af38                   	; 1c27c
+	rts	                                    	; 1c284
+
+sub_1c286:
+	jsr	sub_1bfd8(pc)                       	; 1c286
+	tst.l	$8a(a6)                             	; 1c28a
+	bne.w	loc_1c2be                           	; 1c28e
+	move.w	$86(a6),d0                          	; 1c292
+	cmp.w	$88(a6),d0                          	; 1c296
+	bgt.w	loc_1c312                           	; 1c29a
+	jsr	random                              	; 1c29e
+	move.w	rnd_seed,d0                         	; 1c2a4
+	andi.l	#$ffff,d0                           	; 1c2aa
+	divu.w	#$4,d0                              	; 1c2b0
+	swap	d0                                  	; 1c2b4
+	move.w	d0,$92(a6)                          	; 1c2b6
+	bra.w	loc_1c312                           	; 1c2ba
+
+loc_1c2be:
+	movea.l	dat_2af2c,a4                        	; 1c2be
+	move.w	#$4,d0                              	; 1c2c4
+	move.w	#$4,d1                              	; 1c2c8
+	mulu.w	#$c,d0                              	; 1c2cc
+	addi.w	#$15,d0                             	; 1c2d0
+	mulu.w	#$10,d1                             	; 1c2d4
+	addi.w	#$1c,d1                             	; 1c2d8
+	move.w	d0,dat_2b394                        	; 1c2dc
+	move.w	d1,dat_2b396                        	; 1c2e2
+	move.w	#$102,dat_2b398                     	; 1c2e8
+	jsr	sub_1bdfa(pc)                       	; 1c2f0
+	lea.l	dat_27902,a2                        	; 1c2f4
+	movea.l	$8a(a6),a3                          	; 1c2fa
+	move.w	dat_2af28,d0                        	; 1c2fe
+	jsr	sub_1bf36(pc)                       	; 1c304
+	move.w	d0,dat_2af28                        	; 1c308
+	move.w	d0,$92(a6)                          	; 1c30e
+
+loc_1c312:
+	tst.l	$8e(a6)                             	; 1c312
+	bne.w	loc_1c346                           	; 1c316
+	move.w	$88(a6),d0                          	; 1c31a
+	cmp.w	$86(a6),d0                          	; 1c31e
+	bgt.w	loc_1c3a6                           	; 1c322
+	jsr	random                              	; 1c326
+	move.w	rnd_seed,d0                         	; 1c32c
+	andi.l	#$ffff,d0                           	; 1c332
+	divu.w	#$4,d0                              	; 1c338
+	swap	d0                                  	; 1c33c
+	move.w	d0,$94(a6)                          	; 1c33e
+	bra.w	loc_1c3a6                           	; 1c342
+
+loc_1c346:
+	move.w	#$2,d0                              	; 1c346
+	move.w	#$5,d1                              	; 1c34a
+	jsr	sub_1bbbe(pc)                       	; 1c34e
+	movea.l	dat_2af30,a4                        	; 1c352
+	move.w	#$4,d0                              	; 1c358
+	move.w	#$4,d1                              	; 1c35c
+	mulu.w	#$c,d0                              	; 1c360
+	addi.w	#$15,d0                             	; 1c364
+	mulu.w	#$10,d1                             	; 1c368
+	addi.w	#$1c,d1                             	; 1c36c
+	move.w	d0,dat_2b394                        	; 1c370
+	move.w	d1,dat_2b396                        	; 1c376
+	move.w	#$102,dat_2b398                     	; 1c37c
+	jsr	sub_1bdfa(pc)                       	; 1c384
+	lea.l	dat_27902,a2                        	; 1c388
+	movea.l	$8e(a6),a3                          	; 1c38e
+	move.w	dat_2af2a,d0                        	; 1c392
+	jsr	sub_1bf36(pc)                       	; 1c398
+	move.w	d0,dat_2af2a                        	; 1c39c
+	move.w	d0,$94(a6)                          	; 1c3a2
+
+loc_1c3a6:
+	rts	                                    	; 1c3a6
+
+sub_1c3a8:
+	tst.l	$8a(a6)                             	; 1c3a8
+	bne.w	loc_1c3ca                           	; 1c3ac
+	tst.l	$8e(a6)                             	; 1c3b0
+	bne.w	loc_1c3ca                           	; 1c3b4
+	jsr	sub_251bc                           	; 1c3b8
+	move.w	d0,$86(a6)                          	; 1c3be
+	move.w	d1,$88(a6)                          	; 1c3c2
+	bra.w	loc_1c4c2                           	; 1c3c6
+
+loc_1c3ca:
+	clr.w	$86(a6)                             	; 1c3ca
+	clr.w	$88(a6)                             	; 1c3ce
+	clr.l	$9e(a6)                             	; 1c3d2
+	move.l	dat_2af34,$a2(a6)                   	; 1c3d6
+	clr.w	$92(a6)                             	; 1c3de
+	clr.w	$94(a6)                             	; 1c3e2
+	clr.w	$14(a6)                             	; 1c3e6
+	clr.w	$fc(a6)                             	; 1c3ea
+	move.w	#$2,dat_2af18                       	; 1c3ee
+	jsr	sub_1bd9c(pc)                       	; 1c3f6
+	jsr	sub_1c172(pc)                       	; 1c3fa
+	jsr	sub_1c286(pc)                       	; 1c3fe
+	jsr	sub_1c602                           	; 1c402
+	move.w	#$2,dat_2af18                       	; 1c408
+	jsr	sub_1bd9c(pc)                       	; 1c410
+	jsr	sub_1bfd8(pc)                       	; 1c414
+	move.w	#$7,d0                              	; 1c418
+	move.w	#$3,d1                              	; 1c41c
+	mulu.w	#$c,d0                              	; 1c420
+	addi.w	#$15,d0                             	; 1c424
+	mulu.w	#$10,d1                             	; 1c428
+	addi.w	#$1c,d1                             	; 1c42c
+	move.w	d0,dat_2b394                        	; 1c430
+	move.w	d1,dat_2b396                        	; 1c436
+	move.w	#$102,dat_2b398                     	; 1c43c
+	movea.w	#$1a,a4                             	; 1c444
+	jsr	sub_1e068                           	; 1c448
+	jsr	sub_1bdfa(pc)                       	; 1c44e
+	move.w	#$7,d0                              	; 1c452
+	move.w	#$6,d1                              	; 1c456
+	mulu.w	#$c,d0                              	; 1c45a
+	addi.w	#$15,d0                             	; 1c45e
+	mulu.w	#$10,d1                             	; 1c462
+	addi.w	#$1c,d1                             	; 1c466
+	move.w	d0,dat_2b394                        	; 1c46a
+	move.w	d1,dat_2b396                        	; 1c470
+	move.w	#$10a,dat_2b398                     	; 1c476
+	movea.w	#$1b,a4                             	; 1c47e
+	jsr	sub_1e068                           	; 1c482
+	jsr	sub_1bdfa(pc)                       	; 1c488
+	jsr	sub_1bb06(pc)                       	; 1c48c
+	jsr	sub_1c286(pc)                       	; 1c490
+	eori.w	#$1,$9a(a6)                         	; 1c494
+	move.w	dat_2af38,$9c(a6)                   	; 1c49a
+	eori.w	#$1,$9c(a6)                         	; 1c4a2
+	move.l	dat_2af34,d0                        	; 1c4a8
+	lsl.l	#$1,d0                              	; 1c4ae
+	move.l	d0,$a2(a6)                          	; 1c4b0
+	move.l	dat_2af34,$9e(a6)                   	; 1c4b4
+	jsr	sub_1c602                           	; 1c4bc
+
+loc_1c4c2:
+	move.w	#$2,dat_2af18                       	; 1c4c2
+	jsr	sub_1bd9c(pc)                       	; 1c4ca
+	jsr	sub_1bfd8(pc)                       	; 1c4ce
+	move.w	#$7,d0                              	; 1c4d2
+	move.w	#$3,d1                              	; 1c4d6
+	mulu.w	#$c,d0                              	; 1c4da
+	addi.w	#$15,d0                             	; 1c4de
+	mulu.w	#$10,d1                             	; 1c4e2
+	addi.w	#$1c,d1                             	; 1c4e6
+	move.w	d0,dat_2b394                        	; 1c4ea
+	move.w	d1,dat_2b396                        	; 1c4f0
+	move.w	#$102,dat_2b398                     	; 1c4f6
+	movea.w	#$19,a4                             	; 1c4fe
+	jsr	sub_1e068                           	; 1c502
+	jsr	sub_1bdfa(pc)                       	; 1c508
+	move.w	#$6,d0                              	; 1c50c
+	move.w	#$4,d1                              	; 1c510
+	mulu.w	#$c,d0                              	; 1c514
+	addi.w	#$15,d0                             	; 1c518
+	mulu.w	#$10,d1                             	; 1c51c
+	addi.w	#$1c,d1                             	; 1c520
+	move.w	d0,dat_2b394                        	; 1c524
+	move.w	d1,dat_2b396                        	; 1c52a
+	move.w	$86(a6),d0                          	; 1c530
+	cmp.w	$88(a6),d0                          	; 1c534
+	beq.w	loc_1c5c2                           	; 1c538
+	move.w	#$6,d0                              	; 1c53c
+	move.w	#$5,d1                              	; 1c540
+	mulu.w	#$c,d0                              	; 1c544
+	addi.w	#$15,d0                             	; 1c548
+	mulu.w	#$10,d1                             	; 1c54c
+	addi.w	#$1c,d1                             	; 1c550
+	move.w	d0,dat_2b394                        	; 1c554
+	move.w	d1,dat_2b396                        	; 1c55a
+	move.w	#$102,dat_2b398                     	; 1c560
+	movea.w	#$20,a4                             	; 1c568
+	jsr	sub_1e068                           	; 1c56c
+	jsr	sub_1bdfa(pc)                       	; 1c572
+	movea.l	dat_2af2c,a4                        	; 1c576
+	move.w	$86(a6),d0                          	; 1c57c
+	cmp.w	$88(a6),d0                          	; 1c580
+	bgt.w	loc_1c58e                           	; 1c584
+	movea.l	dat_2af30,a4                        	; 1c588
+
+loc_1c58e:
+	move.w	#$4,d0                              	; 1c58e
+	move.w	#$6,d1                              	; 1c592
+	mulu.w	#$c,d0                              	; 1c596
+	addi.w	#$15,d0                             	; 1c59a
+	mulu.w	#$10,d1                             	; 1c59e
+	addi.w	#$1c,d1                             	; 1c5a2
+	move.w	d0,dat_2b394                        	; 1c5a6
+	move.w	d1,dat_2b396                        	; 1c5ac
+	move.w	#$10a,dat_2b398                     	; 1c5b2
+	jsr	sub_1bdfa(pc)                       	; 1c5ba
+	bra.w	loc_1c5fc                           	; 1c5be
+
+loc_1c5c2:
+	move.w	#$8,d0                              	; 1c5c2
+	move.w	#$5,d1                              	; 1c5c6
+	mulu.w	#$c,d0                              	; 1c5ca
+	addi.w	#$15,d0                             	; 1c5ce
+	mulu.w	#$10,d1                             	; 1c5d2
+	addi.w	#$1c,d1                             	; 1c5d6
+	move.w	d0,dat_2b394                        	; 1c5da
+	move.w	d1,dat_2b396                        	; 1c5e0
+	move.w	#$10a,dat_2b398                     	; 1c5e6
+	movea.w	#$21,a4                             	; 1c5ee
+	jsr	sub_1e068                           	; 1c5f2
+	jsr	sub_1bdfa(pc)                       	; 1c5f8
+
+loc_1c5fc:
+	jsr	sub_1bb06(pc)                       	; 1c5fc
+	rts	                                    	; 1c600
+
+sub_1c602:
+	movem.l	d0-d7/a0-a6,-(a7)                   	; 1c602
+	jsr	sub_1b926(pc)                       	; 1c606
+	jsr	sub_1c640                           	; 1c60a
+	movea.l	$4(a6),a2                           	; 1c610
+	jsr	(a2)                                	; 1c614
+	movea.l	dat_2af24,a2                        	; 1c616
+	jsr	show_screen_4pl                     	; 1c61c
+	move.w	#$f,d0                              	; 1c622
+	lea.l	$dff180.l,a0                        	; 1c626
+	lea.l	dat_2af5e,a1                        	; 1c62c
+
+loc_1c632:
+	clr.w	(a0)+                               	; 1c632
+	clr.w	(a1)+                               	; 1c634
+	dbra	d0,loc_1c632                        	; 1c636
+	movem.l	(a7)+,d0-d7/a0-a6                   	; 1c63a
+	rts	                                    	; 1c63e
+
+sub_1c640:
+	lea.l	$3c(a6),a2                          	; 1c640
+	movea.l	dat_2af2c,a3                        	; 1c644
+
+loc_1c64a:
+	move.b	(a3)+,(a2)+                         	; 1c64a
+	bne.s	loc_1c64a                           	; 1c64c
+	lea.l	$74(a6),a2                          	; 1c64e
+	movea.l	dat_2af30,a3                        	; 1c652
+
+loc_1c658:
+	move.b	(a3)+,(a2)+                         	; 1c658
+	bne.s	loc_1c658                           	; 1c65a
+	rts	                                    	; 1c65c
+
+loc_1c65e:
+	rts	                                    	; 1c65e

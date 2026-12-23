@@ -1,0 +1,595 @@
+; text.s - fonts, strings, numbers
+
+
+load_font:
+	clr.w	dat_2b394                           	; 1dac0
+	clr.w	dat_2b396                           	; 1dac6
+	move.w	#$f,dat_2b398                       	; 1dacc
+	move.l	a5,dat_2b390                        	; 1dad4
+	move.l	#$3ed,d2                            	; 1dada
+	lea.l	dat_28ed4,a2                        	; 1dae0
+	move.l	a2,d1                               	; 1dae6
+	jsr	dos_open                            	; 1dae8
+	move.l	d0,dat_2b38c                        	; 1daee
+	beq.w	loc_1e194                           	; 1daf4
+	movea.l	a5,a4                               	; 1daf8
+	adda.l	#$1fa6,a4                           	; 1dafa
+	move.l	a4,d2                               	; 1db00
+	move.l	#$1fa4,d3                           	; 1db02
+	move.l	dat_2b38c,d1                        	; 1db08
+	jsr	dos_read                            	; 1db0e
+	move.l	dat_2b38c,d1                        	; 1db14
+	jsr	dos_close                           	; 1db1a
+	adda.l	#$3e,a4                             	; 1db20
+	move.w	#$fa0,d0                            	; 1db26
+
+loc_1db2a:
+	move.w	(a4)+,(a5)+                         	; 1db2a
+	dbra	d0,loc_1db2a                        	; 1db2c
+	rts	                                    	; 1db30
+
+; never called. Prints HELLO THERE!!! and the font
+test_hello:
+	move.w	#$a,dat_2b394                       	; 1db32
+	move.w	#$28,dat_2b396                      	; 1db3a
+	lea.l	dat_1dbc2,a4                        	; 1db42
+	move.w	#$117,dat_2b398                     	; 1db48
+	jsr	print_string                        	; 1db50
+	move.w	#$a,dat_2b394                       	; 1db56
+	move.w	#$46,dat_2b396                      	; 1db5e
+	lea.l	dat_1dbc2,a4                        	; 1db66
+	move.w	#$4,dat_2b398                       	; 1db6c
+	jsr	print_string                        	; 1db74
+	move.w	#$a,dat_2b394                       	; 1db7a
+	move.w	#$64,dat_2b396                      	; 1db82
+	lea.l	dat_1dbc2,a4                        	; 1db8a
+	move.w	#$217,dat_2b398                     	; 1db90
+	jsr	print_string                        	; 1db98
+	move.w	#$a,dat_2b394                       	; 1db9e
+	move.w	#$82,dat_2b396                      	; 1dba6
+	move.w	#$4017,dat_2b398                    	; 1dbae
+	move.w	#$38d,d0                            	; 1dbb6
+	jsr	print_number                        	; 1dbba
+	rts	                                    	; 1dbc0
+
+dat_1dbc2:
+	dc.b	'HELLO THERE!!! udlr',0             	; 1dbc2
+	dc.w	$0000                               	; 1dbd6
+
+sub_1dbd8:
+	cmpi.w	#$41,d2                             	; 1dbd8
+	blt.w	loc_1dbee                           	; 1dbdc
+	cmpi.w	#$5a,d2                             	; 1dbe0
+	bgt.w	loc_1dbee                           	; 1dbe4
+	subi.w	#$41,d2                             	; 1dbe8
+	rts	                                    	; 1dbec
+
+loc_1dbee:
+	cmpi.w	#$30,d2                             	; 1dbee
+	blt.w	loc_1dc04                           	; 1dbf2
+	cmpi.w	#$39,d2                             	; 1dbf6
+	bgt.w	loc_1dc04                           	; 1dbfa
+	subi.w	#$16,d2                             	; 1dbfe
+	rts	                                    	; 1dc02
+
+loc_1dc04:
+	lea.l	dat_28ebc,a1                        	; 1dc04
+	clr.w	d4                                  	; 1dc0a
+
+loc_1dc0c:
+	cmp.b	(a1),d2                             	; 1dc0c
+	beq.w	loc_1dc1e                           	; 1dc0e
+	addq.w	#$1,d4                              	; 1dc12
+	tst.b	(a1)+                               	; 1dc14
+	bne.s	loc_1dc0c                           	; 1dc16
+	move.w	#$36,d2                             	; 1dc18
+	rts	                                    	; 1dc1c
+
+loc_1dc1e:
+	move.w	d4,d2                               	; 1dc1e
+	addi.w	#$24,d2                             	; 1dc20
+	rts	                                    	; 1dc24
+
+sub_1dc26:
+	cmpi.w	#$12f,d0                            	; 1dc26
+	bcc.w	loc_1dcba                           	; 1dc2a
+	cmpi.w	#$f7,d1                             	; 1dc2e
+	bcc.w	loc_1dcba                           	; 1dc32
+	movem.l	d0-d2/d4/d7/a0-a3,-(a7)             	; 1dc36
+	ext.l	d2                                  	; 1dc3a
+	divu.w	#$14,d2                             	; 1dc3c
+	move.w	d2,d4                               	; 1dc40
+	swap	d2                                  	; 1dc42
+	lsl.w	#$1,d2                              	; 1dc44
+	ext.l	d2                                  	; 1dc46
+	mulu.w	#$280,d4                            	; 1dc48
+	add.l	d4,d2                               	; 1dc4c
+	movea.l	dat_2b390,a1                        	; 1dc4e
+	adda.l	d2,a1                               	; 1dc54
+	mulu.w	#$a0,d1                             	; 1dc56
+	ext.l	d0                                  	; 1dc5a
+	divu.w	#$10,d0                             	; 1dc5c
+	lsl.w	#$1,d0                              	; 1dc60
+	add.w	d0,d1                               	; 1dc62
+	movea.l	a2,a0                               	; 1dc64
+	adda.l	d1,a0                               	; 1dc66
+	swap	d0                                  	; 1dc68
+	move.w	d0,d4                               	; 1dc6a
+	lea.l	$dff000.l,a3                        	; 1dc6c
+	move.l	a0,$54(a3)                          	; 1dc72
+	move.l	a0,$48(a3)                          	; 1dc76
+	move.l	a1,$50(a3)                          	; 1dc7a
+	move.w	#$9c,$66(a3)                        	; 1dc7e
+	move.w	#$9c,$60(a3)                        	; 1dc84
+	move.w	#$24,$64(a3)                        	; 1dc8a
+	clr.w	$46(a3)                             	; 1dc90
+	move.w	#$ffff,$44(a3)                      	; 1dc94
+	ror.w	#$4,d4                              	; 1dc9a
+	ori.w	#$bfa,d4                            	; 1dc9c
+	move.w	d4,$40(a3)                          	; 1dca0
+	clr.w	$42(a3)                             	; 1dca4
+	move.w	#$402,$58(a3)                       	; 1dca8
+
+	tst.b	$2(a3)					; the busy flag can lag BLTSIZE: read once and ignore
+loc_1dcae:
+	btst	#$e,$2(a3)                          	; 1dcae
+	bne.s	loc_1dcae                           	; 1dcb4
+	movem.l	(a7)+,d0-d2/d4/d7/a0-a3             	; 1dcb6
+
+loc_1dcba:
+	rts	                                    	; 1dcba
+
+sub_1dcbc:
+	cmpi.w	#$12f,d0                            	; 1dcbc
+	bcc.w	loc_1dd50                           	; 1dcc0
+	cmpi.w	#$f7,d1                             	; 1dcc4
+	bcc.w	loc_1dd50                           	; 1dcc8
+	movem.l	d0-d2/d4/d7/a0-a3,-(a7)             	; 1dccc
+	ext.l	d2                                  	; 1dcd0
+	divu.w	#$14,d2                             	; 1dcd2
+	move.w	d2,d4                               	; 1dcd6
+	swap	d2                                  	; 1dcd8
+	lsl.w	#$1,d2                              	; 1dcda
+	ext.l	d2                                  	; 1dcdc
+	mulu.w	#$280,d4                            	; 1dcde
+	add.l	d4,d2                               	; 1dce2
+	movea.l	dat_2b390,a1                        	; 1dce4
+	adda.l	d2,a1                               	; 1dcea
+	mulu.w	#$a0,d1                             	; 1dcec
+	ext.l	d0                                  	; 1dcf0
+	divu.w	#$10,d0                             	; 1dcf2
+	lsl.w	#$1,d0                              	; 1dcf6
+	add.w	d0,d1                               	; 1dcf8
+	movea.l	a2,a0                               	; 1dcfa
+	adda.l	d1,a0                               	; 1dcfc
+	swap	d0                                  	; 1dcfe
+	move.w	d0,d4                               	; 1dd00
+	lea.l	$dff000.l,a3                        	; 1dd02
+	move.l	a0,$54(a3)                          	; 1dd08
+	move.l	a0,$48(a3)                          	; 1dd0c
+	move.l	a1,$50(a3)                          	; 1dd10
+	move.w	#$9c,$66(a3)                        	; 1dd14
+	move.w	#$9c,$60(a3)                        	; 1dd1a
+	move.w	#$24,$64(a3)                        	; 1dd20
+	clr.w	$46(a3)                             	; 1dd26
+	move.w	#$ffff,$44(a3)                      	; 1dd2a
+	ror.w	#$4,d4                              	; 1dd30
+	ori.w	#$b0a,d4                            	; 1dd32
+	move.w	d4,$40(a3)                          	; 1dd36
+	clr.w	$42(a3)                             	; 1dd3a
+	move.w	#$402,$58(a3)                       	; 1dd3e
+
+	tst.b	$2(a3)					; the busy flag can lag BLTSIZE: read once and ignore
+loc_1dd44:
+	btst	#$e,$2(a3)                          	; 1dd44
+	bne.s	loc_1dd44                           	; 1dd4a
+	movem.l	(a7)+,d0-d2/d4/d7/a0-a3             	; 1dd4c
+
+loc_1dd50:
+	rts	                                    	; 1dd50
+
+sub_1dd52:
+	cmpi.w	#$12f,d0                            	; 1dd52
+	bcc.w	loc_1dde6                           	; 1dd56
+	cmpi.w	#$f7,d1                             	; 1dd5a
+	bcc.w	loc_1dde6                           	; 1dd5e
+	movem.l	d0-d2/d4/d7/a0-a3,-(a7)             	; 1dd62
+	ext.l	d2                                  	; 1dd66
+	divu.w	#$14,d2                             	; 1dd68
+	move.w	d2,d4                               	; 1dd6c
+	swap	d2                                  	; 1dd6e
+	lsl.w	#$1,d2                              	; 1dd70
+	ext.l	d2                                  	; 1dd72
+	mulu.w	#$280,d4                            	; 1dd74
+	add.l	d4,d2                               	; 1dd78
+	movea.l	dat_2b390,a1                        	; 1dd7a
+	adda.l	d2,a1                               	; 1dd80
+	mulu.w	#$a0,d1                             	; 1dd82
+	ext.l	d0                                  	; 1dd86
+	divu.w	#$10,d0                             	; 1dd88
+	lsl.w	#$1,d0                              	; 1dd8c
+	add.w	d0,d1                               	; 1dd8e
+	movea.l	a2,a0                               	; 1dd90
+	adda.l	d1,a0                               	; 1dd92
+	swap	d0                                  	; 1dd94
+	move.w	d0,d4                               	; 1dd96
+	lea.l	$dff000.l,a3                        	; 1dd98
+	move.l	a0,$54(a3)                          	; 1dd9e
+	move.l	a0,$48(a3)                          	; 1dda2
+	move.l	a1,$50(a3)                          	; 1dda6
+	move.w	#$9c,$66(a3)                        	; 1ddaa
+	move.w	#$9c,$60(a3)                        	; 1ddb0
+	move.w	#$24,$64(a3)                        	; 1ddb6
+	clr.w	$46(a3)                             	; 1ddbc
+	move.w	#$ffff,$44(a3)                      	; 1ddc0
+	ror.w	#$4,d4                              	; 1ddc6
+	ori.w	#$b5a,d4                            	; 1ddc8
+	move.w	d4,$40(a3)                          	; 1ddcc
+	clr.w	$42(a3)                             	; 1ddd0
+	move.w	#$402,$58(a3)                       	; 1ddd4
+
+	tst.b	$2(a3)					; the busy flag can lag BLTSIZE: read once and ignore
+loc_1ddda:
+	btst	#$e,$2(a3)                          	; 1ddda
+	bne.s	loc_1ddda                           	; 1dde0
+	movem.l	(a7)+,d0-d2/d4/d7/a0-a3             	; 1dde2
+
+loc_1dde6:
+	rts	                                    	; 1dde6
+
+sub_1dde8:
+	movea.l	dat_2b39e,a2                        	; 1dde8
+	move.w	#$3,d4                              	; 1ddee
+
+loc_1ddf2:
+	btst	#$0,d3                              	; 1ddf2
+	beq.w	loc_1de02                           	; 1ddf6
+	jsr	sub_1dc26(pc)                       	; 1ddfa
+	bra.w	loc_1de06                           	; 1ddfe
+
+loc_1de02:
+	jsr	sub_1dcbc(pc)                       	; 1de02
+
+loc_1de06:
+	adda.l	#$28,a2                             	; 1de06
+	lsr.w	#$1,d3                              	; 1de0c
+	dbra	d4,loc_1ddf2                        	; 1de0e
+	rts	                                    	; 1de12
+
+sub_1de14:
+	movea.l	dat_2b39e,a2                        	; 1de14
+	move.w	#$3,d4                              	; 1de1a
+
+loc_1de1e:
+	btst	#$0,d3                              	; 1de1e
+	beq.w	loc_1de2a                           	; 1de22
+	jsr	sub_1dd52(pc)                       	; 1de26
+
+loc_1de2a:
+	adda.l	#$28,a2                             	; 1de2a
+	lsr.w	#$1,d3                              	; 1de30
+	dbra	d4,loc_1de1e                        	; 1de32
+	rts	                                    	; 1de36
+
+sub_1de38:
+	movem.l	d0-d7/a0-a6,-(a7)                   	; 1de38
+	move.b	dat_2b398,d1                        	; 1de3c
+	andi.w	#$f,d1                              	; 1de42
+	beq.w	loc_1de70                           	; 1de46
+	cmpi.b	#$1,d1                              	; 1de4a
+	beq.w	loc_1dece                           	; 1de4e
+	cmpi.b	#$2,d1                              	; 1de52
+	beq.w	loc_1df28                           	; 1de56
+	cmpi.b	#$3,d1                              	; 1de5a
+	beq.w	loc_1dfca                           	; 1de5e
+	cmpi.b	#$4,d1                              	; 1de62
+	beq.w	loc_1dfea                           	; 1de66
+	jmp	fatal_exit                          	; 1de6a
+
+loc_1de70:
+	move.w	d0,d2                               	; 1de70
+	jsr	sub_1dbd8(pc)                       	; 1de72
+	addi.w	#$b4,d2                             	; 1de76
+	move.w	dat_2b394,d0                        	; 1de7a
+	move.w	dat_2b396,d1                        	; 1de80
+	move.w	dat_2b398,d3                        	; 1de86
+	lsr.w	#$4,d3                              	; 1de8c
+	andi.w	#$f,d3                              	; 1de8e
+	beq.w	loc_1dea2                           	; 1de92
+	addi.w	#$1,d0                              	; 1de96
+	addi.w	#$1,d1                              	; 1de9a
+	jsr	sub_1de14(pc)                       	; 1de9e
+
+loc_1dea2:
+	move.w	dat_2b398,d3                        	; 1dea2
+	andi.w	#$f,d3                              	; 1dea8
+	beq.w	loc_1dec0                           	; 1deac
+	move.w	dat_2b394,d0                        	; 1deb0
+	move.w	dat_2b396,d1                        	; 1deb6
+	jsr	sub_1de14(pc)                       	; 1debc
+
+loc_1dec0:
+	addi.w	#$6,dat_2b394                       	; 1dec0
+	movem.l	(a7)+,d0-d7/a0-a6                   	; 1dec8
+	rts	                                    	; 1decc
+
+loc_1dece:
+	move.w	d0,d2                               	; 1dece
+	jsr	sub_1dbd8(pc)                       	; 1ded0
+	move.w	dat_2b394,d0                        	; 1ded4
+	move.w	dat_2b396,d1                        	; 1deda
+	move.w	dat_2b398,d3                        	; 1dee0
+	lsr.w	#$4,d3                              	; 1dee6
+	andi.w	#$f,d3                              	; 1dee8
+	beq.w	loc_1defc                           	; 1deec
+	addi.w	#$1,d0                              	; 1def0
+	addi.w	#$1,d1                              	; 1def4
+	jsr	sub_1dde8(pc)                       	; 1def8
+
+loc_1defc:
+	move.w	dat_2b398,d3                        	; 1defc
+	andi.w	#$f,d3                              	; 1df02
+	beq.w	loc_1df1a                           	; 1df06
+	move.w	dat_2b394,d0                        	; 1df0a
+	move.w	dat_2b396,d1                        	; 1df10
+	jsr	sub_1dde8(pc)                       	; 1df16
+
+loc_1df1a:
+	addi.w	#$c,dat_2b394                       	; 1df1a
+	movem.l	(a7)+,d0-d7/a0-a6                   	; 1df22
+	rts	                                    	; 1df26
+
+loc_1df28:
+	move.w	d0,d2                               	; 1df28
+	jsr	sub_1dbd8(pc)                       	; 1df2a
+	move.w	d2,d3                               	; 1df2e
+	ext.l	d3                                  	; 1df30
+	divu.w	#$14,d3                             	; 1df32
+	move.l	d3,d2                               	; 1df36
+	mulu.w	#$28,d3                             	; 1df38
+	swap	d2                                  	; 1df3c
+	add.w	d3,d2                               	; 1df3e
+	addi.w	#$3c,d2                             	; 1df40
+	move.w	dat_2b394,d0                        	; 1df44
+	move.w	dat_2b396,d1                        	; 1df4a
+	move.w	dat_2b398,d3                        	; 1df50
+	lsr.w	#$4,d3                              	; 1df56
+	andi.w	#$f,d3                              	; 1df58
+	beq.w	loc_1df88                           	; 1df5c
+	addi.w	#$1,d0                              	; 1df60
+	addi.w	#$1,d1                              	; 1df64
+	jsr	sub_1dde8(pc)                       	; 1df68
+	move.w	dat_2b398,d3                        	; 1df6c
+	lsr.w	#$4,d3                              	; 1df72
+	andi.w	#$f,d3                              	; 1df74
+	addi.w	#$10,d1                             	; 1df78
+	addi.w	#$14,d2                             	; 1df7c
+	jsr	sub_1dde8(pc)                       	; 1df80
+	subi.w	#$14,d2                             	; 1df84
+
+loc_1df88:
+	move.w	dat_2b398,d3                        	; 1df88
+	andi.w	#$f,d3                              	; 1df8e
+	beq.w	loc_1dfbc                           	; 1df92
+	move.w	dat_2b394,d0                        	; 1df96
+	move.w	dat_2b396,d1                        	; 1df9c
+	jsr	sub_1dde8(pc)                       	; 1dfa2
+	move.w	dat_2b398,d3                        	; 1dfa6
+	andi.w	#$f,d3                              	; 1dfac
+	addi.w	#$10,d1                             	; 1dfb0
+	addi.w	#$14,d2                             	; 1dfb4
+	jsr	sub_1dde8(pc)                       	; 1dfb8
+
+loc_1dfbc:
+	addi.w	#$c,dat_2b394                       	; 1dfbc
+	movem.l	(a7)+,d0-d7/a0-a6                   	; 1dfc4
+	rts	                                    	; 1dfc8
+
+loc_1dfca:
+	bra.w	loc_1dfde                           	; 1dfca
+		; skipped by the BRA above. Atari ST: GEMDOS function 5 (Cprnout) sends the character to the printer
+	move.w	d0,-(a7)                            	; 1dfce
+	move.w	#$5,-(a7)                           	; 1dfd0
+	trap	#$1                                 	; 1dfd4
+	addq.l	#$4,a7                              	; 1dfd6
+	tst.w	d0                                  	; 1dfd8
+	beq.w	loc_1dfe4                           	; 1dfda
+
+loc_1dfde:
+	movem.l	(a7)+,d0-d7/a0-a6                   	; 1dfde
+	rts	                                    	; 1dfe2
+
+loc_1dfe4:
+	jmp	fatal_exit                          	; 1dfe4
+
+loc_1dfea:
+	move.b	d0,(a3)+                            	; 1dfea
+	move.l	a3,dat_2b39a                        	; 1dfec
+	movem.l	(a7)+,d0-d7/a0-a6                   	; 1dff2
+	movea.l	dat_2b39a,a3                        	; 1dff6
+	rts	                                    	; 1dffc
+
+print_string:
+	move.w	d0,-(a7)                            	; 1dffe
+
+loc_1e000:
+	move.b	(a4)+,d0                            	; 1e000
+	beq.w	loc_1e00e                           	; 1e002
+	ext.w	d0                                  	; 1e006
+	jsr	sub_1de38(pc)                       	; 1e008
+	bra.s	loc_1e000                           	; 1e00c
+
+loc_1e00e:
+	move.w	(a7)+,d0                            	; 1e00e
+	rts	                                    	; 1e010
+
+print_number:
+	move.b	dat_2b398,d4                        	; 1e012
+	ext.w	d4                                  	; 1e018
+	lsr.w	#$4,d4                              	; 1e01a
+	move.w	d0,d3                               	; 1e01c
+	move.w	#$5,d1                              	; 1e01e
+	move.w	#$2710,d2                           	; 1e022
+
+loc_1e026:
+	move.w	d3,d0                               	; 1e026
+	ext.l	d0                                  	; 1e028
+	divu.w	d2,d0                               	; 1e02a
+	move.l	d0,d3                               	; 1e02c
+	swap	d3                                  	; 1e02e
+	tst.w	d0                                  	; 1e030
+	bne.w	loc_1e04c                           	; 1e032
+	cmp.w	d4,d1                               	; 1e036
+	ble.w	loc_1e050                           	; 1e038
+	cmpi.w	#$1,d1                              	; 1e03c
+	beq.w	loc_1e050                           	; 1e040
+	move.w	#$20,d0                             	; 1e044
+	bra.w	loc_1e054                           	; 1e048
+
+loc_1e04c:
+	move.w	#$0,d1                              	; 1e04c
+
+loc_1e050:
+	addi.w	#$30,d0                             	; 1e050
+
+loc_1e054:
+	jsr	sub_1de38(pc)                       	; 1e054
+	subi.w	#$1,d1                              	; 1e058
+	ext.l	d2                                  	; 1e05c
+	divu.w	#$a,d2                              	; 1e05e
+	tst.w	d2                                  	; 1e062
+	bne.s	loc_1e026                           	; 1e064
+	rts	                                    	; 1e066
+
+sub_1e068:
+	movem.l	d0/a3,-(a7)                         	; 1e068
+	move.w	dat_2b3a2,d0                        	; 1e06c
+	lsl.w	#$2,d0                              	; 1e072
+	lea.l	text_tables,a3                      	; 1e074
+	movea.l	(a3,d0.w),a3                        	; 1e07a
+	move.w	a4,d0                               	; 1e07e
+	lsl.w	#$2,d0                              	; 1e080
+	movea.l	(a3,d0.w),a4                        	; 1e082
+	movem.l	(a7)+,d0/a3                         	; 1e086
+	rts	                                    	; 1e08a
+	tst.w	d0                                  	; 1e08c
+	blt.w	loc_1e0dc                           	; 1e08e
+	cmpi.w	#$140,d0                            	; 1e092
+	bge.w	loc_1e0dc                           	; 1e096
+	tst.w	d1                                  	; 1e09a
+	blt.w	loc_1e0dc                           	; 1e09c
+	cmpi.w	#$100,d1                            	; 1e0a0
+	bge.w	loc_1e0dc                           	; 1e0a4
+	mulu.w	#$a0,d1                             	; 1e0a8
+	ext.l	d0                                  	; 1e0ac
+	divu.w	#$10,d0                             	; 1e0ae
+	lsl.w	#$1,d0                              	; 1e0b2
+	add.w	d0,d1                               	; 1e0b4
+	movea.l	dat_28d48,a2                        	; 1e0b6
+	adda.l	d1,a2                               	; 1e0bc
+	swap	d0                                  	; 1e0be
+	move.w	#$c000,d1                           	; 1e0c0
+	lsr.w	d0,d1                               	; 1e0c4
+	tst.w	d2                                  	; 1e0c6
+	beq.w	loc_1e0dc                           	; 1e0c8
+
+loc_1e0cc:
+	lsr.b	#$1,d2                              	; 1e0cc
+	bcc.w	loc_1e0d4                           	; 1e0ce
+	eor.w	d1,(a2)                             	; 1e0d2
+
+loc_1e0d4:
+	adda.w	#$28,a2                             	; 1e0d4
+	tst.b	d2                                  	; 1e0d8
+	bne.s	loc_1e0cc                           	; 1e0da
+
+loc_1e0dc:
+	rts	                                    	; 1e0dc
+
+sub_1e0de:
+	tst.w	d0                                  	; 1e0de
+	blt.w	loc_1e12e                           	; 1e0e0
+	cmpi.w	#$140,d0                            	; 1e0e4
+	bge.w	loc_1e12e                           	; 1e0e8
+	tst.w	d1                                  	; 1e0ec
+	blt.w	loc_1e12e                           	; 1e0ee
+	cmpi.w	#$100,d1                            	; 1e0f2
+	bge.w	loc_1e12e                           	; 1e0f6
+	mulu.w	#$a0,d1                             	; 1e0fa
+	ext.l	d0                                  	; 1e0fe
+	divu.w	#$10,d0                             	; 1e100
+	lsl.w	#$1,d0                              	; 1e104
+	add.w	d0,d1                               	; 1e106
+	movea.l	dat_28d48,a2                        	; 1e108
+	adda.l	d1,a2                               	; 1e10e
+	swap	d0                                  	; 1e110
+	move.w	#$8000,d1                           	; 1e112
+	lsr.w	d0,d1                               	; 1e116
+	tst.w	d2                                  	; 1e118
+	beq.w	loc_1e12e                           	; 1e11a
+
+loc_1e11e:
+	lsr.b	#$1,d2                              	; 1e11e
+	bcc.w	loc_1e126                           	; 1e120
+	eor.w	d1,(a2)                             	; 1e124
+
+loc_1e126:
+	adda.w	#$28,a2                             	; 1e126
+	tst.b	d2                                  	; 1e12a
+	bne.s	loc_1e11e                           	; 1e12c
+
+loc_1e12e:
+	rts	                                    	; 1e12e
+
+sub_1e130:
+	movem.w	d0-d4,-(a7)                         	; 1e130
+	subq.w	#$1,d3                              	; 1e134
+
+loc_1e136:
+	movem.w	d0-d2,-(a7)                         	; 1e136
+	jsr	sub_1e0de(pc)                       	; 1e13a
+	movem.w	(a7)+,d0-d2                         	; 1e13e
+	addi.w	#$1,d0                              	; 1e142
+	dbra	d3,loc_1e136                        	; 1e146
+	movem.w	(a7)+,d0-d4                         	; 1e14a
+	rts	                                    	; 1e14e
+
+sub_1e150:
+	movem.w	d0-d4,-(a7)                         	; 1e150
+	subq.w	#$1,d3                              	; 1e154
+
+loc_1e156:
+	movem.w	d0-d2,-(a7)                         	; 1e156
+	jsr	sub_1e0de(pc)                       	; 1e15a
+	movem.w	(a7)+,d0-d2                         	; 1e15e
+	addi.w	#$1,d1                              	; 1e162
+	dbra	d3,loc_1e156                        	; 1e166
+	movem.w	(a7)+,d0-d4                         	; 1e16a
+	rts	                                    	; 1e16e
+
+sub_1e170:
+	movem.l	d0-d7/a0-a6,-(a7)                   	; 1e170
+	jsr	sub_1e130(pc)                       	; 1e174
+	add.w	d4,d1                               	; 1e178
+	jsr	sub_1e130(pc)                       	; 1e17a
+	sub.w	d4,d1                               	; 1e17e
+	move.w	d3,d5                               	; 1e180
+	move.w	d4,d3                               	; 1e182
+	jsr	sub_1e150(pc)                       	; 1e184
+	add.w	d5,d0                               	; 1e188
+	jsr	sub_1e150(pc)                       	; 1e18a
+	movem.l	(a7)+,d0-d7/a0-a6                   	; 1e18e
+	rts	                                    	; 1e192
+
+loc_1e194:
+	move.l	#$ff88ee8f,d0                       	; 1e194
+	jmp	fatal_exit                          	; 1e19a
+	jmp	loc_1e5b8                           	; 1e1a0
+	movem.l	d0-d7/a0-a6,-(a7)                   	; 1e1a6
+	move.w	#$19,d0                             	; 1e1aa
+
+loc_1e1ae:
+	jsr	wait_vblank                         	; 1e1ae
+	dbra	d0,loc_1e1ae                        	; 1e1b4
+	movem.l	(a7)+,d0-d7/a0-a6                   	; 1e1b8
+	rts	                                    	; 1e1bc
