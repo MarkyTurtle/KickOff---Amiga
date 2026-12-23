@@ -1,0 +1,4 @@
+echo "KICK-OFF by Dino Dini (C) ANCO 1989 version 1.1"
+kick-off
+echo "Kick Off needs about 365K of free memory, 295K of it chip memory."
+echo "Please disconnect external drives and try again."

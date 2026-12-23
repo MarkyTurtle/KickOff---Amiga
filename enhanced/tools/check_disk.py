@@ -2,6 +2,7 @@
 """check_disk.py disk.adf filesdir builddir: boot block and every file read back correctly."""
 import struct,sys,os
 d=open(sys.argv[1],'rb').read(); files,build=sys.argv[2:4]
+OWN=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../disk')
 B=lambda s:d[s*512:s*512+512]; W=lambda s:struct.unpack('>128I',B(s))
 assert len(d)==901120 and d[:4]==b'DOS\0'
 s=0
@@ -20,7 +21,7 @@ def walk(b,path):
                     for q in reversed(y[6:78]):
                         if q: assert sum(W(q))&0xffffffff==0; o+=B(q)[24:24+W(q)[3]]
                     k=y[126]
-                p=os.path.join(build if nm in('kick-off','kload') else files,nm)
+                p=os.path.join(build if nm=='kick-off' else OWN if nm[:2]=='s/' else files,nm)
                 assert o==open(p,'rb').read(),nm; n[0]+=1; n[1]+=len(o)
             h=x[124]
 walk(880,'')

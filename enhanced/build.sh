@@ -1,15 +1,11 @@
 #!/bin/sh
-# Build a playable AmigaDOS disk: enhanced/build/KickOff_enhanced.adf
+# Build the enhanced game and its disk: enhanced/build/KickOff_enhanced.adf
 # Needs vasmm68k_mot, python3 and amitools (pip install amitools) on the PATH.
-#
-# Until the first change to the game, the source is original/src, so names and comments
-# added there appear here too. After that, enhanced/ gets its own hand-edited copy.
 set -e
 cd "$(dirname "$0")"
-SRC=../original/src
-FILES=../original/data/files
 mkdir -p build
-vasmm68k_mot -quiet -Fbin -no-opt -L build/main.lst -o build/kick-off "$SRC/main.s"
-vasmm68k_mot -quiet -Fhunkexe -kick1hunks -nosym -no-opt -o build/kload "$SRC/kload.s"
-python3 tools/build_disk.py "$FILES" build build/KickOff_enhanced.adf
-python3 tools/check_disk.py build/KickOff_enhanced.adf "$FILES" build
+# vasm warns that Kickstart 1.x does not clear a BSS section over 256K. The game does not need it
+# cleared: the original used the memory as it found it.
+vasmm68k_mot -quiet -Fhunkexe -kick1hunks -nosym -no-opt -nowarn=3019 -L build/main.lst -o build/kick-off src/main.s
+python3 tools/build_disk.py ../original/data/files build build/KickOff_enhanced.adf
+python3 tools/check_disk.py build/KickOff_enhanced.adf ../original/data/files build
