@@ -25,4 +25,7 @@ def walk(b,path):
                 assert o==open(p,'rb').read(),nm; n[0]+=1; n[1]+=len(o)
             h=x[124]
 walk(880,'')
+assert d[1024:1032]==b'KICK OFF','block 2 signature'
+assert sum(struct.unpack('>128I',d[1024:1536]))&0xffffffff,'signature must not look like a blank disk'
+bm=W(880)[79]; assert sum(W(bm))&0xffffffff==0 and not W(bm)[1]&1
 print('disk: %d files, %d bytes, all correct'%tuple(n))

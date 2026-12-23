@@ -15,3 +15,16 @@ cmd+=['+','makedir','s','+','write',OWN+'/s/startup-sequence','s/startup-sequenc
       '+','makedir','c','+','write',files+'/c/echo','c/echo']
 for n in order: cmd+=['+','write',path(n),n]
 subprocess.run(cmd,check=True)
+
+# The game knows this disk from a league data disk by the checksum of block 2, where the original has the
+# protection's filler. Put a signature there and mark the block used, or a blank disk would look the same.
+import struct
+d=bytearray(open(out,'rb').read())
+assert not any(d[2*512:3*512]),'block 2 is in use'
+d[2*512:3*512]=(b'KICK OFF PROGRAM DISK. League saves must not go here. '*10)[:512]
+bm=struct.unpack('>I',d[880*512+316:880*512+320])[0]
+w=list(struct.unpack('>128I',d[bm*512:bm*512+512]))
+w[1]&=~1                                # bit 0 of the first long = block 2; 0 = used
+w[0]=0; w[0]=-sum(w)&0xffffffff
+d[bm*512:bm*512+512]=struct.pack('>128I',*w)
+open(out,'wb').write(d)

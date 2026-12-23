@@ -7,7 +7,7 @@ Dino Dini / Anco, 1989, version 1.1: a disassembly of the original Amiga disk.
 | [`original/`](original) | The original game as source that assembles byte-identical, the disk's files, and the extracted graphics and sounds |
 | [`original/docs/DISK.md`](original/docs/DISK.md) | The disk and its file formats, and the deleted file still on it |
 | [`original/docs/GAME.md`](original/docs/GAME.md) | How the game was made and how it works |
-| [`enhanced/`](enhanced) | The playable disk built from the source. So far the game itself is unchanged; [`TODO.md`](enhanced/TODO.md) lists the ideas |
+| [`enhanced/`](enhanced) | The game as a normal AmigaDOS program, for the A500 up to the A4000; [`TODO.md`](enhanced/TODO.md) lists further ideas |
 | [`BUILDING.md`](BUILDING.md) | How to build and check |
 
 ```

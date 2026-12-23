@@ -51,7 +51,10 @@ Files in `data/disk/`: `layout.json` (blocks of each file), `slack.bin` (unused 
 ## League saves
 
 These are not AmigaDOS files. The game has its own floppy driver (`src/game/amiga/floppy.s`), which encodes
-and decodes MFM with the blitter and writes raw sectors to a data disk.
+and decodes MFM with the blitter and writes raw sectors to a data disk: up to 20 leagues, one per sector from sector 2.
+Each is the longword `$FADEBADE`, a 16-byte name and 258 bytes of league data.
+
+The game tells its own disk from a data disk by the checksum of sector 2, which on the original holds `RNC` filler.
 
 ## The rebuilt disk image does not start the game
 

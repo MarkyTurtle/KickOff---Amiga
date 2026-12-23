@@ -840,7 +840,10 @@ loc_24df4:
 
 loc_24dfa:
 	move.l	a5,$4(a0)                           	; 24dfa
+	cmpa.w	#0,a4					; original bug: a4 is 0 when the ball was loose, and the
+	beq.s	.loose					; next line then wrote to address $1E, a CPU vector
 	move.w	#$a,$1e(a4)                         	; 24dfe
+.loose:
 	clr.l	$4(a1)                              	; 24e04
 	jsr	note_ball_owner                     	; 24e08
 	rts	                                    	; 24e0e

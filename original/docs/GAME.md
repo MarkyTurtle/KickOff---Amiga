@@ -70,6 +70,9 @@ Keys in a match: Q sound, P pause, X radar size, D radar on/off, C second effect
 ## Original bugs and oddities
 
 * `kload` reads `$000DFF88` where `$DFF088` (`COPJMP1`) was clearly meant, so the blank screen starts a frame late at most.
+* When a player takes a loose ball there is no previous owner, but `$24DFE` still writes to that player's record: address
+  `$1E`, half of the TRAPV vector. The game never uses TRAPV, so a 68000 does not notice.
+* The disk driver's delays (`$286E0`) are CPU loops, so they are too short on a faster processor.
 * Closing a file writes straight to the drive-control register behind trackdisk.device (`$26E52`).
 
 ## Status
