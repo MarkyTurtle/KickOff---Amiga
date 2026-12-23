@@ -1,6 +1,6 @@
 # Enhanced version: ideas
 
-Nothing here is started or decided.
+Done: a standard AmigaDOS disk built from the source. Nothing below is started or decided.
 
 
 | # | Change | Why | Effort | Risk |

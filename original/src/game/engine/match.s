@@ -74,7 +74,7 @@ match_frame:
 	jsr	rules_update                        	; 1d75e
 	jsr	panel_player_number                 	; 1d764
 	jsr	key_poll                            	; 1d76a
-		; keys (raw $BFEC01 >> 1): $4C=C, $6F=Q sound on/off, $66=P pause, $4D=X radar size, $5D=D radar on/off, $3A=Esc quit
+		; keys (raw $BFEC01 >> 1): $4C=C, $6F=Q sound on/off, $66=P pause, $4D=X radar size, $5D=D radar on/off, $3A=Esc end this half
 	tst.w	d0                                  	; 1d770
 	bmi.s	match_frame                         	; 1d772
 	cmpi.w	#$4c,d0                             	; 1d774

@@ -32,3 +32,7 @@ original/build.sh
 
 `python3 original/tools/extract_assets.py original/data/files original/assets` rebuilds the pitch map, tactics
 pictures and sounds; `original/tools/ilbm2png.py original/data/files original/assets/gfx` rebuilds the other pictures (both need Pillow).
+
+## The playable disk
+
+`enhanced/build.sh` also needs amitools (`pip install amitools`). It makes `enhanced/build/KickOff_enhanced.adf`.

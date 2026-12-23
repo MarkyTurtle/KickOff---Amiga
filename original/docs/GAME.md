@@ -65,7 +65,7 @@ Wind is rolled per match (`$1B9BE`): five random numbers added for a bell curve,
 * 16 referees, each with four numbers: leniency, two increments for later fouls, and a percentage chance of
   giving a foul (table at `$2793A`).
 
-Keys in a match: Q sound, P pause, X radar size, D radar on/off, C second effects channel at match events on/off (probably the crowd), Esc quit.
+Keys in a match: Q sound, P pause, X radar size, D radar on/off, C second effects channel at match events on/off (probably the crowd), Esc ends the half.
 
 ## Original bugs and oddities
 

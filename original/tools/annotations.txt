@@ -21,7 +21,7 @@ name 1d6a6 match_run
 note 1d6a6 one whole match (or practice). Sets up display, then runs the 50 Hz loop below until match_over is set
 name 1d736 match_frame
 note 1d736 per-frame order: scroll, ball, radar ball, joysticks, players, rules, name panel, keyboard
-note 1d770 keys (raw $BFEC01 >> 1): $4C=C, $6F=Q sound on/off, $66=P pause, $4D=X radar size, $5D=D radar on/off, $3A=Esc quit
+note 1d770 keys (raw $BFEC01 >> 1): $4C=C, $6F=Q sound on/off, $66=P pause, $4D=X radar size, $5D=D radar on/off, $3A=Esc end this half
 name 1d830 ball_draw_xor
 name 1d864 player_draw_xor
 note 1d864 D0,D1 = screen x,y  D3 = frame  A3 = blit record. Waits while the beam is within 24 lines above the object, erases the old image, draws the new
