@@ -204,6 +204,10 @@ blitter_settle:
 	jsr	_LVOWaitBlit(a6)
 	jsr	_LVODisownBlitter(a6)
 .done:
+	tst.b	loading_over
+	bne.s	.shown
+	move.w	#0,$dff180.l			; the system ran during the DOS call: keep the background black
+.shown:
 	move.l	(a7)+,d0
 	rts
 

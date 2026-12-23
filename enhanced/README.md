@@ -16,6 +16,7 @@ The game plays as it did in 1989. What has changed is where it will run.
 | Writes to the drive port to stop the motor | Asks `trackdisk.device`, so the system knows |
 | Uses the blitter without telling the system, and checks "busy" the moment a blit starts | Waits for the system's blits to finish after each DOS call, and allows for the busy flag being late |
 | Loads the formation at kick-off, and the league pictures when a league is opened | Read once at start-up from `RESIDENT.DAT` and kept in memory (72K, any memory; `amiga/files.s`) |
+| Leaves Workbench's background colour on the screen until the loading picture appears | Black |
 | Reads from a file that failed to open, which hangs AmigaDOS | The read fails instead |
 | Floppy delays for league saves are CPU loops | Timed by the screen beam, the same on every CPU |
 | Writes to address `$1E` when a player takes a loose ball | Fixed (`animate.s`, `loc_24dfa`). Harmless on a 68000, fatal where low memory is protected |
@@ -53,7 +54,9 @@ A build before `files.s` hung on Commodore Kickstart ROMs in WinUAE though it pa
 - **A1200, at kick-off.** It stopped around the loading of the formation. The exact call was not found; the game no
   longer calls AmigaDOS after start-up at all.
 
-Not tested for this build: Commodore Kickstart ROMs. Not tested at all: real hardware, and a 512K machine with no expansion. AROS leaves too little
+The version with `files.s` works in WinUAE as an A500 and an A1200 (tested by Mark).
+
+Not tested: real hardware, and a 512K machine with no expansion. AROS leaves too little
 memory free there (the original fails on it too), but this version should need no more than the original did.
 
 An NTSC machine with the original chipset is not supported: the game waits for a screen line that it does not have.

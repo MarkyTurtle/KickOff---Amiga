@@ -58,6 +58,8 @@ program_entry:
 	move.w	#0,$1fc(a0)			; FMODE: 16-bit fetches (AGA)
 	move.w	#$0c00,$106(a0)			; BPLCON3: palette bank 0, normal playfield 2 colours (AGA)
 	move.w	#$0011,$10c(a0)			; BPLCON4: sprite palettes where OCS has them (AGA)
+	move.l	#black_copper,$80(a0)		; a black screen, not Workbench's colour, until the loading picture is up
+	move.w	d0,$88(a0)			; COPJMP1: start it now
 
 ; trackdisk.device, used only to stop the drive motor
 	move.l	$4.w,a6
@@ -126,3 +128,11 @@ graphics_name:
 trackdisk_name:
 	dc.b	'trackdisk.device',0
 	even
+
+	section	copper_menu,data_c
+black_copper:
+	dc.w	$0100,$0200			; BPLCON0: no bitplanes
+	dc.w	$0180,$0000			; COLOR00: every frame, in case the system changes it
+	dc.w	$ffff,$fffe
+
+	section	program,code
