@@ -60,7 +60,7 @@ three-instruction copper list now keeps it black (`black_copper` in `startup.s`)
 | Assumes the old chipset and a PAL screen | Sets the AGA and ECS registers back, and asks ECS and AGA machines for PAL |
 | Checks "busy" the moment a blit starts | Allows for the busy flag being late |
 | Disk driver timed by CPU loops, too short on a fast processor | Replaced: see 4 |
-| Writes to address `$1E` when a player takes a loose ball | Fixed (`loc_24dfa` in `animate.s`). Harmless on a 68000, fatal where low memory is protected |
+| Writes to address `$1E` when a player takes a loose ball | Fixed (`win_loose_ball` in `animate.s`). Harmless on a 68000, fatal where low memory is protected |
 
 Two hangs that Mark found in WinUAE, and that testing with the AROS ROM had not shown:
 
