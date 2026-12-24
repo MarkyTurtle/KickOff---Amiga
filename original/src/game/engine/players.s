@@ -17,19 +17,19 @@ loc_1fb7e:
 	jsr	(a2)                                	; 1fb96
 	jsr	ball_distance_sq                    	; 1fb98
 	move.l	d0,$16(a5)                          	; 1fb9e
-	cmp.l	dat_2b6ec,d0                        	; 1fba2
+	cmp.l	second_distance,d0                  	; 1fba2
 	bgt.w	loc_1fbe8                           	; 1fba8
-	cmp.l	dat_2b6e8,d0                        	; 1fbac
+	cmp.l	nearest_distance,d0                 	; 1fbac
 	bgt.w	loc_1fbdc                           	; 1fbb2
-	move.l	dat_2b6e8,dat_2b6ec                 	; 1fbb6
-	move.l	dat_2b6f0,dat_2b6f4                 	; 1fbc0
-	move.l	d0,dat_2b6e8                        	; 1fbca
-	move.l	a5,dat_2b6f0                        	; 1fbd0
+	move.l	nearest_distance,second_distance    	; 1fbb6
+	move.l	nearest_player,second_player        	; 1fbc0
+	move.l	d0,nearest_distance                 	; 1fbca
+	move.l	a5,nearest_player                   	; 1fbd0
 	jmp	loc_1fbe8                           	; 1fbd6
 
 loc_1fbdc:
-	move.l	d0,dat_2b6ec                        	; 1fbdc
-	move.l	a5,dat_2b6f4                        	; 1fbe2
+	move.l	d0,second_distance                  	; 1fbdc
+	move.l	a5,second_player                    	; 1fbe2
 
 loc_1fbe8:
 	tst.w	$1c(a5)                             	; 1fbe8
@@ -41,50 +41,50 @@ loc_1fbf4:
 
 ; 44 states for players not under joystick control
 state_table_other:
-	dc.l	sub_1fdd2                           	; 1fbf6
-	dc.l	sub_1fdd4                           	; 1fbfa
-	dc.l	sub_200fa                           	; 1fbfe
-	dc.l	sub_2010e                           	; 1fc02
-	dc.l	sub_20122                           	; 1fc06
-	dc.l	sub_20148                           	; 1fc0a
-	dc.l	sub_201bc                           	; 1fc0e
-	dc.l	sub_20230                           	; 1fc12
-	dc.l	sub_202b4                           	; 1fc16
-	dc.l	sub_20334                           	; 1fc1a
+	dc.l	player_absent                       	; 1fbf6
+	dc.l	player_play                         	; 1fbfa
+	dc.l	player_our_kick_off                 	; 1fbfe
+	dc.l	player_their_kick_off               	; 1fc02
+	dc.l	player_walk_off                     	; 1fc06
+	dc.l	player_our_throw_far                	; 1fc0a
+	dc.l	player_their_throw_far              	; 1fc0e
+	dc.l	player_our_throw_near               	; 1fc12
+	dc.l	player_their_throw_near             	; 1fc16
+	dc.l	player_fetch_throw_in               	; 1fc1a
 	dc.l	throw_in_state                      	; 1fc1e
-	dc.l	sub_20430                           	; 1fc22
-	dc.l	sub_20446                           	; 1fc26
-	dc.l	sub_204dc                           	; 1fc2a
-	dc.l	sub_2053c                           	; 1fc2e
-	dc.l	sub_20578                           	; 1fc32
-	dc.l	sub_205a0                           	; 1fc36
-	dc.l	sub_205b4                           	; 1fc3a
-	dc.l	sub_1fdcc                           	; 1fc3e
-	dc.l	sub_1fdcc                           	; 1fc42
-	dc.l	sub_1fdcc                           	; 1fc46
-	dc.l	sub_205c8                           	; 1fc4a
-	dc.l	sub_2063c                           	; 1fc4e
-	dc.l	sub_206b0                           	; 1fc52
-	dc.l	sub_2076e                           	; 1fc56
-	dc.l	sub_213d2                           	; 1fc5a
-	dc.l	sub_207b6                           	; 1fc5e
-	dc.l	sub_20876                           	; 1fc62
-	dc.l	sub_20936                           	; 1fc66
-	dc.l	sub_2095e                           	; 1fc6a
-	dc.l	sub_20988                           	; 1fc6e
-	dc.l	sub_209b0                           	; 1fc72
-	dc.l	sub_20a18                           	; 1fc76
-	dc.l	sub_20a3c                           	; 1fc7a
-	dc.l	sub_20a7a                           	; 1fc7e
-	dc.l	sub_20ac0                           	; 1fc82
-	dc.l	sub_20b0c                           	; 1fc86
-	dc.l	sub_1fdcc                           	; 1fc8a
-	dc.l	sub_1fdcc                           	; 1fc8e
-	dc.l	sub_1fdcc                           	; 1fc92
-	dc.l	sub_20b38                           	; 1fc96
-	dc.l	sub_20b88                           	; 1fc9a
-	dc.l	sub_20bb4                           	; 1fc9e
-	dc.l	sub_20dc4                           	; 1fca2
+	dc.l	player_to_play                      	; 1fc22
+	dc.l	player_tackle                       	; 1fc26
+	dc.l	player_header                       	; 1fc2a
+	dc.l	player_fall                         	; 1fc2e
+	dc.l	player_get_up                       	; 1fc32
+	dc.l	player_our_goal_kick                	; 1fc36
+	dc.l	player_their_goal_kick              	; 1fc3a
+	dc.l	player_bad_state                    	; 1fc3e
+	dc.l	player_bad_state                    	; 1fc42
+	dc.l	player_bad_state                    	; 1fc46
+	dc.l	player_our_corner                   	; 1fc4a
+	dc.l	player_their_corner                 	; 1fc4e
+	dc.l	player_corner_run                   	; 1fc52
+	dc.l	player_corner_kick                  	; 1fc56
+	dc.l	player_corner_aim                   	; 1fc5a
+	dc.l	player_our_free_kick                	; 1fc5e
+	dc.l	player_their_free_kick              	; 1fc62
+	dc.l	player_free_kick_run                	; 1fc66
+	dc.l	player_threw                        	; 1fc6a
+	dc.l	player_kicked                       	; 1fc6e
+	dc.l	player_kick_off                     	; 1fc72
+	dc.l	player_wait_touch                   	; 1fc76
+	dc.l	player_line_up                      	; 1fc7a
+	dc.l	player_booked                       	; 1fc7e
+	dc.l	player_celebrate_jump               	; 1fc82
+	dc.l	player_celebrate_run                	; 1fc86
+	dc.l	player_bad_state                    	; 1fc8a
+	dc.l	player_bad_state                    	; 1fc8e
+	dc.l	player_bad_state                    	; 1fc92
+	dc.l	player_return_to_pitch              	; 1fc96
+	dc.l	player_penalty_wait                 	; 1fc9a
+	dc.l	player_penalty_run                  	; 1fc9e
+	dc.l	player_leave_area                   	; 1fca2
 
 loc_1fca6:
 	move.w	$c(a5),d0                           	; 1fca6
@@ -94,19 +94,19 @@ loc_1fca6:
 	jsr	(a2)                                	; 1fcb6
 	jsr	ball_distance_sq                    	; 1fcb8
 	move.l	d0,$16(a5)                          	; 1fcbe
-	cmp.l	dat_2b6ec,d0                        	; 1fcc2
+	cmp.l	second_distance,d0                  	; 1fcc2
 	bgt.w	loc_1fd08                           	; 1fcc8
-	cmp.l	dat_2b6e8,d0                        	; 1fccc
+	cmp.l	nearest_distance,d0                 	; 1fccc
 	bgt.w	loc_1fcfc                           	; 1fcd2
-	move.l	dat_2b6e8,dat_2b6ec                 	; 1fcd6
-	move.l	dat_2b6f0,dat_2b6f4                 	; 1fce0
-	move.l	d0,dat_2b6e8                        	; 1fcea
-	move.l	a5,dat_2b6f0                        	; 1fcf0
+	move.l	nearest_distance,second_distance    	; 1fcd6
+	move.l	nearest_player,second_player        	; 1fce0
+	move.l	d0,nearest_distance                 	; 1fcea
+	move.l	a5,nearest_player                   	; 1fcf0
 	jmp	loc_1fd08                           	; 1fcf6
 
 loc_1fcfc:
-	move.l	d0,dat_2b6ec                        	; 1fcfc
-	move.l	a5,dat_2b6f4                        	; 1fd02
+	move.l	d0,second_distance                  	; 1fcfc
+	move.l	a5,second_player                    	; 1fd02
 
 loc_1fd08:
 	tst.w	$1c(a5)                             	; 1fd08
@@ -118,61 +118,62 @@ loc_1fd14:
 
 ; the same 44 states for the joystick-controlled player
 state_table_controlled:
-	dc.l	sub_1fdd2                           	; 1fd16
-	dc.l	sub_20ea4                           	; 1fd1a
-	dc.l	sub_200fa                           	; 1fd1e
-	dc.l	sub_2010e                           	; 1fd22
-	dc.l	sub_20122                           	; 1fd26
-	dc.l	sub_20148                           	; 1fd2a
-	dc.l	sub_201bc                           	; 1fd2e
-	dc.l	sub_20230                           	; 1fd32
-	dc.l	sub_202b4                           	; 1fd36
-	dc.l	sub_20334                           	; 1fd3a
-	dc.l	sub_21196                           	; 1fd3e
-	dc.l	sub_211a8                           	; 1fd42
-	dc.l	sub_212b0                           	; 1fd46
-	dc.l	sub_21358                           	; 1fd4a
-	dc.l	sub_2053c                           	; 1fd4e
-	dc.l	sub_20578                           	; 1fd52
-	dc.l	sub_205a0                           	; 1fd56
-	dc.l	sub_205b4                           	; 1fd5a
-	dc.l	sub_1fdc6                           	; 1fd5e
-	dc.l	sub_1fdc6                           	; 1fd62
-	dc.l	sub_1fdc6                           	; 1fd66
-	dc.l	sub_205c8                           	; 1fd6a
-	dc.l	sub_2063c                           	; 1fd6e
-	dc.l	sub_206b0                           	; 1fd72
-	dc.l	sub_2076e                           	; 1fd76
-	dc.l	sub_213d2                           	; 1fd7a
-	dc.l	sub_207b6                           	; 1fd7e
-	dc.l	sub_20876                           	; 1fd82
-	dc.l	sub_20936                           	; 1fd86
-	dc.l	sub_2095e                           	; 1fd8a
-	dc.l	sub_20988                           	; 1fd8e
-	dc.l	sub_209b0                           	; 1fd92
-	dc.l	sub_20a18                           	; 1fd96
-	dc.l	sub_20a3c                           	; 1fd9a
-	dc.l	sub_20a7a                           	; 1fd9e
-	dc.l	sub_20ac0                           	; 1fda2
-	dc.l	sub_20b0c                           	; 1fda6
-	dc.l	sub_1fdc6                           	; 1fdaa
-	dc.l	sub_1fdc6                           	; 1fdae
-	dc.l	sub_1fdc6                           	; 1fdb2
-	dc.l	sub_20b38                           	; 1fdb6
-	dc.l	sub_20b88                           	; 1fdba
-	dc.l	sub_20bb4                           	; 1fdbe
-	dc.l	sub_20dc4                           	; 1fdc2
+	dc.l	player_absent                       	; 1fd16
+	dc.l	joystick_play                       	; 1fd1a
+	dc.l	player_our_kick_off                 	; 1fd1e
+	dc.l	player_their_kick_off               	; 1fd22
+	dc.l	player_walk_off                     	; 1fd26
+	dc.l	player_our_throw_far                	; 1fd2a
+	dc.l	player_their_throw_far              	; 1fd2e
+	dc.l	player_our_throw_near               	; 1fd32
+	dc.l	player_their_throw_near             	; 1fd36
+	dc.l	player_fetch_throw_in               	; 1fd3a
+	dc.l	joystick_throw_in                   	; 1fd3e
+	dc.l	joystick_trap                       	; 1fd42
+	dc.l	joystick_tackle                     	; 1fd46
+	dc.l	joystick_header                     	; 1fd4a
+	dc.l	player_fall                         	; 1fd4e
+	dc.l	player_get_up                       	; 1fd52
+	dc.l	player_our_goal_kick                	; 1fd56
+	dc.l	player_their_goal_kick              	; 1fd5a
+	dc.l	joystick_bad_state                  	; 1fd5e
+	dc.l	joystick_bad_state                  	; 1fd62
+	dc.l	joystick_bad_state                  	; 1fd66
+	dc.l	player_our_corner                   	; 1fd6a
+	dc.l	player_their_corner                 	; 1fd6e
+	dc.l	player_corner_run                   	; 1fd72
+	dc.l	player_corner_kick                  	; 1fd76
+	dc.l	player_corner_aim                   	; 1fd7a
+	dc.l	player_our_free_kick                	; 1fd7e
+	dc.l	player_their_free_kick              	; 1fd82
+	dc.l	player_free_kick_run                	; 1fd86
+	dc.l	player_threw                        	; 1fd8a
+	dc.l	player_kicked                       	; 1fd8e
+	dc.l	player_kick_off                     	; 1fd92
+	dc.l	player_wait_touch                   	; 1fd96
+	dc.l	player_line_up                      	; 1fd9a
+	dc.l	player_booked                       	; 1fd9e
+	dc.l	player_celebrate_jump               	; 1fda2
+	dc.l	player_celebrate_run                	; 1fda6
+	dc.l	joystick_bad_state                  	; 1fdaa
+	dc.l	joystick_bad_state                  	; 1fdae
+	dc.l	joystick_bad_state                  	; 1fdb2
+	dc.l	player_return_to_pitch              	; 1fdb6
+	dc.l	player_penalty_wait                 	; 1fdba
+	dc.l	player_penalty_run                  	; 1fdbe
+	dc.l	player_leave_area                   	; 1fdc2
 
-sub_1fdc6:
+joystick_bad_state:
 	jmp	fatal_exit                          	; 1fdc6
 
-sub_1fdcc:
+player_bad_state:
 	jmp	fatal_exit                          	; 1fdcc
 
-sub_1fdd2:
+player_absent:
 	rts	                                    	; 1fdd2
 
-sub_1fdd4:
+; state 1, computer: 2% chance of heading a high ball, chase it if nearest, tackle, or go to the formation place for this zone. On the ball: shoot, pass, dribble or clear
+player_play:
 	cmpa.l	$4(a0),a5                           	; 1fdd4
 	beq.w	loc_1ff3c                           	; 1fdd8
 	cmpi.w	#$10,ball_z                         	; 1fddc
@@ -189,7 +190,7 @@ sub_1fdd4:
 	move.w	#$d,$c(a5)                          	; 1fe14
 	move.w	#$ffff,$12(a5)                      	; 1fe1a
 	move.w	$24(a5),$a(a5)                      	; 1fe20
-	jmp	loc_2446e                           	; 1fe26
+	jmp	player_header_draw                  	; 1fe26
 
 loc_1fe2c:
 	move.w	ball_zone,d2                        	; 1fe2c
@@ -253,14 +254,14 @@ loc_1ff02:
 	move.w	#$0,$8a(a5)                         	; 1ff0e
 	move.w	$24(a5),$a(a5)                      	; 1ff14
 	asl.w	$a(a5)                              	; 1ff1a
-	jmp	loc_24414                           	; 1ff1e
+	jmp	player_tackle_draw                  	; 1ff1e
 
 loc_1ff24:
-	jsr	sub_22320                           	; 1ff24
+	jsr	chase_ball_jump                     	; 1ff24
 	jmp	player_run_draw                     	; 1ff2a
 
 loc_1ff30:
-	jsr	sub_222b6                           	; 1ff30
+	jsr	run_to_formation_place              	; 1ff30
 	jmp	player_run_draw                     	; 1ff36
 
 loc_1ff3c:
@@ -280,7 +281,7 @@ loc_1ff66:
 
 loc_1ff72:
 	subq.w	#$1,$1e(a5)                         	; 1ff72
-	jsr	sub_216a2                           	; 1ff76
+	jsr	run_at_ball                         	; 1ff76
 	jmp	player_run_draw                     	; 1ff7c
 
 loc_1ff82:
@@ -325,7 +326,7 @@ loc_2000c:
 	move.w	d2,d0                               	; 2000c
 	move.w	d3,d1                               	; 2000e
 	jsr	shoot_at_goal                       	; 20010
-	move.l	a5,dat_28e30                        	; 20016
+	move.l	a5,last_kicker                      	; 20016
 	jmp	player_run_draw                     	; 2001c
 
 loc_20022:
@@ -337,27 +338,27 @@ loc_20022:
 loc_20036:
 	move.w	d2,d0                               	; 20036
 	move.w	d3,d1                               	; 20038
-	jsr	sub_21db6                           	; 2003a
-	move.l	a5,dat_28e30                        	; 20040
+	jsr	clear_ball                          	; 2003a
+	move.l	a5,last_kicker                      	; 20040
 	jmp	player_run_draw                     	; 20046
 
 loc_2004c:
 	move.w	d2,d0                               	; 2004c
 	move.w	d3,d1                               	; 2004e
-	jsr	sub_2177c                           	; 20050
+	jsr	rank_directions                     	; 20050
 	jsr	scan_neighbours                     	; 20056
-	jsr	sub_21808                           	; 2005c
-	jsr	sub_21a04                           	; 20062
+	jsr	blocked_directions                  	; 2005c
+	jsr	choose_pass_open_play               	; 20062
 	cmpi.w	#$3,d5                              	; 20068
 	bge.w	loc_20082                           	; 2006c
 	jsr	pass_to_player                      	; 20070
-	move.l	a5,dat_28e30                        	; 20076
+	move.l	a5,last_kicker                      	; 20076
 	jmp	player_run_draw                     	; 2007c
 
 loc_20082:
 	move.w	d5,dat_2b6fa                        	; 20082
 	move.w	d0,dat_2b6fe                        	; 20088
-	jsr	sub_21ab2                           	; 2008e
+	jsr	choose_dribble                      	; 2008e
 	cmpi.w	#$3,d5                              	; 20094
 	blt.w	loc_200ce                           	; 20098
 	cmpi.w	#$5,dat_2b6fa                       	; 2009c
@@ -367,33 +368,33 @@ loc_20082:
 	cmpi.w	#$7,dat_2b6fa                       	; 200b0
 	blt.w	loc_200e0                           	; 200b8
 	jsr	keeper_kick                         	; 200bc
-	move.l	a5,dat_28e30                        	; 200c2
+	move.l	a5,last_kicker                      	; 200c2
 	jmp	player_run_draw                     	; 200c8
 
 loc_200ce:
 	jsr	dribble                             	; 200ce
-	move.l	a5,dat_28e30                        	; 200d4
+	move.l	a5,last_kicker                      	; 200d4
 	jmp	player_run_draw                     	; 200da
 
 loc_200e0:
 	move.w	dat_2b6fe,$8(a5)                    	; 200e0
 	jsr	pass_to_player                      	; 200e8
-	move.l	a5,dat_28e30                        	; 200ee
+	move.l	a5,last_kicker                      	; 200ee
 	jmp	player_run_draw                     	; 200f4
 
-sub_200fa:
+player_our_kick_off:
 	move.w	$76(a5),d0                          	; 200fa
 	move.w	$78(a5),d1                          	; 200fe
 	jsr	run_to                              	; 20102
 	jmp	player_run_draw                     	; 20108
 
-sub_2010e:
+player_their_kick_off:
 	move.w	$7a(a5),d0                          	; 2010e
 	move.w	$7c(a5),d1                          	; 20112
 	jsr	run_to                              	; 20116
 	jmp	player_run_draw                     	; 2011c
 
-sub_20122:
+player_walk_off:
 	move.w	#$fe70,d0                           	; 20122
 	move.w	#$2a8,d1                            	; 20126
 	tst.w	$8(a0)                              	; 2012a
@@ -405,23 +406,23 @@ loc_20136:
 	jsr	run_to                              	; 2013c
 	jmp	player_run_draw                     	; 20142
 
-sub_20148:
-	move.w	dat_2b514,d0                        	; 20148
-	move.w	dat_2b516,d1                        	; 2014e
+player_our_throw_far:
+	move.w	ball_out_x,d0                       	; 20148
+	move.w	ball_out_y,d1                       	; 2014e
 	jsr	distance_sq                         	; 20154
 	cmpi.l	#$e10,d0                            	; 2015a
 	blt.w	loc_20188                           	; 20160
 	cmpi.l	#$1440,d0                           	; 20164
 	bgt.w	loc_201b0                           	; 2016a
 	clr.w	$a(a5)                              	; 2016e
-	jsr	sub_21610                           	; 20172
+	jsr	direction_to_ball                   	; 20172
 	move.w	d4,$8(a5)                           	; 20178
 	move.w	#$ffff,$12(a5)                      	; 2017c
 	jmp	player_run_draw                     	; 20182
 
 loc_20188:
-	move.w	dat_2b514,d0                        	; 20188
-	move.w	dat_2b516,d1                        	; 2018e
+	move.w	ball_out_x,d0                       	; 20188
+	move.w	ball_out_y,d1                       	; 2018e
 	jsr	direction_to                        	; 20194
 	addq.w	#$4,d4                              	; 2019a
 	andi.w	#$7,d4                              	; 2019c
@@ -430,26 +431,26 @@ loc_20188:
 	jmp	player_run_draw                     	; 201aa
 
 loc_201b0:
-	jsr	sub_222b6                           	; 201b0
+	jsr	run_to_formation_place              	; 201b0
 	jmp	player_run_draw                     	; 201b6
 
-sub_201bc:
-	move.w	dat_2b514,d0                        	; 201bc
-	move.w	dat_2b516,d1                        	; 201c2
+player_their_throw_far:
+	move.w	ball_out_x,d0                       	; 201bc
+	move.w	ball_out_y,d1                       	; 201c2
 	jsr	distance_sq                         	; 201c8
 	cmpi.l	#$3840,d0                           	; 201ce
 	blt.w	loc_201fc                           	; 201d4
 	cmpi.l	#$5100,d0                           	; 201d8
 	bgt.w	loc_20224                           	; 201de
 	clr.w	$a(a5)                              	; 201e2
-	jsr	sub_21610                           	; 201e6
+	jsr	direction_to_ball                   	; 201e6
 	move.w	d4,$8(a5)                           	; 201ec
 	move.w	#$ffff,$12(a5)                      	; 201f0
 	jmp	player_run_draw                     	; 201f6
 
 loc_201fc:
-	move.w	dat_2b514,d0                        	; 201fc
-	move.w	dat_2b516,d1                        	; 20202
+	move.w	ball_out_x,d0                       	; 201fc
+	move.w	ball_out_y,d1                       	; 20202
 	jsr	direction_to                        	; 20208
 	addq.w	#$4,d4                              	; 2020e
 	andi.w	#$7,d4                              	; 20210
@@ -458,26 +459,26 @@ loc_201fc:
 	jmp	player_run_draw                     	; 2021e
 
 loc_20224:
-	jsr	sub_222b6                           	; 20224
+	jsr	run_to_formation_place              	; 20224
 	jmp	player_run_draw                     	; 2022a
 
-sub_20230:
-	move.w	dat_2b514,d0                        	; 20230
-	move.w	dat_2b516,d1                        	; 20236
+player_our_throw_near:
+	move.w	ball_out_x,d0                       	; 20230
+	move.w	ball_out_y,d1                       	; 20236
 	jsr	distance_sq                         	; 2023c
 	cmpi.l	#$1b90,d0                           	; 20242
 	blt.w	loc_20270                           	; 20248
 	cmpi.l	#$2400,d0                           	; 2024c
 	bgt.w	loc_20298                           	; 20252
 	clr.w	$a(a5)                              	; 20256
-	jsr	sub_21610                           	; 2025a
+	jsr	direction_to_ball                   	; 2025a
 	move.w	d4,$8(a5)                           	; 20260
 	move.w	#$ffff,$12(a5)                      	; 20264
 	jmp	player_run_draw                     	; 2026a
 
 loc_20270:
-	move.w	dat_2b514,d0                        	; 20270
-	move.w	dat_2b516,d1                        	; 20276
+	move.w	ball_out_x,d0                       	; 20270
+	move.w	ball_out_y,d1                       	; 20276
 	jsr	direction_to                        	; 2027c
 	addq.w	#$4,d4                              	; 20282
 	andi.w	#$7,d4                              	; 20284
@@ -486,29 +487,29 @@ loc_20270:
 	jmp	player_run_draw                     	; 20292
 
 loc_20298:
-	move.w	dat_2b514,d0                        	; 20298
-	move.w	dat_2b516,d1                        	; 2029e
+	move.w	ball_out_x,d0                       	; 20298
+	move.w	ball_out_y,d1                       	; 2029e
 	jsr	run_to                              	; 202a4
-	jsr	sub_1fb46(pc)                       	; 202aa
+	jsr	player_turn_at_side(pc)             	; 202aa
 	jmp	player_run_draw                     	; 202ae
 
-sub_202b4:
-	move.w	dat_2b514,d0                        	; 202b4
-	move.w	dat_2b516,d1                        	; 202ba
+player_their_throw_near:
+	move.w	ball_out_x,d0                       	; 202b4
+	move.w	ball_out_y,d1                       	; 202ba
 	jsr	distance_sq                         	; 202c0
 	cmpi.l	#$3840,d0                           	; 202c6
 	blt.w	loc_202f4                           	; 202cc
 	cmpi.l	#$5100,d0                           	; 202d0
 	bgt.w	loc_2031c                           	; 202d6
 	clr.w	$a(a5)                              	; 202da
-	jsr	sub_21610                           	; 202de
+	jsr	direction_to_ball                   	; 202de
 	move.w	d4,$8(a5)                           	; 202e4
 	move.w	#$ffff,$12(a5)                      	; 202e8
 	jmp	player_run_draw                     	; 202ee
 
 loc_202f4:
-	move.w	dat_2b514,d0                        	; 202f4
-	move.w	dat_2b516,d1                        	; 202fa
+	move.w	ball_out_x,d0                       	; 202f4
+	move.w	ball_out_y,d1                       	; 202fa
 	jsr	direction_to                        	; 20300
 	addq.w	#$4,d4                              	; 20306
 	andi.w	#$7,d4                              	; 20308
@@ -517,13 +518,13 @@ loc_202f4:
 	jmp	player_run_draw                     	; 20316
 
 loc_2031c:
-	move.w	dat_2b514,d0                        	; 2031c
-	move.w	dat_2b516,d1                        	; 20322
+	move.w	ball_out_x,d0                       	; 2031c
+	move.w	ball_out_y,d1                       	; 20322
 	jsr	run_to                              	; 20328
 	jmp	player_run_draw                     	; 2032e
 
-sub_20334:
-	move.w	dat_2b514,d0                        	; 20334
+player_fetch_throw_in:
+	move.w	ball_out_x,d0                       	; 20334
 	bgt.w	loc_20344                           	; 2033a
 	subq.w	#$4,d0                              	; 2033e
 	bra.w	loc_20348                           	; 20340
@@ -532,7 +533,7 @@ loc_20344:
 	addi.w	#$8,d0                              	; 20344
 
 loc_20348:
-	move.w	dat_2b516,d1                        	; 20348
+	move.w	ball_out_y,d1                       	; 20348
 	jsr	run_to                              	; 2034e
 	bne.w	loc_203ce                           	; 20354
 	move.w	0(a5),ball_x                        	; 20358
@@ -545,7 +546,7 @@ loc_20348:
 	move.w	#$a,$c(a5)                          	; 20386
 	move.w	#$ffff,$12(a5)                      	; 2038c
 	jsr	note_ball_owner                     	; 20392
-	move.l	a5,dat_28e30                        	; 20398
+	move.l	a5,last_kicker                      	; 20398
 	move.l	a5,$4(a0)                           	; 2039e
 	clr.l	$4(a1)                              	; 203a2
 	jsr	ball_hide                           	; 203a6
@@ -555,23 +556,23 @@ loc_20348:
 	move.w	#$6,$8(a5)                          	; 203ba
 
 loc_203c0:
-	move.w	#$32,dat_2b6f8                      	; 203c0
-	jmp	loc_243ac                           	; 203c8
+	move.w	#$32,throw_in_timer                 	; 203c0
+	jmp	player_throw_draw                   	; 203c8
 
 loc_203ce:
 	jmp	player_run_draw                     	; 203ce
 
 throw_in_state:
-	subq.w	#$1,dat_2b6f8                       	; 203d4
+	subq.w	#$1,throw_in_timer                  	; 203d4
 	bgt.w	loc_2042a                           	; 203da
 	bne.w	loc_20410                           	; 203de
-	jsr	sub_21760                           	; 203e2
+	jsr	face_goal                           	; 203e2
 	jsr	scan_neighbours                     	; 203e8
 	jsr	choose_pass                         	; 203ee
 	cmpi.w	#$8,d5                              	; 203f4
 	blt.w	loc_2040a                           	; 203f8
-	move.w	#$19,dat_2b6f8                      	; 203fc
-	jmp	loc_243ac                           	; 20404
+	move.w	#$19,throw_in_timer                 	; 203fc
+	jmp	player_throw_draw                   	; 20404
 
 loc_2040a:
 	jsr	throw_in                            	; 2040a
@@ -584,15 +585,15 @@ loc_20410:
 	move.w	#$ffff,$12(a5)                      	; 20424
 
 loc_2042a:
-	jmp	loc_243ac                           	; 2042a
+	jmp	player_throw_draw                   	; 2042a
 
-sub_20430:
+player_to_play:
 	move.w	#$1,$c(a5)                          	; 20430
 	move.w	#$ffff,$12(a5)                      	; 20436
 	clr.w	$10(a5)                             	; 2043c
 	jmp	player_run_draw                     	; 20440
 
-sub_20446:
+player_tackle:
 	move.w	$a(a5),d0                           	; 20446
 	asr.w	#$5,d0                              	; 2044a
 	sub.w	d0,$a(a5)                           	; 2044c
@@ -623,14 +624,14 @@ loc_2049e:
 	tst.w	$1c(a5)                             	; 204b6
 	bgt.w	loc_204d6                           	; 204ba
 	jsr	note_ball_owner                     	; 204be
-	move.l	a5,dat_28e30                        	; 204c4
+	move.l	a5,last_kicker                      	; 204c4
 	move.w	#$1,$8a(a5)                         	; 204ca
-	jsr	sub_21e76                           	; 204d0
+	jsr	tackle_kick                         	; 204d0
 
 loc_204d6:
-	jmp	loc_24414                           	; 204d6
+	jmp	player_tackle_draw                  	; 204d6
 
-sub_204dc:
+player_header:
 	move.w	$10(a5),d0                          	; 204dc
 	bmi.w	loc_2051c                           	; 204e0
 	cmpi.l	#$24,$16(a5)                        	; 204e4
@@ -640,9 +641,9 @@ sub_204dc:
 	tst.w	$1c(a5)                             	; 204fc
 	bgt.w	loc_20536                           	; 20500
 	jsr	note_ball_owner                     	; 20504
-	move.l	a5,dat_28e30                        	; 2050a
-	jsr	sub_21ec4                           	; 20510
-	jmp	loc_2446e                           	; 20516
+	move.l	a5,last_kicker                      	; 2050a
+	jsr	head_at_goal                        	; 20510
+	jmp	player_header_draw                  	; 20516
 
 loc_2051c:
 	clr.w	$a(a5)                              	; 2051c
@@ -652,9 +653,9 @@ loc_2051c:
 	jmp	player_run_draw                     	; 20530
 
 loc_20536:
-	jmp	loc_2446e                           	; 20536
+	jmp	player_header_draw                  	; 20536
 
-sub_2053c:
+player_fall:
 	tst.w	$10(a5)                             	; 2053c
 	bmi.w	loc_20562                           	; 20540
 	move.w	$a(a5),d0                           	; 20544
@@ -665,19 +666,19 @@ sub_2053c:
 	clr.w	$a(a5)                              	; 20558
 
 loc_2055c:
-	jmp	loc_24502                           	; 2055c
+	jmp	player_fall_draw                    	; 2055c
 
 loc_20562:
 	clr.w	$10(a5)                             	; 20562
 	move.w	#$f,$c(a5)                          	; 20566
 	move.w	#$ffff,$12(a5)                      	; 2056c
-	jmp	loc_2459c                           	; 20572
+	jmp	player_get_up_draw                  	; 20572
 
-sub_20578:
+player_get_up:
 	tst.w	$10(a5)                             	; 20578
 	bmi.w	loc_2058a                           	; 2057c
 	clr.w	$a(a5)                              	; 20580
-	jmp	loc_2459c                           	; 20584
+	jmp	player_get_up_draw                  	; 20584
 
 loc_2058a:
 	clr.w	$10(a5)                             	; 2058a
@@ -685,35 +686,35 @@ loc_2058a:
 	move.w	#$ffff,$12(a5)                      	; 20594
 	jmp	player_run_draw                     	; 2059a
 
-sub_205a0:
+player_our_goal_kick:
 	move.w	$7e(a5),d0                          	; 205a0
 	move.w	$80(a5),d1                          	; 205a4
 	jsr	run_to                              	; 205a8
 	jmp	player_run_draw                     	; 205ae
 
-sub_205b4:
+player_their_goal_kick:
 	move.w	$82(a5),d0                          	; 205b4
 	move.w	$84(a5),d1                          	; 205b8
 	jsr	run_to                              	; 205bc
 	jmp	player_run_draw                     	; 205c2
 
-sub_205c8:
-	move.w	dat_2b514,d0                        	; 205c8
-	move.w	dat_2b516,d1                        	; 205ce
+player_our_corner:
+	move.w	ball_out_x,d0                       	; 205c8
+	move.w	ball_out_y,d1                       	; 205ce
 	jsr	distance_sq                         	; 205d4
 	cmpi.l	#$e10,d0                            	; 205da
 	blt.w	loc_20608                           	; 205e0
 	cmpi.l	#$1440,d0                           	; 205e4
 	bgt.w	loc_20630                           	; 205ea
 	clr.w	$a(a5)                              	; 205ee
-	jsr	sub_21610                           	; 205f2
+	jsr	direction_to_ball                   	; 205f2
 	move.w	d4,$8(a5)                           	; 205f8
 	move.w	#$ffff,$12(a5)                      	; 205fc
 	jmp	player_run_draw                     	; 20602
 
 loc_20608:
-	move.w	dat_2b514,d0                        	; 20608
-	move.w	dat_2b516,d1                        	; 2060e
+	move.w	ball_out_x,d0                       	; 20608
+	move.w	ball_out_y,d1                       	; 2060e
 	jsr	direction_to                        	; 20614
 	addq.w	#$4,d4                              	; 2061a
 	andi.w	#$7,d4                              	; 2061c
@@ -722,26 +723,26 @@ loc_20608:
 	jmp	player_run_draw                     	; 2062a
 
 loc_20630:
-	jsr	sub_222b6                           	; 20630
+	jsr	run_to_formation_place              	; 20630
 	jmp	player_run_draw                     	; 20636
 
-sub_2063c:
-	move.w	dat_2b514,d0                        	; 2063c
-	move.w	dat_2b516,d1                        	; 20642
+player_their_corner:
+	move.w	ball_out_x,d0                       	; 2063c
+	move.w	ball_out_y,d1                       	; 20642
 	jsr	distance_sq                         	; 20648
 	cmpi.l	#$3840,d0                           	; 2064e
 	blt.w	loc_2067c                           	; 20654
 	cmpi.l	#$5100,d0                           	; 20658
 	bgt.w	loc_206a4                           	; 2065e
 	clr.w	$a(a5)                              	; 20662
-	jsr	sub_21610                           	; 20666
+	jsr	direction_to_ball                   	; 20666
 	move.w	d4,$8(a5)                           	; 2066c
 	move.w	#$ffff,$12(a5)                      	; 20670
 	jmp	player_run_draw                     	; 20676
 
 loc_2067c:
-	move.w	dat_2b514,d0                        	; 2067c
-	move.w	dat_2b516,d1                        	; 20682
+	move.w	ball_out_x,d0                       	; 2067c
+	move.w	ball_out_y,d1                       	; 20682
 	jsr	direction_to                        	; 20688
 	addq.w	#$4,d4                              	; 2068e
 	andi.w	#$7,d4                              	; 20690
@@ -750,10 +751,10 @@ loc_2067c:
 	jmp	player_run_draw                     	; 2069e
 
 loc_206a4:
-	jsr	sub_222b6                           	; 206a4
+	jsr	run_to_formation_place              	; 206a4
 	jmp	player_run_draw                     	; 206aa
 
-sub_206b0:
+player_corner_run:
 	move.w	$8a(a5),d0                          	; 206b0
 	move.w	$90(a5),d1                          	; 206b4
 	jsr	run_to                              	; 206b8
@@ -766,10 +767,10 @@ sub_206b0:
 	move.w	#$ffff,$12(a5)                      	; 206dc
 
 loc_206e2:
-	move.w	#$96,dat_2b7e0                      	; 206e2
+	move.w	#$96,corner_timer                   	; 206e2
 	clr.l	$4(a0)                              	; 206ea
 	clr.l	$4(a1)                              	; 206ee
-	cmpi.w	#$1c8,dat_2b514                     	; 206f2
+	cmpi.w	#$1c8,ball_out_x                    	; 206f2
 	bge.w	loc_2070a                           	; 206fa
 	move.w	#$8,ball_x                          	; 206fe
 	bra.w	loc_20712                           	; 20706
@@ -778,7 +779,7 @@ loc_2070a:
 	move.w	#$388,ball_x                        	; 2070a
 
 loc_20712:
-	tst.w	dat_2b516                           	; 20712
+	tst.w	ball_out_y                          	; 20712
 	bgt.w	loc_20728                           	; 20718
 	move.w	#$8,ball_y                          	; 2071c
 	bra.w	loc_20730                           	; 20724
@@ -791,20 +792,20 @@ loc_20730:
 	clr.l	ball_vy                             	; 20736
 	clr.l	ball_vz                             	; 2073c
 	clr.w	ball_z                              	; 20742
-	jsr	sub_21610                           	; 20748
+	jsr	direction_to_ball                   	; 20748
 	move.w	d4,$8(a5)                           	; 2074e
 	move.w	#$ffff,$12(a5)                      	; 20752
-	tst.w	dat_2b4ec                           	; 20758
+	tst.w	ball_visible                        	; 20758
 	bne.w	loc_20768                           	; 2075e
 	jsr	ball_draw                           	; 20762
 
 loc_20768:
 	jmp	player_run_draw                     	; 20768
 
-sub_2076e:
-	subq.w	#$1,dat_2b7e0                       	; 2076e
+player_corner_kick:
+	subq.w	#$1,corner_timer                    	; 2076e
 	bgt.w	loc_207b0                           	; 20774
-	jsr	sub_22320                           	; 20778
+	jsr	chase_ball_jump                     	; 20778
 	cmpa.l	$4(a0),a5                           	; 2077e
 	bne.w	loc_207b0                           	; 20782
 	jsr	random                              	; 20786
@@ -814,12 +815,12 @@ sub_2076e:
 	swap	d0                                  	; 2079c
 	jsr	corner_kick                         	; 2079e
 	jsr	note_ball_owner                     	; 207a4
-	move.l	a5,dat_28e30                        	; 207aa
+	move.l	a5,last_kicker                      	; 207aa
 
 loc_207b0:
 	jmp	player_run_draw                     	; 207b0
 
-sub_207b6:
+player_our_free_kick:
 	cmpi.w	#$390,0(a5)                         	; 207b6
 	bcs.w	loc_207da                           	; 207bc
 	move.l	#$e10,$98(a5)                       	; 207c0
@@ -828,22 +829,22 @@ sub_207b6:
 	jmp	player_run_draw                     	; 207d4
 
 loc_207da:
-	move.w	dat_28df4,d0                        	; 207da
-	move.w	dat_28df6,d1                        	; 207e0
+	move.w	foul_x,d0                           	; 207da
+	move.w	foul_y,d1                           	; 207e0
 	jsr	distance_sq                         	; 207e6
 	cmpi.l	#$e10,d0                            	; 207ec
 	blt.w	loc_2081a                           	; 207f2
 	cmpi.l	#$1440,d0                           	; 207f6
 	bgt.w	loc_20842                           	; 207fc
 	clr.w	$a(a5)                              	; 20800
-	jsr	sub_21610                           	; 20804
+	jsr	direction_to_ball                   	; 20804
 	move.w	d4,$8(a5)                           	; 2080a
 	move.w	#$ffff,$12(a5)                      	; 2080e
 	jmp	player_run_draw                     	; 20814
 
 loc_2081a:
-	move.w	dat_28df4,d0                        	; 2081a
-	move.w	dat_28df6,d1                        	; 20820
+	move.w	foul_x,d0                           	; 2081a
+	move.w	foul_y,d1                           	; 20820
 	jsr	direction_to                        	; 20826
 	addq.w	#$4,d4                              	; 2082c
 	andi.w	#$7,d4                              	; 2082e
@@ -856,16 +857,16 @@ loc_20842:
 	beq.w	loc_2085e                           	; 20846
 	cmpa.l	$a(a0),a5                           	; 2084a
 	beq.w	loc_2085e                           	; 2084e
-	jsr	sub_222b6                           	; 20852
+	jsr	run_to_formation_place              	; 20852
 	jmp	player_run_draw                     	; 20858
 
 loc_2085e:
-	move.w	dat_28df4,d0                        	; 2085e
-	move.w	dat_28df6,d1                        	; 20864
+	move.w	foul_x,d0                           	; 2085e
+	move.w	foul_y,d1                           	; 20864
 	jsr	run_to                              	; 2086a
 	jmp	player_run_draw                     	; 20870
 
-sub_20876:
+player_their_free_kick:
 	cmpi.w	#$390,0(a5)                         	; 20876
 	bcs.w	loc_2089a                           	; 2087c
 	move.l	#$e10,$98(a5)                       	; 20880
@@ -874,22 +875,22 @@ sub_20876:
 	jmp	player_run_draw                     	; 20894
 
 loc_2089a:
-	move.w	dat_28df4,d0                        	; 2089a
-	move.w	dat_28df6,d1                        	; 208a0
+	move.w	foul_x,d0                           	; 2089a
+	move.w	foul_y,d1                           	; 208a0
 	jsr	distance_sq                         	; 208a6
 	cmpi.l	#$3840,d0                           	; 208ac
 	blt.w	loc_208da                           	; 208b2
 	cmpi.l	#$5100,d0                           	; 208b6
 	bgt.w	loc_20902                           	; 208bc
 	clr.w	$a(a5)                              	; 208c0
-	jsr	sub_21610                           	; 208c4
+	jsr	direction_to_ball                   	; 208c4
 	move.w	d4,$8(a5)                           	; 208ca
 	move.w	#$ffff,$12(a5)                      	; 208ce
 	jmp	player_run_draw                     	; 208d4
 
 loc_208da:
-	move.w	dat_28df4,d0                        	; 208da
-	move.w	dat_28df6,d1                        	; 208e0
+	move.w	foul_x,d0                           	; 208da
+	move.w	foul_y,d1                           	; 208e0
 	jsr	direction_to                        	; 208e6
 	addq.w	#$4,d4                              	; 208ec
 	andi.w	#$7,d4                              	; 208ee
@@ -902,18 +903,18 @@ loc_20902:
 	beq.w	loc_2091e                           	; 20906
 	cmpa.l	$a(a0),a5                           	; 2090a
 	beq.w	loc_2091e                           	; 2090e
-	jsr	sub_222b6                           	; 20912
+	jsr	run_to_formation_place              	; 20912
 	jmp	player_run_draw                     	; 20918
 
 loc_2091e:
-	move.w	dat_28df4,d0                        	; 2091e
-	move.w	dat_28df6,d1                        	; 20924
+	move.w	foul_x,d0                           	; 2091e
+	move.w	foul_y,d1                           	; 20924
 	jsr	run_to                              	; 2092a
 	jmp	player_run_draw                     	; 20930
 
-sub_20936:
-	move.w	dat_28df4,d0                        	; 20936
-	move.w	dat_28df6,d1                        	; 2093c
+player_free_kick_run:
+	move.w	foul_x,d0                           	; 20936
+	move.w	foul_y,d1                           	; 2093c
 	jsr	run_to                              	; 20942
 	bne.w	loc_20958                           	; 20948
 	move.w	#$1f,$c(a5)                         	; 2094c
@@ -922,9 +923,9 @@ sub_20936:
 loc_20958:
 	jmp	player_run_draw                     	; 20958
 
-sub_2095e:
+player_threw:
 	clr.w	$a(a5)                              	; 2095e
-	cmpa.l	dat_28dee,a5                        	; 20962
+	cmpa.l	last_player,a5                      	; 20962
 	beq.w	loc_20982                           	; 20968
 	move.w	#$1,$c(a5)                          	; 2096c
 	move.w	#$ffff,$12(a5)                      	; 20972
@@ -932,9 +933,9 @@ sub_2095e:
 	jmp	player_run_draw                     	; 2097c
 
 loc_20982:
-	jmp	loc_243ac                           	; 20982
+	jmp	player_throw_draw                   	; 20982
 
-sub_20988:
+player_kicked:
 	clr.w	$a(a5)                              	; 20988
 	tst.w	$1c(a5)                             	; 2098c
 	bgt.w	loc_209a4                           	; 20990
@@ -943,21 +944,21 @@ sub_20988:
 	clr.w	$10(a5)                             	; 209a0
 
 loc_209a4:
-	jsr	sub_214c8                           	; 209a4
+	jsr	face_ball                           	; 209a4
 	jmp	player_run_draw                     	; 209aa
 
-sub_209b0:
+player_kick_off:
 	move.w	ball_x,d0                           	; 209b0
 	move.w	ball_y,d1                           	; 209b6
 	jsr	run_to                              	; 209bc
 	bne.w	loc_20a12                           	; 209c2
 	jsr	note_ball_owner                     	; 209c6
-	move.l	a5,dat_28e30                        	; 209cc
+	move.l	a5,last_kicker                      	; 209cc
 	move.l	a5,$4(a0)                           	; 209d2
 	clr.l	$4(a1)                              	; 209d6
-	jsr	sub_21760                           	; 209da
+	jsr	face_goal                           	; 209da
 	jsr	scan_neighbours                     	; 209e0
-	jsr	sub_21a56                           	; 209e6
+	jsr	choose_pass_kick_off                	; 209e6
 	cmpi.w	#$8,d5                              	; 209ec
 	bge.w	loc_20a12                           	; 209f0
 	jsr	pass_to_player                      	; 209f4
@@ -969,9 +970,9 @@ sub_209b0:
 loc_20a12:
 	jmp	player_run_draw                     	; 20a12
 
-sub_20a18:
+player_wait_touch:
 	clr.w	$a(a5)                              	; 20a18
-	cmpa.l	dat_28dee,a5                        	; 20a1c
+	cmpa.l	last_player,a5                      	; 20a1c
 	beq.w	loc_20a36                           	; 20a22
 	move.w	#$1,$c(a5)                          	; 20a26
 	move.w	#$ffff,$12(a5)                      	; 20a2c
@@ -980,7 +981,7 @@ sub_20a18:
 loc_20a36:
 	jmp	player_run_draw                     	; 20a36
 
-sub_20a3c:
+player_line_up:
 	move.w	$86(a5),d0                          	; 20a3c
 	move.w	$88(a5),d1                          	; 20a40
 	jsr	run_to                              	; 20a44
@@ -999,31 +1000,31 @@ loc_20a66:
 loc_20a74:
 	jmp	player_run_draw                     	; 20a74
 
-sub_20a7a:
+player_booked:
 	clr.w	$a(a5)                              	; 20a7a
-	addq.w	#$1,dat_2b702                       	; 20a7e
+	addq.w	#$1,card_flash_timer                	; 20a7e
 	bpl.w	loc_20a90                           	; 20a84
-	move.w	#$0,dat_2b702                       	; 20a88
+	move.w	#$0,card_flash_timer                	; 20a88
 
 loc_20a90:
-	cmpi.w	#$18,dat_2b702                      	; 20a90
+	cmpi.w	#$18,card_flash_timer               	; 20a90
 	blt.w	loc_20aa4                           	; 20a98
-	move.w	#$0,dat_2b702                       	; 20a9c
+	move.w	#$0,card_flash_timer                	; 20a9c
 
 loc_20aa4:
-	cmpi.w	#$12,dat_2b702                      	; 20aa4
+	cmpi.w	#$12,card_flash_timer               	; 20aa4
 	blt.w	loc_20ab8                           	; 20aac
-	jsr	sub_24c70                           	; 20ab0
+	jsr	player_flash_off                    	; 20ab0
 	rts	                                    	; 20ab6
 
 loc_20ab8:
 	jsr	player_run_draw                     	; 20ab8
 	rts	                                    	; 20abe
 
-sub_20ac0:
+player_celebrate_jump:
 	move.w	$10(a5),d0                          	; 20ac0
 	bmi.w	loc_20ace                           	; 20ac4
-	jmp	loc_24bda                           	; 20ac8
+	jmp	player_celebrate_draw               	; 20ac8
 
 loc_20ace:
 	clr.w	$10(a5)                             	; 20ace
@@ -1040,7 +1041,7 @@ loc_20ace:
 	jsr	run_to                              	; 20b00
 	jmp	player_run_draw                     	; 20b06
 
-sub_20b0c:
+player_celebrate_run:
 	subq.w	#$1,$8a(a5)                         	; 20b0c
 	ble.w	loc_20b28                           	; 20b10
 	move.w	$7a(a5),d0                          	; 20b14
@@ -1051,11 +1052,11 @@ sub_20b0c:
 loc_20b28:
 	clr.w	$10(a5)                             	; 20b28
 	move.w	#$23,$c(a5)                         	; 20b2c
-	jmp	loc_24bda                           	; 20b32
+	jmp	player_celebrate_draw               	; 20b32
 
-sub_20b38:
-	move.w	dat_28df4,d0                        	; 20b38
-	move.w	dat_28df6,d1                        	; 20b3e
+player_return_to_pitch:
+	move.w	foul_x,d0                           	; 20b38
+	move.w	foul_y,d1                           	; 20b3e
 	jsr	distance_sq                         	; 20b44
 	cmp.l	$98(a5),d0                          	; 20b4a
 	blt.w	loc_20b66                           	; 20b4e
@@ -1074,7 +1075,7 @@ loc_20b7c:
 	move.w	$24(a5),$a(a5)                      	; 20b7c
 	jmp	player_run_draw                     	; 20b82
 
-sub_20b88:
+player_penalty_wait:
 	move.w	ball_x,d0                           	; 20b88
 	move.w	ball_y,d1                           	; 20b8e
 	cmpi.w	#$2b8,d1                            	; 20b94
@@ -1089,7 +1090,7 @@ loc_20ba8:
 	jsr	run_to                              	; 20ba8
 	jmp	player_run_draw                     	; 20bae
 
-sub_20bb4:
+player_penalty_run:
 	tst.l	$12(a0)                             	; 20bb4
 	bne.w	loc_20c14                           	; 20bb8
 	move.w	ball_x,d0                           	; 20bbc
@@ -1097,16 +1098,17 @@ sub_20bb4:
 	jsr	run_to                              	; 20bc8
 	bne.w	loc_20c0e                           	; 20bce
 	jsr	note_ball_owner                     	; 20bd2
-	move.l	a5,dat_28e30                        	; 20bd8
+	move.l	a5,last_kicker                      	; 20bd8
 	move.w	#$1,d0                              	; 20bde
 	movea.l	a0,a2                               	; 20be2
-	jsr	sub_214a8                           	; 20be4
+	jsr	team_set_state                      	; 20be4
 	move.w	#$1,d0                              	; 20bea
 	movea.l	a1,a2                               	; 20bee
-	jsr	sub_214a8                           	; 20bf0
+	jsr	team_set_state                      	; 20bf0
 	movea.l	0(a1),a2                            	; 20bf6
 	move.w	#$34,$c(a2)                         	; 20bfa
-	jsr	sub_220d0                           	; 20c00
+	jsr	shoot_penalty                       	; 20c00
+		; bug: CLR.W on a longword pointer clears only its upper half. Harmless here because both owners are already 0
 	clr.w	$4(a0)                              	; 20c06
 	clr.w	$4(a1)                              	; 20c0a
 
@@ -1114,12 +1116,12 @@ loc_20c0e:
 	jmp	player_run_draw                     	; 20c0e
 
 loc_20c14:
-	tst.w	dat_2b70c                           	; 20c14
+	tst.w	aim_power                           	; 20c14
 	bne.w	loc_20c32                           	; 20c1a
 	movea.l	$12(a0),a2                          	; 20c1e
 	tst.w	$2(a2)                              	; 20c22
 	bpl.w	loc_20cf8                           	; 20c26
-	move.w	#$1,dat_2b70c                       	; 20c2a
+	move.w	#$1,aim_power                       	; 20c2a
 
 loc_20c32:
 	move.w	ball_x,d0                           	; 20c32
@@ -1129,32 +1131,32 @@ loc_20c32:
 	tst.w	d0                                  	; 20c4a
 	bne.w	loc_20ce6                           	; 20c4c
 	jsr	note_ball_owner                     	; 20c50
-	move.l	a5,dat_28e30                        	; 20c56
+	move.l	a5,last_kicker                      	; 20c56
 	move.w	#$1,d0                              	; 20c5c
 	movea.l	a0,a2                               	; 20c60
-	jsr	sub_214a8                           	; 20c62
+	jsr	team_set_state                      	; 20c62
 	move.w	#$1,d0                              	; 20c68
 	movea.l	a1,a2                               	; 20c6c
-	jsr	sub_214a8                           	; 20c6e
+	jsr	team_set_state                      	; 20c6e
 	movea.l	0(a1),a2                            	; 20c74
 	move.w	#$34,$c(a2)                         	; 20c78
-	lea.l	dat_2b70e,a3                        	; 20c7e
+	lea.l	aim_blit,a3                         	; 20c7e
 	jsr	xor_erase                           	; 20c84
-	move.w	dat_2b706,d0                        	; 20c8a
-	move.w	dat_2b708,d1                        	; 20c90
+	move.w	aim_x,d0                            	; 20c8a
+	move.w	aim_y,d1                            	; 20c90
 	sub.w	ball_x,d0                           	; 20c96
 	sub.w	ball_y,d1                           	; 20c9c
 	muls.w	#$2ee0,d0                           	; 20ca2
 	muls.w	#$2ee0,d1                           	; 20ca6
 	move.l	d0,ball_vx                          	; 20caa
 	move.l	d1,ball_vy                          	; 20cb0
-	move.w	dat_2b70c,d2                        	; 20cb6
+	move.w	aim_power,d2                        	; 20cb6
 	mulu.w	#$4e20,d2                           	; 20cbc
 	move.l	d2,ball_vz                          	; 20cc0
 	clr.w	$4(a0)                              	; 20cc6
 	clr.w	$4(a1)                              	; 20cca
-	clr.w	dat_2b70c                           	; 20cce
-	clr.w	dat_2b704                           	; 20cd4
+	clr.w	aim_power                           	; 20cce
+	clr.w	aim_active                          	; 20cd4
 	move.w	#$f,$1c(a5)                         	; 20cda
 	jmp	player_run_draw                     	; 20ce0
 
@@ -1162,36 +1164,36 @@ loc_20ce6:
 	movea.l	$12(a0),a2                          	; 20ce6
 	tst.w	$2(a2)                              	; 20cea
 	bpl.w	loc_20cf8                           	; 20cee
-	addq.w	#$1,dat_2b70c                       	; 20cf2
+	addq.w	#$1,aim_power                       	; 20cf2
 
 loc_20cf8:
-	jsr	sub_20d04                           	; 20cf8
+	jsr	penalty_aim_draw                    	; 20cf8
 	jmp	player_run_draw                     	; 20cfe
 
-sub_20d04:
-	tst.w	dat_2b704                           	; 20d04
+penalty_aim_draw:
+	tst.w	aim_active                          	; 20d04
 	bne.w	loc_20d58                           	; 20d0a
-	move.w	#$1,dat_2b704                       	; 20d0e
-	move.w	ball_x,dat_2b706                    	; 20d16
-	move.w	ball_y,dat_2b708                    	; 20d20
-	cmpi.w	#$2b8,dat_2b708                     	; 20d2a
+	move.w	#$1,aim_active                      	; 20d0e
+	move.w	ball_x,aim_x                        	; 20d16
+	move.w	ball_y,aim_y                        	; 20d20
+	cmpi.w	#$2b8,aim_y                         	; 20d2a
 	bgt.w	loc_20d42                           	; 20d32
-	subi.w	#$32,dat_2b708                      	; 20d36
+	subi.w	#$32,aim_y                          	; 20d36
 	bra.w	loc_20d4a                           	; 20d3e
 
 loc_20d42:
-	addi.w	#$32,dat_2b708                      	; 20d42
+	addi.w	#$32,aim_y                          	; 20d42
 
 loc_20d4a:
-	clr.l	dat_2b70e                           	; 20d4a
-	move.w	#$2,dat_2b70a                       	; 20d50
+	clr.l	aim_blit                            	; 20d4a
+	move.w	#$2,aim_step                        	; 20d50
 
 loc_20d58:
-	lea.l	dat_2b70e,a3                        	; 20d58
-	move.w	dat_2b706,d0                        	; 20d5e
-	move.w	dat_2b708,d1                        	; 20d64
-	sub.w	dat_2b3ac,d0                        	; 20d6a
-	sub.w	dat_2b3b0,d1                        	; 20d70
+	lea.l	aim_blit,a3                         	; 20d58
+	move.w	aim_x,d0                            	; 20d5e
+	move.w	aim_y,d1                            	; 20d64
+	sub.w	draw_offset_x,d0                    	; 20d6a
+	sub.w	draw_offset_y,d1                    	; 20d70
 	subi.w	#$8,d0                              	; 20d76
 	subi.w	#$8,d1                              	; 20d7a
 	move.w	#$60,d3                             	; 20d7e
@@ -1201,20 +1203,21 @@ loc_20d58:
 
 loc_20d92:
 	jsr	player_draw_xor                     	; 20d92
-	move.w	dat_2b70a,d4                        	; 20d98
-	add.w	d4,dat_2b706                        	; 20d9e
-	cmpi.w	#$1fa,dat_2b706                     	; 20da4
+	move.w	aim_step,d4                         	; 20d98
+	add.w	d4,aim_x                            	; 20d9e
+	cmpi.w	#$1fa,aim_x                         	; 20da4
 	bgt.w	loc_20dbc                           	; 20dac
-	cmpi.w	#$196,dat_2b706                     	; 20db0
+	cmpi.w	#$196,aim_x                         	; 20db0
 	bgt.w	loc_20dc2                           	; 20db8
 
 loc_20dbc:
-	neg.w	dat_2b70a                           	; 20dbc
+	neg.w	aim_step                            	; 20dbc
 
 loc_20dc2:
 	rts	                                    	; 20dc2
 
-sub_20dc4:
+; stays outside the penalty area and 120-125 pixels from the spot
+player_leave_area:
 	cmpi.w	#$2b8,ball_y                        	; 20dc4
 	bgt.w	loc_20e32                           	; 20dcc
 	cmpi.l	#$3840,$16(a5)                      	; 20dd0
@@ -1239,7 +1242,7 @@ loc_20e0e:
 	jmp	player_run_draw                     	; 20e20
 
 loc_20e26:
-	jsr	sub_222b6                           	; 20e26
+	jsr	run_to_formation_place              	; 20e26
 	jmp	player_run_draw                     	; 20e2c
 
 loc_20e32:
@@ -1265,15 +1268,16 @@ loc_20e70:
 	jmp	player_run_draw                     	; 20e82
 
 loc_20e88:
-	jsr	sub_222b6                           	; 20e88
+	jsr	run_to_formation_place              	; 20e88
 	jmp	player_run_draw                     	; 20e8e
 
 loc_20e94:
 	clr.w	$a(a5)                              	; 20e94
-	jsr	sub_214c8                           	; 20e98
+	jsr	face_ball                           	; 20e98
 	jmp	player_run_draw                     	; 20e9e
 
-sub_20ea4:
+; state 1 under the joystick: run, dribble by touching the ball ahead, FIRE = tackle, header, trap or shot depending on where the ball is
+joystick_play:
 	move.w	#$ffff,$12(a5)                      	; 20ea4
 	movea.l	$12(a0),a2                          	; 20eaa
 	tst.w	$14(a5)                             	; 20eae
@@ -1285,7 +1289,7 @@ sub_20ea4:
 	movea.l	$4(a1),a4                           	; 20ec6
 	tst.w	$14(a4)                             	; 20eca
 	bne.w	loc_20ede                           	; 20ece
-	jsr	sub_2146c                           	; 20ed2
+	jsr	joystick_run                        	; 20ed2
 	jmp	player_run_draw                     	; 20ed8
 
 loc_20ede:
@@ -1294,8 +1298,8 @@ loc_20ede:
 	jsr	distance_sq                         	; 20ee6
 	cmpi.l	#$90,d0                             	; 20eec
 	bgt.w	loc_20f08                           	; 20ef2
-	jsr	sub_2146c                           	; 20ef6
-	jsr	sub_24e10                           	; 20efc
+	jsr	joystick_run                        	; 20ef6
+	jsr	contest_ball                        	; 20efc
 	jmp	player_run_draw                     	; 20f02
 
 loc_20f08:
@@ -1306,7 +1310,7 @@ loc_20f08:
 	movea.l	$12(a0),a2                          	; 20f20
 	tst.w	$2(a2)                              	; 20f24
 	bpl.w	loc_20f56                           	; 20f28
-	jsr	sub_21456                           	; 20f2c
+	jsr	take_ball                           	; 20f2c
 	move.w	#$b,$c(a5)                          	; 20f32
 	move.w	#$ffff,$12(a5)                      	; 20f38
 	clr.l	ball_vx                             	; 20f3e
@@ -1315,7 +1319,7 @@ loc_20f08:
 	jmp	player_run_draw                     	; 20f50
 
 loc_20f56:
-	jsr	sub_21456                           	; 20f56
+	jsr	take_ball                           	; 20f56
 	jmp	player_run_draw                     	; 20f5c
 
 loc_20f62:
@@ -1327,7 +1331,7 @@ loc_20f62:
 	move.w	#$d,$c(a5)                          	; 20f7a
 	move.w	#$ffff,$12(a5)                      	; 20f80
 	clr.w	$10(a5)                             	; 20f86
-	jmp	loc_2446e                           	; 20f8a
+	jmp	player_header_draw                  	; 20f8a
 
 loc_20f90:
 	move.w	#$c,$c(a5)                          	; 20f90
@@ -1335,10 +1339,10 @@ loc_20f90:
 	move.w	#$0,$8a(a5)                         	; 20f9c
 	move.w	$24(a5),$a(a5)                      	; 20fa2
 	asl.w	$a(a5)                              	; 20fa8
-	jmp	loc_24414                           	; 20fac
+	jmp	player_tackle_draw                  	; 20fac
 
 loc_20fb2:
-	jsr	sub_2146c                           	; 20fb2
+	jsr	joystick_run                        	; 20fb2
 	jmp	player_run_draw                     	; 20fb8
 
 loc_20fbe:
@@ -1348,14 +1352,14 @@ loc_20fbe:
 	bgt.w	loc_2102c                           	; 20fd2
 	tst.w	$1c(a5)                             	; 20fd6
 	ble.w	loc_20fea                           	; 20fda
-	jsr	sub_2146c                           	; 20fde
+	jsr	joystick_run                        	; 20fde
 	jmp	player_run_draw                     	; 20fe4
 
 loc_20fea:
 	movea.l	$12(a0),a2                          	; 20fea
 	tst.w	$2(a2)                              	; 20fee
 	bpl.w	loc_21020                           	; 20ff2
-	jsr	sub_21456                           	; 20ff6
+	jsr	take_ball                           	; 20ff6
 	move.w	#$b,$c(a5)                          	; 20ffc
 	move.w	#$ffff,$12(a5)                      	; 21002
 	clr.l	ball_vx                             	; 21008
@@ -1364,7 +1368,7 @@ loc_20fea:
 	jmp	player_run_draw                     	; 2101a
 
 loc_21020:
-	jsr	sub_21456                           	; 21020
+	jsr	take_ball                           	; 21020
 	jmp	player_run_draw                     	; 21026
 
 loc_2102c:
@@ -1376,14 +1380,14 @@ loc_2102c:
 	move.w	#$d,$c(a5)                          	; 21044
 	move.w	#$ffff,$12(a5)                      	; 2104a
 	clr.w	$10(a5)                             	; 21050
-	jmp	loc_2446e                           	; 21054
+	jmp	player_header_draw                  	; 21054
 
 loc_2105a:
-	jsr	sub_2146c                           	; 2105a
+	jsr	joystick_run                        	; 2105a
 	jmp	player_run_draw                     	; 21060
 
 loc_21066:
-	jsr	sub_2146c                           	; 21066
+	jsr	joystick_run                        	; 21066
 	jmp	player_run_draw                     	; 2106c
 
 loc_21072:
@@ -1394,7 +1398,7 @@ loc_21072:
 	bpl.w	loc_2109c                           	; 21082
 	move.w	$8(a5),d0                           	; 21086
 	jsr	shoot                               	; 2108a
-	move.l	a5,dat_28e30                        	; 21090
+	move.l	a5,last_kicker                      	; 21090
 	jmp	player_run_draw                     	; 21096
 
 loc_2109c:
@@ -1416,8 +1420,8 @@ loc_210be:
 	cmpi.w	#$3,d0                              	; 210be
 	blt.w	loc_210dc                           	; 210c2
 	move.w	$8(a5),d4                           	; 210c6
-	jsr	sub_21dd8                           	; 210ca
-	move.l	a5,dat_28e30                        	; 210d0
+	jsr	lob                                 	; 210ca
+	move.l	a5,last_kicker                      	; 210d0
 	jmp	player_run_draw                     	; 210d6
 
 loc_210dc:
@@ -1425,7 +1429,7 @@ loc_210dc:
 	bne.w	loc_210f0                           	; 210e0
 
 loc_210e4:
-	jsr	sub_2146c                           	; 210e4
+	jsr	joystick_run                        	; 210e4
 	jmp	player_run_draw                     	; 210ea
 
 loc_210f0:
@@ -1449,15 +1453,15 @@ loc_210f0:
 loc_21148:
 	move.w	(a2),d6                             	; 21148
 	bmi.w	loc_21170                           	; 2114a
-	move.l	a5,dat_28dee                        	; 2114e
+	move.l	a5,last_player                      	; 2114e
 	move.w	$24(a5),$a(a5)                      	; 21154
 	move.w	d6,$8(a5)                           	; 2115a
 	jsr	dribble                             	; 2115e
-	move.l	a5,dat_28e30                        	; 21164
+	move.l	a5,last_kicker                      	; 21164
 	jmp	player_run_draw                     	; 2116a
 
 loc_21170:
-	jsr	sub_2148a                           	; 21170
+	jsr	player_stop                         	; 21170
 	jmp	player_run_draw                     	; 21176
 
 loc_2117c:
@@ -1466,15 +1470,16 @@ loc_2117c:
 	clr.l	$4(a0)                              	; 21186
 
 loc_2118a:
-	jsr	sub_2146c                           	; 2118a
+	jsr	joystick_run                        	; 2118a
 	jmp	player_run_draw                     	; 21190
 
-sub_21196:
+joystick_throw_in:
 	move.w	#$ffff,$12(a5)                      	; 21196
 	move.l	$e(a0),$16(a0)                      	; 2119c
 	jmp	throw_in_state                      	; 211a2
 
-sub_211a8:
+; state 11: ball held still while FIRE is down. Released with a direction = pass that way, or shoot if nobody is there; released without = play on
+joystick_trap:
 	move.w	#$ffff,$12(a5)                      	; 211a8
 	cmpa.l	$4(a0),a5                           	; 211ae
 	bne.w	loc_2129e                           	; 211b2
@@ -1489,7 +1494,7 @@ sub_211a8:
 loc_211da:
 	move.w	(a2),d6                             	; 211da
 	bpl.w	loc_211ec                           	; 211dc
-	jsr	sub_2148a                           	; 211e0
+	jsr	player_stop                         	; 211e0
 	jmp	player_run_draw                     	; 211e6
 
 loc_211ec:
@@ -1500,7 +1505,7 @@ loc_211ec:
 loc_211fa:
 	move.w	(a2),d6                             	; 211fa
 	bmi.w	loc_2129e                           	; 211fc
-	jsr	sub_218cc                           	; 21200
+	jsr	scan_for_pass                       	; 21200
 	move.w	$8(a5),d0                           	; 21206
 	btst	d0,d2                               	; 2120a
 	bne.w	loc_21266                           	; 2120c
@@ -1513,7 +1518,7 @@ loc_211fa:
 	andi.w	#$7,d1                              	; 21224
 	btst	d1,d2                               	; 21228
 	beq.w	loc_21266                           	; 2122a
-	lea.l	dat_2b818,a3                        	; 2122e
+	lea.l	near_team_player,a3                 	; 2122e
 	move.w	d0,d4                               	; 21234
 	lsl.w	#$2,d4                              	; 21236
 	movea.l	(a3,d4.w),a4                        	; 21238
@@ -1534,8 +1539,8 @@ loc_21256:
 	move.w	d1,d0                               	; 21264
 
 loc_21266:
-	jsr	sub_21b70                           	; 21266
-	move.l	a5,dat_28e30                        	; 2126c
+	jsr	pass_in_direction                   	; 21266
+	move.l	a5,last_kicker                      	; 2126c
 	jmp	player_run_draw                     	; 21272
 
 loc_21278:
@@ -1544,7 +1549,7 @@ loc_21278:
 	move.w	d6,$8(a5)                           	; 21282
 	move.w	d6,d0                               	; 21286
 	jsr	shoot                               	; 21288
-	move.l	a5,dat_28e30                        	; 2128e
+	move.l	a5,last_kicker                      	; 2128e
 	clr.l	$4(a0)                              	; 21294
 	jmp	player_run_draw                     	; 21298
 
@@ -1553,7 +1558,7 @@ loc_2129e:
 	move.w	#$ffff,$12(a5)                      	; 212a4
 	jmp	player_run_draw                     	; 212aa
 
-sub_212b0:
+joystick_tackle:
 	move.w	#$ffff,$12(a5)                      	; 212b0
 	move.w	$a(a5),d0                           	; 212b6
 	asr.w	#$5,d0                              	; 212ba
@@ -1590,14 +1595,14 @@ loc_2131a:
 	tst.w	$1c(a5)                             	; 21332
 	bgt.w	loc_21352                           	; 21336
 	jsr	note_ball_owner                     	; 2133a
-	move.l	a5,dat_28e30                        	; 21340
+	move.l	a5,last_kicker                      	; 21340
 	move.w	#$1,$8a(a5)                         	; 21346
-	jsr	sub_21e76                           	; 2134c
+	jsr	tackle_kick                         	; 2134c
 
 loc_21352:
-	jmp	loc_24414                           	; 21352
+	jmp	player_tackle_draw                  	; 21352
 
-sub_21358:
+joystick_header:
 	move.w	#$ffff,$12(a5)                      	; 21358
 	move.w	$10(a5),d0                          	; 2135e
 	bmi.w	loc_213ac                           	; 21362
@@ -1614,9 +1619,9 @@ sub_21358:
 
 loc_21394:
 	jsr	note_ball_owner                     	; 21394
-	move.l	a5,dat_28e30                        	; 2139a
-	jsr	sub_21eec                           	; 213a0
-	jmp	loc_2446e                           	; 213a6
+	move.l	a5,last_kicker                      	; 2139a
+	jsr	head_ball                           	; 213a0
+	jmp	player_header_draw                  	; 213a6
 
 loc_213ac:
 	clr.w	$a(a5)                              	; 213ac
@@ -1628,49 +1633,49 @@ loc_213ac:
 	clr.w	$10(a5)                             	; 213c8
 
 loc_213cc:
-	jmp	loc_2446e                           	; 213cc
+	jmp	player_header_draw                  	; 213cc
 
-sub_213d2:
+player_corner_aim:
 	move.w	#$ffff,$12(a5)                      	; 213d2
-	subi.w	#$1,dat_2b7e0                       	; 213d8
-	cmpi.w	#$32,dat_2b7e0                      	; 213e0
+	subi.w	#$1,corner_timer                    	; 213d8
+	cmpi.w	#$32,corner_timer                   	; 213e0
 	bne.w	loc_213f8                           	; 213e8
-	jsr	sub_2290a                           	; 213ec
-	move.w	d0,dat_2b7e2                        	; 213f2
+	jsr	corner_selector_run                 	; 213ec
+	move.w	d0,corner_type                      	; 213f2
 
 loc_213f8:
-	tst.w	dat_2b7e0                           	; 213f8
+	tst.w	corner_timer                        	; 213f8
 	bgt.w	loc_2144a                           	; 213fe
-	jsr	sub_22320                           	; 21402
+	jsr	chase_ball_jump                     	; 21402
 	cmpa.l	$4(a0),a5                           	; 21408
 	bne.w	loc_2144a                           	; 2140c
-	move.w	dat_2b7e2,d0                        	; 21410
+	move.w	corner_type,d0                      	; 21410
 	jsr	corner_kick                         	; 21416
 	move.w	#$1,d0                              	; 2141c
 	movea.l	a0,a2                               	; 21420
-	jsr	sub_214a8                           	; 21422
-	tst.w	dat_28d4c                           	; 21428
+	jsr	team_set_state                      	; 21422
+	tst.w	practice_mode                       	; 21428
 	bne.w	loc_2143a                           	; 2142e
 	movea.l	a1,a2                               	; 21432
-	jsr	sub_214a8                           	; 21434
+	jsr	team_set_state                      	; 21434
 
 loc_2143a:
 	jsr	note_ball_owner                     	; 2143a
-	move.l	a5,dat_28e30                        	; 21440
+	move.l	a5,last_kicker                      	; 21440
 	clr.w	$10(a5)                             	; 21446
 
 loc_2144a:
 	jmp	player_run_draw                     	; 2144a
 	jmp	fatal_exit                          	; 21450
 
-sub_21456:
+take_ball:
 	move.l	a5,$4(a0)                           	; 21456
 	clr.l	$4(a1)                              	; 2145a
 	move.w	#$c8,$1e(a5)                        	; 2145e
 	jsr	note_ball_owner                     	; 21464
 	rts	                                    	; 2146a
 
-sub_2146c:
+joystick_run:
 	move.w	(a2),d6                             	; 2146c
 	bmi.w	loc_21484                           	; 2146e
 	move.w	d6,$8(a5)                           	; 21472
@@ -1682,11 +1687,14 @@ loc_21484:
 	clr.w	$a(a5)                              	; 21484
 	rts	                                    	; 21488
 
-sub_2148a:
+player_stop:
 	clr.w	$a(a5)                              	; 2148a
 	rts	                                    	; 2148e
-	dc.w	$3b52,$0008,$3b6d,$0024,$000a,$066d,$0014,$000a	; 21490
-	dc.w	$4e75                               	; 214a0
+		; never reached
+	move.w	(a2),$8(a5)                         	; 21490
+	move.w	$24(a5),$a(a5)                      	; 21494
+	addi.w	#$14,$a(a5)                         	; 2149a
+	rts	                                    	; 214a0
 
 loc_214a2:
 	jmp	fatal_exit                          	; 214a2

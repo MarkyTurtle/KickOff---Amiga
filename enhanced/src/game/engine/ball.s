@@ -2,35 +2,35 @@
 
 
 ball_reset:
-	move.w	#$0,dat_2b4ec                       	; 1ed88
+	move.w	#$0,ball_visible                       	; 1ed88
 	move.l	#$0,ball_vx                         	; 1ed90
 	move.l	#$0,ball_vy                         	; 1ed9a
 	move.l	#$0,ball_vz                         	; 1eda4
 	move.l	#$1c80000,ball_x                    	; 1edae
 	move.l	#$2b80000,ball_y                    	; 1edb8
 	move.l	#$0,ball_z                          	; 1edc2
-	move.l	#$0,dat_2b526                       	; 1edcc
-	move.l	#$0,dat_2b5f6                       	; 1edd6
+	move.l	#$0,ball_blit                       	; 1edcc
+	move.l	#$0,shadow_blit                       	; 1edd6
 	move.w	#$0,ball_out_state                  	; 1ede0
 	clr.l	ball_swerve                         	; 1ede8
-	move.w	#$ffff,dat_2b4ee                    	; 1edee
+	move.w	#$ffff,in_goal_timer                    	; 1edee
 	rts	                                    	; 1edf6
 
 ; ball drawn at y - z/2, shadow offset right by z/2; larger frames when high
 ball_draw:
-	move.w	#$ffff,dat_2b4ec                    	; 1edf8
-	lea.l	dat_2b526,a3                        	; 1ee00
+	move.w	#$ffff,ball_visible                    	; 1edf8
+	lea.l	ball_blit,a3                        	; 1ee00
 	jsr	xor_erase                           	; 1ee06
-	lea.l	dat_2b5f6,a3                        	; 1ee0c
+	lea.l	shadow_blit,a3                        	; 1ee0c
 	jsr	xor_erase                           	; 1ee12
 	move.l	ball_x,d0                           	; 1ee18
 	move.l	ball_y,d1                           	; 1ee1e
-	move.l	dat_2b3ac,d3                        	; 1ee24
+	move.l	draw_offset_x,d3                        	; 1ee24
 	andi.l	#$ffff0000,d3                       	; 1ee2a
 	sub.l	d3,d0                               	; 1ee30
 	swap	d0                                  	; 1ee32
 	move.w	d0,d4                               	; 1ee34
-	move.l	dat_2b3b0,d3                        	; 1ee36
+	move.l	draw_offset_y,d3                        	; 1ee36
 	andi.l	#$ffff0000,d3                       	; 1ee3c
 	sub.l	d3,d1                               	; 1ee42
 	swap	d1                                  	; 1ee44
@@ -51,7 +51,7 @@ ball_draw:
 	subi.w	#$8,d0                              	; 1ee70
 	subi.w	#$8,d1                              	; 1ee74
 	jsr	ball_draw_xor                       	; 1ee78
-	lea.l	dat_2b526,a3                        	; 1ee7e
+	lea.l	ball_blit,a3                        	; 1ee7e
 	move.w	d4,d0                               	; 1ee84
 	move.w	d5,d1                               	; 1ee86
 	move.w	ball_z,d3                           	; 1ee88
@@ -71,7 +71,7 @@ loc_1ee9e:
 
 loc_1eeb2:
 	clr.l	(a3)                                	; 1eeb2
-	lea.l	dat_2b526,a3                        	; 1eeb4
+	lea.l	ball_blit,a3                        	; 1eeb4
 	move.w	d4,d0                               	; 1eeba
 	move.w	d5,d1                               	; 1eebc
 	move.w	ball_z,d3                           	; 1eebe
@@ -85,13 +85,13 @@ loc_1eeb2:
 	rts	                                    	; 1eedc
 
 ball_hide:
-	lea.l	dat_2b526,a3                        	; 1eede
+	lea.l	ball_blit,a3                        	; 1eede
 	jsr	xor_erase                           	; 1eee4
-	lea.l	dat_2b5f6,a3                        	; 1eeea
+	lea.l	shadow_blit,a3                        	; 1eeea
 	jsr	xor_erase                           	; 1eef0
-	clr.w	dat_2b4ec                           	; 1eef6
-	clr.l	dat_2b526                           	; 1eefc
-	clr.l	dat_2b5f6                           	; 1ef02
+	clr.w	ball_visible                           	; 1eef6
+	clr.l	ball_blit                           	; 1eefc
+	clr.l	shadow_blit                           	; 1ef02
 	rts	                                    	; 1ef08
 
 ; swerve added to vy and decays 1/16 per frame; gravity $D84; drag 1/128 towards wind (airborne) or 0 (on ground)
@@ -138,14 +138,14 @@ loc_1ef6a:
 	swap	d3                                  	; 1ef96
 	tst.w	d3                                  	; 1ef98
 	beq.w	loc_1efbc                           	; 1ef9a
-	lea.l	dat_2a87c,a2                        	; 1ef9e
+	lea.l	sound_bounce,a2                        	; 1ef9e
 	cmpi.w	#$4,d3                              	; 1efa4
 	blt.w	loc_1efae                           	; 1efa8
 	moveq	#3,d3                               	; 1efac
 
 loc_1efae:
 	addq.w	#$1,d3                              	; 1efae
-	move.w	d3,dat_2a87c                        	; 1efb0
+	move.w	d3,sound_bounce                        	; 1efb0
 	jsr	sfx_ch0_if_free                     	; 1efb6
 
 loc_1efbc:
@@ -167,8 +167,8 @@ loc_1efd4:
 	tst.w	ball_out_state                      	; 1efe6
 	bne.w	loc_1f024                           	; 1efec
 	move.w	#$1,ball_out_state                  	; 1eff0
-	move.w	ball_x,dat_2b514                    	; 1eff8
-	move.w	ball_y,dat_2b516                    	; 1f002
+	move.w	ball_x,ball_out_x                    	; 1eff8
+	move.w	ball_y,ball_out_y                    	; 1f002
 	jmp	loc_1f024                           	; 1f00c
 
 loc_1f012:
@@ -186,9 +186,9 @@ loc_1f024:
 	beq.w	loc_1f2a6                           	; 1f04a
 	cmpi.w	#$2,ball_out_state                  	; 1f04e
 	beq.w	loc_1f316                           	; 1f056
-	tst.w	dat_2b4ee                           	; 1f05a
+	tst.w	in_goal_timer                           	; 1f05a
 	ble.w	loc_1f070                           	; 1f060
-	subi.w	#$1,dat_2b4ee                       	; 1f064
+	subi.w	#$1,in_goal_timer                       	; 1f064
 	bra.w	loc_1f3aa                           	; 1f06c
 
 loc_1f070:
@@ -202,14 +202,14 @@ loc_1f070:
 	bmi.w	loc_1f0b8                           	; 1f09a
 	cmpi.w	#$58c,ball_y                        	; 1f09e
 	bgt.w	loc_1f27c                           	; 1f0a6
-	tst.w	dat_2b4ee                           	; 1f0aa
+	tst.w	in_goal_timer                           	; 1f0aa
 	bmi.w	loc_1f112                           	; 1f0b0
 	bra.w	loc_1f0ce                           	; 1f0b4
 
 loc_1f0b8:
 	cmpi.w	#$ffe4,ball_y                       	; 1f0b8
 	blt.w	loc_1f27c                           	; 1f0c0
-	tst.w	dat_2b4ee                           	; 1f0c4
+	tst.w	in_goal_timer                           	; 1f0c4
 	bmi.w	loc_1f112                           	; 1f0ca
 
 loc_1f0ce:
@@ -235,7 +235,7 @@ loc_1f104:
 
 ; post and bar: reflect using the angle table at $2A858 (sin,cos * 10000), then halve all speeds
 loc_1f112:
-	move.w	#$5,dat_2b4ee                       	; 1f112
+	move.w	#$5,in_goal_timer                       	; 1f112
 	cmpi.w	#$1c,ball_z                         	; 1f11a
 	bgt.w	loc_1f1c4                           	; 1f122
 	cmpi.w	#$19c,ball_x                        	; 1f126
@@ -251,9 +251,9 @@ loc_1f14c:
 	subi.w	#$194,d3                            	; 1f152
 
 loc_1f156:
-	lea.l	dat_2a880,a2                        	; 1f156
+	lea.l	sound_post,a2                        	; 1f156
 	jsr	sfx_ch0_if_free                     	; 1f15c
-	lea.l	dat_2a858,a2                        	; 1f162
+	lea.l	post_angles,a2                        	; 1f162
 	lsl.w	#$2,d3                              	; 1f168
 	move.l	d0,d4                               	; 1f16a
 	asr.l	#$6,d4                              	; 1f16c
@@ -298,9 +298,9 @@ loc_1f1c4:
 	blt.w	loc_1f248                           	; 1f1cc
 	move.w	ball_z,d3                           	; 1f1d0
 	subi.w	#$1c,d3                             	; 1f1d6
-	lea.l	dat_2a880,a2                        	; 1f1da
+	lea.l	sound_post,a2                        	; 1f1da
 	jsr	sfx_ch0_if_free                     	; 1f1e0
-	lea.l	dat_2a858,a2                        	; 1f1e6
+	lea.l	post_angles,a2                        	; 1f1e6
 	lsl.w	#$2,d3                              	; 1f1ec
 	move.l	d2,d4                               	; 1f1ee
 	asr.l	#$6,d4                              	; 1f1f0
@@ -351,7 +351,7 @@ loc_1f25e:
 	move.w	#$4,ball_out_state                  	; 1f25e
 
 loc_1f266:
-	tst.w	dat_28dd2                           	; 1f266
+	tst.w	ends_swapped                           	; 1f266
 	beq.w	loc_1f3aa                           	; 1f26c
 	eori.w	#$7,ball_out_state                  	; 1f270
 	bra.w	loc_1f3aa                           	; 1f278
@@ -360,8 +360,8 @@ loc_1f27c:
 	tst.w	ball_out_state                      	; 1f27c
 	bne.w	loc_1f3aa                           	; 1f282
 	move.w	#$2,ball_out_state                  	; 1f286
-	move.w	ball_x,dat_2b514                    	; 1f28e
-	move.w	ball_y,dat_2b516                    	; 1f298
+	move.w	ball_x,ball_out_x                    	; 1f28e
+	move.w	ball_y,ball_out_y                    	; 1f298
 	bra.w	loc_1f3aa                           	; 1f2a2
 
 loc_1f2a6:
@@ -394,7 +394,7 @@ loc_1f2e6:
 	bra.w	loc_1f3aa                           	; 1f2f4
 
 loc_1f2f8:
-	move.w	#$ffff,dat_2b4ee                    	; 1f2f8
+	move.w	#$ffff,in_goal_timer                    	; 1f2f8
 	cmpi.w	#$2,ball_out_state                  	; 1f300
 	bne.w	loc_1f3aa                           	; 1f308
 	clr.w	ball_out_state                      	; 1f30c
@@ -440,10 +440,10 @@ loc_1f3aa:
 	move.l	d0,ball_vx                          	; 1f3aa
 	move.l	d1,ball_vy                          	; 1f3b0
 	move.l	d2,ball_vz                          	; 1f3b6
-	tst.w	dat_2b4ec                           	; 1f3bc
+	tst.w	ball_visible                           	; 1f3bc
 	beq.w	loc_1f3d0                           	; 1f3c2
 	jsr	ball_draw(pc)                       	; 1f3c6
-	jsr	sub_1f4d8                           	; 1f3ca
+	jsr	ball_hit_boards                           	; 1f3ca
 
 loc_1f3d0:
 	moveq	#0,d4                               	; 1f3d0
@@ -492,7 +492,7 @@ loc_1f42c:
 	eori.w	#$2,d4                              	; 1f432
 
 loc_1f436:
-	move.w	d4,dat_2b50c                        	; 1f436
+	move.w	d4,ball_direction                        	; 1f436
 	move.l	ball_vx,d0                          	; 1f43c
 	asr.l	#$8,d0                              	; 1f442
 	move.l	ball_vy,d1                          	; 1f444
@@ -500,7 +500,7 @@ loc_1f436:
 	muls.w	d0,d0                               	; 1f44c
 	muls.w	d1,d1                               	; 1f44e
 	add.l	d0,d1                               	; 1f450
-	move.l	d1,dat_2b510                        	; 1f452
+	move.l	d1,ball_speed_sq                        	; 1f452
 	move.w	ball_x,d0                           	; 1f458
 	ext.l	d0                                  	; 1f45e
 	divs.w	#$130,d0                            	; 1f460
@@ -532,7 +532,7 @@ loc_1f496:
 	move.w	d0,ball_zone                        	; 1f498
 	moveq	#0,d2                               	; 1f49e
 	move.w	ball_x,d0                           	; 1f4a0
-	move.w	d0,dat_2b51e                        	; 1f4a6
+	move.w	d0,ball_line_x2                        	; 1f4a6
 	move.w	ball_y,d1                           	; 1f4ac
 	cmpi.w	#$2b8,d1                            	; 1f4b2
 	blt.w	loc_1f4c4                           	; 1f4b6
@@ -541,13 +541,14 @@ loc_1f496:
 
 loc_1f4c4:
 	add.w	d1,d0                               	; 1f4c4
-	move.w	d0,dat_2b51c                        	; 1f4c6
+	move.w	d0,ball_line_x1                        	; 1f4c6
 	sub.w	d1,d0                               	; 1f4cc
 	sub.w	d1,d0                               	; 1f4ce
-	move.w	d0,dat_2b520                        	; 1f4d0
+	move.w	d0,ball_line_x3                        	; 1f4d0
 	rts	                                    	; 1f4d6
 
-sub_1f4d8:
+; advertising boards and stand behind the pitch
+ball_hit_boards:
 	move.w	ball_x,d2                           	; 1f4d8
 	move.w	ball_y,d3                           	; 1f4de
 	cmpi.w	#$8,ball_z                          	; 1f4e4
@@ -600,11 +601,11 @@ loc_1f56c:
 	bra.w	loc_1f67c                           	; 1f58c
 
 loc_1f590:
-	clr.w	dat_2b524                           	; 1f590
+	clr.w	hit_board                           	; 1f590
 	rts	                                    	; 1f596
 
 loc_1f598:
-	move.w	#$ffff,dat_2b524                    	; 1f598
+	move.w	#$ffff,hit_board                    	; 1f598
 
 loc_1f5a0:
 	cmpi.w	#$ff94,d2                           	; 1f5a0
@@ -614,22 +615,22 @@ loc_1f5a0:
 	bra.w	loc_1f5ba                           	; 1f5b0
 
 loc_1f5b4:
-	clr.w	dat_2b524                           	; 1f5b4
+	clr.w	hit_board                           	; 1f5b4
 
 loc_1f5ba:
 	cmpi.w	#$ffc6,d3                           	; 1f5ba
 	blt.w	loc_1f6e2                           	; 1f5be
 	cmpi.w	#$5be,d3                            	; 1f5c2
 	bgt.w	loc_1f6e2                           	; 1f5c6
-	clr.w	dat_2b522                           	; 1f5ca
+	clr.w	hit_outer_wall                           	; 1f5ca
 	rts	                                    	; 1f5d0
 
 loc_1f5d2:
 	addi.l	#$fa0,ball_vx                       	; 1f5d2
-	tst.w	dat_2b524                           	; 1f5dc
+	tst.w	hit_board                           	; 1f5dc
 	bmi.w	loc_1f6b2                           	; 1f5e2
 	bne.w	loc_1f60a                           	; 1f5e6
-	addq.w	#$1,dat_2b524                       	; 1f5ea
+	addq.w	#$1,hit_board                       	; 1f5ea
 	move.l	ball_vx,d0                          	; 1f5f0
 	asr.l	#$1,d0                              	; 1f5f6
 	sub.l	d0,ball_vx                          	; 1f5f8
@@ -644,10 +645,10 @@ loc_1f60a:
 
 loc_1f60c:
 	subi.l	#$fa0,ball_vx                       	; 1f60c
-	tst.w	dat_2b524                           	; 1f616
+	tst.w	hit_board                           	; 1f616
 	bmi.w	loc_1f6b2                           	; 1f61c
 	bne.w	loc_1f644                           	; 1f620
-	addq.w	#$1,dat_2b524                       	; 1f624
+	addq.w	#$1,hit_board                       	; 1f624
 	move.l	ball_vx,d0                          	; 1f62a
 	asr.l	#$1,d0                              	; 1f630
 	sub.l	d0,ball_vx                          	; 1f632
@@ -662,9 +663,9 @@ loc_1f644:
 
 loc_1f646:
 	addi.l	#$fa0,ball_vy                       	; 1f646
-	tst.w	dat_2b524                           	; 1f650
+	tst.w	hit_board                           	; 1f650
 	bne.w	loc_1f67a                           	; 1f656
-	addq.w	#$1,dat_2b524                       	; 1f65a
+	addq.w	#$1,hit_board                       	; 1f65a
 	move.l	ball_vy,d0                          	; 1f660
 	asr.l	#$1,d0                              	; 1f666
 	sub.l	d0,ball_vy                          	; 1f668
@@ -679,9 +680,9 @@ loc_1f67a:
 
 loc_1f67c:
 	subi.l	#$fa0,ball_vy                       	; 1f67c
-	tst.w	dat_2b524                           	; 1f686
+	tst.w	hit_board                           	; 1f686
 	bne.w	loc_1f6b0                           	; 1f68c
-	addq.w	#$1,dat_2b524                       	; 1f690
+	addq.w	#$1,hit_board                       	; 1f690
 	move.l	ball_vy,d0                          	; 1f696
 	asr.l	#$1,d0                              	; 1f69c
 	sub.l	d0,ball_vy                          	; 1f69e
@@ -700,9 +701,9 @@ loc_1f6b2:
 	rts	                                    	; 1f6be
 
 loc_1f6c0:
-	tst.w	dat_2b522                           	; 1f6c0
+	tst.w	hit_outer_wall                           	; 1f6c0
 	bne.w	loc_1f6e0                           	; 1f6c6
-	addq.w	#$1,dat_2b522                       	; 1f6ca
+	addq.w	#$1,hit_outer_wall                       	; 1f6ca
 	move.l	ball_vx,d0                          	; 1f6d0
 	asr.l	#$2,d0                              	; 1f6d6
 	neg.l	d0                                  	; 1f6d8
@@ -712,9 +713,9 @@ loc_1f6e0:
 	rts	                                    	; 1f6e0
 
 loc_1f6e2:
-	tst.w	dat_2b522                           	; 1f6e2
+	tst.w	hit_outer_wall                           	; 1f6e2
 	bne.w	loc_1f704                           	; 1f6e8
-	addq.w	#$1,dat_2b522                       	; 1f6ec
+	addq.w	#$1,hit_outer_wall                       	; 1f6ec
 	move.l	ball_vx,d0                          	; 1f6f2
 	clr.l	ball_vy                             	; 1f6f8
 	clr.l	ball_vx                             	; 1f6fe

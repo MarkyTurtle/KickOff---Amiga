@@ -21,67 +21,68 @@
 	dc.b	'NuNu',0                            	; 27216
 	dc.b	$00                                 	; 2721b
 
-dat_2721c:
+text_joystick1:
 	dc.b	'JOYSTICK 1',0                      	; 2721c
 
-dat_27227:
+text_joystick2:
 	dc.b	'JOYSTICK 2',0                      	; 27227
 
-dat_27232:
+text_computer:
 	dc.b	'COMPUTER',0                        	; 27232
 	dc.b	$00                                 	; 2723b
 
-dat_2723c:
+menu_language:
 	dc.w	$0000,$ffff,$0000,$0102,$0000,$04ff,$0224,$ff03	; 2723c
 	dc.w	$25ff,$0426,$ff05,$27ff,$0628       	; 2724c
 
-dat_27256:
+menu_main:
 	dc.w	$0000,$ffff,$0000,$0102,$0000,$04ff,$0201,$ff03	; 27256
 	dc.w	$02ff,$0403,$ff05,$04ff,$0605       	; 27266
 
 menu_actions:
-	dc.l	sub_1b05c                           	; 27270
-	dc.l	sub_1b10c                           	; 27274
-	dc.l	sub_1b274                           	; 27278
-	dc.l	sub_1c9ce                           	; 2727c
-	dc.l	sub_1b39e                           	; 27280
+	dc.l	menu_practice_skills                           	; 27270
+	dc.l	menu_practice_penalties                           	; 27274
+	dc.l	menu_single_game                           	; 27278
+	dc.l	menu_league                           	; 2727c
+	dc.l	menu_match_length                           	; 27280
 
-dat_27284:
+menu_practice:
 	dc.w	$0000,$ffff,$0000,$0102,$0001,$02fa,$0308,$fa05	; 27284
 	dc.w	$09fa,$070a                         	; 27294
 
-dat_27298:
+menu_penalties:
 	dc.w	$0000,$ffff,$0000,$0102,$0002,$02fa,$030b,$fa05	; 27298
 	dc.w	$0cfa,$070a                         	; 272a8
 
-dat_272ac:
+menu_single:
 	dc.w	$0000,$ffff,$0000,$0102,$0003,$02fa,$030b,$fa05	; 272ac
 	dc.w	$0cfa,$070a                         	; 272bc
 
-dat_272c0:
+menu_class_b:
 	dc.w	$0001,$ffff,$0000,$0102,$0039,$0001,$0002,$0102	; 272c0
 	dc.w	$000d,$04fc,$030e,$fc04,$0ffc,$0510,$fc06,$11fc	; 272d0
 	dc.w	$0712                               	; 272e0
 
-dat_272e2:
+menu_class_joystick1:
 	dc.w	$0001,$ffff,$0000,$0102,$003a,$0001,$0002,$0102	; 272e2
 	dc.w	$000d,$04fc,$030e,$fc04,$0ffc,$0510,$fc06,$11fc	; 272f2
 	dc.w	$0712                               	; 27302
 
-dat_27304:
+menu_class_computer:
 	dc.w	$0001,$ffff,$0000,$0102,$003b,$0001,$0002,$0102	; 27304
 	dc.w	$000d,$04fc,$030e,$fc04,$0ffc,$0510,$fc06,$11fc	; 27314
 	dc.w	$0712                               	; 27324
 
-dat_27326:
+menu_length:
 	dc.w	$0000,$ffff,$0000,$0102,$0005,$04fe,$033c,$fe04	; 27326
 	dc.w	$3dfe,$053e,$fe06,$3ffe,$0740       	; 27336
 
-dat_27340:
+; frames per half: 5, 10, 20, 30 and 45 minutes at 50 per second
+match_lengths:
 	dc.w	$0000,$3a98,$0000,$7530,$0000,$ea60,$0001,$5f90	; 27340
 	dc.w	$0002,$0f58                         	; 27350
 
-dat_27354:
+menu_play_again:
 	dc.w	$0000,$ffff,$0001,$0102,$0022,$01ff,$0423,$ff06	; 27354
 	dc.w	$0a00,$0000,$ffff,$00dc,$005a,$005a,$001e,$00be	; 27364
 	dc.w	$0046,$0046,$0028,$00aa,$0032,$0032,$003c,$008c	; 27374
@@ -220,21 +221,21 @@ dat_278a2:
 	dc.b	' 0 1 2 3 4 5 6 7 8 91011',0        	; 278a2
 	dc.b	$00                                 	; 278bb
 
-dat_278bc:
+file_scoreboard:
 	dc.b	'SCOREBOA.IFF',0                    	; 278bc
 
-dat_278c9:
+file_title:
 	dc.b	'TITLE',0                           	; 278c9
 	dc.b	$00                                 	; 278cf
 
-dat_278d0:
+black_palette:
 	dcb.b	32,0                                	; 278d0
 
-dat_278f0:
+menu_toss:
 	dc.w	$0000,$0001,$0005,$0102,$0022,$01ff,$0608,$ff07	; 278f0
 	dc.w	$0900                               	; 27900
 
-dat_27902:
+menu_formation:
 	dc.w	$0000,$0002,$0003,$0102,$0015,$0304,$0614,$0407	; 27902
 	dc.w	$1e0e,$0629,$0e07,$2a00,$0000,$0fff,$000c,$0fa0	; 27912
 	dc.w	$0fff,$0fff,$0fff,$0fff,$0fff,$0fff,$0fff,$0fff	; 27922
@@ -329,42 +330,42 @@ dat_27a98:
 	dc.b	$00,$19,$00,$07,$00,$07,$00         	; 27a98
 	dc.b	'ZA. DENT',0                        	; 27a9f
 
-dat_27aa8:
+files_topleague:
 	dc.b	'topleague.dut',0                   	; 27aa8
 	dc.b	'topleague.fre',0                   	; 27ab6
 	dc.b	'topleague.ger',0                   	; 27ac4
 	dc.b	'topleague.ita',0                   	; 27ad2
 
-dat_27ae0:
+files_lmenu1:
 	dc.b	'LMENU1.ENG',0                      	; 27ae0
 	dc.b	'LMENU1.DUT',0                      	; 27aeb
 	dc.b	'LMENU1.FRE',0                      	; 27af6
 	dc.b	'LMENU1.GER',0                      	; 27b01
 	dc.b	'LMENU1.ITA',0                      	; 27b0c
 
-dat_27b17:
+files_lmenu2:
 	dc.b	'LMENU2.ENG',0                      	; 27b17
 	dc.b	'LMENU2.DUT',0                      	; 27b22
 	dc.b	'LMENU2.FRE',0                      	; 27b2d
 	dc.b	'LMENU2.GER',0                      	; 27b38
 	dc.b	'LMENU2.ITA',0                      	; 27b43
 
-dat_27b4e:
+files_lmenu3:
 	dc.b	'LMENU3.ENG',0                      	; 27b4e
 	dc.b	'LMENU3.DUT',0                      	; 27b59
 	dc.b	'LMENU3.FRE',0                      	; 27b64
 	dc.b	'LMENU3.GER',0                      	; 27b6f
 	dc.b	'LMENU3.ITA',0                      	; 27b7a
 
-dat_27b85:
+file_mainleague:
 	dc.b	'MAINLEAGUE',0                      	; 27b85
 
-dat_27b90:
+buttons_league:
 	dc.w	$0000,$0002,$0006,$00d6,$0058,$0015,$000e,$005e	; 27b90
 	dc.w	$00d6,$0082,$0015,$000e,$00e0,$00d6,$0057,$0015	; 27ba0
 	dc.w	$000e                               	; 27bb0
 
-dat_27bb2:
+buttons_modify:
 	dc.w	$0001,$0008,$0006,$0053,$0132,$0010,$0005,$0006	; 27bb2
 	dc.w	$0063,$0132,$0010,$0005,$0006,$0073,$0132,$0010	; 27bc2
 	dc.w	$0005,$0006,$0083,$0132,$0010,$0005,$0006,$0093	; 27bd2
@@ -372,15 +373,16 @@ dat_27bb2:
 	dc.w	$0006,$00b3,$0132,$0010,$0005,$0006,$00c3,$0132	; 27bf2
 	dc.w	$0010,$0005,$0006,$00d6,$0131,$0015,$000e	; 27c02
 
-dat_27c10:
+buttons_match:
 	dc.w	$0000,$0002,$0006,$00d6,$0064,$0015,$000e,$006a	; 27c10
 	dc.w	$00d6,$0068,$0015,$000e,$00d2,$00d6,$0065,$0015	; 27c20
 	dc.w	$000e                               	; 27c30
 
-dat_27c32:
+league_columns:
 	dc.w	$009e,$00b7,$00cf,$00e7,$00ff,$0123 	; 27c32
 
-dat_27c3e:
+; 56 matches: home, away. 14 rounds of 4, everyone plays everyone twice
+fixtures:
 	dc.w	$0000,$0001,$0002,$0003,$0004,$0005,$0006,$0007	; 27c3e
 	dc.w	$0000,$0002,$0001,$0003,$0004,$0006,$0005,$0007	; 27c4e
 	dc.w	$0000,$0003,$0001,$0002,$0004,$0007,$0005,$0006	; 27c5e
@@ -396,10 +398,10 @@ dat_27c3e:
 	dc.w	$0005,$0003,$0004,$0002,$0007,$0001,$0006,$0000	; 27cfe
 	dc.w	$0006,$0003,$0005,$0002,$0004,$0001,$0007,$0000	; 27d0e
 
-dat_27d1e:
+league_colours:
 	dc.w	$080a,$0fff,$000f,$00be,$0999,$0f80,$0e00,$0fc0	; 27d1e
 
-dat_27d2e:
+country_names:
 	dc.l	dat_27d42                           	; 27d2e
 	dc.l	dat_27d82                           	; 27d32
 	dc.l	dat_27dcf                           	; 27d36

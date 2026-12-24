@@ -69,6 +69,8 @@ Keys in a match: Q sound, P pause, X radar size, D radar on/off, C second effect
 
 ## Original bugs and oddities
 
+(Two more, in the match code, are at the end of PLAY.md.)
+
 * `kload` reads `$000DFF88` where `$DFF088` (`COPJMP1`) was clearly meant, so the blank screen starts a frame late at most.
 * When a player takes a loose ball there is no previous owner, but `$24DFE` still writes to that player's record: address
   `$1E`, half of the TRAPV vector. The game never uses TRAPV, so a 68000 does not notice.
@@ -77,7 +79,8 @@ Keys in a match: Q sound, P pause, X radar size, D radar on/off, C second effect
 
 ## Status
 
-* Every address is confirmed (see DISK.md). 145 routines, tables and variables are named; the rest are `sub_`, `loc_` or
-  `dat_` plus the address.
+* Every address is confirmed (see DISK.md). About 700 routines, tables and variables are named; the rest are `sub_`,
+  `loc_` or `dat_` plus the address, mostly steps inside a named routine.
+* The records are described in [DATA.md](DATA.md), the match phases, player states and computer play in [PLAY.md](PLAY.md).
 * Built at `$1C000`, the game was run in FS-UAE through the menus and into a match.
-* Least explored: the computer AI, the 44 player and 54 keeper states, the 36 match phases, and the league screens.
+* Least explored: the text drawing details and the league screens' drawing.

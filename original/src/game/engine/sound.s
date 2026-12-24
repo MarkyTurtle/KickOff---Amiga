@@ -5,9 +5,9 @@
 ; SOUNDS: long offset to table; table = count.w, offsets.l; sample = period.w, length.l, 8-bit signed data
 load_sounds:
 	move.w	#$f,$dff096.l                       	; 254f4
-	move.l	a5,dat_2bacc                        	; 254fc
+	move.l	a5,sound_data                       	; 254fc
 	move.l	#$3ed,d2                            	; 25502
-	lea.l	dat_2ad70,a2                        	; 25508
+	lea.l	file_sounds,a2                      	; 25508
 	move.l	a2,d1                               	; 2550e
 	jsr	dos_open                            	; 25510
 	move.l	d0,dat_2bac8                        	; 25516
@@ -18,7 +18,7 @@ load_sounds:
 	movea.l	(a5),a2                             	; 25530
 	adda.l	a5,a2                               	; 25532
 	move.w	(a2)+,d0                            	; 25534
-	move.l	a2,dat_2bad0                        	; 25536
+	move.l	a2,sound_table                      	; 25536
 	asl.w	#$2,d0                              	; 2553c
 	ext.l	d0                                  	; 2553e
 	add.l	a2,d0                               	; 25540
@@ -96,7 +96,7 @@ sfx_ch0_if_free:
 sfx_ch0:
 	move.w	#$1,$dff096.l                       	; 25646
 	move.w	#$1,$dff0a6.l                       	; 2564e
-	tst.w	dat_2ae6a                           	; 25656
+	tst.w	sound_off                           	; 25656
 	bne.w	loc_256b6                           	; 2565c
 	movem.l	d0-d3/a0-a2,-(a7)                   	; 25660
 	move.l	a2,dat_2ba62                        	; 25664
@@ -175,9 +175,9 @@ loc_2577e:
 loc_2578a:
 	subi.w	#$65,d0                             	; 2578a
 	lsl.w	#$2,d0                              	; 2578e
-	movea.l	dat_2bad0,a0                        	; 25790
+	movea.l	sound_table,a0                      	; 25790
 	movea.l	(a0,d0.w),a0                        	; 25796
-	adda.l	dat_2bacc,a0                        	; 2579a
+	adda.l	sound_data,a0                       	; 2579a
 	move.w	dat_2ba60,dat_2ba6e                 	; 257a0
 	move.l	$2(a0),d0                           	; 257aa
 	lsr.l	#$1,d0                              	; 257ae
@@ -193,9 +193,9 @@ loc_2578a:
 loc_257de:
 	subq.w	#$1,d0                              	; 257de
 	lsl.w	#$2,d0                              	; 257e0
-	movea.l	dat_2bad0,a0                        	; 257e2
+	movea.l	sound_table,a0                      	; 257e2
 	movea.l	(a0,d0.w),a0                        	; 257e8
-	adda.l	dat_2bacc,a0                        	; 257ec
+	adda.l	sound_data,a0                       	; 257ec
 	move.w	(a0),dat_2ba6e                      	; 257f2
 	move.l	$2(a0),d0                           	; 257f8
 	lsr.l	#$1,d0                              	; 257fc
@@ -232,7 +232,7 @@ sub_25844:
 sfx_ch1:
 	move.w	#$2,$dff096.l                       	; 2587c
 	move.w	#$1,$dff0b6.l                       	; 25884
-	tst.w	dat_2ae6a                           	; 2588c
+	tst.w	sound_off                           	; 2588c
 	bne.w	loc_258ec                           	; 25892
 	movem.l	d0-d3/a0-a2,-(a7)                   	; 25896
 	move.l	a2,dat_2ba7e                        	; 2589a
@@ -311,9 +311,9 @@ loc_259b4:
 loc_259c0:
 	subi.w	#$65,d0                             	; 259c0
 	lsl.w	#$2,d0                              	; 259c4
-	movea.l	dat_2bad0,a0                        	; 259c6
+	movea.l	sound_table,a0                      	; 259c6
 	movea.l	(a0,d0.w),a0                        	; 259cc
-	adda.l	dat_2bacc,a0                        	; 259d0
+	adda.l	sound_data,a0                       	; 259d0
 	move.w	dat_2ba7c,dat_2ba8a                 	; 259d6
 	move.l	$2(a0),d0                           	; 259e0
 	lsr.l	#$1,d0                              	; 259e4
@@ -329,9 +329,9 @@ loc_259c0:
 loc_25a14:
 	subq.w	#$1,d0                              	; 25a14
 	lsl.w	#$2,d0                              	; 25a16
-	movea.l	dat_2bad0,a0                        	; 25a18
+	movea.l	sound_table,a0                      	; 25a18
 	movea.l	(a0,d0.w),a0                        	; 25a1e
-	adda.l	dat_2bacc,a0                        	; 25a22
+	adda.l	sound_data,a0                       	; 25a22
 	move.w	(a0),dat_2ba8a                      	; 25a28
 	move.l	$2(a0),d0                           	; 25a2e
 	lsr.l	#$1,d0                              	; 25a32
@@ -368,7 +368,7 @@ sub_25a7a:
 sfx_ch2:
 	move.w	#$4,$dff096.l                       	; 25ab2
 	move.w	#$1,$dff0c6.l                       	; 25aba
-	tst.w	dat_2ae6a                           	; 25ac2
+	tst.w	sound_off                           	; 25ac2
 	bne.w	loc_25b22                           	; 25ac8
 	movem.l	d0-d3/a0-a2,-(a7)                   	; 25acc
 	move.l	a2,dat_2ba9a                        	; 25ad0
@@ -447,9 +447,9 @@ loc_25bea:
 loc_25bf6:
 	subi.w	#$65,d0                             	; 25bf6
 	lsl.w	#$2,d0                              	; 25bfa
-	movea.l	dat_2bad0,a0                        	; 25bfc
+	movea.l	sound_table,a0                      	; 25bfc
 	movea.l	(a0,d0.w),a0                        	; 25c02
-	adda.l	dat_2bacc,a0                        	; 25c06
+	adda.l	sound_data,a0                       	; 25c06
 	move.w	dat_2ba98,dat_2baa6                 	; 25c0c
 	move.l	$2(a0),d0                           	; 25c16
 	lsr.l	#$1,d0                              	; 25c1a
@@ -465,9 +465,9 @@ loc_25bf6:
 loc_25c4a:
 	subq.w	#$1,d0                              	; 25c4a
 	lsl.w	#$2,d0                              	; 25c4c
-	movea.l	dat_2bad0,a0                        	; 25c4e
+	movea.l	sound_table,a0                      	; 25c4e
 	movea.l	(a0,d0.w),a0                        	; 25c54
-	adda.l	dat_2bacc,a0                        	; 25c58
+	adda.l	sound_data,a0                       	; 25c58
 	move.w	(a0),dat_2baa6                      	; 25c5e
 	move.l	$2(a0),d0                           	; 25c64
 	lsr.l	#$1,d0                              	; 25c68
@@ -504,7 +504,7 @@ sub_25cb0:
 sfx_ch3:
 	move.w	#$8,$dff096.l                       	; 25ce8
 	move.w	#$1,$dff0d6.l                       	; 25cf0
-	tst.w	dat_2ae6a                           	; 25cf8
+	tst.w	sound_off                           	; 25cf8
 	bne.w	loc_25d58                           	; 25cfe
 	movem.l	d0-d3/a0-a2,-(a7)                   	; 25d02
 	move.l	a2,dat_2bab6                        	; 25d06
@@ -583,9 +583,9 @@ loc_25e20:
 loc_25e2c:
 	subi.w	#$65,d0                             	; 25e2c
 	lsl.w	#$2,d0                              	; 25e30
-	movea.l	dat_2bad0,a0                        	; 25e32
+	movea.l	sound_table,a0                      	; 25e32
 	movea.l	(a0,d0.w),a0                        	; 25e38
-	adda.l	dat_2bacc,a0                        	; 25e3c
+	adda.l	sound_data,a0                       	; 25e3c
 	move.w	dat_2bab4,dat_2bac2                 	; 25e42
 	move.l	$2(a0),d0                           	; 25e4c
 	lsr.l	#$1,d0                              	; 25e50
@@ -601,9 +601,9 @@ loc_25e2c:
 loc_25e80:
 	subq.w	#$1,d0                              	; 25e80
 	lsl.w	#$2,d0                              	; 25e82
-	movea.l	dat_2bad0,a0                        	; 25e84
+	movea.l	sound_table,a0                      	; 25e84
 	movea.l	(a0,d0.w),a0                        	; 25e8a
-	adda.l	dat_2bacc,a0                        	; 25e8e
+	adda.l	sound_data,a0                       	; 25e8e
 	move.w	(a0),dat_2bac2                      	; 25e94
 	move.l	$2(a0),d0                           	; 25e9a
 	lsr.l	#$1,d0                              	; 25e9e

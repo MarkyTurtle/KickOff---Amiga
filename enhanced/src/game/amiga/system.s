@@ -184,9 +184,9 @@ loc_2707e:
 key_wait:
 	moveq	#0,d0                               	; 27086
 	move.b	$bfec01.l,d0                        	; 27088
-	cmp.b	dat_2bae0,d0                        	; 2708e
+	cmp.b	last_key,d0                        	; 2708e
 	beq.s	key_wait                            	; 27094
-	move.b	d0,dat_2bae0                        	; 27096
+	move.b	d0,last_key                        	; 27096
 	btst	#$0,d0                              	; 2709c
 	beq.s	key_wait                            	; 270a0
 	lsr.w	#$1,d0                              	; 270a2
@@ -195,9 +195,9 @@ key_wait:
 key_poll:
 	moveq	#0,d0                               	; 270a6
 	move.b	$bfec01.l,d0                        	; 270a8
-	cmp.b	dat_2bae0,d0                        	; 270ae
+	cmp.b	last_key,d0                        	; 270ae
 	beq.w	loc_270ca                           	; 270b4
-	move.b	d0,dat_2bae0                        	; 270b8
+	move.b	d0,last_key                        	; 270b8
 	btst	#$0,d0                              	; 270be
 	beq.w	loc_270ca                           	; 270c2
 	lsr.w	#$1,d0                              	; 270c6
@@ -209,7 +209,7 @@ loc_270ca:
 
 key_to_ascii:
 	move.l	a0,-(a7)                            	; 270d0
-	lea.l	dat_2ae81,a0                        	; 270d2
+	lea.l	key_table,a0                        	; 270d2
 	eori.w	#$7f,d0                             	; 270d8
 	ext.w	d0                                  	; 270dc
 	move.b	(a0,d0.w),d0                        	; 270de

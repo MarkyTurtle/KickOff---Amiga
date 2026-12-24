@@ -7,6 +7,8 @@ Dino Dini / Anco, 1989, version 1.1: a disassembly of the original Amiga disk.
 | [`original/`](original) | The original game as source that assembles byte-identical, the disk's files, and the extracted graphics and sounds |
 | [`original/docs/DISK.md`](original/docs/DISK.md) | The disk and its file formats, and the deleted file still on it |
 | [`original/docs/GAME.md`](original/docs/GAME.md) | How the game was made and how it works |
+| [`original/docs/PLAY.md`](original/docs/PLAY.md) | How a match is played: phases, player and goalkeeper states, how the computer decides |
+| [`original/docs/DATA.md`](original/docs/DATA.md) | The records and tables: players, teams, ball, referees, team classes, league, menus, sounds |
 | [`enhanced/`](enhanced) | The game started from a normal AmigaDOS disk, with leagues saved as files, for the A500 up to the A4000; [what has changed](enhanced/ENHANCEMENTS.md), [what is next](enhanced/TODO.md) |
 | [`BUILDING.md`](BUILDING.md) | How to build and check |
 

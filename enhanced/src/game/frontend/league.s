@@ -7,7 +7,7 @@ loc_1c660:
 	dc.w	$203c,$ffff,$0001                   	; 1c66c
 	jmp	fatal_exit                          	; 1c672
 
-sub_1c678:
+print_middle:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1c678
 	moveq	#-1,d0                              	; 1c67c
 	move.l	a4,-(a7)                            	; 1c67e
@@ -21,29 +21,29 @@ loc_1c680:
 	move.w	#$1a,d1                             	; 1c68a
 	sub.w	d0,d1                               	; 1c68e
 	mulu.w	#$6,d1                              	; 1c690
-	move.w	d1,dat_2b394                        	; 1c694
+	move.w	d1,print_x                        	; 1c694
 	jsr	print_string                        	; 1c69a
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1c6a0
 	rts	                                    	; 1c6a4
 
-sub_1c6a6:
-	jsr	sub_1c6cc                           	; 1c6a6
-	lea.l	dat_2b060,a3                        	; 1c6ac
+league_init:
+	jsr	league_default_names                           	; 1c6a6
+	lea.l	league_table,a3                        	; 1c6ac
 	move.w	#$7,d7                              	; 1c6b2
 
 loc_1c6b6:
 	clr.w	0(a3)                               	; 1c6b6
 	adda.l	#$10,a3                             	; 1c6ba
 	dbra	d7,loc_1c6b6                        	; 1c6c0
-	jsr	sub_1ce72                           	; 1c6c4
+	jsr	league_disk_init                           	; 1c6c4
 	rts	                                    	; 1c6ca
 
-sub_1c6cc:
-	lea.l	dat_27d2e,a3                        	; 1c6cc
-	move.w	dat_2b3a2,d7                        	; 1c6d2
+league_default_names:
+	lea.l	country_names,a3                        	; 1c6cc
+	move.w	language,d7                        	; 1c6d2
 	lsl.w	#$2,d7                              	; 1c6d8
 	movea.l	(a3,d7.w),a3                        	; 1c6da
-	lea.l	dat_2b0e0,a2                        	; 1c6de
+	lea.l	league_names,a2                        	; 1c6de
 	move.w	#$0,d7                              	; 1c6e4
 
 loc_1c6e8:
@@ -62,41 +62,41 @@ loc_1c6f8:
 	bne.s	loc_1c6e8                           	; 1c6fe
 	rts	                                    	; 1c700
 
-sub_1c702:
-	lea.l	dat_2b060,a3                        	; 1c702
+league_name_draw:
+	lea.l	league_table,a3                        	; 1c702
 	move.w	d7,d6                               	; 1c708
 	mulu.w	#$10,d6                             	; 1c70a
 	adda.l	d6,a3                               	; 1c70e
-	lea.l	dat_2b0e0,a4                        	; 1c710
+	lea.l	league_names,a4                        	; 1c710
 	move.w	$c(a3),d1                           	; 1c716
 	mulu.w	#$10,d1                             	; 1c71a
 	addi.w	#$58,d1                             	; 1c71e
-	move.w	d1,dat_2b396                        	; 1c722
-	move.w	#$20,dat_2b394                      	; 1c728
-	move.w	#$56,dat_2b398                      	; 1c730
+	move.w	d1,print_y                        	; 1c722
+	move.w	#$20,print_x                      	; 1c728
+	move.w	#$56,print_style                      	; 1c730
 	move.w	d7,d0                               	; 1c738
 	mulu.w	#$10,d0                             	; 1c73a
 	adda.l	d0,a4                               	; 1c73e
 	jsr	print_string                        	; 1c740
 	rts	                                    	; 1c746
 
-sub_1c748:
+league_row_draw:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1c748
-	jsr	sub_1c702(pc)                       	; 1c74c
-	lea.l	dat_27c32,a2                        	; 1c750
-	lea.l	dat_2b060,a3                        	; 1c756
+	jsr	league_name_draw(pc)                       	; 1c74c
+	lea.l	league_columns,a2                        	; 1c750
+	lea.l	league_table,a3                        	; 1c756
 	move.w	d7,d6                               	; 1c75c
 	mulu.w	#$10,d6                             	; 1c75e
 	adda.l	d6,a3                               	; 1c762
-	lea.l	dat_27d1e,a4                        	; 1c764
+	lea.l	league_colours,a4                        	; 1c764
 	move.w	d7,d5                               	; 1c76a
 	lsl.w	#$1,d5                              	; 1c76c
 	move.w	$c(a3),d4                           	; 1c76e
 	lsl.w	#$1,d4                              	; 1c772
 	lea.l	dat_2af3e,a5                        	; 1c774
 	move.w	(a4,d5.w),(a5,d4.w)                 	; 1c77a
-	move.w	(a2)+,dat_2b394                     	; 1c780
-	addi.w	#$2,dat_2b394                       	; 1c786
+	move.w	(a2)+,print_x                     	; 1c780
+	addi.w	#$2,print_x                       	; 1c786
 	move.w	(a3)+,d0                            	; 1c78e
 	cmpi.w	#$3,d0                              	; 1c790
 	beq.w	loc_1c7a8                           	; 1c794
@@ -113,12 +113,12 @@ loc_1c7b0:
 	move.w	#$43,d0                             	; 1c7b0
 
 loc_1c7b4:
-	jsr	sub_1de38                           	; 1c7b4
+	jsr	print_char                           	; 1c7b4
 	move.w	#$4,d6                              	; 1c7ba
 
 loc_1c7be:
-	move.w	(a2)+,dat_2b394                     	; 1c7be
-	subi.w	#$18,dat_2b394                      	; 1c7c4
+	move.w	(a2)+,print_x                     	; 1c7be
+	subi.w	#$18,print_x                      	; 1c7c4
 	move.w	(a3)+,d0                            	; 1c7cc
 	jsr	print_number                        	; 1c7ce
 	dbra	d6,loc_1c7be                        	; 1c7d4
@@ -132,14 +132,14 @@ sub_1c7de:
 
 sub_1c7ea:
 	move.w	#$2a,d0                             	; 1c7ea
-	jsr	sub_1de38                           	; 1c7ee
-	subi.w	#$6,dat_2b394                       	; 1c7f4
+	jsr	print_char                           	; 1c7ee
+	subi.w	#$6,print_x                       	; 1c7f4
 	rts	                                    	; 1c7fc
 
 sub_1c7fe:
-	jsr	sub_1c702(pc)                       	; 1c7fe
+	jsr	league_name_draw(pc)                       	; 1c7fe
 	jsr	sub_1c7de(pc)                       	; 1c802
-	lea.l	dat_2b0e0,a4                        	; 1c806
+	lea.l	league_names,a4                        	; 1c806
 	move.w	d7,d0                               	; 1c80c
 	mulu.w	#$10,d0                             	; 1c80e
 	adda.l	d0,a4                               	; 1c812
@@ -155,14 +155,14 @@ loc_1c818:
 	clr.b	(a4)                                	; 1c826
 
 loc_1c828:
-	jsr	sub_1c702(pc)                       	; 1c828
+	jsr	league_name_draw(pc)                       	; 1c828
 	jsr	sub_1c7de(pc)                       	; 1c82c
 	rts	                                    	; 1c830
 
 sub_1c832:
-	jsr	sub_1c702(pc)                       	; 1c832
+	jsr	league_name_draw(pc)                       	; 1c832
 	jsr	sub_1c7de(pc)                       	; 1c836
-	lea.l	dat_2b0e0,a4                        	; 1c83a
+	lea.l	league_names,a4                        	; 1c83a
 	move.w	d7,d0                               	; 1c840
 	mulu.w	#$10,d0                             	; 1c842
 	adda.l	d0,a4                               	; 1c846
@@ -178,14 +178,14 @@ loc_1c84c:
 	move.b	d2,-(a4)                            	; 1c85c
 
 loc_1c85e:
-	jsr	sub_1c702(pc)                       	; 1c85e
+	jsr	league_name_draw(pc)                       	; 1c85e
 	jsr	sub_1c7de(pc)                       	; 1c862
 	rts	                                    	; 1c866
 
-sub_1c868:
+league_edit_team:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1c868
 	jsr	sub_1b926                           	; 1c86c
-	lea.l	dat_2b060,a3                        	; 1c872
+	lea.l	league_table,a3                        	; 1c872
 	move.w	#$0,d6                              	; 1c878
 
 loc_1c87c:
@@ -197,8 +197,8 @@ loc_1c87c:
 
 loc_1c88e:
 	move.w	d6,d7                               	; 1c88e
-	jsr	sub_1c702(pc)                       	; 1c890
-	jsr	sub_1c702(pc)                       	; 1c894
+	jsr	league_name_draw(pc)                       	; 1c890
+	jsr	league_name_draw(pc)                       	; 1c894
 	move.w	#$1,dat_2b04a                       	; 1c898
 	move.w	#$1,dat_2b048                       	; 1c8a0
 	jsr	sub_1c7ea(pc)                       	; 1c8a8
@@ -214,7 +214,7 @@ loc_1c8b0:
 loc_1c8c8:
 	jsr	wait_vblank                         	; 1c8c8
 	jsr	joystick_read                       	; 1c8ce
-	lea.l	dat_2b894,a3                        	; 1c8d4
+	lea.l	joystick1,a3                        	; 1c8d4
 	tst.w	$2(a3)                              	; 1c8da
 	bpl.w	loc_1c8f0                           	; 1c8de
 	tst.w	dat_2b04a                           	; 1c8e2
@@ -231,10 +231,10 @@ loc_1c8f6:
 	jsr	key_to_ascii                        	; 1c900
 	cmpi.w	#$80,d0                             	; 1c906
 	bne.w	loc_1c958                           	; 1c90a
-	move.w	dat_2b394,-(a7)                     	; 1c90e
-	move.w	dat_2b396,-(a7)                     	; 1c914
-	jsr	sub_1c748(pc)                       	; 1c91a
-	lea.l	dat_2b060,a4                        	; 1c91e
+	move.w	print_x,-(a7)                     	; 1c90e
+	move.w	print_y,-(a7)                     	; 1c914
+	jsr	league_row_draw(pc)                       	; 1c91a
+	lea.l	league_table,a4                        	; 1c91e
 	move.w	d7,d0                               	; 1c924
 	mulu.w	#$10,d0                             	; 1c926
 	adda.l	d0,a4                               	; 1c92a
@@ -247,9 +247,9 @@ loc_1c93e:
 	move.w	#$3,0(a4)                           	; 1c93e
 
 loc_1c944:
-	jsr	sub_1c748(pc)                       	; 1c944
-	move.w	(a7)+,dat_2b396                     	; 1c948
-	move.w	(a7)+,dat_2b394                     	; 1c94e
+	jsr	league_row_draw(pc)                       	; 1c944
+	move.w	(a7)+,print_y                     	; 1c948
+	move.w	(a7)+,print_x                     	; 1c94e
 	bra.w	loc_1c8b0                           	; 1c954
 
 loc_1c958:
@@ -291,21 +291,22 @@ loc_1c9b6:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1c9ba
 	rts	                                    	; 1c9be
 
-sub_1c9c0:
+league_table_draw:
 	move.w	#$7,d7                              	; 1c9c0
 
 loc_1c9c4:
-	jsr	sub_1c748(pc)                       	; 1c9c4
+	jsr	league_row_draw(pc)                       	; 1c9c4
 	dbra	d7,loc_1c9c4                        	; 1c9c8
 	rts	                                    	; 1c9cc
 
-sub_1c9ce:
+; clears the table and shuffles the starting order; the order decides the fixtures and settles ties
+menu_league:
 	move.w	#$0,d7                              	; 1c9ce
 
 loc_1c9d2:
 	move.w	d7,d5                               	; 1c9d2
 	mulu.w	#$10,d5                             	; 1c9d4
-	lea.l	dat_2b060,a2                        	; 1c9d8
+	lea.l	league_table,a2                        	; 1c9d8
 	adda.l	d5,a2                               	; 1c9de
 	adda.l	#$2,a2                              	; 1c9e0
 	move.w	#$4,d6                              	; 1c9e6
@@ -317,7 +318,7 @@ loc_1c9ea:
 	addq.w	#$1,d7                              	; 1c9f2
 	cmpi.w	#$8,d7                              	; 1c9f4
 	bne.s	loc_1c9d2                           	; 1c9f8
-	lea.l	dat_2b060,a2                        	; 1c9fa
+	lea.l	league_table,a2                        	; 1c9fa
 	move.w	#$c8,d7                             	; 1ca00
 
 loc_1ca04:
@@ -339,50 +340,50 @@ loc_1ca04:
 	move.w	d2,$e(a2,d1.w)                      	; 1ca4a
 	move.w	$c(a2,d0.w),$e(a2,d0.w)             	; 1ca4e
 	dbra	d7,loc_1ca04                        	; 1ca54
-	clr.w	dat_2b160                           	; 1ca58
+	clr.w	league_match                           	; 1ca58
 
 loc_1ca5e:
-	lea.l	dat_27b85,a2                        	; 1ca5e
-	jsr	sub_1bcfe                           	; 1ca64
-	lea.l	dat_27aa8,a3                        	; 1ca6a
+	lea.l	file_mainleague,a2                        	; 1ca5e
+	jsr	load_menu_picture                           	; 1ca64
+	lea.l	files_topleague,a3                        	; 1ca6a
 	move.w	#$e,d0                              	; 1ca70
-	mulu.w	dat_2b3a2,d0                        	; 1ca74
+	mulu.w	language,d0                        	; 1ca74
 	beq.w	loc_1ca9a                           	; 1ca7a
 	subi.l	#$e,d0                              	; 1ca7e
 	adda.l	d0,a3                               	; 1ca84
 	move.w	#$0,d0                              	; 1ca86
 	move.w	#$23,d1                             	; 1ca8a
 	move.l	#$1e00,d3                           	; 1ca8e
-	jsr	sub_1ba24                           	; 1ca94
+	jsr	draw_league_strip                           	; 1ca94
 
 loc_1ca9a:
-	jsr	sub_1c9c0(pc)                       	; 1ca9a
+	jsr	league_table_draw(pc)                       	; 1ca9a
 
 loc_1ca9e:
-	lea.l	dat_27ae0,a3                        	; 1ca9e
+	lea.l	files_lmenu1,a3                        	; 1ca9e
 	move.w	#$b,d0                              	; 1caa4
-	mulu.w	dat_2b3a2,d0                        	; 1caa8
+	mulu.w	language,d0                        	; 1caa8
 	adda.l	d0,a3                               	; 1caae
 	move.w	#$0,d0                              	; 1cab0
 	move.w	#$d6,d1                             	; 1cab4
 	move.l	#$dc0,d3                            	; 1cab8
-	jsr	sub_1ba24                           	; 1cabe
-	jsr	sub_1bc88                           	; 1cac4
-	lea.l	dat_27b90,a2                        	; 1caca
-	jsr	sub_1ba56                           	; 1cad0
+	jsr	draw_league_strip                           	; 1cabe
+	jsr	fade_to_palette                           	; 1cac4
+	lea.l	buttons_league,a2                        	; 1caca
+	jsr	button_select                           	; 1cad0
 	cmpi.w	#$2,d6                              	; 1cad6
-	beq.w	loc_1cc7c                           	; 1cada
+	beq.w	league_next_match                           	; 1cada
 	cmpi.w	#$1,d6                              	; 1cade
 	bne.w	loc_1caf0                           	; 1cae2
-	jsr	sub_1d3dc                           	; 1cae6
+	jsr	league_load                           	; 1cae6
 	bra.w	loc_1ca5e                           	; 1caec
 
 loc_1caf0:
-	jsr	sub_1d5ba                           	; 1caf0
+	jsr	league_modify                           	; 1caf0
 	bra.s	loc_1ca9e                           	; 1caf6
 
-sub_1caf8:
-	lea.l	dat_2b060,a3                        	; 1caf8
+league_find_team:
+	lea.l	league_table,a3                        	; 1caf8
 	move.w	#$7,d2                              	; 1cafe
 
 loc_1cb02:
@@ -392,8 +393,8 @@ loc_1cb02:
 	dbeq	d2,loc_1cb02                        	; 1cb0c
 	rts	                                    	; 1cb10
 
-sub_1cb12:
-	lea.l	dat_2b060,a3                        	; 1cb12
+league_mark_team:
+	lea.l	league_table,a3                        	; 1cb12
 	mulu.w	#$10,d1                             	; 1cb18
 	adda.l	d1,a3                               	; 1cb1c
 	move.w	$c(a3),d1                           	; 1cb1e
@@ -403,10 +404,10 @@ sub_1cb12:
 	move.w	#$7,d2                              	; 1cb2e
 	move.w	#$96,d3                             	; 1cb32
 	move.w	#$d,d4                              	; 1cb36
-	jsr	sub_1e170                           	; 1cb3a
+	jsr	box_draw_xor                           	; 1cb3a
 	rts	                                    	; 1cb40
 
-sub_1cb42:
+league_sort:
 	move.w	#$7,d7                              	; 1cb42
 
 loc_1cb46:
@@ -414,7 +415,7 @@ loc_1cb46:
 	clr.w	d5                                  	; 1cb4a
 
 loc_1cb4c:
-	lea.l	dat_2b060,a3                        	; 1cb4c
+	lea.l	league_table,a3                        	; 1cb4c
 	move.w	d6,d0                               	; 1cb52
 	mulu.w	#$10,d0                             	; 1cb54
 	movea.l	a3,a4                               	; 1cb58
@@ -455,10 +456,10 @@ loc_1cbc4:
 	dbra	d7,loc_1cb46                        	; 1cbcc
 	rts	                                    	; 1cbd0
 
-sub_1cbd2:
+league_who_plays:
 	clr.l	$8a(a6)                             	; 1cbd2
 	clr.l	$8e(a6)                             	; 1cbd6
-	lea.l	dat_2b060,a3                        	; 1cbda
+	lea.l	league_table,a3                        	; 1cbda
 	move.w	#$7,d0                              	; 1cbe0
 
 loc_1cbe4:
@@ -469,111 +470,111 @@ loc_1cbe4:
 loc_1cbf2:
 	adda.l	#$10,a3                             	; 1cbf2
 	dbra	d0,loc_1cbe4                        	; 1cbf8
-	lea.l	dat_2b060,a3                        	; 1cbfc
+	lea.l	league_table,a3                        	; 1cbfc
 	movea.l	a3,a4                               	; 1cc02
-	move.w	dat_2b04e,d0                        	; 1cc04
+	move.w	home_row,d0                        	; 1cc04
 	mulu.w	#$10,d0                             	; 1cc0a
 	adda.l	d0,a3                               	; 1cc0e
-	move.w	dat_2b050,d0                        	; 1cc10
+	move.w	away_row,d0                        	; 1cc10
 	mulu.w	#$10,d0                             	; 1cc16
 	adda.l	d0,a4                               	; 1cc1a
 	tst.w	0(a3)                               	; 1cc1c
 	beq.w	loc_1cc5c                           	; 1cc20
-	lea.l	dat_2b894,a2                        	; 1cc24
+	lea.l	joystick1,a2                        	; 1cc24
 	move.l	a2,$8a(a6)                          	; 1cc2a
-	move.w	dat_2b04e,d7                        	; 1cc2e
+	move.w	home_row,d7                        	; 1cc2e
 	move.w	#$1,0(a3)                           	; 1cc34
 	tst.w	0(a4)                               	; 1cc3a
 	beq.w	loc_1cc7a                           	; 1cc3e
-	lea.l	dat_2b890,a2                        	; 1cc42
+	lea.l	joystick2,a2                        	; 1cc42
 	move.l	a2,$8e(a6)                          	; 1cc48
-	move.w	dat_2b050,d7                        	; 1cc4c
+	move.w	away_row,d7                        	; 1cc4c
 	move.w	#$2,0(a4)                           	; 1cc52
 	bra.w	loc_1cc7a                           	; 1cc58
 
 loc_1cc5c:
 	tst.w	0(a4)                               	; 1cc5c
 	beq.w	loc_1cc7a                           	; 1cc60
-	lea.l	dat_2b894,a2                        	; 1cc64
+	lea.l	joystick1,a2                        	; 1cc64
 	move.l	a2,$8e(a6)                          	; 1cc6a
-	move.w	dat_2b050,d7                        	; 1cc6e
+	move.w	away_row,d7                        	; 1cc6e
 	move.w	#$1,0(a4)                           	; 1cc74
 
 loc_1cc7a:
 	rts	                                    	; 1cc7a
 
-loc_1cc7c:
-	lea.l	dat_27b85,a2                        	; 1cc7c
-	jsr	sub_1bcfe                           	; 1cc82
-	lea.l	dat_27b4e,a3                        	; 1cc88
+league_next_match:
+	lea.l	file_mainleague,a2                        	; 1cc7c
+	jsr	load_menu_picture                           	; 1cc82
+	lea.l	files_lmenu3,a3                        	; 1cc88
 	move.w	#$b,d0                              	; 1cc8e
-	mulu.w	dat_2b3a2,d0                        	; 1cc92
+	mulu.w	language,d0                        	; 1cc92
 	adda.l	d0,a3                               	; 1cc98
 	move.w	#$0,d0                              	; 1cc9a
 	move.w	#$d6,d1                             	; 1cc9e
 	move.l	#$dc0,d3                            	; 1cca2
-	jsr	sub_1ba24                           	; 1cca8
-	move.w	dat_2b160,d0                        	; 1ccae
-	lea.l	dat_27c3e,a2                        	; 1ccb4
+	jsr	draw_league_strip                           	; 1cca8
+	move.w	league_match,d0                        	; 1ccae
+	lea.l	fixtures,a2                        	; 1ccb4
 	lsl.w	#$2,d0                              	; 1ccba
 	move.w	(a2,d0.w),d1                        	; 1ccbc
-	jsr	sub_1caf8(pc)                       	; 1ccc0
-	move.w	d2,dat_2b04e                        	; 1ccc4
+	jsr	league_find_team(pc)                       	; 1ccc0
+	move.w	d2,home_row                        	; 1ccc4
 	move.w	$2(a2,d0.w),d1                      	; 1ccca
-	jsr	sub_1caf8(pc)                       	; 1ccce
-	move.w	d2,dat_2b050                        	; 1ccd2
-	jsr	sub_1cbd2(pc)                       	; 1ccd8
-	jsr	sub_1c9c0(pc)                       	; 1ccdc
-	jsr	sub_1bc88                           	; 1cce0
-	move.w	dat_2b04e,d1                        	; 1cce6
-	jsr	sub_1cb12(pc)                       	; 1ccec
-	move.w	dat_2b050,d1                        	; 1ccf0
-	jsr	sub_1cb12(pc)                       	; 1ccf6
-	lea.l	dat_27c10,a2                        	; 1ccfa
-	jsr	sub_1ba56                           	; 1cd00
+	jsr	league_find_team(pc)                       	; 1ccce
+	move.w	d2,away_row                        	; 1ccd2
+	jsr	league_who_plays(pc)                       	; 1ccd8
+	jsr	league_table_draw(pc)                       	; 1ccdc
+	jsr	fade_to_palette                           	; 1cce0
+	move.w	home_row,d1                        	; 1cce6
+	jsr	league_mark_team(pc)                       	; 1ccec
+	move.w	away_row,d1                        	; 1ccf0
+	jsr	league_mark_team(pc)                       	; 1ccf6
+	lea.l	buttons_match,a2                        	; 1ccfa
+	jsr	button_select                           	; 1cd00
 	cmpi.w	#$2,d6                              	; 1cd06
 	beq.w	loc_1ce70                           	; 1cd0a
 	cmpi.w	#$1,d6                              	; 1cd0e
 	bne.w	loc_1cd24                           	; 1cd12
-	jsr	sub_1d472                           	; 1cd16
+	jsr	league_save                           	; 1cd16
 	tst.w	d0                                  	; 1cd1c
-	bmi.w	loc_1cc7c                           	; 1cd1e
+	bmi.w	league_next_match                           	; 1cd1e
 	rts	                                    	; 1cd22
 
 loc_1cd24:
-	lea.l	dat_27d1e,a2                        	; 1cd24
-	move.w	dat_2b04e,d0                        	; 1cd2a
+	lea.l	league_colours,a2                        	; 1cd24
+	move.w	home_row,d0                        	; 1cd2a
 	lsl.w	#$1,d0                              	; 1cd30
 	move.w	(a2,d0.w),$96(a6)                   	; 1cd32
-	move.w	dat_2b050,d0                        	; 1cd38
+	move.w	away_row,d0                        	; 1cd38
 	lsl.w	#$1,d0                              	; 1cd3e
 	move.w	(a2,d0.w),$98(a6)                   	; 1cd40
 	jsr	match_random_wind                   	; 1cd46
 	movea.l	$16(a6),a5                          	; 1cd4c
-	move.w	dat_2b04e,d0                        	; 1cd50
+	move.w	home_row,d0                        	; 1cd50
 	jsr	team_make_stats                     	; 1cd56
 	movea.l	$4e(a6),a5                          	; 1cd5c
-	move.w	dat_2b050,d0                        	; 1cd60
+	move.w	away_row,d0                        	; 1cd60
 	jsr	team_make_stats                     	; 1cd66
-	lea.l	dat_2b0e0,a3                        	; 1cd6c
-	move.w	dat_2b04e,d0                        	; 1cd72
+	lea.l	league_names,a3                        	; 1cd6c
+	move.w	home_row,d0                        	; 1cd72
 	mulu.w	#$10,d0                             	; 1cd78
 	adda.l	d0,a3                               	; 1cd7c
-	move.l	a3,dat_2af2c                        	; 1cd7e
-	lea.l	dat_2b0e0,a3                        	; 1cd84
-	move.w	dat_2b050,d0                        	; 1cd8a
+	move.l	a3,name_a                        	; 1cd7e
+	lea.l	league_names,a3                        	; 1cd84
+	move.w	away_row,d0                        	; 1cd8a
 	mulu.w	#$10,d0                             	; 1cd90
 	adda.l	d0,a3                               	; 1cd94
-	move.l	a3,dat_2af30                        	; 1cd96
-	move.w	#$1,dat_2b380                       	; 1cd9c
-	jsr	sub_1c3a8                           	; 1cda4
-	move.w	dat_2b04e,d0                        	; 1cdaa
+	move.l	a3,name_b                        	; 1cd96
+	move.w	#$1,league_match_flag                       	; 1cd9c
+	jsr	play_match                           	; 1cda4
+	move.w	home_row,d0                        	; 1cdaa
 	mulu.w	#$10,d0                             	; 1cdb0
-	lea.l	dat_2b060,a3                        	; 1cdb4
+	lea.l	league_table,a3                        	; 1cdb4
 	adda.l	d0,a3                               	; 1cdba
-	move.w	dat_2b050,d0                        	; 1cdbc
+	move.w	away_row,d0                        	; 1cdbc
 	mulu.w	#$10,d0                             	; 1cdc2
-	lea.l	dat_2b060,a4                        	; 1cdc6
+	lea.l	league_table,a4                        	; 1cdc6
 	adda.l	d0,a4                               	; 1cdcc
 	addi.w	#$1,$2(a3)                          	; 1cdce
 	addi.w	#$1,$2(a4)                          	; 1cdd4
@@ -599,31 +600,31 @@ loc_1ce16:
 	addi.w	#$1,$a(a4)                          	; 1ce28
 
 loc_1ce2e:
-	jsr	sub_1cb42(pc)                       	; 1ce2e
-	addi.w	#$1,dat_2b160                       	; 1ce32
-	move.w	dat_2b160,d0                        	; 1ce3a
+	jsr	league_sort(pc)                       	; 1ce2e
+	addi.w	#$1,league_match                       	; 1ce32
+	move.w	league_match,d0                        	; 1ce3a
 	andi.w	#$3,d0                              	; 1ce40
 	bne.w	loc_1ce48                           	; 1ce44
 
 loc_1ce48:
-	cmpi.w	#$38,dat_2b160                      	; 1ce48
-	blt.w	loc_1cc7c                           	; 1ce50
-	lea.l	dat_27b85,a2                        	; 1ce54
-	jsr	sub_1bcfe                           	; 1ce5a
-	jsr	sub_1c9c0(pc)                       	; 1ce60
-	jsr	sub_1bc88                           	; 1ce64
+	cmpi.w	#$38,league_match                      	; 1ce48
+	blt.w	league_next_match                           	; 1ce50
+	lea.l	file_mainleague,a2                        	; 1ce54
+	jsr	load_menu_picture                           	; 1ce5a
+	jsr	league_table_draw(pc)                       	; 1ce60
+	jsr	fade_to_palette                           	; 1ce64
 	jsr	key_wait                            	; 1ce6a
 
 loc_1ce70:
 	rts	                                    	; 1ce70
 
 ; buffers for league files: the menu picture's scratch memory, past the picture
-sub_1ce72:
-	movea.l	dat_2b4e4,a0
+league_disk_init:
+	movea.l	menu_memory,a0
 	adda.l	#$a000,a0
-	move.l	a0,dat_2b052
+	move.l	a0,sector_buffer
 	adda.l	#$200,a0
-	move.l	a0,dat_2b056
+	move.l	a0,track_buffer
 	rts
 
 ; A league is an AmigaDOS file, NAME.LGE: $FADEBADE, name (16 bytes), league (258 bytes), as the original wrote to
@@ -633,7 +634,7 @@ LEAGUE_FILE	equ	4+16+258
 ; checks the disk in the drive, and chooses the drawer for it. Error in D0, with the flags set for it
 league_drawer:
 	movem.l	d1/a0-a1,-(a7)
-	movea.l	dat_2b052,a0
+	movea.l	sector_buffer,a0
 	jsr	check_disk
 	bne.s	.done
 	jsr	program_disk
@@ -689,21 +690,21 @@ league_path:
 league_path_end:
 	dc.l	0
 
-; lists the leagues on the disk, at most 20. Their number goes in D7 and dat_2b04c. D0 = error
-sub_1cfc0:
+; lists the leagues on the disk, at most 20. Their number goes in D7 and league_file_count. D0 = error
+league_list_files:
 	moveq	#0,d6
 	moveq	#0,d7
 	jsr	league_drawer(pc)
 	bne.w	.done
 	lea	league_path,a0
-	movea.l	dat_2b056,a1
+	movea.l	track_buffer,a1
 	moveq	#DOS_DIRECTORY,d0
 	jsr	dos_call
 	jsr	dos_motor_off
 	tst.l	dos_error
 	bne.w	.done
-	movea.l	dat_2b056,a2			; 32 bytes each: type, length of name, name
-	lea.l	dat_2b18e,a3
+	movea.l	track_buffer,a2			; 32 bytes each: type, length of name, name
+	lea.l	league_file_names,a3
 	move.l	dos_length,d5
 	bra.s	.next
 .entry:
@@ -732,8 +733,8 @@ sub_1cfc0:
 	move.b	(a0)+,(a1)+
 	dbra	d0,.name
 	clr.b	(a1)
-	move.w	#$f,dat_2b398
-	jsr	sub_1d060
+	move.w	#$f,print_style
+	jsr	league_file_draw
 	lea	16(a3),a3
 	addq.l	#1,d6
 	addq.w	#1,d7
@@ -747,11 +748,11 @@ sub_1cfc0:
 .listed:
 	moveq	#0,d0
 .done:
-	move.w	d7,dat_2b04c
+	move.w	d7,league_file_count
 	tst.l	d0
 	rts
 
-sub_1d014:
+names_equal:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1d014
 	move.w	#$f,d2                              	; 1d018
 
@@ -768,50 +769,50 @@ loc_1d032:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1d032
 	rts	                                    	; 1d036
 
-sub_1d038:
+league_find_file:
 	move.w	#$0,d0                              	; 1d038
-	lea.l	dat_2b18e,a3                        	; 1d03c
+	lea.l	league_file_names,a3                        	; 1d03c
 
 loc_1d042:
-	jsr	sub_1d014(pc)                       	; 1d042
+	jsr	names_equal(pc)                       	; 1d042
 	beq.w	loc_1d05e                           	; 1d046
 	addq.w	#$1,d0                              	; 1d04a
 	adda.l	#$10,a3                             	; 1d04c
-	cmp.w	dat_2b04c,d0                        	; 1d052
+	cmp.w	league_file_count,d0                        	; 1d052
 	blt.s	loc_1d042                           	; 1d058
 	move.w	#$ffff,d0                           	; 1d05a
 
 loc_1d05e:
 	rts	                                    	; 1d05e
 
-sub_1d060:
+league_file_draw:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1d060
 	move.w	d6,d5                               	; 1d064
 	mulu.w	#$a,d5                              	; 1d066
 	addi.w	#$1e,d5                             	; 1d06a
-	move.w	#$5,dat_2b394                       	; 1d06e
-	move.w	d5,dat_2b396                        	; 1d076
+	move.w	#$5,print_x                       	; 1d06e
+	move.w	d5,print_y                        	; 1d076
 	move.w	d6,d5                               	; 1d07c
 	mulu.w	#$10,d5                             	; 1d07e
-	lea.l	dat_2b18e,a4                        	; 1d082
+	lea.l	league_file_names,a4                        	; 1d082
 	adda.l	d5,a4                               	; 1d088
 	jsr	print_string                        	; 1d08a
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1d090
 	rts	                                    	; 1d094
 
-sub_1d096:
-	lea.l	dat_28d10,a4                        	; 1d096
-	move.w	#$b4,dat_2b394                      	; 1d09c
-	move.w	#$3c,dat_2b396                      	; 1d0a4
-	lea.l	dat_28d10,a4                        	; 1d0ac
+file_name_draw:
+	lea.l	league_file_name,a4                        	; 1d096
+	move.w	#$b4,print_x                      	; 1d09c
+	move.w	#$3c,print_y                      	; 1d0a4
+	lea.l	league_file_name,a4                        	; 1d0ac
 	jsr	print_string                        	; 1d0b2
 	rts	                                    	; 1d0b8
 
-sub_1d0ba:
+file_name_input:
 	move.w	#$ffff,dat_2b05e                    	; 1d0ba
-	move.w	#$e,dat_2b398                       	; 1d0c2
-	move.w	#$b4,dat_2b394                      	; 1d0ca
-	move.w	#$3e,dat_2b396                      	; 1d0d2
+	move.w	#$e,print_style                       	; 1d0c2
+	move.w	#$b4,print_x                      	; 1d0ca
+	move.w	#$3e,print_y                      	; 1d0d2
 	lea.l	loc_1d0ea,a4                        	; 1d0da
 	jsr	print_string                        	; 1d0e0
 	bra.w	loc_1d0fa                           	; 1d0e6
@@ -827,21 +828,21 @@ loc_1d0ea:
 	subq.b	#$7,d0                              	; 1d0f8
 
 loc_1d0fa:
-	move.w	#$66,dat_2b394                      	; 1d0fa
-	move.w	#$2d,dat_2b396                      	; 1d102
+	move.w	#$66,print_x                      	; 1d0fa
+	move.w	#$2d,print_y                      	; 1d102
 	movea.l	#$31,a4                             	; 1d10a
-	jsr	sub_1e068                           	; 1d110
+	jsr	get_text                           	; 1d110
 	jsr	print_string                        	; 1d116
-	move.w	#$d,dat_2b398                       	; 1d11c
-	jsr	sub_1d096(pc)                       	; 1d124
+	move.w	#$d,print_style                       	; 1d11c
+	jsr	file_name_draw(pc)                       	; 1d124
 	move.w	#$0,d6                              	; 1d128
-	move.w	#$2,dat_2b398                       	; 1d12c
-	jsr	sub_1d060(pc)                       	; 1d134
+	move.w	#$2,print_style                       	; 1d12c
+	jsr	league_file_draw(pc)                       	; 1d134
 	move.w	#$ffff,dat_2b04a                    	; 1d138
 
 loc_1d140:
 	jsr	joystick_read                       	; 1d140
-	lea.l	dat_2b894,a3                        	; 1d146
+	lea.l	joystick1,a3                        	; 1d146
 	move.w	(a3),d5                             	; 1d14c
 	cmp.w	dat_2b04a,d5                        	; 1d14e
 	beq.w	loc_1d1a0                           	; 1d154
@@ -854,8 +855,8 @@ loc_1d140:
 loc_1d16e:
 	lsr.w	#$1,d5                              	; 1d16e
 	subi.w	#$1,d5                              	; 1d170
-	move.w	#$2,dat_2b398                       	; 1d174
-	jsr	sub_1d060(pc)                       	; 1d17c
+	move.w	#$2,print_style                       	; 1d174
+	jsr	league_file_draw(pc)                       	; 1d17c
 	add.w	d5,d6                               	; 1d180
 	bpl.w	loc_1d18a                           	; 1d182
 	move.w	#$0,d6                              	; 1d186
@@ -867,27 +868,27 @@ loc_1d18a:
 	subq.w	#$1,d6                              	; 1d192
 
 loc_1d194:
-	move.w	#$2,dat_2b398                       	; 1d194
-	jsr	sub_1d060(pc)                       	; 1d19c
+	move.w	#$2,print_style                       	; 1d194
+	jsr	league_file_draw(pc)                       	; 1d19c
 
 loc_1d1a0:
 	jsr	joystick_read                       	; 1d1a0
 	tst.w	$2(a3)                              	; 1d1a6
 	bpl.w	loc_1d1f0                           	; 1d1aa
-	move.w	#$d,dat_2b398                       	; 1d1ae
-	jsr	sub_1d096(pc)                       	; 1d1b6
-	lea.l	dat_28d10,a5                        	; 1d1ba
+	move.w	#$d,print_style                       	; 1d1ae
+	jsr	file_name_draw(pc)                       	; 1d1b6
+	lea.l	league_file_name,a5                        	; 1d1ba
 	move.w	d6,d5                               	; 1d1c0
 	move.w	d6,dat_2b05e                        	; 1d1c2
 	mulu.w	#$10,d5                             	; 1d1c8
-	lea.l	dat_2b18e,a4                        	; 1d1cc
+	lea.l	league_file_names,a4                        	; 1d1cc
 	adda.l	d5,a4                               	; 1d1d2
 
 loc_1d1d4:
 	move.b	(a4)+,(a5)+                         	; 1d1d4
 	bne.s	loc_1d1d4                           	; 1d1d6
-	move.w	#$d,dat_2b398                       	; 1d1d8
-	jsr	sub_1d096(pc)                       	; 1d1e0
+	move.w	#$d,print_style                       	; 1d1d8
+	jsr	file_name_draw(pc)                       	; 1d1e0
 
 loc_1d1e4:
 	jsr	joystick_read                       	; 1d1e4
@@ -917,9 +918,9 @@ loc_1d22a:
 	bne.w	loc_1d26c                           	; 1d236
 
 loc_1d23a:
-	move.w	#$d,dat_2b398                       	; 1d23a
-	jsr	sub_1d096(pc)                       	; 1d242
-	lea.l	dat_28d10,a4                        	; 1d246
+	move.w	#$d,print_style                       	; 1d23a
+	jsr	file_name_draw(pc)                       	; 1d242
+	lea.l	league_file_name,a4                        	; 1d246
 	tst.b	(a4)                                	; 1d24c
 	beq.w	loc_1d25c                           	; 1d24e
 
@@ -930,8 +931,8 @@ loc_1d252:
 	move.b	#$0,(a4)                            	; 1d258
 
 loc_1d25c:
-	move.w	#$d,dat_2b398                       	; 1d25c
-	jsr	sub_1d096(pc)                       	; 1d264
+	move.w	#$d,print_style                       	; 1d25c
+	jsr	file_name_draw(pc)                       	; 1d264
 	bra.w	loc_1d140                           	; 1d268
 
 loc_1d26c:
@@ -942,10 +943,10 @@ loc_1d26c:
 	bgt.w	loc_1d140                           	; 1d27c
 
 loc_1d280:
-	move.w	#$d,dat_2b398                       	; 1d280
-	jsr	sub_1d096(pc)                       	; 1d288
+	move.w	#$d,print_style                       	; 1d280
+	jsr	file_name_draw(pc)                       	; 1d288
 	move.w	#$ffff,d5                           	; 1d28c
-	lea.l	dat_28d10,a4                        	; 1d290
+	lea.l	league_file_name,a4                        	; 1d290
 
 loc_1d296:
 	addq.w	#$1,d5                              	; 1d296
@@ -957,96 +958,96 @@ loc_1d296:
 	move.b	#$0,$1(a4)                          	; 1d2a6
 
 loc_1d2ac:
-	move.w	#$d,dat_2b398                       	; 1d2ac
-	jsr	sub_1d096(pc)                       	; 1d2b4
+	move.w	#$d,print_style                       	; 1d2ac
+	jsr	file_name_draw(pc)                       	; 1d2b4
 	bra.w	loc_1d140                           	; 1d2b8
 
 loc_1d2bc:
-	lea.l	dat_28d10,a4                        	; 1d2bc
+	lea.l	league_file_name,a4                        	; 1d2bc
 	rts	                                    	; 1d2c2
 
-sub_1d2c4:
-	move.w	#$54,dat_2b394                      	; 1d2c4
-	move.w	#$a0,dat_2b396                      	; 1d2cc
-	move.w	#$d,dat_2b398                       	; 1d2d4
+text_insert_data_disk:
+	move.w	#$54,print_x                      	; 1d2c4
+	move.w	#$a0,print_y                      	; 1d2cc
+	move.w	#$d,print_style                       	; 1d2d4
 	movea.l	#$2e,a4                             	; 1d2dc
-	jsr	sub_1e068                           	; 1d2e2
-	jsr	sub_1c678(pc)                       	; 1d2e8
-	move.w	#$48,dat_2b394                      	; 1d2ec
-	move.w	#$b0,dat_2b396                      	; 1d2f4
-	move.w	#$d,dat_2b398                       	; 1d2fc
+	jsr	get_text                           	; 1d2e2
+	jsr	print_middle(pc)                       	; 1d2e8
+	move.w	#$48,print_x                      	; 1d2ec
+	move.w	#$b0,print_y                      	; 1d2f4
+	move.w	#$d,print_style                       	; 1d2fc
 	movea.l	#$30,a4                             	; 1d304
-	jsr	sub_1e068                           	; 1d30a
-	jsr	sub_1c678(pc)                       	; 1d310
+	jsr	get_text                           	; 1d30a
+	jsr	print_middle(pc)                       	; 1d310
 	rts	                                    	; 1d314
 
-sub_1d316:
-	move.w	#$48,dat_2b394                      	; 1d316
-	move.w	#$a0,dat_2b396                      	; 1d31e
-	move.w	#$d,dat_2b398                       	; 1d326
+text_insert_program_disk:
+	move.w	#$48,print_x                      	; 1d316
+	move.w	#$a0,print_y                      	; 1d31e
+	move.w	#$d,print_style                       	; 1d326
 	movea.l	#$2f,a4                             	; 1d32e
-	jsr	sub_1e068                           	; 1d334
-	jsr	sub_1c678(pc)                       	; 1d33a
-	move.w	#$48,dat_2b394                      	; 1d33e
-	move.w	#$b0,dat_2b396                      	; 1d346
-	move.w	#$d,dat_2b398                       	; 1d34e
+	jsr	get_text                           	; 1d334
+	jsr	print_middle(pc)                       	; 1d33a
+	move.w	#$48,print_x                      	; 1d33e
+	move.w	#$b0,print_y                      	; 1d346
+	move.w	#$d,print_style                       	; 1d34e
 	movea.l	#$30,a4                             	; 1d356
-	jsr	sub_1e068                           	; 1d35c
-	jsr	sub_1c678(pc)                       	; 1d362
+	jsr	get_text                           	; 1d35c
+	jsr	print_middle(pc)                       	; 1d362
 	rts	                                    	; 1d366
 
 ; asks for the data disk. Any AmigaDOS disk will do, the game's own included
-sub_1d368:
+ask_data_disk:
 	jsr	sub_1b926
-	jsr	sub_1d2c4(pc)
-	jsr	sub_1bb06
-	jsr	sub_1d2c4(pc)
+	jsr	text_insert_data_disk(pc)
+	jsr	wait_fire
+	jsr	text_insert_data_disk(pc)
 	rts	
 
 ; asks for the game's disk back, if it was taken out and the game still needs it
-sub_1d398:
+ask_program_disk:
 	tst.l	league_pack
 	bne.s	.done
 	tst.b	on_program_disk
 	bne.s	.done
 .ask:
 	jsr	sub_1b926
-	jsr	sub_1d316(pc)
-	jsr	sub_1bb06
-	jsr	sub_1d316(pc)
-	movea.l	dat_2b052,a0
+	jsr	text_insert_program_disk(pc)
+	jsr	wait_fire
+	jsr	text_insert_program_disk(pc)
+	movea.l	sector_buffer,a0
 	jsr	program_disk
 	bne.s	.ask
 .done:
 	rts	
 
-sub_1d3c8:
+menu_screen_clear:
 	move.l	#$27ff,d0                           	; 1d3c8
-	movea.l	dat_2b4e4,a0                        	; 1d3ce
+	movea.l	menu_memory,a0                        	; 1d3ce
 
 loc_1d3d4:
 	clr.l	(a0)+                               	; 1d3d4
 	dbra	d0,loc_1d3d4                        	; 1d3d6
 	rts	                                    	; 1d3da
 
-sub_1d3dc:
-	jsr	sub_1d3c8(pc)                       	; 1d3dc
-	move.w	#$78,dat_2b394                      	; 1d3e0
-	move.w	#$0,dat_2b396                       	; 1d3e8
-	move.w	#$d,dat_2b398                       	; 1d3f0
+league_load:
+	jsr	menu_screen_clear(pc)                       	; 1d3dc
+	move.w	#$78,print_x                      	; 1d3e0
+	move.w	#$0,print_y                       	; 1d3e8
+	move.w	#$d,print_style                       	; 1d3f0
 	movea.l	#$2c,a4                             	; 1d3f8
-	jsr	sub_1e068                           	; 1d3fe
-	jsr	sub_1c678(pc)                       	; 1d404
-	jsr	sub_1d368(pc)                       	; 1d408
-	jsr	sub_1cfc0(pc)
+	jsr	get_text                           	; 1d3fe
+	jsr	print_middle(pc)                       	; 1d404
+	jsr	ask_data_disk(pc)                       	; 1d408
+	jsr	league_list_files(pc)
 	bne.w	loc_1d526
-	tst.w	dat_2b04c
+	tst.w	league_file_count
 	beq.w	loc_1d526
-	jsr	sub_1d0ba(pc)
+	jsr	file_name_input(pc)
 	tst.b	(a4)
 	beq.w	loc_1d526
 	jsr	league_file(pc)
-	movea.l	dat_2b052,a1
+	movea.l	sector_buffer,a1
 	moveq	#DOS_LOAD,d0
 	jsr	dos_call
 	jsr	dos_motor_off
@@ -1054,42 +1055,42 @@ sub_1d3dc:
 	bne.w	loc_1d526
 	cmpi.l	#LEAGUE_FILE,dos_length
 	bne.w	loc_1d526
-	movea.l	dat_2b052,a0                        	; 1d442
+	movea.l	sector_buffer,a0                        	; 1d442
 	cmpi.l	#$fadebade,(a0)                     	; 1d448
 	bne.w	loc_1d526                           	; 1d44e
 	adda.l	#$14,a0                             	; 1d452
 	move.w	#$101,d0                            	; 1d458
-	lea.l	dat_2b060,a1                        	; 1d45c
+	lea.l	league_table,a1                        	; 1d45c
 
 loc_1d462:
 	move.b	(a0)+,(a1)+                         	; 1d462
 	dbra	d0,loc_1d462                        	; 1d464
-	jsr	sub_1d398(pc)                       	; 1d468
+	jsr	ask_program_disk(pc)                       	; 1d468
 	move.w	#$0,d0                              	; 1d46c
 	rts	                                    	; 1d470
 
-sub_1d472:
-	jsr	sub_1d3c8(pc)                       	; 1d472
-	move.w	#$78,dat_2b394                      	; 1d476
-	move.w	#$0,dat_2b396                       	; 1d47e
-	move.w	#$d,dat_2b398                       	; 1d486
+league_save:
+	jsr	menu_screen_clear(pc)                       	; 1d472
+	move.w	#$78,print_x                      	; 1d476
+	move.w	#$0,print_y                       	; 1d47e
+	move.w	#$d,print_style                       	; 1d486
 	movea.l	#$2d,a4                             	; 1d48e
-	jsr	sub_1e068                           	; 1d494
-	jsr	sub_1c678(pc)                       	; 1d49a
-	jsr	sub_1d368(pc)                       	; 1d49e
-	jsr	sub_1cfc0(pc)
+	jsr	get_text                           	; 1d494
+	jsr	print_middle(pc)                       	; 1d49a
+	jsr	ask_data_disk(pc)                       	; 1d49e
+	jsr	league_list_files(pc)
 	bne.w	loc_1d570
-	jsr	sub_1d0ba(pc)
+	jsr	file_name_input(pc)
 	tst.b	(a4)
 	beq.w	loc_1d570
-	jsr	sub_1d038(pc)
+	jsr	league_find_file(pc)
 	tst.w	d0
 	bge.s	.save				; replaces the old one
-	cmpi.w	#$14,dat_2b04c
+	cmpi.w	#$14,league_file_count
 	bge.w	loc_1d570
 .save:
-	lea.l	dat_28d10,a3
-	movea.l	dat_2b052,a0                        	; 1d4ec
+	lea.l	league_file_name,a3
+	movea.l	sector_buffer,a0                        	; 1d4ec
 	move.l	#$fadebade,(a0)+                    	; 1d4f2
 	move.w	#$f,d0                              	; 1d4f8
 
@@ -1097,28 +1098,28 @@ loc_1d4fc:
 	move.b	(a3)+,(a0)+                         	; 1d4fc
 	dbra	d0,loc_1d4fc                        	; 1d4fe
 	move.w	#$101,d0                            	; 1d502
-	lea.l	dat_2b060,a1                        	; 1d506
+	lea.l	league_table,a1                        	; 1d506
 
 loc_1d50c:
 	move.b	(a1)+,(a0)+                         	; 1d50c
 	dbra	d0,loc_1d50c                        	; 1d50e
-	lea.l	dat_28d10,a4
+	lea.l	league_file_name,a4
 	jsr	league_file(pc)
-	movea.l	dat_2b052,a1
+	movea.l	sector_buffer,a1
 	move.l	#LEAGUE_FILE,d1
 	moveq	#DOS_SAVE,d0
 	jsr	dos_call
 	jsr	dos_motor_off
 	tst.l	dos_error
 	bne.w	loc_1d570
-	jsr	sub_1d398(pc)                       	; 1d51c
+	jsr	ask_program_disk(pc)                       	; 1d51c
 	move.w	#$0,d0                              	; 1d520
 	rts	                                    	; 1d524
 
 loc_1d526:
-	move.w	#$78,dat_2b394                      	; 1d526
-	move.w	#$5a,dat_2b396                      	; 1d52e
-	move.w	#$d,dat_2b398                       	; 1d536
+	move.w	#$78,print_x                      	; 1d526
+	move.w	#$5a,print_y                      	; 1d52e
+	move.w	#$d,print_style                       	; 1d536
 	lea.l	dat_1d54e,a4                        	; 1d53e
 	jsr	print_string                        	; 1d544
 	bra.w	loc_1d55c                           	; 1d54a
@@ -1130,15 +1131,15 @@ dat_1d54e:
 loc_1d55c:
 	jsr	disk_reason(pc)
 	move.w	#$64,d2                             	; 1d55c
-	jsr	sub_1baf2                           	; 1d560
-	jsr	sub_1d398(pc)                       	; 1d566
+	jsr	wait_frames                           	; 1d560
+	jsr	ask_program_disk(pc)                       	; 1d566
 	move.w	#$ffff,d0                           	; 1d56a
 	rts	                                    	; 1d56e
 
 loc_1d570:
-	move.w	#$78,dat_2b394                      	; 1d570
-	move.w	#$5a,dat_2b396                      	; 1d578
-	move.w	#$d,dat_2b398                       	; 1d580
+	move.w	#$78,print_x                      	; 1d570
+	move.w	#$5a,print_y                      	; 1d578
+	move.w	#$d,print_style                       	; 1d580
 	lea.l	dat_1d598,a4                        	; 1d588
 	jsr	print_string                        	; 1d58e
 	bra.w	loc_1d5a6                           	; 1d594
@@ -1150,8 +1151,8 @@ dat_1d598:
 loc_1d5a6:
 	jsr	disk_reason(pc)
 	move.w	#$64,d2                             	; 1d5a6
-	jsr	sub_1baf2                           	; 1d5aa
-	jsr	sub_1d398(pc)                       	; 1d5b0
+	jsr	wait_frames                           	; 1d5aa
+	jsr	ask_program_disk(pc)                       	; 1d5b0
 	move.w	#$ffff,d0                           	; 1d5b4
 	rts	                                    	; 1d5b8
 
@@ -1165,8 +1166,8 @@ disk_reason:
 	movea.l	(a0)+,a4
 	cmp.w	d0,d1
 	bne.s	.find
-	move.w	#$78,dat_2b394
-	move.w	#$66,dat_2b396
+	move.w	#$78,print_x
+	move.w	#$66,print_y
 	jsr	print_string
 .none:
 	rts
@@ -1195,32 +1196,32 @@ reason_not_ofs:
 	dc.b	'NEEDS AN OFS DISK. THIS IS FFS.',0
 	even
 
-sub_1d5ba:
-	lea.l	dat_27b17,a3                        	; 1d5ba
+league_modify:
+	lea.l	files_lmenu2,a3                        	; 1d5ba
 	move.w	#$b,d0                              	; 1d5c0
-	mulu.w	dat_2b3a2,d0                        	; 1d5c4
+	mulu.w	language,d0                        	; 1d5c4
 	adda.l	d0,a3                               	; 1d5ca
 	move.w	#$0,d0                              	; 1d5cc
 	move.l	#$dc0,d3                            	; 1d5d0
 	move.w	#$d6,d1                             	; 1d5d6
-	jsr	sub_1ba24                           	; 1d5da
+	jsr	draw_league_strip                           	; 1d5da
 	move.w	#$0,d6                              	; 1d5e0
 
 loc_1d5e4:
 	jsr	joystick_read                       	; 1d5e4
-	lea.l	dat_2b894,a3                        	; 1d5ea
+	lea.l	joystick1,a3                        	; 1d5ea
 	tst.w	$2(a3)                              	; 1d5f0
 	bmi.s	loc_1d5e4                           	; 1d5f4
-	lea.l	dat_27bb2,a2                        	; 1d5f6
-	jsr	sub_1ba5a                           	; 1d5fc
+	lea.l	buttons_modify,a2                        	; 1d5f6
+	jsr	button_select_from                           	; 1d5fc
 	cmpi.w	#$8,d6                              	; 1d602
 	beq.w	loc_1d626                           	; 1d606
 	move.w	#$13,d0                             	; 1d60a
 	move.w	#$99,d3                             	; 1d60e
-	jsr	sub_1e170                           	; 1d612
+	jsr	box_draw_xor                           	; 1d612
 	move.w	d6,d7                               	; 1d618
-	jsr	sub_1c868(pc)                       	; 1d61a
-	jsr	sub_1e170                           	; 1d61e
+	jsr	league_edit_team(pc)                       	; 1d61a
+	jsr	box_draw_xor                           	; 1d61e
 	bra.s	loc_1d5e4                           	; 1d624
 
 loc_1d626:

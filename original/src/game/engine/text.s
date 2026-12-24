@@ -3,12 +3,12 @@
 
 
 load_font:
-	clr.w	dat_2b394                           	; 1dac0
-	clr.w	dat_2b396                           	; 1dac6
-	move.w	#$f,dat_2b398                       	; 1dacc
-	move.l	a5,dat_2b390                        	; 1dad4
+	clr.w	print_x                             	; 1dac0
+	clr.w	print_y                             	; 1dac6
+	move.w	#$f,print_style                     	; 1dacc
+	move.l	a5,font_sheet                       	; 1dad4
 	move.l	#$3ed,d2                            	; 1dada
-	lea.l	dat_28ed4,a2                        	; 1dae0
+	lea.l	file_fonts,a2                       	; 1dae0
 	move.l	a2,d1                               	; 1dae6
 	jsr	dos_open                            	; 1dae8
 	move.l	d0,dat_2b38c                        	; 1daee
@@ -31,24 +31,24 @@ loc_1db2a:
 
 ; never called. Prints HELLO THERE!!! and the font
 test_hello:
-	move.w	#$a,dat_2b394                       	; 1db32
-	move.w	#$28,dat_2b396                      	; 1db3a
+	move.w	#$a,print_x                         	; 1db32
+	move.w	#$28,print_y                        	; 1db3a
 	lea.l	dat_1dbc2,a4                        	; 1db42
-	move.w	#$117,dat_2b398                     	; 1db48
+	move.w	#$117,print_style                   	; 1db48
 	jsr	print_string                        	; 1db50
-	move.w	#$a,dat_2b394                       	; 1db56
-	move.w	#$46,dat_2b396                      	; 1db5e
+	move.w	#$a,print_x                         	; 1db56
+	move.w	#$46,print_y                        	; 1db5e
 	lea.l	dat_1dbc2,a4                        	; 1db66
-	move.w	#$4,dat_2b398                       	; 1db6c
+	move.w	#$4,print_style                     	; 1db6c
 	jsr	print_string                        	; 1db74
-	move.w	#$a,dat_2b394                       	; 1db7a
-	move.w	#$64,dat_2b396                      	; 1db82
+	move.w	#$a,print_x                         	; 1db7a
+	move.w	#$64,print_y                        	; 1db82
 	lea.l	dat_1dbc2,a4                        	; 1db8a
-	move.w	#$217,dat_2b398                     	; 1db90
+	move.w	#$217,print_style                   	; 1db90
 	jsr	print_string                        	; 1db98
-	move.w	#$a,dat_2b394                       	; 1db9e
-	move.w	#$82,dat_2b396                      	; 1dba6
-	move.w	#$4017,dat_2b398                    	; 1dbae
+	move.w	#$a,print_x                         	; 1db9e
+	move.w	#$82,print_y                        	; 1dba6
+	move.w	#$4017,print_style                  	; 1dbae
 	move.w	#$38d,d0                            	; 1dbb6
 	jsr	print_number                        	; 1dbba
 	rts	                                    	; 1dbc0
@@ -57,7 +57,7 @@ dat_1dbc2:
 	dc.b	'HELLO THERE!!! udlr',0             	; 1dbc2
 	dc.w	$0000                               	; 1dbd6
 
-sub_1dbd8:
+font_index:
 	cmpi.w	#$41,d2                             	; 1dbd8
 	blt.w	loc_1dbee                           	; 1dbdc
 	cmpi.w	#$5a,d2                             	; 1dbe0
@@ -74,7 +74,7 @@ loc_1dbee:
 	rts	                                    	; 1dc02
 
 loc_1dc04:
-	lea.l	dat_28ebc,a1                        	; 1dc04
+	lea.l	font_symbols,a1                     	; 1dc04
 	clr.w	d4                                  	; 1dc0a
 
 loc_1dc0c:
@@ -105,7 +105,7 @@ sub_1dc26:
 	ext.l	d2                                  	; 1dc46
 	mulu.w	#$280,d4                            	; 1dc48
 	add.l	d4,d2                               	; 1dc4c
-	movea.l	dat_2b390,a1                        	; 1dc4e
+	movea.l	font_sheet,a1                       	; 1dc4e
 	adda.l	d2,a1                               	; 1dc54
 	mulu.w	#$a0,d1                             	; 1dc56
 	ext.l	d0                                  	; 1dc5a
@@ -153,7 +153,7 @@ sub_1dcbc:
 	ext.l	d2                                  	; 1dcdc
 	mulu.w	#$280,d4                            	; 1dcde
 	add.l	d4,d2                               	; 1dce2
-	movea.l	dat_2b390,a1                        	; 1dce4
+	movea.l	font_sheet,a1                       	; 1dce4
 	adda.l	d2,a1                               	; 1dcea
 	mulu.w	#$a0,d1                             	; 1dcec
 	ext.l	d0                                  	; 1dcf0
@@ -201,7 +201,7 @@ sub_1dd52:
 	ext.l	d2                                  	; 1dd72
 	mulu.w	#$280,d4                            	; 1dd74
 	add.l	d4,d2                               	; 1dd78
-	movea.l	dat_2b390,a1                        	; 1dd7a
+	movea.l	font_sheet,a1                       	; 1dd7a
 	adda.l	d2,a1                               	; 1dd80
 	mulu.w	#$a0,d1                             	; 1dd82
 	ext.l	d0                                  	; 1dd86
@@ -236,7 +236,7 @@ loc_1dde6:
 	rts	                                    	; 1dde6
 
 sub_1dde8:
-	movea.l	dat_2b39e,a2                        	; 1dde8
+	movea.l	print_screen,a2                     	; 1dde8
 	move.w	#$3,d4                              	; 1ddee
 
 loc_1ddf2:
@@ -255,7 +255,7 @@ loc_1de06:
 	rts	                                    	; 1de12
 
 sub_1de14:
-	movea.l	dat_2b39e,a2                        	; 1de14
+	movea.l	print_screen,a2                     	; 1de14
 	move.w	#$3,d4                              	; 1de1a
 
 loc_1de1e:
@@ -269,9 +269,9 @@ loc_1de2a:
 	dbra	d4,loc_1de1e                        	; 1de32
 	rts	                                    	; 1de36
 
-sub_1de38:
+print_char:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1de38
-	move.b	dat_2b398,d1                        	; 1de3c
+	move.b	print_style,d1                      	; 1de3c
 	andi.w	#$f,d1                              	; 1de42
 	beq.w	loc_1de70                           	; 1de46
 	cmpi.b	#$1,d1                              	; 1de4a
@@ -286,11 +286,11 @@ sub_1de38:
 
 loc_1de70:
 	move.w	d0,d2                               	; 1de70
-	jsr	sub_1dbd8(pc)                       	; 1de72
+	jsr	font_index(pc)                      	; 1de72
 	addi.w	#$b4,d2                             	; 1de76
-	move.w	dat_2b394,d0                        	; 1de7a
-	move.w	dat_2b396,d1                        	; 1de80
-	move.w	dat_2b398,d3                        	; 1de86
+	move.w	print_x,d0                          	; 1de7a
+	move.w	print_y,d1                          	; 1de80
+	move.w	print_style,d3                      	; 1de86
 	lsr.w	#$4,d3                              	; 1de8c
 	andi.w	#$f,d3                              	; 1de8e
 	beq.w	loc_1dea2                           	; 1de92
@@ -299,24 +299,24 @@ loc_1de70:
 	jsr	sub_1de14(pc)                       	; 1de9e
 
 loc_1dea2:
-	move.w	dat_2b398,d3                        	; 1dea2
+	move.w	print_style,d3                      	; 1dea2
 	andi.w	#$f,d3                              	; 1dea8
 	beq.w	loc_1dec0                           	; 1deac
-	move.w	dat_2b394,d0                        	; 1deb0
-	move.w	dat_2b396,d1                        	; 1deb6
+	move.w	print_x,d0                          	; 1deb0
+	move.w	print_y,d1                          	; 1deb6
 	jsr	sub_1de14(pc)                       	; 1debc
 
 loc_1dec0:
-	addi.w	#$6,dat_2b394                       	; 1dec0
+	addi.w	#$6,print_x                         	; 1dec0
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1dec8
 	rts	                                    	; 1decc
 
 loc_1dece:
 	move.w	d0,d2                               	; 1dece
-	jsr	sub_1dbd8(pc)                       	; 1ded0
-	move.w	dat_2b394,d0                        	; 1ded4
-	move.w	dat_2b396,d1                        	; 1deda
-	move.w	dat_2b398,d3                        	; 1dee0
+	jsr	font_index(pc)                      	; 1ded0
+	move.w	print_x,d0                          	; 1ded4
+	move.w	print_y,d1                          	; 1deda
+	move.w	print_style,d3                      	; 1dee0
 	lsr.w	#$4,d3                              	; 1dee6
 	andi.w	#$f,d3                              	; 1dee8
 	beq.w	loc_1defc                           	; 1deec
@@ -325,21 +325,21 @@ loc_1dece:
 	jsr	sub_1dde8(pc)                       	; 1def8
 
 loc_1defc:
-	move.w	dat_2b398,d3                        	; 1defc
+	move.w	print_style,d3                      	; 1defc
 	andi.w	#$f,d3                              	; 1df02
 	beq.w	loc_1df1a                           	; 1df06
-	move.w	dat_2b394,d0                        	; 1df0a
-	move.w	dat_2b396,d1                        	; 1df10
+	move.w	print_x,d0                          	; 1df0a
+	move.w	print_y,d1                          	; 1df10
 	jsr	sub_1dde8(pc)                       	; 1df16
 
 loc_1df1a:
-	addi.w	#$c,dat_2b394                       	; 1df1a
+	addi.w	#$c,print_x                         	; 1df1a
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1df22
 	rts	                                    	; 1df26
 
 loc_1df28:
 	move.w	d0,d2                               	; 1df28
-	jsr	sub_1dbd8(pc)                       	; 1df2a
+	jsr	font_index(pc)                      	; 1df2a
 	move.w	d2,d3                               	; 1df2e
 	ext.l	d3                                  	; 1df30
 	divu.w	#$14,d3                             	; 1df32
@@ -348,16 +348,16 @@ loc_1df28:
 	swap	d2                                  	; 1df3c
 	add.w	d3,d2                               	; 1df3e
 	addi.w	#$3c,d2                             	; 1df40
-	move.w	dat_2b394,d0                        	; 1df44
-	move.w	dat_2b396,d1                        	; 1df4a
-	move.w	dat_2b398,d3                        	; 1df50
+	move.w	print_x,d0                          	; 1df44
+	move.w	print_y,d1                          	; 1df4a
+	move.w	print_style,d3                      	; 1df50
 	lsr.w	#$4,d3                              	; 1df56
 	andi.w	#$f,d3                              	; 1df58
 	beq.w	loc_1df88                           	; 1df5c
 	addi.w	#$1,d0                              	; 1df60
 	addi.w	#$1,d1                              	; 1df64
 	jsr	sub_1dde8(pc)                       	; 1df68
-	move.w	dat_2b398,d3                        	; 1df6c
+	move.w	print_style,d3                      	; 1df6c
 	lsr.w	#$4,d3                              	; 1df72
 	andi.w	#$f,d3                              	; 1df74
 	addi.w	#$10,d1                             	; 1df78
@@ -366,20 +366,20 @@ loc_1df28:
 	subi.w	#$14,d2                             	; 1df84
 
 loc_1df88:
-	move.w	dat_2b398,d3                        	; 1df88
+	move.w	print_style,d3                      	; 1df88
 	andi.w	#$f,d3                              	; 1df8e
 	beq.w	loc_1dfbc                           	; 1df92
-	move.w	dat_2b394,d0                        	; 1df96
-	move.w	dat_2b396,d1                        	; 1df9c
+	move.w	print_x,d0                          	; 1df96
+	move.w	print_y,d1                          	; 1df9c
 	jsr	sub_1dde8(pc)                       	; 1dfa2
-	move.w	dat_2b398,d3                        	; 1dfa6
+	move.w	print_style,d3                      	; 1dfa6
 	andi.w	#$f,d3                              	; 1dfac
 	addi.w	#$10,d1                             	; 1dfb0
 	addi.w	#$14,d2                             	; 1dfb4
 	jsr	sub_1dde8(pc)                       	; 1dfb8
 
 loc_1dfbc:
-	addi.w	#$c,dat_2b394                       	; 1dfbc
+	addi.w	#$c,print_x                         	; 1dfbc
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1dfc4
 	rts	                                    	; 1dfc8
 
@@ -414,7 +414,7 @@ loc_1e000:
 	move.b	(a4)+,d0                            	; 1e000
 	beq.w	loc_1e00e                           	; 1e002
 	ext.w	d0                                  	; 1e006
-	jsr	sub_1de38(pc)                       	; 1e008
+	jsr	print_char(pc)                      	; 1e008
 	bra.s	loc_1e000                           	; 1e00c
 
 loc_1e00e:
@@ -422,7 +422,7 @@ loc_1e00e:
 	rts	                                    	; 1e010
 
 print_number:
-	move.b	dat_2b398,d4                        	; 1e012
+	move.b	print_style,d4                      	; 1e012
 	ext.w	d4                                  	; 1e018
 	lsr.w	#$4,d4                              	; 1e01a
 	move.w	d0,d3                               	; 1e01c
@@ -451,7 +451,7 @@ loc_1e050:
 	addi.w	#$30,d0                             	; 1e050
 
 loc_1e054:
-	jsr	sub_1de38(pc)                       	; 1e054
+	jsr	print_char(pc)                      	; 1e054
 	subi.w	#$1,d1                              	; 1e058
 	ext.l	d2                                  	; 1e05c
 	divu.w	#$a,d2                              	; 1e05e
@@ -459,9 +459,10 @@ loc_1e054:
 	bne.s	loc_1e026                           	; 1e064
 	rts	                                    	; 1e066
 
-sub_1e068:
+; A4 = text number -> A4 = the text in the chosen language
+get_text:
 	movem.l	d0/a3,-(a7)                         	; 1e068
-	move.w	dat_2b3a2,d0                        	; 1e06c
+	move.w	language,d0                         	; 1e06c
 	lsl.w	#$2,d0                              	; 1e072
 	lea.l	text_tables,a3                      	; 1e074
 	movea.l	(a3,d0.w),a3                        	; 1e07a
@@ -483,7 +484,7 @@ sub_1e068:
 	divu.w	#$10,d0                             	; 1e0ae
 	lsl.w	#$1,d0                              	; 1e0b2
 	add.w	d0,d1                               	; 1e0b4
-	movea.l	dat_28d48,a2                        	; 1e0b6
+	movea.l	players_layer,a2                    	; 1e0b6
 	adda.l	d1,a2                               	; 1e0bc
 	swap	d0                                  	; 1e0be
 	move.w	#$c000,d1                           	; 1e0c0
@@ -504,7 +505,7 @@ loc_1e0d4:
 loc_1e0dc:
 	rts	                                    	; 1e0dc
 
-sub_1e0de:
+pixel_xor:
 	tst.w	d0                                  	; 1e0de
 	blt.w	loc_1e12e                           	; 1e0e0
 	cmpi.w	#$140,d0                            	; 1e0e4
@@ -518,7 +519,7 @@ sub_1e0de:
 	divu.w	#$10,d0                             	; 1e100
 	lsl.w	#$1,d0                              	; 1e104
 	add.w	d0,d1                               	; 1e106
-	movea.l	dat_28d48,a2                        	; 1e108
+	movea.l	players_layer,a2                    	; 1e108
 	adda.l	d1,a2                               	; 1e10e
 	swap	d0                                  	; 1e110
 	move.w	#$8000,d1                           	; 1e112
@@ -539,43 +540,43 @@ loc_1e126:
 loc_1e12e:
 	rts	                                    	; 1e12e
 
-sub_1e130:
+hline_xor:
 	movem.w	d0-d4,-(a7)                         	; 1e130
 	subq.w	#$1,d3                              	; 1e134
 
 loc_1e136:
 	movem.w	d0-d2,-(a7)                         	; 1e136
-	jsr	sub_1e0de(pc)                       	; 1e13a
+	jsr	pixel_xor(pc)                       	; 1e13a
 	movem.w	(a7)+,d0-d2                         	; 1e13e
 	addi.w	#$1,d0                              	; 1e142
 	dbra	d3,loc_1e136                        	; 1e146
 	movem.w	(a7)+,d0-d4                         	; 1e14a
 	rts	                                    	; 1e14e
 
-sub_1e150:
+vline_xor:
 	movem.w	d0-d4,-(a7)                         	; 1e150
 	subq.w	#$1,d3                              	; 1e154
 
 loc_1e156:
 	movem.w	d0-d2,-(a7)                         	; 1e156
-	jsr	sub_1e0de(pc)                       	; 1e15a
+	jsr	pixel_xor(pc)                       	; 1e15a
 	movem.w	(a7)+,d0-d2                         	; 1e15e
 	addi.w	#$1,d1                              	; 1e162
 	dbra	d3,loc_1e156                        	; 1e166
 	movem.w	(a7)+,d0-d4                         	; 1e16a
 	rts	                                    	; 1e16e
 
-sub_1e170:
+box_draw_xor:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1e170
-	jsr	sub_1e130(pc)                       	; 1e174
+	jsr	hline_xor(pc)                       	; 1e174
 	add.w	d4,d1                               	; 1e178
-	jsr	sub_1e130(pc)                       	; 1e17a
+	jsr	hline_xor(pc)                       	; 1e17a
 	sub.w	d4,d1                               	; 1e17e
 	move.w	d3,d5                               	; 1e180
 	move.w	d4,d3                               	; 1e182
-	jsr	sub_1e150(pc)                       	; 1e184
+	jsr	vline_xor(pc)                       	; 1e184
 	add.w	d5,d0                               	; 1e188
-	jsr	sub_1e150(pc)                       	; 1e18a
+	jsr	vline_xor(pc)                       	; 1e18a
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1e18e
 	rts	                                    	; 1e192
 

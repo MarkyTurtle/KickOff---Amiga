@@ -35,6 +35,16 @@ Then:
 | Leagues saved by the original cannot be read | A small converter on the PC. Low effort |
 | The new error messages, and "load failed" and "save failed", are in English only | Adding them to the five languages. Low effort |
 
+## Bugs in the original
+
+Found while documenting the code (`original/docs/PLAY.md`). Both change how the game plays, so nothing is fixed without
+a decision.
+
+| Bug | Fix | Effort |
+|---|---|---|
+| Changing player: the test for "is he running towards the ball?" uses left-over values instead of the ball's position | Load the ball's position first, two instructions. Changing player should become more predictable. Try it and compare | Low |
+| League matches between computer teams: the number of steps uses a left-over value instead of the second random number | Add the right register. Changes how many goals those matches have | Low |
+
 ## Ideas
 
 Nothing here is started or decided.
@@ -55,4 +65,5 @@ The game already updates at 50 Hz, so a frame-rate rewrite would gain almost not
 ## Housekeeping
 
 - [ ] Remove variables that nothing uses now: file handles in `data/vars.s`, the old disk driver's in `data/engine_vars.s`
-- [ ] Name more of the player and keeper states, needed before changing the computer AI
+- [x] Name the player and keeper states and the match phases (`original/docs/PLAY.md`), and describe the records
+  (`original/docs/DATA.md`)
