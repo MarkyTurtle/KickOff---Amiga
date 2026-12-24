@@ -2,6 +2,10 @@
 POINTERS = {0x1fbf6:44, 0x1fd16:44, 0x23498:36, 0x25f28:54, 0x27270:5, 0x2739a:14, 0x2793a:16,
             0x27d2e:5, 0x28d38:3, 0x28ede:330, 0x2ad54:6}
 
+TITLE = 'KICK OFF (Dino Dini, Anco 1989, version 1.1)'
+CODE_END = 0x27114      # data from here on
+RELOCS = None           # file with the author's address table, if it is to say what is an address
+
 # (first address, file, what it holds). A file starts at the first item at or after its address.
 FILES = [
  (0x1b000,'frontend/menus.s','program header, start-up, main menu, single game, options, team stats, wind'),

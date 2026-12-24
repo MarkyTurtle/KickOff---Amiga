@@ -1,0 +1,3227 @@
+# Names and notes for Extra Time. Most were carried over from Kick Off by comparing the two programs (original/tools/annotations.txt).
+name 1b01c start
+name 1b022 main_menu
+name 1b05c menu_practice_skills
+name 1b160 menu_practice_penalties
+name 1b2d2 menu_single_game
+name 1b3fc menu_match_length
+name 1b4fe menu_league_start
+name 1b510 single_game_stats
+name 1b53e single_game_run
+name 1b5ca menu_vars_reset
+name 1b624 game_init
+name 1b6c4 clamp_0_100
+name 1b6e0 team_make_stats
+name 1b7a4 credits_screen
+name 1b7f2 credit_title
+name 1b844 credit_written_by
+name 1b88e credit_author
+name 1b8e0 credit_steve_screech
+name 1b92a credit_copyright
+name 1b94e credit_publisher
+name 1b96c credit_year
+name 1b9a0 ask_extra_time_disk
+name 1ba10 msg_kick_off_extra_time
+name 1ba62 msg_insert_extra_time
+name 1baa8 msg_and_press_any_key
+name 1baee load_everything
+name 1bb2e frontend_load
+name 1bbfa ask_kick_off_disk
+name 1bc12 loading_picture
+name 1bc8c hook_empty_1
+name 1bc8e hook_empty_2
+name 1bc92 front_end_stop
+name 1bc9e rnd_bell
+name 1bcc8 match_random_wind
+name 1bcde load_league_strip
+name 1bd2a draw_league_strip
+name 1bd5c button_select
+name 1bd60 button_select_from
+name 1bd72 button_highlight
+name 1bd96 button_wait
+name 1bdf0 button_chosen
+name 1bdf8 wait_frames
+name 1be0c wait_fire
+name 1be60 board_clear
+name 1bea2 board_blank_line
+name 1bec4 board_clear_rows
+name 1bf06 board_blank_line_2
+name 1bf2a fade_colour_step
+name 1bf8e fade_to_palette
+name 1bfa4 fade_to
+name 1bff2 set_fade_palette
+name 1c004 load_menu_picture
+name 1c0a2 show_scoreboard
+name 1c0dc board_dim
+name 1c100 print_centred
+name 1c128 menu_print_item
+name 1c1b6 menu_print
+name 1c22c menu_select
+name 1c23c menu_select_shown
+name 1c26c menu_wait
+name 1c2ce menu_fire_test
+name 1c2e4 show_score
+name 1c3ce referee_choose
+name 1c4a4 wind_to_speed
+name 1c4b0 conditions_screen
+name 1c6e0 toss
+name 1c7c2 toss_choose
+name 1c7f4 practice_formation
+name 1c814 choose_formations
+name 1c84c formation_a_choose
+name 1c8d4 formation_b_choose
+name 1c936 set_tiring_rate
+name 1c966 play_match
+name 1ca88 full_time_screen
+name 1cbc8 play_half
+name 1cc0c surface_change_skills
+name 1cc40 copy_team_names
+name 1cc60 load_failed
+name 1cc78 print_middle
+name 1cca6 league_init
+name 1cccc league_default_names
+name 1cd02 league_name_draw
+name 1cd48 league_row_draw
+name 1cdde name_cursor_if_shown
+name 1cdea name_cursor_toggle
+name 1cdfe name_backspace
+name 1ce32 name_add_char
+name 1ce68 league_edit_team
+name 1ceb0 name_edit_loop
+name 1cfb6 name_edit_done
+name 1cfc0 league_table_draw
+name 1d000 league_level_change_speed
+name 1d03a menu_league
+name 1d0ca league_screen
+name 1d10a league_buttons
+name 1d164 league_find_team
+name 1d17e league_mark_team
+name 1d1ae league_sort
+name 1d23e league_who_plays
+name 1d2e8 league_next_match
+name 1d390 league_play_match
+name 1d4c6 league_match_done
+name 1d508 league_leave
+name 1d50a league_disk_init
+name 1d548 sector_checksum
+name 1d562 enter_supervisor
+name 1d57a leave_supervisor
+name 1d592 saved_supervisor_stack
+name 1d596 slot_read
+name 1d5da slot_write
+name 1d640 slot_copy_name
+name 1d658 league_list_files
+name 1d6ac names_equal
+name 1d6d0 league_find_file
+name 1d6f8 league_file_draw
+name 1d72e file_name_draw
+name 1d752 file_name_input
+name 1d782 file_name_underline
+name 1d7d8 file_input_loop
+name 1d954 file_input_done
+name 1d95c text_insert_data_disk
+name 1d9ae text_insert_program_disk
+name 1da00 ask_data_disk
+name 1da30 ask_program_disk
+name 1da60 menu_screen_clear
+name 1da74 league_load
+name 1db0a league_save
+name 1dbe6 msg_load_failed
+name 1dc30 msg_save_failed
+name 1dc52 league_modify
+name 1dcc0 save_exit_sp
+name 1dcdc note_ball_owner
+name 1dd06 fatal_exit
+name 1dd14 engine_load
+name 1dd4a match_run
+name 1ddda match_frame
+name 1de2a key_q_sound
+name 1de3c key_p_pause
+name 1de4c key_x_radar_size
+name 1de80 key_d_radar
+name 1dea8 key_esc_end_half
+name 1deba match_leave
+name 1ded4 ball_draw_xor
+name 1df08 player_draw_xor
+name 1df7a xor_blit
+name 1dff6 xor_erase
+name 1e078 load_player_sheets
+name 1e164 load_font
+name 1e1d6 font_index
+name 1e224 glyph_set_plane
+name 1e2ba glyph_clear_plane
+name 1e350 glyph_xor_plane
+name 1e3e6 glyph_draw
+name 1e412 glyph_draw_xor
+name 1e436 print_char
+name 1e46e print_small
+name 1e4cc print_wide
+name 1e526 print_tall
+name 1e5c8 print_st_printer
+name 1e5e8 print_to_memory
+name 1e5fc print_string
+name 1e610 print_number
+name 1e666 get_text
+name 1e6dc pixel_xor
+name 1e72e hline_xor
+name 1e74e vline_xor
+name 1e76e box_draw_xor
+name 1e7be scroll_sync
+name 1e8de scroll_new_left
+name 1e948 scroll_rows
+name 1e9a0 scroll_new_top
+name 1e9da scroll_fine
+name 1eb64 fire_released
+name 1eb6e stick_to_scroll
+name 1ebb8 scroll_test
+name 1ebfe load_pitch
+name 1ed78 sprite_set_pointer
+name 1ed96 net_sprites_on
+name 1ede0 net_sprites_place
+name 1ee88 display_init
+name 1f144 draw_tile_row
+name 1f1c8 tile_row_registers
+name 1f208 draw_tile_column
+name 1f2ae tile_column_registers
+name 1f2ee camera_update
+name 1f390 ball_reset
+name 1f41e ball_draw
+name 1f504 ball_hide
+name 1f530 ball_move
+name 1f60c ball_move_x
+name 1f65c ball_move_y
+name 1f74a ball_hit_frame
+name 1f7fc ball_hit_bar
+name 1f880 ball_goal
+name 1f8b4 ball_over_goal_line
+name 1f8de ball_in_net
+name 1f94e ball_behind_goal
+name 1f9e2 ball_store_speed
+name 1fa08 ball_find_zone
+name 1fb10 ball_hit_boards
+name 1fc0a board_left
+name 1fc44 board_right
+name 1fc7e board_top
+name 1fcb4 board_bottom
+name 1fcea ball_stop
+name 1fcf8 wall_side
+name 1fd1a wall_end
+name 1fd40 player_init
+name 1fd86 teams_alloc
+name 1fd8c teams_build
+name 1fdce teams_reset
+name 1fe16 team_prepare_half
+name 1fee0 tactic_mirror
+name 1ff20 tactic_load
+name 1ffbc teams_update
+name 2000c team_update
+name 201b4 aim_reset
+name 201c8 player_turn_at_side
+name 201ee player_update
+name 20276 state_table_other
+name 2039c state_table_controlled
+name 20450 joystick_bad_state
+name 20456 player_bad_state
+name 2045c player_absent
+name 2045e player_play
+name 204b6 computer_near_ball_test
+name 2051a computer_try_tackle
+name 2058c computer_tackle
+name 205ae computer_go_for_ball
+name 205ba computer_to_place
+name 205c6 computer_owns_ball
+name 205f0 computer_follow_ball
+name 2060e computer_on_ball
+name 20698 computer_shoot
+name 206ae computer_clear_or_pass
+name 206d8 computer_pass_or_dribble
+name 2075a computer_dribble
+name 2076c computer_worse_pass
+name 20786 player_our_kick_off
+name 2079a player_their_kick_off
+name 207ae player_walk_off
+name 207d4 player_our_throw_far
+name 20846 player_their_throw_far
+name 208b8 player_our_throw_near
+name 20936 player_their_throw_near
+name 209b4 player_fetch_throw_in
+name 20a56 throw_in_state
+name 20ab4 player_to_play
+name 20aca player_tackle
+name 20b6a player_header
+name 20bca player_fall
+name 20c06 player_get_up
+name 20c2e player_our_goal_kick
+name 20c42 player_their_goal_kick
+name 20c56 player_our_corner
+name 20cc4 player_their_corner
+name 20d32 player_corner_run
+name 20df0 player_corner_kick
+name 20e3a player_our_free_kick
+name 20ef2 player_their_free_kick
+name 20faa player_free_kick_run
+name 20fd2 player_threw
+name 20ffc player_kicked
+name 21024 player_kick_off
+name 2108c player_wait_touch
+name 210b0 player_line_up
+name 210e6 player_booked
+name 2112e player_celebrate_jump
+name 2117a player_celebrate_run
+name 211a8 player_return_to_pitch
+name 211f8 player_penalty_wait
+name 21224 player_penalty_run
+name 21382 penalty_aim_draw
+name 21442 player_leave_area
+name 21524 shot_reset
+name 2152c joystick_play
+name 21566 joystick_opponent_owns
+name 215de joystick_win_ball
+name 21626 joystick_start_slide
+name 2165a joystick_loose_ball
+name 216c8 joystick_ball_away
+name 2171c joystick_owns_ball
+name 21776 joystick_chip_test
+name 217ca joystick_dribble_test
+name 21822 joystick_knock_on
+name 2184a joystick_stand_still
+name 21856 joystick_losing_ball
+name 21870 joystick_throw_in
+name 21882 joystick_trap
+name 21982 joystick_tackle
+name 21a2a joystick_header
+name 21aa4 player_corner_aim
+name 21b22 player_shot_follow
+name 21bbc take_ball
+name 21bd2 joystick_run
+name 21bf0 player_stop
+name 21c10 team_set_state
+name 21c30 face_ball
+name 21c3c goal_direction_zone
+name 21cf8 direction_to
+name 21d64 direction_to_ball
+name 21de4 run_at_ball
+name 21e22 intercept_table
+name 21ea2 face_goal
+name 21ebe rank_directions
+name 21eca direction_ranking
+name 21f4a blocked_directions
+name 21f92 scan_neighbours
+name 21fae scan_team
+name 2200e scan_for_pass
+name 2202a scan_team_for_pass
+name 22096 scan_from_ball
+name 220f4 ball_distance_sq
+name 22100 distance_sq
+name 22110 isqrt
+name 22146 choose_pass_open_play
+name 22198 choose_pass_kick_off
+name 221f4 choose_dribble
+name 22218 pass_error
+name 22296 pass_to_player
+name 2233c pass_in_direction
+name 2234c choose_pass
+name 223a8 keeper_choose_throw
+name 2240c receiver_marked
+name 2245e throw_in
+name 224da keeper_throw
+name 2255e keeper_kick
+name 225fa clear_ball
+name 2261c chip
+name 2263c lob
+name 22686 dribble
+name 226d6 tackle_kick
+name 22724 head_at_goal
+name 2274c head_ball
+name 227bc shoot_at_goal
+name 227c4 shoot
+name 22954 shoot_penalty
+name 22a5c corner_kick
+name 22af2 run_to_formation_place
+name 22b1a run_to_own_target
+name 22b22 run_to
+name 22b5c chase_ball_jump
+name 22b62 choose_controlled_player
+name 22b86 control_shown
+name 22bc6 control_by_stick
+name 22c06 control_nearest
+name 22c0a control_change
+name 22c2a control_done
+name 22c2c keeper_time_wasting
+name 22c90 radar_init
+name 22cc8 radar_outline
+name 22d00 radar_place
+name 22d36 radar_on
+name 22d4e radar_off
+name 22d84 radar_hline
+name 22db2 radar_vline
+name 22de0 radar_dot
+name 22e36 radar_pixel
+name 22e8c radar_pixels_across
+name 22eac radar_pixels_down
+name 22ecc radar_player
+name 22f56 radar_ball
+name 22fb8 load_corner_selector
+name 2309a joystick_read
+name 23116 joystick_directions
+name 23126 corner_selector_draw
+name 23162 corner_selector_run
+name 23224 corner_selector_loop
+name 23272 corner_chosen
+name 232b0 rules_init
+name 232ca ball_to_centre
+name 2335a teams_set_states
+name 23366 teams_set_states_2
+name 233b0 anyone_moving
+name 233d2 halves_setup
+name 2346a match_setup
+name 234f4 practice_round_draw
+name 2352c practice_penalty_next
+name 2367e half_over
+name 236ea phase_play
+name 23764 goal_kick_or_corner
+name 237d0 phase_judge_foul
+name 23954 phase_goal_a
+name 23a08 phase_goal_b
+name 23a8c celebrate_goal
+name 23aba phase_give_throw_in
+name 23be0 phase_give_goal_kick
+name 23c1c phase_give_corner
+name 23ce4 rules_update
+name 23d82 rule_table
+name 23e16 phase_unused
+name 23e18 phase_wait_still
+name 23e38 phase_kick_off
+name 23e94 phase_wait_kick_off
+name 23eb2 phase_throw_in
+name 23eea phase_corner
+name 23f10 phase_goal_kick
+name 23f30 phase_foul
+name 23fae phase_free_kick_ready
+name 23fe2 phase_free_kick
+name 24038 phase_goal_scored
+name 24052 phase_walk_on
+name 2406c phase_line_up
+name 240d6 phase_final_whistle
+name 24114 phase_walk_off
+name 2413e phase_end
+name 24154 phase_red_card
+name 24254 phase_yellow_card
+name 24354 phase_sent_off
+name 243c8 phase_booked
+name 243f0 phase_sent_off_wait
+name 24412 phase_show_scorer
+name 2447c phase_penalty_wait
+name 24532 phase_penalty_ready
+name 24562 phase_give_penalty
+name 245e6 phase_penalty_kick
+name 2464e phase_penalty_result
+name 246b0 player_remove
+name 246d4 foul_in_area
+name 2473a sound_kick_off
+name 2475c sound_whistle
+name 24774 sound_final_whistle
+name 247a8 sound_whistle_a2
+name 247ba sound_crowd_a2
+name 247cc panel_init
+name 24808 panel_draw
+name 24864 panel_minutes
+name 24888 panel_seconds
+name 248ac panel_message_draw
+name 248e2 panel_clock_draw
+name 2490c panel_set_standing_message
+name 24930 panel_erase
+name 24960 panel_update
+name 24a8e print_2_digits
+name 24aba print_2_digits_left
+name 24ade panel_score_left
+name 24b00 panel_score_right
+name 24b22 panel_number_draw
+name 24b7a panel_player_number
+name 24bec player_run_draw
+name 24c86 vectors_24c86
+name 24c88 vectors_24c86_y
+name 24cf4 vectors_24cf4
+name 24cf6 vectors_24cf4_y
+name 24d14 player_throw_draw
+name 24d9c player_tackle_draw
+name 24df0 vectors_24df0
+name 24df2 vectors_24df0_y
+name 24e10 player_header_draw
+name 24e9e vectors_24e9e
+name 24ea0 vectors_24e9e_y
+name 24ebe player_fall_draw
+name 24f52 vectors_24f52
+name 24f54 vectors_24f52_y
+name 24f72 player_get_up_draw
+name 25006 vectors_25006
+name 25008 vectors_25006_y
+name 25026 keeper_run_draw
+name 250c2 vectors_250c2
+name 250c4 vectors_250c2_y
+name 250e2 keeper_carry_draw
+name 2517e vectors_2517e
+name 25180 vectors_2517e_y
+name 2519e keeper_jump_draw
+name 2522a vectors_2522a
+name 2522c vectors_2522a_y
+name 2524a keeper_land_draw
+name 252d6 vectors_252d6
+name 252d8 vectors_252d6_y
+name 252f6 keeper_land_ball_draw
+name 25382 vectors_25382
+name 25384 vectors_25382_y
+name 253a2 keeper_dive_low_draw
+name 2544c keeper_dive_low_ball_draw
+name 254f6 keeper_dive_high_draw
+name 255a0 keeper_dive_high_ball_draw
+name 2566c keeper_throw_draw
+name 256ec player_celebrate_draw
+name 2577c vectors_2577c
+name 2577e vectors_2577c_y
+name 2579c player_flash_off
+name 25816 vectors_25816
+name 25818 vectors_25816_y
+name 25838 chase_ball
+name 25942 win_loose_ball
+name 25958 contest_ball
+name 259bc contest_nothing
+name 259be contest_nearest
+name 259ce contest_win
+name 259e0 contest_bounce
+name 259ee contest_turn_left
+name 259fc contest_turn_right
+name 25a0a take_from_standing
+name 25a1a contest_won
+name 25a98 contest_lost
+name 25ab8 foul_given
+name 25b30 foul_check
+name 25b9c player_injure
+name 25c38 team_strength
+name 25cc4 match_simulate
+name 25eae roll_midfield
+name 25eee roll_aggression
+name 25f26 simulate_step
+name 25f7c draw_card_totals
+name 25fd6 text_card_letters
+name 25ffc load_sounds
+name 260a8 wait_19_frames
+name 260c0 audio_init
+name 260e4 audio_irq
+name 26116 audio_reset_ch0
+name 26142 sfx_ch0_if_free
+name 2614e sfx_ch0
+name 261dc audio_irq_ch0
+name 26224 script_step_ch0
+name 2634c audio_reset_ch1
+name 26384 sfx_ch1
+name 26412 audio_irq_ch1
+name 2645a script_step_ch1
+name 26582 audio_reset_ch2
+name 265ba sfx_ch2
+name 26648 audio_irq_ch2
+name 26690 script_step_ch2
+name 267b8 audio_reset_ch3
+name 267f0 sfx_ch3
+name 2687e audio_irq_ch3
+name 268c6 script_step_ch3
+name 269fc keeper_update
+name 26a30 keeper_state_table
+name 26b08 keeper_bad_state
+name 26b14 keeper_absent
+name 26b16 keeper_save_roll
+name 26c10 keeper_has_ball
+name 26cae keeper_guard
+name 27082 keeper_our_kick_off
+name 27096 keeper_their_kick_off
+name 270aa keeper_walk_off
+name 270d0 keeper_our_throw
+name 270dc keeper_their_throw
+name 270e8 keeper_goal_kick
+name 270fc keeper_place_ball
+name 271ec keeper_stand
+name 271f6 keeper_goal_kick_run
+name 272b4 keeper_thrown
+name 272e2 keeper_carry_ball
+name 2742c keeper_our_corner
+name 27438 keeper_their_corner
+name 27444 keeper_our_free_kick
+name 27450 keeper_their_free_kick
+name 2745c keeper_line_up
+name 27492 keeper_jump
+name 27506 keeper_land
+name 27574 keeper_land_ball
+name 275ba keeper_penalty_line
+name 275f6 keeper_hold_ball
+name 27644 keeper_dive_low
+name 276a0 keeper_lie
+name 2770a keeper_dive_low_ball
+name 27746 keeper_dive_high
+name 277b2 keeper_dive_high_ball
+name 277f2 keeper_lie_ball
+name 2782c keeper_crouch
+name 27888 keeper_slide
+name 2789c keeper_penalty_guess
+name 278be keeper_guess_random
+name 278ea keeper_guess_dive
+name 27972 keeper_guess_crouch
+name 27998 keeper_guess_high
+name 27a12 keeper_guess_jump
+name 27a38 dos_open_library
+name 27a56 dos_open
+name 27a6a dos_read
+name 27a7e dos_write
+name 27a92 dos_close
+name 27ab6 wait_vblank
+name 27acc wait_top
+name 27ad8 show_screen_4pl
+name 27b88 show_screen_5pl
+name 27c48 menu_copper
+name 27c4a menu_copper_p1_high
+name 27c4e menu_copper_p1_low
+name 27c52 menu_copper_p2_high
+name 27c56 menu_copper_p2_low
+name 27c5a menu_copper_p3_high
+name 27c5e menu_copper_p3_low
+name 27c62 menu_copper_p4_high
+name 27c66 menu_copper_p4_low
+name 27c6a menu_copper_p5_high
+name 27c6e menu_copper_p5_low
+name 27c74 iff_palette
+name 27c9c iff_unpack
+name 27cc4 dos_opened_hook
+name 27cc6 key_wait
+name 27ce6 key_poll
+name 27d10 key_to_ascii
+name 27d2c rnd_seed
+name 27d2f rnd_seed_byte3
+name 27d31 rnd_seed_byte5
+name 27d32 random
+name 27e5c text_joystick1
+name 27e67 text_joystick2
+name 27e72 text_computer
+name 27e7c wind_strengths
+name 27e86 menu_language
+name 27ea0 menu_main
+name 27eba menu_actions
+name 27ece menu_practice
+name 27ee2 menu_penalties
+name 27ef6 menu_single
+name 27f0a menu_class_b
+name 27f2c menu_class_joystick1
+name 27f4e menu_class_computer
+name 27f70 menu_options
+name 27f8e menu_ball_control
+name 27fa6 menu_wind
+name 27fc0 menu_pitch_type
+name 27fde menu_league_level
+name 27ff2 menu_length
+name 28006 match_lengths
+name 2801a menu_play_again
+name 2802c team_class_table
+name 28064 class_practice
+name 280d2 class_sunday_league
+name 28140 class_youth_league
+name 281ae class_reserve_league
+name 2821c class_national_league
+name 2828a class_international
+name 282f8 class_france
+name 28366 class_england
+name 283d4 class_italy
+name 28442 class_argentina
+name 284b0 class_west_germany
+name 2851e class_spain
+name 2858c class_ussr
+name 285fa class_brazil
+name 28668 player_number_text
+name 28680 file_scoreboard
+name 2868d file_title
+name 28694 black_palette
+name 286b4 menu_toss
+name 286c6 menu_formation
+name 2870a surface_skills
+name 2871e referee_table
+name 2879e referee_r_j_fernandez
+name 287b1 referee_f_z_appa
+name 287bf referee_j_daniels
+name 287ce referee_s_screech
+name 287dd referee_j_brawn
+name 287ea referee_a_n_indi
+name 287f8 referee_d_morgan
+name 28806 referee_t_boylan
+name 28814 referee_n_rajah
+name 28821 referee_b_brown
+name 2882e referee_j_martyn
+name 2883c referee_m_taylor
+name 2884a referee_r_harper
+name 28858 referee_a_gupta
+name 28865 referee_r_fripp
+name 28872 referee_a_dent
+name 2887e referee_i_ball
+name 2888a referee_v_jones
+name 28897 referee_d_wooley
+name 288a5 referee_d_dufus
+name 288b2 referee_g_ellis
+name 288bf referee_s_fuse
+name 288cb referee_s_redpath
+name 288da referee_w_hale
+name 288e6 referee_i_scream
+name 288f4 referee_b_a_mcgee
+name 28904 referee_i_willis
+name 28912 referee_e_mann
+name 2891e referee_g_togni
+name 2892b referee_c_moore
+name 28938 referee_m_thatcher
+name 28948 referee_m_spurway
+name 28958 files_topleague
+name 28990 league_level_speeds
+name 28996 files_lmenu1
+name 289cd files_lmenu2
+name 28a04 files_lmenu3
+name 28a3b file_mainleague
+name 28a46 buttons_league
+name 28a68 buttons_modify
+name 28ac6 buttons_match
+name 28ae8 league_columns
+name 28af4 fixtures
+name 28bd4 league_colours
+name 28be4 country_names
+name 28bf8 countries_english
+name 28c36 countries_spanish
+name 28c80 countries_french
+name 28cbb countries_german
+name 28d06 countries_italian
+name 28d50 disk_rw
+name 28dec disk_fill_gap
+name 28e06 disk_read_track
+name 28e38 disk_encode_sectors
+name 28ea6 disk_mfm_encode_blit
+name 28f62 disk_decode_sectors
+name 28fb8 disk_mfm_decode_blit
+name 28ff8 track_check
+name 29176 mfm_fix_clock
+name 29194 mfm_read_header
+name 2922c mfm_decode_long
+name 29242 mfm_checksum
+name 2925c mfm_unshift_long
+name 2926c mfm_write_long
+name 29288 mfm_write_half
+name 292b4 mfm_find_sync
+name 2930a sync_shifted_even
+name 2932a sync_shifted_odd
+name 2934a track_shift_keep_word
+name 2935c track_shift
+name 29394 disk_wait_blit
+name 2939e disk_blit_setup
+name 293ba disk_dma_read
+name 29402 disk_dma_write
+name 29450 disk_wait_dma
+name 2947e disk_motor_off
+name 29480 disk_select_unit
+name 29496 disk_motor_on
+name 294c8 disk_seek
+name 2951e disk_seek_track0
+name 29552 disk_step
+name 2957c disk_set_side
+name 2958c disk_delay
+name 29592 disk_control_bits
+name 295c6 disk_unit
+name 295c8 disk_sectors_left
+name 295ca disk_write_flag
+name 295cc disk_sector_data
+name 295d0 disk_raw_track
+name 295d4 disk_track
+name 295d6 disk_first_sector
+name 295d8 disk_unit_track
+name 295e0 disk_check_1
+name 2969c disk_check_1_start
+name 29bb8 disk_check_2
+name 2a178 league_file_name
+name 2a1a0 game_block
+name 2a1ac frame_hook
+name 2a1b0 players_layer
+name 2a1b4 practice_mode
+name 2a1b6 team_a
+name 2a1f2 team_b
+name 2a22e score_a
+name 2a230 score_b
+name 2a232 joystick_a
+name 2a236 joystick_b
+name 2a23a formation_a
+name 2a23c formation_b
+name 2a23e colour_a
+name 2a240 colour_b
+name 2a242 ends_swapped
+name 2a244 kick_off_team
+name 2a246 match_clock
+name 2a248 match_clock_low
+name 2a24a match_end_time
+name 2a24e injury_time
+name 2a252 clock_running
+name 2a254 match_over
+name 2a256 last_team
+name 2a25a other_team
+name 2a25e last_player
+name 2a262 foul_flag
+name 2a264 foul_x
+name 2a266 foul_y
+name 2a268 fouled_team
+name 2a26c fouling_team
+name 2a270 fouled_player
+name 2a274 fouling_player
+name 2a278 player_palette
+name 2a298 wind_x
+name 2a29c wind_y
+name 2a2a0 last_kicker
+name 2a2a4 practice_penalties
+name 2a2a6 surface
+name 2a2a8 ball_control
+name 2a2a9 ball_control_bits
+name 2a2aa tiring_mask
+name 2a314 file_player_sheet1
+name 2a320 file_player_sheet2
+name 2a330 font_symbols
+name 2a348 file_fonts
+name 2a352 text_tables
+name 2a366 texts_english
+name 2a4ee texts_spanish
+name 2a676 texts_french
+name 2a7fe texts_german
+name 2a986 texts_italian
+name 2ab0e txt_en_kick_off
+name 2ab17 txt_en_practice_skills
+name 2ab27 txt_en_practice_penalties
+name 2ab3a txt_en_single_game
+name 2ab46 txt_en_league_competition
+name 2ab59 txt_en_match_length
+name 2ab66 txt_en_minutes
+name 2ab6e txt_en_options
+name 2ab76 txt_en_up_pitch
+name 2ab7f txt_en_down_pitch
+name 2ab8a txt_en_exit
+name 2ab8f txt_en_one_player
+name 2ab9a txt_en_two_players
+name 2aba6 txt_en_team_class
+name 2abb2 txt_en_international
+name 2abc0 txt_en_national_league
+name 2abd0 txt_en_reserve_league
+name 2abdf txt_en_youth_league
+name 2abec txt_en_sunday_league
+name 2abfa txt_en_wins_the_toss
+name 2ac08 txt_en_4_2_4
+name 2ac0e txt_en_select_formation
+name 2ac1f txt_en_foul_by
+name 2ac28 txt_en_goal_kick
+name 2ac32 txt_en_injury_time
+name 2ac3e txt_en_full_time
+name 2ac48 txt_en_half_time
+name 2ac52 txt_en_continue
+name 2ac5b txt_en_yellow_card
+name 2ac69 txt_en_red_card
+name 2ac74 txt_en_4_3_3
+name 2ac7a txt_en_penalty
+name 2ac83 txt_en_the_winners
+name 2ac8f txt_en_a_draw
+name 2ac96 txt_en_select
+name 2ac9e txt_en_play_again
+name 2aca9 txt_en_english
+name 2acb1 txt_en_espana
+name 2acb8 txt_en_francais
+name 2acc1 txt_en_deutsch
+name 2acc9 txt_en_italiano
+name 2acd2 txt_en_4_4_2
+name 2acd8 txt_en_5_3_2
+name 2acde txt_en_player
+name 2ace6 txt_en_load_league
+name 2acf2 txt_en_save_league
+name 2acfe txt_en_insert_data_disk
+name 2ad0f txt_en_insert_program_disk
+name 2ad23 txt_en_press_f_b_when_ready
+name 2ad39 txt_en_enter_filename
+name 2ad49 txt_en_referee
+name 2ad52 txt_en_quit
+name 2ad57 txt_en_done
+name 2ad5c txt_en_goal
+name 2ad65 txt_en_corner_kick
+name 2ad71 txt_en_throw_in
+name 2ad7a txt_en_scorer
+name 2ad84 txt_en_joystick_2
+name 2ad8f txt_en_joystick_1
+name 2ad9a txt_en_computer
+name 2ada3 txt_en_2_x_5_minutes
+name 2adb1 txt_en_2_x_10_minutes
+name 2adc0 txt_en_2_x_20_minutes
+name 2adcf txt_en_2_x_30_minutes
+name 2adde txt_en_2_x_45_minutes
+name 2aded txt_en_conditions
+name 2adf8 txt_en_wind
+name 2adfd txt_en_u
+name 2ae04 txt_en_d
+name 2ae0b txt_en_l
+name 2ae12 txt_en_r
+name 2ae19 txt_en_normal
+name 2ae20 txt_en_artificial
+name 2ae2b txt_en_hard
+name 2ae30 txt_en_wet
+name 2ae34 txt_en_soggy
+name 2ae3a txt_en_random
+name 2ae41 txt_en_options_2
+name 2ae49 txt_en_wind_control
+name 2ae56 txt_en_ball_control
+name 2ae63 txt_en_league_level
+name 2ae70 txt_en_shot_power
+name 2ae7b txt_en_after_touch
+name 2ae87 txt_en_both
+name 2ae8c txt_en_off
+name 2ae90 txt_en_light
+name 2ae96 txt_en_medium
+name 2ae9d txt_en_strong
+name 2aea4 txt_en_crazy
+name 2aeaa txt_en_pitch_type
+name 2aeb5 txt_en_normal_2
+name 2aebc txt_en_wind_m_s
+name 2aec7 txt_en_blitz
+name 2aecd txt_en_lockout
+name 2aed5 txt_en_falcon
+name 2aedc txt_en_criscros
+name 2aee5 txt_en_insert
+name 2aeec txt_en_extra_time
+name 2aef7 txt_es_kick_off
+name 2af00 txt_es_practice_skills
+name 2af16 txt_es_practice_penalties
+name 2af29 txt_es_single_game
+name 2af36 txt_es_league_competition
+name 2af4a txt_es_match_length
+name 2af5f txt_es_minutes
+name 2af67 txt_es_options
+name 2af70 txt_es_up_pitch
+name 2af81 txt_es_down_pitch
+name 2af91 txt_es_exit
+name 2af98 txt_es_one_player
+name 2afa3 txt_es_two_players
+name 2afb1 txt_es_team_class
+name 2afc5 txt_es_international
+name 2afd3 txt_es_national_league
+name 2afe1 txt_es_reserve_league
+name 2aff1 txt_es_youth_league
+name 2affe txt_es_sunday_league
+name 2b00e txt_es_wins_the_toss
+name 2b01d txt_es_4_2_4
+name 2b023 txt_es_select_formation
+name 2b039 txt_es_foul_by
+name 2b044 txt_es_goal_kick
+name 2b054 txt_es_injury_time
+name 2b065 txt_es_full_time
+name 2b072 txt_es_half_time
+name 2b07f txt_es_continue
+name 2b089 txt_es_yellow_card
+name 2b09c txt_es_red_card
+name 2b0ab txt_es_4_3_3
+name 2b0b1 txt_es_penalty
+name 2b0ba txt_es_the_winners
+name 2b0c8 txt_es_a_draw
+name 2b0d2 txt_es_select
+name 2b0df txt_es_play_again
+name 2b0ee txt_es_english
+name 2b0f4 txt_es_5_3_2
+name 2b0fa txt_es_player
+name 2b103 txt_es_load_league
+name 2b10f txt_es_save_league
+name 2b11b txt_es_insert_data_disk
+name 2b12e txt_es_insert_program_disk
+name 2b144 txt_es_press_f_b_when_ready
+name 2b15a txt_es_enter_filename
+name 2b177 txt_es_referee
+name 2b182 txt_es_quit
+name 2b18c txt_es_done
+name 2b196 txt_es_goal
+name 2b19c txt_es_corner_kick
+name 2b1ac txt_es_throw_in
+name 2b1bb txt_es_scorer
+name 2b1c7 txt_es_joystick_2
+name 2b1d2 txt_es_joystick_1
+name 2b1dd txt_es_computer
+name 2b1e6 txt_es_2_x_5_minutes
+name 2b1f4 txt_es_2_x_10_minutes
+name 2b203 txt_es_2_x_20_minutes
+name 2b212 txt_es_2_x_30_minutes
+name 2b221 txt_es_2_x_45_minutes
+name 2b230 txt_es_conditions
+name 2b23c txt_es_wind
+name 2b243 txt_es_u
+name 2b24a txt_es_d
+name 2b251 txt_es_l
+name 2b258 txt_es_r
+name 2b25f txt_es_normal
+name 2b26b txt_es_artificial
+name 2b27b txt_es_hard
+name 2b285 txt_es_wet
+name 2b291 txt_es_soggy
+name 2b2a0 txt_es_random
+name 2b2a7 txt_es_options_2
+name 2b2b0 txt_es_wind_control
+name 2b2c3 txt_es_ball_control
+name 2b2d5 txt_es_league_level
+name 2b2e3 txt_es_shot_power
+name 2b2f2 txt_es_after_touch
+name 2b305 txt_es_both
+name 2b30b txt_es_off
+name 2b316 txt_es_light
+name 2b323 txt_es_medium
+name 2b331 txt_es_strong
+name 2b33f txt_es_crazy
+name 2b34b txt_es_pitch_type
+name 2b359 txt_es_normal_2
+name 2b360 txt_es_wind_m_s
+name 2b36d txt_es_blitz
+name 2b373 txt_es_lockout
+name 2b37b txt_es_falcon
+name 2b382 txt_es_criscros
+name 2b38b txt_es_insert
+name 2b394 txt_es_extra_time
+name 2b39f txt_fr_kick_off
+name 2b3a8 txt_fr_practice_skills
+name 2b3b5 txt_fr_practice_penalties
+name 2b3c7 txt_fr_single_game
+name 2b3d2 txt_fr_league_competition
+name 2b3e2 txt_fr_match_length
+name 2b3f1 txt_fr_minutes
+name 2b3f9 txt_fr_options
+name 2b401 txt_fr_up_pitch
+name 2b411 txt_fr_down_pitch
+name 2b420 txt_fr_exit
+name 2b427 txt_fr_one_player
+name 2b431 txt_fr_two_players
+name 2b43e txt_fr_team_class
+name 2b451 txt_fr_international
+name 2b45f txt_fr_national_league
+name 2b471 txt_fr_reserve_league
+name 2b482 txt_fr_youth_league
+name 2b492 txt_fr_sunday_league
+name 2b4a6 txt_fr_wins_the_toss
+name 2b4b6 txt_fr_4_2_4
+name 2b4bc txt_fr_select_formation
+name 2b4d1 txt_fr_foul_by
+name 2b4db txt_fr_goal_kick
+name 2b4f8 txt_fr_injury_time
+name 2b506 txt_fr_full_time
+name 2b514 txt_fr_half_time
+name 2b51d txt_fr_continue
+name 2b523 txt_fr_yellow_card
+name 2b532 txt_fr_red_card
+name 2b541 txt_fr_4_3_3
+name 2b547 txt_fr_penalty
+name 2b550 txt_fr_the_winners
+name 2b55d txt_fr_a_draw
+name 2b567 txt_fr_select
+name 2b56f txt_fr_play_again
+name 2b577 txt_fr_english
+name 2b57d txt_fr_5_3_2
+name 2b583 txt_fr_player
+name 2b58b txt_fr_load_league
+name 2b59e txt_fr_save_league
+name 2b5b0 txt_fr_insert_data_disk
+name 2b5c7 txt_fr_insert_program_disk
+name 2b5e6 txt_fr_press_f_b_when_ready
+name 2b600 txt_fr_enter_filename
+name 2b619 txt_fr_referee
+name 2b627 txt_fr_quit
+name 2b62e txt_fr_done
+name 2b636 txt_fr_goal
+name 2b63c txt_fr_corner_kick
+name 2b643 txt_fr_throw_in
+name 2b64a txt_fr_scorer
+name 2b655 txt_fr_joystick_2
+name 2b660 txt_fr_joystick_1
+name 2b66b txt_fr_computer
+name 2b674 txt_fr_2_x_5_minutes
+name 2b682 txt_fr_2_x_10_minutes
+name 2b691 txt_fr_2_x_20_minutes
+name 2b6a0 txt_fr_2_x_30_minutes
+name 2b6af txt_fr_2_x_45_minutes
+name 2b6be txt_fr_conditions
+name 2b6c9 txt_fr_wind
+name 2b6ce txt_fr_u
+name 2b6d5 txt_fr_d
+name 2b6dc txt_fr_l
+name 2b6e3 txt_fr_r
+name 2b6ea txt_fr_normal
+name 2b6f9 txt_fr_artificial
+name 2b70a txt_fr_hard
+name 2b712 txt_fr_wet
+name 2b71d txt_fr_soggy
+name 2b72a txt_fr_random
+name 2b731 txt_fr_options_2
+name 2b739 txt_fr_wind_control
+name 2b74a txt_fr_ball_control
+name 2b75f txt_fr_league_level
+name 2b775 txt_fr_shot_power
+name 2b786 txt_fr_after_touch
+name 2b79a txt_fr_both
+name 2b7a2 txt_fr_off
+name 2b7ae txt_fr_light
+name 2b7b9 txt_fr_medium
+name 2b7c4 txt_fr_strong
+name 2b7ce txt_fr_crazy
+name 2b7db txt_fr_pitch_type
+name 2b7eb txt_fr_normal_2
+name 2b7f2 txt_fr_wind_m_s
+name 2b7fd txt_fr_blitz
+name 2b803 txt_fr_lockout
+name 2b80b txt_fr_falcon
+name 2b812 txt_fr_criscros
+name 2b81b txt_fr_insert
+name 2b823 txt_fr_extra_time
+name 2b82e txt_de_kick_off
+name 2b837 txt_de_practice_skills
+name 2b846 txt_de_practice_penalties
+name 2b858 txt_de_single_game
+name 2b864 txt_de_league_competition
+name 2b86f txt_de_match_length
+name 2b87a txt_de_minutes
+name 2b883 txt_de_options
+name 2b88b txt_de_up_pitch
+name 2b895 txt_de_down_pitch
+name 2b8a0 txt_de_exit
+name 2b8a5 txt_de_one_player
+name 2b8b1 txt_de_two_players
+name 2b8be txt_de_team_class
+name 2b8c9 txt_de_international
+name 2b8d7 txt_de_national_league
+name 2b8e2 txt_de_reserve_league
+name 2b8ea txt_de_youth_league
+name 2b8f1 txt_de_sunday_league
+name 2b8fb txt_de_wins_the_toss
+name 2b908 txt_de_4_2_4
+name 2b90e txt_de_select_formation
+name 2b91e txt_de_foul_by
+name 2b928 txt_de_goal_kick
+name 2b933 txt_de_injury_time
+name 2b941 txt_de_full_time
+name 2b94b txt_de_half_time
+name 2b954 txt_de_continue
+name 2b95b txt_de_yellow_card
+name 2b969 txt_de_red_card
+name 2b976 txt_de_4_3_3
+name 2b97c txt_de_penalty
+name 2b986 txt_de_the_winners
+name 2b98f txt_de_a_draw
+name 2b99d txt_de_select
+name 2b9a3 txt_de_play_again
+name 2b9ae txt_de_english
+name 2b9b4 txt_de_5_3_2
+name 2b9ba txt_de_player
+name 2b9c3 txt_de_load_league
+name 2b9cd txt_de_save_league
+name 2b9e1 txt_de_insert_data_disk
+name 2b9f8 txt_de_insert_program_disk
+name 2ba12 txt_de_press_f_b_when_ready
+name 2ba3a txt_de_enter_filename
+name 2ba49 txt_de_referee
+name 2ba58 txt_de_quit
+name 2ba5d txt_de_done
+name 2ba62 txt_de_goal
+name 2ba6a txt_de_corner_kick
+name 2ba72 txt_de_throw_in
+name 2ba7a txt_de_scorer
+name 2ba87 txt_de_joystick_2
+name 2ba92 txt_de_joystick_1
+name 2ba9d txt_de_computer
+name 2baa6 txt_de_2_x_5_minutes
+name 2bab4 txt_de_2_x_10_minutes
+name 2bac3 txt_de_2_x_20_minutes
+name 2bad2 txt_de_2_x_30_minutes
+name 2bae1 txt_de_2_x_45_minutes
+name 2baf0 txt_de_conditions
+name 2bafc txt_de_wind
+name 2bb01 txt_de_u
+name 2bb08 txt_de_d
+name 2bb0f txt_de_l
+name 2bb16 txt_de_r
+name 2bb1d txt_de_normal
+name 2bb24 txt_de_artificial
+name 2bb2f txt_de_hard
+name 2bb34 txt_de_wet
+name 2bb39 txt_de_soggy
+name 2bb43 txt_de_random
+name 2bb4f txt_de_options_2
+name 2bb58 txt_de_wind_control
+name 2bb5d txt_de_ball_control
+name 2bb6b txt_de_league_level
+name 2bb76 txt_de_shot_power
+name 2bb82 txt_de_after_touch
+name 2bb94 txt_de_both
+name 2bb9b txt_de_off
+name 2bb9f txt_de_light
+name 2bba6 txt_de_medium
+name 2bbb2 txt_de_strong
+name 2bbb8 txt_de_crazy
+name 2bbc2 txt_de_pitch_type
+name 2bbcc txt_de_normal_2
+name 2bbd3 txt_de_wind_m_s
+name 2bbde txt_de_blitz
+name 2bbe4 txt_de_lockout
+name 2bbec txt_de_falcon
+name 2bbf3 txt_de_criscros
+name 2bbfc txt_de_insert
+name 2bc04 txt_de_extra_time
+name 2bc0f txt_it_kick_off
+name 2bc18 txt_it_practice_skills
+name 2bc27 txt_it_practice_penalties
+name 2bc34 txt_it_single_game
+name 2bc42 txt_it_league_competition
+name 2bc56 txt_it_match_length
+name 2bc65 txt_it_minutes
+name 2bc6c txt_it_options
+name 2bc74 txt_it_up_pitch
+name 2bc81 txt_it_down_pitch
+name 2bc90 txt_it_exit
+name 2bc95 txt_it_one_player
+name 2bca2 txt_it_two_players
+name 2bcb0 txt_it_team_class
+name 2bcbf txt_it_international
+name 2bcc9 txt_it_national_league
+name 2bcd1 txt_it_reserve_league
+name 2bcd9 txt_it_youth_league
+name 2bce1 txt_it_sunday_league
+name 2bcf0 txt_it_wins_the_toss
+name 2bd00 txt_it_4_2_4
+name 2bd06 txt_it_select_formation
+name 2bd18 txt_it_foul_by
+name 2bd23 txt_it_goal_kick
+name 2bd35 txt_it_injury_time
+name 2bd47 txt_it_full_time
+name 2bd5a txt_it_half_time
+name 2bd6f txt_it_continue
+name 2bd78 txt_it_yellow_card
+name 2bd8b txt_it_red_card
+name 2bd9d txt_it_4_3_3
+name 2bda3 txt_it_penalty
+name 2bdaa txt_it_the_winners
+name 2bdb4 txt_it_a_draw
+name 2bdc0 txt_it_select
+name 2bdc7 txt_it_play_again
+name 2bdd4 txt_it_english
+name 2bdda txt_it_5_3_2
+name 2bde0 txt_it_player
+name 2bdeb txt_it_load_league
+name 2bdf8 txt_it_save_league
+name 2be05 txt_it_insert_data_disk
+name 2be1f txt_it_insert_program_disk
+name 2be3e txt_it_press_f_b_when_ready
+name 2be60 txt_it_enter_filename
+name 2be6e txt_it_referee
+name 2be76 txt_it_quit
+name 2be7b txt_it_done
+name 2be82 txt_it_goal
+name 2be89 txt_it_corner_kick
+name 2be99 txt_it_throw_in
+name 2beaa txt_it_scorer
+name 2beb7 txt_it_joystick_2
+name 2bec2 txt_it_joystick_1
+name 2becd txt_it_computer
+name 2bed6 txt_it_2_x_5_minutes
+name 2bee3 txt_it_2_x_10_minutes
+name 2bef1 txt_it_2_x_20_minutes
+name 2beff txt_it_2_x_30_minutes
+name 2bf0d txt_it_2_x_45_minutes
+name 2bf1b txt_it_conditions
+name 2bf26 txt_it_wind
+name 2bf2c txt_it_u
+name 2bf33 txt_it_d
+name 2bf3a txt_it_l
+name 2bf41 txt_it_r
+name 2bf48 txt_it_normal
+name 2bf50 txt_it_artificial
+name 2bf59 txt_it_hard
+name 2bf5e txt_it_wet
+name 2bf66 txt_it_soggy
+name 2bf6e txt_it_random
+name 2bf76 txt_it_extra_time_disk
+name 2bf7e txt_it_wind_control
+name 2bf8e txt_it_ball_control
+name 2bf9e txt_it_league_level
+name 2bfb1 txt_it_shot_power
+name 2bfc1 txt_it_after_touch
+name 2bfd5 txt_it_both
+name 2bfde txt_it_off
+name 2bfea txt_it_light
+name 2bff7 txt_it_medium
+name 2c003 txt_it_strong
+name 2c00f txt_it_crazy
+name 2c01b txt_it_pitch_type
+name 2c029 txt_it_unused
+name 2c031 txt_it_wind_m_s
+name 2c03d txt_it_blitz
+name 2c043 txt_it_lockout
+name 2c04b txt_it_falcon
+name 2c052 txt_it_criscros
+name 2c05b txt_it_insert
+name 2c064 txt_it_extra_time
+name 2c070 file_pitch_tiles
+name 2c07d file_panel
+name 2c087 file_pitch_map
+name 2c092 camera_centre_spot
+name 2c0aa net_sprite0
+name 2c152 net_sprite1
+name 2c1fa net_sprite2
+name 2c2a2 net_sprite3
+name 2c34a net_sprite4
+name 2c3f2 net_sprite5
+name 2c49a blank_sprite
+name 2c49e match_copper
+name 2c4b6 copper_sprites
+name 2c4f8 copper_dmacon
+name 2c508 copper_scroll
+name 2c50c copper_pitch_p1_high
+name 2c510 copper_pitch_p1_low
+name 2c514 copper_pitch_p2_high
+name 2c518 copper_pitch_p2_low
+name 2c51c copper_pitch_p3_high
+name 2c520 copper_pitch_p3_low
+name 2c524 copper_players_p1_high
+name 2c528 copper_players_p1_low
+name 2c52c copper_players_p2_high
+name 2c530 copper_players_p2_low
+name 2c534 copper_players_p3_high
+name 2c538 copper_players_p3_low
+name 2c53c copper_pitch_colours
+name 2c55c copper_next_high
+name 2c560 copper_next_low
+name 2c562 copper_jump_or_not
+name 2c566 copper_wrap_line
+name 2c567 copper_wrap_column
+name 2c56a copper_wrap_line_2
+name 2c570 copper_wrap_p1_high
+name 2c574 copper_wrap_p1_low
+name 2c578 copper_wrap_p2_high
+name 2c57c copper_wrap_p2_low
+name 2c580 copper_wrap_p3_high
+name 2c584 copper_wrap_p3_low
+name 2c586 copper_panel_line
+name 2c587 copper_panel_column
+name 2c58a copper_panel_line_2
+name 2c590 copper_panel_p1_high
+name 2c594 copper_panel_p1_low
+name 2c598 copper_panel_p2_high
+name 2c59c copper_panel_p2_low
+name 2c5a0 copper_panel_p3_high
+name 2c5a4 copper_panel_p3_low
+name 2c5a8 copper_panel_p4_high
+name 2c5ac copper_panel_p4_low
+name 2c5b8 copper_panel_colours
+name 2c5f4 copper_restart_high
+name 2c5f8 copper_restart_low
+name 2c610 post_angles
+name 2c634 surface_ball
+name 2c648 sound_bounce
+name 2c64c sound_post
+name 2c650 line_up_positions
+name 2c67c file_tact424
+name 2c686 file_tact433
+name 2c690 file_tact442
+name 2c69a file_tac532
+name 2c6a4 file_blitz
+name 2c6ae file_lockout
+name 2c6ba file_wingplay
+name 2c6c7 file_criscros
+name 2c6d4 tactic_files
+name 2c6f4 marker_masks
+name 2c734 sound_penalty_kick
+name 2c740 after_touch_table
+name 2c760 direction_vectors
+name 2c780 corner_table
+name 2c7c8 kick_vectors
+name 2c7e8 throw_vectors_left
+name 2c808 throw_vectors_right
+name 2c828 shot_power_table
+name 2c848 sound_kick_soft
+name 2c84c sound_kick_hard
+name 2c850 radar_lines
+name 2c8bc file_cornsel1
+name 2c8c9 file_cornsel2
+name 2c8d6 corner_cursor_offsets
+name 2c8fc message_buffer
+name 2c92a script_whistle
+name 2c930 script_final_whistle
+name 2c936 script_kick_off
+name 2c940 script_penalty
+name 2c944 script_penalty_crowd
+name 2c94c script_foul_crowd
+name 2c956 script_goal_crowd
+name 2c962 script_red_card
+name 2c96a script_red_card_crowd
+name 2c972 script_yellow_card
+name 2c978 script_yellow_card_crowd
+name 2c984 script_foul
+name 2c98e crowd_off
+name 2c990 run_frames
+name 2c9dc header_frames
+name 2ca08 header_heights
+name 2ca34 keeper_run_frames
+name 2ca80 keeper_jump_frames
+name 2ca9e keeper_jump_heights
+name 2cabc keeper_land_frames
+name 2cada keeper_land_heights
+name 2caf8 keeper_land_ball_frames
+name 2cb16 keeper_land_ball_heights
+name 2cb34 keeper_dive_frames
+name 2cb5c keeper_dive_high_heights
+name 2cb84 keeper_dive_low_heights
+name 2cbac contest_table
+name 2cbec animation_actions
+name 2cc04 injury_table
+name 2cc18 file_sounds
+name 2cce8 script_intro
+name 2ccf4 script_intro_echo1
+name 2ccfe script_intro_echo2
+name 2cd08 script_intro_echo3
+name 2cd12 sound_off
+name 2cd14 sound_parry
+name 2cd18 sound_beaten
+name 2cd1c keeper_kick_steer_up
+name 2cd40 keeper_kick_steer_down
+name 2cd64 dos_library_name
+name 2cd71 key_table
+name 2cdd8 class_a
+name 2cdda class_b
+name 2cddc last_main_choice
+name 2cdde choice_practice_skills
+name 2cde0 choice_practice_penalties
+name 2cde2 choice_single_game
+name 2cde4 choice_class_computer
+name 2cde6 choice_class_joystick1
+name 2cde8 choice_class_joystick2
+name 2cdea choice_unused
+name 2cdec choice_match_length
+name 2cdee choice_wind
+name 2cdf0 choice_pitch_type
+name 2cdf2 choice_league_level
+name 2cdf4 choice_ball_control
+name 2cdf8 game_block_pointer
+name 2cdfc fade_speed
+name 2ce02 picture_file
+name 2ce06 menu_last_stick
+name 2ce08 scoreboard_picture
+name 2ce0c choice_formation_a
+name 2ce0e choice_formation_b
+name 2ce10 name_a
+name 2ce14 name_b
+name 2ce18 match_length
+name 2ce1c first_kick_off
+name 2ce20 target_palette
+name 2ce22 target_colour1
+name 2ce24 target_colour2
+name 2ce26 target_colour3
+name 2ce28 target_colour4
+name 2ce34 target_colour10
+name 2ce40 current_palette
+name 2ce42 current_colour1
+name 2cf2c name_cursor_shown
+name 2cf2e input_held
+name 2cf30 league_file_count
+name 2cf32 home_row
+name 2cf34 away_row
+name 2cf36 sector_buffer
+name 2cf3a track_buffer
+name 2cf3e program_disk_checksum
+name 2cf42 file_chosen
+name 2cf44 league_table
+name 2cfc4 league_names
+name 2d044 league_match
+name 2d046 league_level
+name 2d048 league_ball_control
+name 2d076 league_file_names
+name 2d1c4 exit_stack_pointer
+name 2d1c8 engine_memory
+name 2d216 radar_hidden
+name 2d218 league_match_flag
+name 2d21a saved_intena
+name 2d21c player_sheet_file
+name 2d220 player_sheets
+name 2d224 font_file
+name 2d228 font_sheet
+name 2d22c print_x
+name 2d22e print_y
+name 2d230 print_style
+name 2d232 print_memory_pos
+name 2d236 print_screen
+name 2d23a language
+name 2d240 pitch_file
+name 2d244 draw_offset_x
+name 2d248 draw_offset_y
+name 2d24c view_x
+name 2d250 view_y
+name 2d254 camera_target
+name 2d258 unused_stagger_1160
+name 2d25a unused_stagger_760
+name 2d25c unused_stagger_12a
+name 2d25e unused_stagger_12b
+name 2d260 pitch_width
+name 2d262 pitch_height
+name 2d32c pitch_palette
+name 2d34c panel_palette
+name 2d35c pitch_buffer_view
+name 2d360 pitch_buffer_left
+name 2d364 pitch_buffer
+name 2d368 match_memory
+name 2d36c players_buffer
+name 2d370 pitch_tiles
+name 2d374 pitch_map
+name 2d378 panel_picture
+name 2d37c menu_memory
+name 2d380 frame_offsets
+name 2d384 ball_visible
+name 2d386 in_goal_timer
+name 2d388 ball_x
+name 2d38c ball_y
+name 2d390 ball_z
+name 2d394 ball_vx
+name 2d398 ball_vy
+name 2d39c ball_vz
+name 2d3a0 ball_swerve
+name 2d3a4 ball_direction
+name 2d3a8 ball_speed_sq
+name 2d3ac ball_out_x
+name 2d3ae ball_out_y
+name 2d3b0 ball_out_state
+name 2d3b2 ball_zone
+name 2d3b4 surface_bounce
+name 2d3b6 surface_roll
+name 2d3b8 ball_line_x1
+name 2d3ba ball_line_x2
+name 2d3bc ball_line_x3
+name 2d3be hit_outer_wall
+name 2d3c0 hit_board
+name 2d3c2 ball_blit
+name 2d492 shadow_blit
+name 2d564 radar_planes
+name 2d568 tired_player
+name 2d56a tactic_file
+name 2d570 nearest_distance
+name 2d574 second_distance
+name 2d578 nearest_player
+name 2d57c second_player
+name 2d580 throw_in_timer
+name 2d582 pass_rank_found
+name 2d586 pass_direction_found
+name 2d58a card_flash_timer
+name 2d58c aim_active
+name 2d58e aim_x
+name 2d590 aim_y
+name 2d592 aim_step
+name 2d594 aim_power
+name 2d596 aim_blit
+name 2d668 corner_timer
+name 2d66a corner_type
+name 2d66c shot_direction
+name 2d66e shot_player
+name 2d674 near_team_distance
+name 2d694 near_team_player
+name 2d6b4 near_other_distance
+name 2d6f8 radar_turn
+name 2d6fa radar_ball_x
+name 2d6fc radar_ball_y
+name 2d6fe radar_state
+name 2d700 radar_x
+name 2d702 radar_y
+name 2d704 radar_scale
+name 2d708 corner_picture_file
+name 2d70c joystick2
+name 2d70e joystick2_fire
+name 2d712 joystick2_fire_used
+name 2d714 joystick1
+name 2d716 joystick1_fire
+name 2d71a joystick1_fire_used
+name 2d71c corner_cursor_blit
+name 2d7e4 corner_picture_left
+name 2d7e8 corner_picture_right
+name 2d7ec corner_picture_x
+name 2d7ee corner_picture_y
+name 2d7f0 match_phase
+name 2d7f2 phase_timer
+name 2d7f8 throw_in_player
+name 2d7fc camera_point
+name 2d800 camera_point_y
+name 2d804 stopped_at
+name 2d808 second_half
+name 2d80a time_is_up
+name 2d80c sent_off_camera
+name 2d810 sent_off_camera_y
+name 2d814 corner_player
+name 2d818 practice_round
+name 2d81a practice_scored
+name 2d81c referee_limit
+name 2d81e referee_after_card
+name 2d820 referee_after_letoff
+name 2d822 referee_foul_chance
+name 2d824 panel_player
+name 2d828 shown_score_a
+name 2d82a shown_score_b
+name 2d82c shown_minutes
+name 2d82e shown_seconds
+name 2d830 standing_message
+name 2d834 new_message
+name 2d838 message_timer
+name 2d83a shown_message
+name 2d86c shown_time
+name 2d870 kit_frame_offset
+name 2d872 keeper_steps
+name 2d874 strength_a
+name 2d89c strength_b
+name 2d8c4 simulated_score_a
+name 2d8c6 simulated_score_b
+name 2d8c8 simulated_red_cards
+name 2d8cc ch0_unused
+name 2d8d4 ch0_set_period
+name 2d8d6 ch0_script_start
+name 2d8da ch0_script_pos
+name 2d8de ch0_repeat
+name 2d8e0 ch0_busy
+name 2d8e2 ch0_next_period
+name 2d8e4 ch0_ended
+name 2d8e6 ch0_volume
+name 2d8e8 ch1_unused
+name 2d8f0 ch1_set_period
+name 2d8f2 ch1_script_start
+name 2d8f6 ch1_script_pos
+name 2d8fa ch1_repeat
+name 2d8fc ch1_busy
+name 2d8fe ch1_next_period
+name 2d900 ch1_ended
+name 2d902 ch1_volume
+name 2d904 ch2_unused
+name 2d90c ch2_set_period
+name 2d90e ch2_script_start
+name 2d912 ch2_script_pos
+name 2d916 ch2_repeat
+name 2d918 ch2_busy
+name 2d91a ch2_next_period
+name 2d91c ch2_ended
+name 2d91e ch2_volume
+name 2d920 ch3_unused
+name 2d928 ch3_set_period
+name 2d92a ch3_script_start
+name 2d92e ch3_script_pos
+name 2d932 ch3_repeat
+name 2d934 ch3_busy
+name 2d936 ch3_next_period
+name 2d938 ch3_ended
+name 2d93a ch3_volume
+name 2d93c sound_file
+name 2d940 sound_data
+name 2d944 sound_table
+name 2d948 keeper_timer
+name 2d94a keeper_slide_speed
+name 2d94e keeper_collects
+name 2d950 dos_base
+name 2d954 last_key
+name 2d958 program_file_end
+note 1b6e0 D0 = row of team_class_table minus 6: -6..-1 the classes, 0..7 the league countries. Copies speed/accuracy/stamina/aggression per player, each +/- 10 at random
+note 1bca4 sum of five rnd(400) minus 1000: bell-shaped, -1000..+995
+note 1bcc8 rolls the match wind: wind_x/y = rnd_bell * 100 (16.16), i.e. up to about +/-1.5 px per frame
+note 1dd4a one whole match (or practice). Sets up display, then runs the 50 Hz loop below until match_over is set
+note 1ddda per-frame order: scroll, ball, radar ball, joysticks, players, rules, name panel, keyboard
+note 1df08 D0,D1 = screen x,y  D3 = frame  A3 = blit record. Waits while the beam is within 24 lines above the object, erases the old image, draws the new
+note 1df7a A->D XOR C (minterm $5A), 48 lines x 2 words = 16 lines x 3 interleaved planes, 42-byte rows. Record keeps dest/source/shift for the erase
+note 1dff6 repeats the recorded blit: a second XOR restores the background
+note 1e7be waits for line 268 ($10C), moves the view by D0,D1 (16.16), draws the tile column/row that came into view, patches the copper list
+note 1ebfe PITCH.DAT = width.w, height.w, then width*height tile numbers (1-based). Tiles are 16x16 from FBGRAPH4.IFF
+note 1ee88 BPLCON0 $6600 = dual playfield, 3+3 planes. Front: players+ball. Back: pitch
+note 1f2ee camera moves 1/8 of the distance to its target per frame, limited to 16 px
+note 1f41e ball drawn at y - z/2, shadow offset right by z/2; larger frames when high
+note 1f530 swerve added to vy and decays 1/16 per frame; gravity $D84; drag 1/128 towards wind (airborne) or 0 (on ground)
+note 1f5b6 bounce: vz = -vz * 3/4, vx and vy lose 1/32
+note 1f74a post and bar: reflect using the angle table at $2A858 (sin,cos * 10000), then halve all speeds
+note 1f880 ball over the line between posts and under the bar = goal
+note 1ff20 TACTxxx.DAT: 10 outfield players, 64 bytes each = 16 (x,y) targets. Slots 0-11 = pitch zone of the ball, 12-15 = set pieces. Last 60 bytes of each file are never read
+note 20276 44 states for players not under joystick control
+note 2039c the same 44 states for the joystick-controlled player
+note 21cf8 D0,D1 = target -> D4 = compass direction 0-7
+note 22110 Newton square root, about 1 DIVU per step
+note 21f92 nearest player of each team in each of the 8 directions round the ball carrier
+note 227c4 sideways error = 4 random terms, range (110 - accuracy)
+note 22a5c five corner types from the table at $2226E: lift (vz) and swerve
+note 2309a both ports to direction 0-7 or -1, and fire flag
+note 23ce4 match clock, then a jump through rule_table on the current phase
+note 23d82 36 phase handlers, indexed by the current match phase
+note 260e4 level 4 handler for all four channels, installed directly at $70
+note 27a92 also writes $FF then $F7 to CIA-B PRB: drive motor off behind trackdisk.device's back
+note 27d32 shift-register generator, result in rnd_seed
+note 2871e 16 pointers. Each referee: booking.w, added after a yellow, added after a let-off, chance % of giving the foul, name. Card if rnd(booking) <= the offender's running total, so a bigger first number means a softer referee
+note 2a1a0 A6 base shared by front end and match engine
+note 28d50 the game's own floppy driver. League saves are raw sectors on a data disk, not AmigaDOS files
+note 26a30 54 goalkeeper states
+note 2a352 five languages x 65 string pointers, after five table pointers
+note 1e5cc skipped by the BRA above. Atari ST: GEMDOS function 5 (Cprnout) sends the character to the printer
+note 2a1ac called every frame with D0 = match phase, returns the phase to use. The front end installs a plain RTS
+note 2a232 -> joystick1 or joystick2, 0 = computer plays the team
+note 2a242 0: team A defends the bottom goal (y = 1392) and attacks the top one. 1: the other way round
+note 2a244 0 = team A, 1 = team B
+note 2a2a0 credited with a goal; if he is on the other side it is an own goal and nobody celebrates
+note 2a330 characters after A-Z and 0-9, in the order of the font sheet
+note 1fe16 D1 = end, D2 = team, D3 = joystick, D4 = formation. Loads the formation, lines the players up in the tunnel, state 33
+note 1fea8 never called: would line a team up on the halfway line in state 4
+note 2c6f4 16-pixel bar under the controlled player, for each of 16 shifts
+note 2d568 counts 50..0; the player whose number it equals tires this frame
+note 2d870 0 = team A, 100 = team B: added to every sprite frame number
+note 2d674 results of scan_neighbours, one longword per direction 0-7: distance squared to the nearest team mate ...
+note 2d694 ... and which player that is
+note 2d6b4 the same for the other side: 8 distances, then 8 players
+note 2045e state 1, computer: 2% chance of heading a high ball, chase it if nearest, tackle, or go to the formation place for this zone. On the ball: shoot, pass, dribble or clear
+note 21442 stays outside the penalty area and 120-125 pixels from the spot
+note 2152c state 1 under the joystick: run, dribble by touching the ball ahead, FIRE = tackle, header, trap or shot depending on where the ball is
+note 21882 state 11: ball held still while FIRE is down. Released with a direction = pass that way, or shoot if nobody is there; released without = play on
+note 21bf6 never reached
+note 2c990 38 steps per stride, indexed by the whole part of the animation counter
+note 25958 two players meet: the angle between them picks one of six outcomes from contest_table
+note 2cbac [direction to the opponent][A5's heading], both relative to the opponent's heading: 0 nothing, 1 the opponent loses the ball, 2 the one nearer the ball wins, 3 A5 is checked, 4 A5 turns left, 5 A5 turns right
+note 25ab8 records place, teams and players; the victim falls and may be hurt: 21% chance of losing 0-9 speed for good, and up to a quarter of the speed lost and won back slowly
+note 25b30 a tackle that touched the ball first is never a foul; otherwise the referee gives it with his own percentage
+note 25cc4 a number of steps, each won in midfield (speed + stamina) or by aggression. Meant to be rnd(50) + rnd(50) steps, but the ADD.W uses D1, whatever it held, instead of D0
+note 21c3c like direction_to, and also works out one of 16 half-directions. Keeps the old direction until the new one is 2 half-steps away, so players do not flicker between two
+note 21de4 steers ahead of a fast ball using intercept_table
+note 21e22 [half-direction to the ball][direction the ball moves] -> direction to run
+note 21ebe A6 = the eight directions, best first, for the half-direction to the target
+note 21f4a D6 = directions that would take the ball off the pitch
+note 2200e like scan_neighbours, but only players 50 to 900 pixels away
+note 22146 first direction in A6 order with a team mate at least 70 away and nearer than any opponent. D5 = its rank, 8 = none
+note 22198 the same, 20 to 200 away
+note 2234c the same, 40 to 300 away
+note 223a8 choose_pass, but none if any opponent is within 200
+note 22296 speed comes from the distance (Newton square root); the receiver becomes the owner
+note 22954 sideways error: one random number, range 400 - accuracy
+note 22af2 target number = ball zone, or 11 - zone when the team plays the other way
+note 22c2c the keeper walks slower the further his side is ahead, and runs in the last minute if behind
+note 2d3b8 where a ball going diagonally left, straight or diagonally right would cross the nearer goal line: the keeper stands at the middle one
+note 1fa08 direction and speed, then the pitch zone: x/304 * 4 + y/348, 3 columns by 4 rows
+note 1fb10 advertising boards and stand behind the pitch
+note 237d0 the offender's running total goes up; if a random number below the referee's limit is less, it is a card, the second one red
+note 232ca with a tiny random push, so the first bounce differs
+note 23366 D0 = state for team A0, D1 = state for team A1
+note 2d7fc x and y of a place for the camera to look at, when it is not following a player or the ball
+note 22ecc moves only one player in 7, so each dot moves every 7 frames
+note 2d70c direction 0-7 or -1, then fire: 0 or -1. Mouse port
+note 26cae if the ball is within 120 and coming, works out where it will cross and dives, jumps or crouches; otherwise stands on the line between ball and goal, or comes out for a ball within 80 in his area
+note 2789c the computer picks one of six at random; a joystick keeper picks with stick and fire
+note 26b16 returns 0 if he holds the ball. Two rolls against his accuracy: miss the first and it goes past or loops off him, miss the second and he parries it
+note 26f8e never reached
+note 2c0aa six sprites side by side, 25 or 40 lines: the goal net, in front of players and ball
+note 2d244 subtract from pitch coordinates for a position in the players layer
+note 2d380 640 words: sprite frame or tile number -> byte offset in its sheet
+note 1e666 A4 = text number -> A4 = the text in the chosen language
+note 2d230 high byte: 0 small, 1 wide, 2 big, 3 printer, 4 to memory at A3. Low byte: shadow colour, colour
+note 1c22c A2 = menu (docs/DATA.md), A3 = joystick, D0 = first choice. Returns the choice in D0
+note 1c966 both halves, or match_simulate when no joystick is playing
+note 28006 frames per half: 5, 10, 20, 30 and 45 minutes at 50 per second
+note 1d03a clears the table and shuffles the starting order; the order decides the fixtures and settles ties
+note 27d54 never called: a text date and time to the packed form the Atari ST's GEMDOS uses for its clock
+note 28af4 56 matches: home, away. 14 rounds of 4, everyone plays everyone twice
+note 2cf44 8 rows of 16 bytes, then 8 names of 16, then the number of matches played: these 258 bytes are what a save holds
+note 2d218 while set, Esc does not end the half
+note 21276 bug: CLR.W on a longword pointer clears only its upper half. Harmless here because both owners are already 0
+note 22baa bug: nothing loads D0,D1 (the ball was surely meant). They still hold the pattern of the bar under the player
+note 1bc8c empty. Called before every half, disk prompt and team edit: a hook that does nothing here
+note 1bc8e empty. Called at start-up and before each menu picture
+note 1cdea draws the asterisk with XOR: once shows it, twice removes it
+note 26224 next word of the script: 0 end, 1-99 sample, 101-129 sample at the set pitch, 130-199 volume, 200+ pitch, negative = repeat (docs/AUDIO.md)
+note 1e224 minterm $FA: A OR C, sets the letter's pixels in one plane
+note 1e2ba minterm $0A: C AND NOT A, clears them
+note 1e350 minterm $5A
+note 1e3e6 D3 = colour, 4 planes: a set bit sets the pixels, a clear bit clears them
+note 1e412 D3 = colour, 4 planes: only the set bits are touched, so drawing twice erases
+note 1eb6e left over: joystick 1 as a scroll speed of 4 pixels a frame
+note 28ff8 finds the first sync, shifts the raw track into place with the blitter, checks every sector
+note 2958c a CPU loop, so shorter on a faster processor
+note 295d8 where each drive's head is, -1 = unknown
+note 2c562 $88 = COPJMP1, skips the wrap; $86 = harmless write to COP2LCL
+note 2cce8 played on all four channels, each 19 frames later and quieter: an echo
+note 1ebb8 left over: scrolls the pitch with joystick 1, no match
+note 1b9a0 new: the Kick Off disk has given its files; asks for this disk back
+note 1baee new: both disk checks, then the files of both disks
+note 1bbfa new: the title picture, which says INSERT KICK-OFF AND PRESS ANY KEY
+note 1c4b0 new: shows the wind and the pitch before a match
+note 1c936 new: how often players tire, by the length of the match
+note 1cc0c new: adds the surface to the speed and stamina of all 22 players
+note 1d000 new: league level, +40, 0 or -40 on the speed of all 22
+note 21b22 new, state 44: after a shot, for as long as $1C runs, the stick bends the ball (after touch)
+note 22218 new: D0 = component of a pass, D4 = error by ball control skill $2E
+note 2240c new: is an opponent within 120 of the receiver A4?
+note 24c86 new: each drawing routine has its own copy of direction_vectors, reached relative to PC
+note 25b9c new: 26% chance of an injury, size from injury_table
+note 27e7c off, light, medium, strong, crazy
+note 2870a per surface: change of speed and stamina
+note 295e0 disk check, not examined. The one-disk version does not have it
+note 29bb8 disk check, not examined. The one-disk version does not have it
+note 2c634 per surface: shifts for the speed lost at a bounce and while rolling (normal, artificial, hard, wet, soggy)
+note 2c740 per stick direction from the shot: direction to push the ball in (-1 none), change of vz. Both x 10
+note 2c828 kick strength by what is left of the 15 frames in $1C
+note 2d712 -1 = this press of FIRE has been used. Cleared when it is let go
+code 1b022
+code 1b05c
+code 1b15e
+code 1b160
+code 1b2d0
+code 1b2d2
+code 1b30c
+code 1b30e
+code 1b384
+code 1b3fa
+code 1b3fc
+code 1b510
+code 1b5a2
+code 1b5ca
+code 1b624
+code 1b6be
+code 1b6d2
+code 1b6de
+code 1b6e0
+code 1b6f6
+code 1b770
+code 1b7a4
+code 1b808
+code 1b936
+code 1b954
+code 1b972
+code 1bb2e
+code 1bb64
+code 1bc12
+code 1bc8c
+code 1bc8e
+code 1bc92
+code 1bca4
+code 1bcc8
+code 1bcde
+code 1bce2
+code 1bd2a
+code 1bd5c
+code 1bd60
+code 1bd72
+code 1bd96
+code 1bdc2
+code 1bdd0
+code 1bde0
+code 1bde8
+code 1bdf0
+code 1bdf8
+code 1bdfc
+code 1be0c
+code 1be10
+code 1be34
+code 1be5a
+code 1be60
+code 1be70
+code 1beba
+code 1bec4
+code 1bed4
+code 1bf1e
+code 1bf2a
+code 1bf46
+code 1bf48
+code 1bf66
+code 1bf6a
+code 1bf88
+code 1bf8c
+code 1bf8e
+code 1bfa4
+code 1bfac
+code 1bfca
+code 1bfe2
+code 1bff2
+code 1bffc
+code 1c004
+code 1c01e
+code 1c0a2
+code 1c0dc
+code 1c100
+code 1c104
+code 1c128
+code 1c12c
+code 1c13a
+code 1c17c
+code 1c1ae
+code 1c1b6
+code 1c1ba
+code 1c1fc
+code 1c200
+code 1c21e
+code 1c22c
+code 1c23c
+code 1c26c
+code 1c2ba
+code 1c2c2
+code 1c2ce
+code 1c2e4
+code 1c3ce
+code 1c6e0
+code 1c720
+code 1c7c2
+code 1c804
+code 1c84c
+code 1c8d4
+code 1c934
+code 1ca88
+code 1cb54
+code 1cb88
+code 1cbc2
+code 1cbc8
+code 1cbfe
+code 1cc4a
+code 1cc58
+code 1cc5e
+code 1cc60
+code 1cc72
+code 1cc78
+code 1cc80
+code 1cca6
+code 1ccb6
+code 1cccc
+code 1cce8
+code 1ccec
+code 1ccf8
+code 1cd02
+code 1cd48
+code 1cda8
+code 1cdb0
+code 1cdb4
+code 1cdbe
+code 1cdde
+code 1cdea
+code 1cdfe
+code 1ce18
+code 1ce28
+code 1ce32
+code 1ce4c
+code 1ce5e
+code 1ce68
+code 1ce7c
+code 1ce8e
+code 1ceb0
+code 1cec8
+code 1cef0
+code 1cef6
+code 1cf3e
+code 1cf44
+code 1cf58
+code 1cf78
+code 1cf90
+code 1cf98
+code 1cfac
+code 1cfb6
+code 1cff2
+code 1cff6
+code 1d03a
+code 1d03e
+code 1d056
+code 1d070
+code 1d0ca
+code 1d106
+code 1d10a
+code 1d15c
+code 1d164
+code 1d16e
+code 1d17e
+code 1d1ae
+code 1d1b2
+code 1d1b8
+code 1d22c
+code 1d230
+code 1d250
+code 1d25e
+code 1d2c8
+code 1d2e6
+code 1d2e8
+code 1d390
+code 1d498
+code 1d4ae
+code 1d4c6
+code 1d4e0
+code 1d508
+code 1d50a
+code 1d548
+code 1d556
+code 1d562
+code 1d57a
+code 1d596
+code 1d5da
+code 1d61e
+code 1d640
+code 1d650
+code 1d658
+code 1d666
+code 1d6a2
+code 1d6aa
+code 1d6ac
+code 1d6b4
+code 1d6ca
+code 1d6d0
+code 1d6da
+code 1d6f6
+code 1d6f8
+code 1d72e
+code 1d752
+code 1d792
+code 1d7d8
+code 1d806
+code 1d822
+code 1d82c
+code 1d838
+code 1d86c
+code 1d87c
+code 1d888
+code 1d8c2
+code 1d8d2
+code 1d8ea
+code 1d8f4
+code 1d904
+code 1d918
+code 1d92e
+code 1d944
+code 1d954
+code 1d95c
+code 1d9ae
+code 1da00
+code 1da30
+code 1da60
+code 1da6c
+code 1da74
+code 1dafa
+code 1db0a
+code 1db6c
+code 1db7a
+code 1db80
+code 1db94
+code 1dba4
+code 1dbbe
+code 1dbf4
+code 1dc08
+code 1dc3e
+code 1dc52
+code 1dc7c
+code 1dcbe
+code 1dcc0
+code 1dcdc
+code 1dcfe
+code 1dd06
+code 1dd4a
+code 1ddda
+code 1de2a
+code 1de3c
+code 1de4c
+code 1de76
+code 1de80
+code 1de9e
+code 1dea8
+code 1deba
+code 1df04
+code 1df08
+code 1df22
+code 1df3a
+code 1df5c
+code 1df66
+code 1df7a
+code 1dfe4
+code 1dff2
+code 1dff6
+code 1e052
+code 1e05e
+code 1e060
+code 1e068
+code 1e078
+code 1e15c
+code 1e1ce
+code 1e1ec
+code 1e202
+code 1e20a
+code 1e21c
+code 1e224
+code 1e2ac
+code 1e2b8
+code 1e2ba
+code 1e342
+code 1e34e
+code 1e350
+code 1e3d8
+code 1e3e4
+code 1e3e6
+code 1e3f0
+code 1e400
+code 1e404
+code 1e412
+code 1e41c
+code 1e428
+code 1e436
+code 1e46e
+code 1e4a0
+code 1e4be
+code 1e4cc
+code 1e4fa
+code 1e518
+code 1e526
+code 1e586
+code 1e5ba
+code 1e5c8
+code 1e5cc
+code 1e5dc
+code 1e5e2
+code 1e5e8
+code 1e5fc
+code 1e5fe
+code 1e60c
+code 1e610
+code 1e624
+code 1e64a
+code 1e64e
+code 1e652
+code 1e666
+code 1e68a
+code 1e6ca
+code 1e6d2
+code 1e6da
+code 1e6dc
+code 1e71c
+code 1e724
+code 1e72c
+code 1e72e
+code 1e734
+code 1e74e
+code 1e754
+code 1e76e
+code 1e792
+code 1e7a6
+code 1e7ae
+code 1e7be
+code 1e7f2
+code 1e814
+code 1e826
+code 1e844
+code 1e8de
+code 1e948
+code 1e99c
+code 1e9a0
+code 1e9c4
+code 1e9da
+code 1eaa0
+code 1eada
+code 1eafa
+code 1eb18
+code 1eb26
+code 1eb64
+code 1eb6e
+code 1eb86
+code 1eb94
+code 1eba8
+code 1ebb6
+code 1ebb8
+code 1ebd0
+code 1ebe4
+code 1ebf0
+code 1ebfe
+code 1ed62
+code 1ed66
+code 1ed78
+code 1ed96
+code 1ede0
+code 1ef14
+code 1ef26
+code 1ef38
+code 1f0e2
+code 1f0fa
+code 1f112
+code 1f12a
+code 1f144
+code 1f186
+code 1f1ae
+code 1f208
+code 1f24c
+code 1f274
+code 1f2a0
+code 1f2ee
+code 1f326
+code 1f336
+code 1f352
+code 1f362
+code 1f390
+code 1f41e
+code 1f4c4
+code 1f4d8
+code 1f504
+code 1f530
+code 1f558
+code 1f590
+code 1f5d4
+code 1f5e2
+code 1f60c
+code 1f64a
+code 1f65c
+code 1f6a8
+code 1f6f0
+code 1f706
+code 1f72e
+code 1f73c
+code 1f74a
+code 1f784
+code 1f78e
+code 1f7e6
+code 1f7fc
+code 1f86a
+code 1f880
+code 1f896
+code 1f89e
+code 1f8b4
+code 1f8de
+code 1f8f2
+code 1f902
+code 1f91a
+code 1f91e
+code 1f930
+code 1f94e
+code 1f9ae
+code 1f9ce
+code 1f9d8
+code 1f9e2
+code 1fa08
+code 1fa22
+code 1fa2a
+code 1fa40
+code 1fa5a
+code 1fa64
+code 1fa6e
+code 1faa4
+code 1faae
+code 1fac4
+code 1face
+code 1fafc
+code 1fb10
+code 1fb5c
+code 1fb80
+code 1fba4
+code 1fbc8
+code 1fbd0
+code 1fbd8
+code 1fbec
+code 1fbf2
+code 1fc0a
+code 1fc3c
+code 1fc42
+code 1fc44
+code 1fc76
+code 1fc7c
+code 1fc7e
+code 1fcac
+code 1fcb2
+code 1fcb4
+code 1fce2
+code 1fce8
+code 1fcea
+code 1fcf8
+code 1fd18
+code 1fd1a
+code 1fd3c
+code 1fd86
+code 1fd8c
+code 1fd9a
+code 1fdb4
+code 1fdce
+code 1fe16
+code 1fe28
+code 1fe4a
+code 1fe60
+code 1fea8
+code 1feb2
+code 1fee0
+code 1feec
+code 1fef0
+code 1ff30
+code 1ff3a
+code 1ff5c
+code 1ff9a
+code 1ffba
+code 1ffbc
+code 1ffce
+code 2000c
+code 2002c
+code 20092
+code 2009e
+code 200ee
+code 2019c
+code 201c8
+code 201ec
+code 201ee
+code 201fc
+code 2025a
+code 20266
+code 20274
+code 2032a
+code 20380
+code 2038c
+code 2039a
+code 20450
+code 20456
+code 2045c
+code 2045e
+code 204b6
+code 204cc
+code 204d8
+code 2051a
+code 2058c
+code 205ae
+code 205ba
+code 205c6
+code 205f0
+code 2060e
+code 2063e
+code 20652
+code 2065a
+code 20698
+code 206ae
+code 206c2
+code 206d8
+code 2070e
+code 2075a
+code 2076c
+code 20786
+code 2079a
+code 207ae
+code 207c2
+code 207d4
+code 207da
+code 20818
+code 20846
+code 2084c
+code 2088a
+code 208b8
+code 208c4
+code 208ca
+code 20908
+code 20936
+code 20948
+code 20986
+code 209b4
+code 209c6
+code 209ca
+code 20a42
+code 20a50
+code 20a56
+code 20a8e
+code 20a94
+code 20aae
+code 20ab4
+code 20aca
+code 20b02
+code 20b2c
+code 20b64
+code 20b6a
+code 20baa
+code 20bc4
+code 20bca
+code 20bea
+code 20bf0
+code 20c06
+code 20c18
+code 20c2e
+code 20c42
+code 20c56
+code 20c5c
+code 20c9a
+code 20cc4
+code 20cca
+code 20d08
+code 20d32
+code 20d64
+code 20d8c
+code 20d94
+code 20daa
+code 20db2
+code 20dea
+code 20df0
+code 20e34
+code 20e3a
+code 20e8a
+code 20ec8
+code 20ef2
+code 20f16
+code 20f30
+code 20f42
+code 20f80
+code 20faa
+code 20fcc
+code 20fd2
+code 20ff6
+code 20ffc
+code 21018
+code 21024
+code 21080
+code 21086
+code 2108c
+code 210aa
+code 210b0
+code 210e0
+code 210e6
+code 210fe
+code 21112
+code 21126
+code 2112e
+code 2113c
+code 2117a
+code 21198
+code 211a8
+code 211d6
+code 211ec
+code 211f8
+code 21214
+code 21218
+code 21224
+code 2127e
+code 21284
+code 212a2
+code 21362
+code 21376
+code 21382
+code 213c0
+code 213c8
+code 213d6
+code 21410
+code 2143a
+code 21440
+code 21442
+code 21474
+code 2148c
+code 214a4
+code 214b0
+code 214d6
+code 214ee
+code 21506
+code 21512
+code 2152c
+code 21566
+code 21590
+code 215de
+code 215ea
+code 21626
+code 2164e
+code 2165a
+code 21686
+code 216bc
+code 216c8
+code 21704
+code 21710
+code 2171c
+code 21776
+code 21788
+code 21798
+code 217b6
+code 217be
+code 217ca
+code 21822
+code 2184a
+code 21856
+code 21864
+code 21870
+code 21882
+code 218ac
+code 218be
+code 218cc
+code 21928
+code 21938
+code 2194a
+code 21970
+code 21982
+code 219bc
+code 219c2
+code 219ec
+code 21a24
+code 21a2a
+code 21a66
+code 21a7e
+code 21a9e
+code 21aa4
+code 21aca
+code 21b0c
+code 21b1c
+code 21b22
+code 21bb6
+code 21bbc
+code 21bd2
+code 21bea
+code 21bf0
+code 21bf6
+code 21c08
+code 21c18
+code 21c24
+code 21c30
+code 21c3c
+code 21c54
+code 21c5c
+code 21c64
+code 21c6e
+code 21c78
+code 21c8e
+code 21ca8
+code 21cb2
+code 21cbc
+code 21ce2
+code 21cee
+code 21cf6
+code 21d12
+code 21d1a
+code 21d30
+code 21d4a
+code 21d54
+code 21d8a
+code 21d92
+code 21da8
+code 21dc2
+code 21dcc
+code 21de4
+code 21e20
+code 21ea2
+code 21eb6
+code 21ebe
+code 21f4a
+code 21f66
+code 21f72
+code 21f84
+code 21f90
+code 21f92
+code 21fae
+code 21fb4
+code 21fc4
+code 22002
+code 2200e
+code 2202a
+code 22030
+code 22040
+code 2208a
+code 22096
+code 220a6
+code 220b6
+code 220e6
+code 220f4
+code 22100
+code 22110
+code 22118
+code 22138
+code 22144
+code 22146
+code 2214e
+code 22176
+code 22180
+code 22198
+code 221a0
+code 221c8
+code 221d2
+code 221f4
+code 221f6
+code 22206
+code 22210
+code 22296
+code 2233c
+code 2234c
+code 22354
+code 2237c
+code 22386
+code 2245e
+code 22486
+code 224da
+code 2255e
+code 22574
+code 225fa
+code 22610
+code 22618
+code 2263c
+code 22686
+code 226d6
+code 22724
+code 2273a
+code 22742
+code 2274c
+code 22750
+code 227bc
+code 227ec
+code 22954
+code 2296c
+code 22a5c
+code 22a86
+code 22ac4
+code 22ad6
+code 22af2
+code 22b0a
+code 22b22
+code 22b46
+code 22b5c
+code 22b62
+code 22b86
+code 22bc6
+code 22bf6
+code 22c06
+code 22c0a
+code 22c2a
+code 22c2c
+code 22c52
+code 22c5e
+code 22c6e
+code 22c8c
+code 22cc8
+code 22cce
+code 22ce6
+code 22cfe
+code 22d00
+code 22d30
+code 22d36
+code 22d48
+code 22d4e
+code 22d7e
+code 22d84
+code 22db2
+code 22de0
+code 22e26
+code 22e2e
+code 22e34
+code 22e36
+code 22e7c
+code 22e84
+code 22e8a
+code 22e8c
+code 22e92
+code 22eac
+code 22eb2
+code 22ecc
+code 22ee4
+code 22f18
+code 22f4a
+code 22f54
+code 22f56
+code 22fb4
+code 2309a
+code 23126
+code 23146
+code 2314a
+code 23162
+code 231ae
+code 231c4
+code 231cc
+code 23224
+code 23272
+code 232aa
+code 232b0
+code 232ca
+code 23358
+code 2335a
+code 23366
+code 2336e
+code 23380
+code 23392
+code 233a4
+code 233b0
+code 233ba
+code 233c6
+code 233d2
+code 23418
+code 23432
+code 2345a
+code 23468
+code 2346a
+code 234c8
+code 234e8
+code 234f4
+code 23518
+code 2352c
+code 235de
+code 235fa
+code 23632
+code 2367e
+code 236da
+code 236e8
+code 236ea
+code 23702
+code 2373e
+code 2374c
+code 23754
+code 23762
+code 23764
+code 237a4
+code 237b2
+code 237b4
+code 237c2
+code 237d0
+code 238ac
+code 238c2
+code 238de
+code 23952
+code 23954
+code 239e2
+code 23a08
+code 23a8c
+code 23ab8
+code 23aba
+code 23ad4
+code 23ae8
+code 23b1a
+code 23b3c
+code 23b50
+code 23b5c
+code 23b62
+code 23b8e
+code 23bb2
+code 23bbe
+code 23bc4
+code 23bce
+code 23be0
+code 23c1c
+code 23c44
+code 23c82
+code 23c9c
+code 23ca0
+code 23ca6
+code 23cc2
+code 23cd0
+code 23cda
+code 23ce4
+code 23cf8
+code 23d5c
+code 23d60
+code 23e16
+code 23e18
+code 23e36
+code 23e38
+code 23e7a
+code 23e92
+code 23e94
+code 23eb2
+code 23ebc
+code 23ee8
+code 23eea
+code 23f0e
+code 23f10
+code 23f16
+code 23f2e
+code 23f30
+code 23fa4
+code 23fac
+code 23fae
+code 23fd6
+code 23fd8
+code 23fe2
+code 24036
+code 24038
+code 24050
+code 24052
+code 2406c
+code 24092
+code 240b4
+code 240d4
+code 240d6
+code 24112
+code 24114
+code 2413c
+code 2413e
+code 24152
+code 24154
+code 241b0
+code 24252
+code 24254
+code 242b0
+code 24352
+code 24354
+code 243b4
+code 243b6
+code 243c8
+code 243ee
+code 243f0
+code 24410
+code 24412
+code 2447a
+code 2447c
+code 244c4
+code 24530
+code 24532
+code 24560
+code 24562
+code 24568
+code 245b4
+code 245e4
+code 245e6
+code 245fc
+code 24612
+code 2464e
+code 24672
+code 2468a
+code 2469e
+code 246ae
+code 246d4
+code 246ec
+code 24722
+code 2472e
+code 24734
+code 2473a
+code 2475a
+code 2475c
+code 24772
+code 24774
+code 2478a
+code 2478c
+code 2479a
+code 247a8
+code 247b8
+code 247ba
+code 247ca
+code 247cc
+code 24808
+code 24822
+code 24864
+code 24888
+code 248ac
+code 248b0
+code 24930
+code 24942
+code 2494c
+code 24960
+code 2497c
+code 24986
+code 249a0
+code 249ac
+code 249ea
+code 249fc
+code 24a30
+code 24a40
+code 24a66
+code 24a8c
+code 24a8e
+code 24aa2
+code 24aa6
+code 24aba
+code 24ad0
+code 24ade
+code 24b00
+code 24b22
+code 24b64
+code 24b78
+code 24b7a
+code 24bd6
+code 24bea
+code 24c0a
+code 24c2c
+code 24d14
+code 24d3a
+code 24d3e
+code 24d9c
+code 24e10
+code 24e2e
+code 24e32
+code 24ebe
+code 24ee2
+code 24eea
+code 24ef0
+code 24ef4
+code 24f72
+code 24f96
+code 24f9e
+code 24fa4
+code 24fa8
+code 25026
+code 2503c
+code 25066
+code 250e2
+code 250f8
+code 25122
+code 2519e
+code 251bc
+code 251c0
+code 2524a
+code 25268
+code 2526c
+code 252f6
+code 25314
+code 25318
+code 253a2
+code 253c0
+code 253c4
+code 253dc
+code 253f4
+code 2544c
+code 2546a
+code 2546e
+code 25486
+code 2549e
+code 254f6
+code 25514
+code 25518
+code 25530
+code 25548
+code 255a0
+code 255be
+code 255c2
+code 255da
+code 255f2
+code 2560e
+code 25616
+code 2566c
+code 25690
+code 25694
+code 256ec
+code 2570a
+code 2570e
+code 2579c
+code 257b2
+code 257d4
+code 25874
+code 25896
+code 258c8
+code 258f0
+code 258f6
+code 25918
+code 2593c
+code 25942
+code 25958
+code 25964
+code 259bc
+code 259be
+code 259ce
+code 259e0
+code 259ee
+code 259fc
+code 25a0a
+code 25a1a
+code 25a92
+code 25a98
+code 25ab8
+code 25b26
+code 25b2e
+code 25b64
+code 25c08
+code 25c36
+code 25c38
+code 25c60
+code 25c98
+code 25ca6
+code 25cb4
+code 25cc2
+code 25cc4
+code 25d34
+code 25db2
+code 25dec
+code 25e5c
+code 25e96
+code 25eae
+code 25eee
+code 25f26
+code 25f42
+code 25f4e
+code 25f6a
+code 25f76
+code 25f7c
+code 25fe2
+code 260a8
+code 260b0
+code 260c0
+code 260e4
+code 260f0
+code 260fc
+code 26108
+code 26114
+code 26116
+code 26142
+code 2614e
+code 261be
+code 261c0
+code 261dc
+code 26202
+code 26224
+code 26228
+code 26244
+code 2626a
+code 2627a
+code 26286
+code 26292
+code 262e6
+code 26334
+code 26340
+code 2634c
+code 26378
+code 26384
+code 263f4
+code 263f6
+code 26412
+code 26438
+code 2645a
+code 2645e
+code 2647a
+code 264a0
+code 264b0
+code 264bc
+code 264c8
+code 2651c
+code 2656a
+code 26576
+code 26582
+code 265ae
+code 265ba
+code 2662a
+code 2662c
+code 26648
+code 2666e
+code 26690
+code 26694
+code 266b0
+code 266d6
+code 266e6
+code 266f2
+code 266fe
+code 26752
+code 267a0
+code 267ac
+code 267b8
+code 267e4
+code 267f0
+code 26860
+code 26862
+code 2687e
+code 268a4
+code 268c6
+code 268ca
+code 268e6
+code 2690c
+code 2691c
+code 26928
+code 26934
+code 26988
+code 269d6
+code 269e2
+code 269ee
+code 269f4
+code 26a08
+code 26a2e
+code 26b08
+code 26b14
+code 26b16
+code 26b94
+code 26ba0
+code 26bac
+code 26c08
+code 26c0c
+code 26c10
+code 26c90
+code 26cae
+code 26d2c
+code 26dc4
+code 26e0c
+code 26e40
+code 26e6e
+code 26e94
+code 26efa
+code 26f0a
+code 26f1a
+code 26f2a
+code 26f3a
+code 26f4a
+code 26f54
+code 26f5a
+code 26f6a
+code 26f76
+code 26f82
+code 26f8e
+code 26f92
+code 26f98
+code 26fc0
+code 26fda
+code 2706a
+code 27070
+code 27082
+code 27096
+code 270aa
+code 270be
+code 270d0
+code 270dc
+code 270e8
+code 270fc
+code 27110
+code 27120
+code 2714a
+code 2715a
+code 271c6
+code 271e0
+code 271ec
+code 271f6
+code 27208
+code 272ae
+code 272b4
+code 272dc
+code 272e2
+code 27308
+code 27322
+code 273d4
+code 27420
+code 2742c
+code 27438
+code 27444
+code 27450
+code 2745c
+code 2748c
+code 27492
+code 27500
+code 27506
+code 2756e
+code 27574
+code 275ba
+code 275ce
+code 275d6
+code 275f0
+code 275f6
+code 27616
+code 2762a
+code 27644
+code 27686
+code 276a0
+code 276da
+code 27704
+code 2770a
+code 2772e
+code 27746
+code 27798
+code 277b2
+code 277da
+code 277f2
+code 27826
+code 2782c
+code 27882
+code 27888
+code 2789c
+code 278b4
+code 278be
+code 278e4
+code 278ea
+code 2790e
+code 2793e
+code 27972
+code 27998
+code 279ae
+code 279de
+code 27a38
+code 27a56
+code 27a6a
+code 27a7e
+code 27a92
+code 27ab6
+code 27ac0
+code 27acc
+code 27ad8
+code 27b88
+code 27c74
+code 27c7a
+code 27c9c
+code 27c9e
+code 27ca6
+code 27cb2
+code 27cb4
+code 27cbe
+code 27cc4
+code 27cc6
+code 27ce6
+code 27d0a
+code 27d10
+code 27d32
+code 27d54
+code 27d5c
+code 27d76
+code 27d80
+code 28d50
+code 28d8a
+code 28da4
+code 28db2
+code 28db6
+code 28ddc
+code 28de4
+code 28dec
+code 28dfe
+code 28e04
+code 28e06
+code 28e08
+code 28e2c
+code 28e34
+code 28e38
+code 28e44
+code 28e50
+code 28e8e
+code 28e9e
+code 28ea6
+code 28f62
+code 28f7e
+code 28f8c
+code 28fae
+code 28fb8
+code 28ff8
+code 29074
+code 29090
+code 2909e
+code 290b4
+code 29144
+code 29158
+code 2915e
+code 29162
+code 29166
+code 2916a
+code 2916e
+code 29172
+code 29176
+code 2918c
+code 29190
+code 29192
+code 29194
+code 291b2
+code 291c6
+code 291da
+code 291fa
+code 29224
+code 29228
+code 2922c
+code 29242
+code 2924a
+code 2925c
+code 2926c
+code 29288
+code 292b0
+code 292b4
+code 292c4
+code 292d4
+code 292dc
+code 292e2
+code 292f0
+code 292fa
+code 292fc
+code 29302
+code 2934a
+code 2935c
+code 29394
+code 2939e
+code 293ba
+code 29400
+code 29402
+code 2944c
+code 29450
+code 29456
+code 2946e
+code 2947e
+code 29480
+code 29496
+code 294b2
+code 294c4
+code 294c8
+code 294ec
+code 294fc
+code 29504
+code 29518
+code 2951e
+code 29524
+code 2953c
+code 2954c
+code 29552
+code 2955e
+code 2957c
+code 2958c
+code 29592
+code 295be
+raw 295e4 2a178
+data 1bea2
+data 1bf06
+data 1d782

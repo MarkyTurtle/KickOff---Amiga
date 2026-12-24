@@ -4,3 +4,4 @@
 *.wav binary
 original/data/files/** binary
 *.ipf binary
+extra-time/original/data/files/** binary

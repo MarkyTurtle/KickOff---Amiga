@@ -4,7 +4,10 @@ What has been done is in [ENHANCEMENTS.md](ENHANCEMENTS.md). When something here
 
 ## Now
 
-Nothing is waiting for a test. Mark tested the hardware loader in WinUAE as an A500 and an A1200 on 24 December 2026, and
+- [ ] **Extra Time on one disk** (branch `extra-time`, `ExtraTime_enhanced.adf`): start-up, a match and a league save in
+      WinUAE as an A500 and an A1200
+
+Nothing is waiting for a test in Kick Off itself. Mark tested the hardware loader in WinUAE as an A500 and an A1200 on 24 December 2026, and
 it is merged.
 
 ## Not tested yet

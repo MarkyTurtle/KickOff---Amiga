@@ -13,6 +13,8 @@
 HEAP_SIZE	equ	292312+1024	; the game fills 292,310 bytes (map in README.md) and never checks; 1K to spare
 STACK_SIZE	equ	4096
 DOS_WORKSPACE	equ	$4d00		; for dosio, chip memory
+PROGRAM_DISK_1	equ	'KICK'		; build_disk.py signs block 2 with this
+PROGRAM_DISK_2	equ	' OFF'
 	include	"pack_sizes.i"		; made by tools/pack_files.py
 
 	section	program,code

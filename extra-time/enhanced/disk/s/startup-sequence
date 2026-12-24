@@ -1,0 +1,4 @@
+echo "EXTRA-TIME by Dino Dini (C) ANCO 1989 version 2.2"
+kick-off
+echo "Extra Time needs about 400K of free memory, 315K of it chip memory."
+echo "Please disconnect external drives and try again."

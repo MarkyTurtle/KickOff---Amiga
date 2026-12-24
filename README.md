@@ -16,6 +16,7 @@ Dino Dini / Anco, 1989, version 1.1: a disassembly of the original Amiga disk.
 | [`original/docs/IO.md`](original/docs/IO.md) | Joystick and keyboard hardware, files, floppy driver, interrupts |
 | [`original/docs/DATA.md`](original/docs/DATA.md) | The records and tables: players, teams, ball, referees, team classes, league, menus |
 | [`enhanced/`](enhanced) | The game started from a normal AmigaDOS disk, with leagues saved as files, for the A500 up to the A4000; [what has changed](enhanced/ENHANCEMENTS.md), [what is next](enhanced/TODO.md) |
+| [`extra-time/`](extra-time) | The **Extra Time** expansion: its source, and a version on one disk that needs no swapping |
 | [`BUILDING.md`](BUILDING.md) | How to build and check |
 
 ```

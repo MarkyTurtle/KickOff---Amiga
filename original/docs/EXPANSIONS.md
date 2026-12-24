@@ -20,7 +20,9 @@ disk.**
 
 Kick Off itself knows nothing about Extra Time: it has no menu, file name or text for it.
 
-## Does it work with the enhanced version?
+**There is now a version on one disk that needs no swapping: [`extra-time/`](../../extra-time).**
+
+## Does it work with the enhanced Kick Off?
 
 | | |
 |---|---|

@@ -155,9 +155,9 @@ program_disk:
 	moveq	#2,d1
 	bsr.s	read_block
 	bne.s	.done
-	cmpi.l	#'KICK',(a0)
+	cmpi.l	#PROGRAM_DISK_1,(a0)		; the signature: see main.s
 	bne.s	.done
-	cmpi.l	#' OFF',4(a0)
+	cmpi.l	#PROGRAM_DISK_2,4(a0)
 .done:
 	rts
 

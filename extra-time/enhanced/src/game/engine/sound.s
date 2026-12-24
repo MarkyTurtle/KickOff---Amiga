@@ -1,0 +1,623 @@
+; sound.s - sound effects, four channels, audio interrupt
+
+load_sounds:
+	move.w	#$f,$dff096.l
+	move.l	a5,sound_data
+	lea.l	file_sounds,a2
+	move.l	a2,d1
+	move.l	a5,d2
+	jsr	load_file
+	movea.l	(a5),a2
+	adda.l	a5,a2
+	move.w	(a2)+,d0
+	move.l	a2,sound_table
+	asl.w	#$2,d0
+	ext.l	d0
+	add.l	a2,d0
+	movea.l	d0,a5
+	jsr	audio_init
+	jsr	wait_19_frames
+	lea.l	script_intro,a2
+	jsr	sfx_ch0
+	jsr	wait_19_frames
+	lea.l	script_intro_echo1,a2
+	jsr	sfx_ch1
+	jsr	wait_19_frames
+	lea.l	script_intro_echo2,a2
+	jsr	sfx_ch2
+	jsr	wait_19_frames
+	lea.l	script_intro_echo3,a2
+	jsr	sfx_ch3
+	rts
+
+wait_19_frames:
+	movem.l	d0-d7/a0-a6,-(a7)
+	move.w	#$12,d0
+
+loc_260b0:
+	jsr	wait_vblank
+	dbra	d0,loc_260b0
+	movem.l	(a7)+,d0-d7/a0-a6
+	rts
+
+audio_init:
+	lea.l	audio_irq,a2
+	move.l	a0,-(a7)
+	movea.l	vector_base,a0			; 0 on a 68000
+	move.l	a2,$70(a0)
+	movea.l	(a7)+,a0
+	jsr	audio_reset_ch0
+	jsr	audio_reset_ch1
+	jsr	audio_reset_ch2
+	jsr	audio_reset_ch3
+	rts
+
+; level 4 handler for all four channels, installed directly at $70
+audio_irq:
+	btst	#$7,$dff01f.l
+	bne.w	audio_irq_ch0
+
+loc_260f0:
+	btst	#$0,$dff01e.l
+	bne.w	audio_irq_ch1
+
+loc_260fc:
+	btst	#$1,$dff01e.l
+	bne.w	audio_irq_ch2
+
+loc_26108:
+	btst	#$2,$dff01e.l
+	bne.w	audio_irq_ch3
+
+loc_26114:
+	rte
+
+audio_reset_ch0:
+	clr.l	ch0_script_start
+	clr.l	ch0_script_pos
+	clr.w	ch0_next_period
+	move.w	#$3f,ch0_volume
+	move.w	#$780,$dff09a.l
+	move.w	#$f,$dff096.l
+	rts
+
+sfx_ch0_if_free:
+	tst.w	ch0_busy
+	beq.w	sfx_ch0
+	rts
+
+sfx_ch0:
+	move.w	#$1,$dff096.l
+	move.w	#$1,$dff0a6.l
+	tst.w	sound_off
+	bne.w	loc_261be
+	movem.l	d0-d3/a0-a2,-(a7)
+	move.l	a2,ch0_script_start
+	move.l	a2,ch0_script_pos
+	clr.l	ch0_unused
+	clr.w	ch0_repeat
+	clr.w	ch0_ended
+	move.w	#$96,ch0_next_period
+	move.w	#$3f,ch0_volume
+	move.w	#$80,$dff09c.l
+	move.w	#$8080,$dff09a.l
+	move.w	#$8080,$dff09c.l
+	move.w	#$1,ch0_busy
+	movem.l	(a7)+,d0-d3/a0-a2
+
+loc_261be:
+	rts
+	move.w	#$1,$dff096.l
+	clr.l	ch0_script_start
+	clr.l	ch0_script_pos
+	clr.w	ch0_busy
+	rts
+
+audio_irq_ch0:
+	tst.w	ch0_ended
+	bne.w	loc_26202
+	move.w	ch0_next_period,$dff0a6.l
+	jsr	script_step_ch0
+	move.w	#$80,$dff09c.l
+	jmp	loc_260f0(pc)
+
+loc_26202:
+	clr.w	ch0_busy
+	move.w	#$80,$dff09a.l
+	move.w	#$80,$dff09c.l
+	move.w	#$1,$dff096.l
+	jmp	loc_260f0(pc)
+
+; next word of the script: 0 end, 1-99 sample, 101-129 sample at the set pitch, 130-199 volume, 200+ pitch, negative = repeat (docs/AUDIO.md)
+script_step_ch0:
+	movem.l	d0-d2/a0-a2,-(a7)
+
+loc_26228:
+	movea.l	ch0_script_pos,a0
+	addi.w	#$1,ch0_repeat
+	blt.w	loc_26244
+	addi.l	#$2,ch0_script_pos
+
+loc_26244:
+	move.w	(a0),d0
+	beq.w	loc_26340
+	blt.w	loc_2626a
+	cmpi.w	#$c8,d0
+	bge.w	loc_2627a
+	cmpi.w	#$82,d0
+	bge.w	loc_26286
+	cmpi.w	#$64,d0
+	blt.w	loc_262e6
+	bra.w	loc_26292
+
+loc_2626a:
+	cmpi.w	#$ffff,d0
+	beq.w	loc_26334
+	move.w	d0,ch0_repeat
+	bra.s	loc_26228
+
+loc_2627a:
+	subi.w	#$c8,d0
+	move.w	d0,ch0_set_period
+	bra.s	loc_26228
+
+loc_26286:
+	subi.w	#$82,d0
+	move.w	d0,ch0_volume
+	bra.s	loc_26228
+
+loc_26292:
+	subi.w	#$65,d0
+	lsl.w	#$2,d0
+	movea.l	sound_table,a0
+	movea.l	(a0,d0.w),a0
+	adda.l	sound_data,a0
+	move.w	ch0_set_period,ch0_next_period
+	move.l	$2(a0),d0
+	lsr.l	#$1,d0
+	move.w	d0,$dff0a4.l
+	addq.l	#$6,a0
+	move.l	a0,$dff0a0.l
+	move.w	ch0_volume,$dff0a8.l
+	move.w	#$ff,$dff09e.l
+	move.w	#$8201,$dff096.l
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+loc_262e6:
+	subq.w	#$1,d0
+	lsl.w	#$2,d0
+	movea.l	sound_table,a0
+	movea.l	(a0,d0.w),a0
+	adda.l	sound_data,a0
+	move.w	(a0),ch0_next_period
+	move.l	$2(a0),d0
+	lsr.l	#$1,d0
+	move.w	d0,$dff0a4.l
+	addq.l	#$6,a0
+	move.l	a0,$dff0a0.l
+	move.w	ch0_volume,$dff0a8.l
+	move.w	#$ff,$dff09e.l
+	move.w	#$8201,$dff096.l
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+loc_26334:
+	move.l	ch0_script_start,ch0_script_pos
+	bra.s	loc_262e6
+
+loc_26340:
+	addq.w	#$1,ch0_ended
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+audio_reset_ch1:
+	clr.l	ch1_script_start
+	clr.l	ch1_script_pos
+	clr.w	ch1_next_period
+	move.w	#$3f,ch1_volume
+	move.w	#$780,$dff09a.l
+	move.w	#$f,$dff096.l
+	rts
+	tst.w	ch1_busy
+	beq.w	sfx_ch1
+	rts
+
+sfx_ch1:
+	move.w	#$2,$dff096.l
+	move.w	#$1,$dff0b6.l
+	tst.w	sound_off
+	bne.w	loc_263f4
+	movem.l	d0-d3/a0-a2,-(a7)
+	move.l	a2,ch1_script_start
+	move.l	a2,ch1_script_pos
+	clr.l	ch1_unused
+	clr.w	ch1_repeat
+	clr.w	ch1_ended
+	move.w	#$96,ch1_next_period
+	move.w	#$3f,ch1_volume
+	move.w	#$100,$dff09c.l
+	move.w	#$8100,$dff09a.l
+	move.w	#$8100,$dff09c.l
+	move.w	#$1,ch1_busy
+	movem.l	(a7)+,d0-d3/a0-a2
+
+loc_263f4:
+	rts
+	move.w	#$2,$dff096.l
+	clr.l	ch1_script_start
+	clr.l	ch1_script_pos
+	clr.w	ch1_busy
+	rts
+
+audio_irq_ch1:
+	tst.w	ch1_ended
+	bne.w	loc_26438
+	move.w	ch1_next_period,$dff0b6.l
+	jsr	script_step_ch1
+	move.w	#$100,$dff09c.l
+	jmp	loc_260fc(pc)
+
+loc_26438:
+	clr.w	ch1_busy
+	move.w	#$100,$dff09a.l
+	move.w	#$100,$dff09c.l
+	move.w	#$2,$dff096.l
+	jmp	loc_260fc(pc)
+
+script_step_ch1:
+	movem.l	d0-d2/a0-a2,-(a7)
+
+loc_2645e:
+	movea.l	ch1_script_pos,a0
+	addi.w	#$1,ch1_repeat
+	blt.w	loc_2647a
+	addi.l	#$2,ch1_script_pos
+
+loc_2647a:
+	move.w	(a0),d0
+	beq.w	loc_26576
+	blt.w	loc_264a0
+	cmpi.w	#$c8,d0
+	bge.w	loc_264b0
+	cmpi.w	#$82,d0
+	bge.w	loc_264bc
+	cmpi.w	#$64,d0
+	blt.w	loc_2651c
+	bra.w	loc_264c8
+
+loc_264a0:
+	cmpi.w	#$ffff,d0
+	beq.w	loc_2656a
+	move.w	d0,ch1_repeat
+	bra.s	loc_2645e
+
+loc_264b0:
+	subi.w	#$c8,d0
+	move.w	d0,ch1_set_period
+	bra.s	loc_2645e
+
+loc_264bc:
+	subi.w	#$82,d0
+	move.w	d0,ch1_volume
+	bra.s	loc_2645e
+
+loc_264c8:
+	subi.w	#$65,d0
+	lsl.w	#$2,d0
+	movea.l	sound_table,a0
+	movea.l	(a0,d0.w),a0
+	adda.l	sound_data,a0
+	move.w	ch1_set_period,ch1_next_period
+	move.l	$2(a0),d0
+	lsr.l	#$1,d0
+	move.w	d0,$dff0b4.l
+	addq.l	#$6,a0
+	move.l	a0,$dff0b0.l
+	move.w	ch1_volume,$dff0b8.l
+	move.w	#$ff,$dff09e.l
+	move.w	#$8202,$dff096.l
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+loc_2651c:
+	subq.w	#$1,d0
+	lsl.w	#$2,d0
+	movea.l	sound_table,a0
+	movea.l	(a0,d0.w),a0
+	adda.l	sound_data,a0
+	move.w	(a0),ch1_next_period
+	move.l	$2(a0),d0
+	lsr.l	#$1,d0
+	move.w	d0,$dff0b4.l
+	addq.l	#$6,a0
+	move.l	a0,$dff0b0.l
+	move.w	ch1_volume,$dff0b8.l
+	move.w	#$ff,$dff09e.l
+	move.w	#$8202,$dff096.l
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+loc_2656a:
+	move.l	ch1_script_start,ch1_script_pos
+	bra.s	loc_2651c
+
+loc_26576:
+	addq.w	#$1,ch1_ended
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+audio_reset_ch2:
+	clr.l	ch2_script_start
+	clr.l	ch2_script_pos
+	clr.w	ch2_next_period
+	move.w	#$3f,ch2_volume
+	move.w	#$780,$dff09a.l
+	move.w	#$f,$dff096.l
+	rts
+	tst.w	ch2_busy
+	beq.w	sfx_ch2
+	rts
+
+sfx_ch2:
+	move.w	#$4,$dff096.l
+	move.w	#$1,$dff0c6.l
+	tst.w	sound_off
+	bne.w	loc_2662a
+	movem.l	d0-d3/a0-a2,-(a7)
+	move.l	a2,ch2_script_start
+	move.l	a2,ch2_script_pos
+	clr.l	ch2_unused
+	clr.w	ch2_repeat
+	clr.w	ch2_ended
+	move.w	#$96,ch2_next_period
+	move.w	#$3f,ch2_volume
+	move.w	#$200,$dff09c.l
+	move.w	#$8200,$dff09a.l
+	move.w	#$8200,$dff09c.l
+	move.w	#$1,ch2_busy
+	movem.l	(a7)+,d0-d3/a0-a2
+
+loc_2662a:
+	rts
+	move.w	#$4,$dff096.l
+	clr.l	ch2_script_start
+	clr.l	ch2_script_pos
+	clr.w	ch2_busy
+	rts
+
+audio_irq_ch2:
+	tst.w	ch2_ended
+	bne.w	loc_2666e
+	move.w	ch2_next_period,$dff0c6.l
+	jsr	script_step_ch2
+	move.w	#$200,$dff09c.l
+	jmp	loc_26108(pc)
+
+loc_2666e:
+	clr.w	ch2_busy
+	move.w	#$200,$dff09a.l
+	move.w	#$200,$dff09c.l
+	move.w	#$4,$dff096.l
+	jmp	loc_26108(pc)
+
+script_step_ch2:
+	movem.l	d0-d2/a0-a2,-(a7)
+
+loc_26694:
+	movea.l	ch2_script_pos,a0
+	addi.w	#$1,ch2_repeat
+	blt.w	loc_266b0
+	addi.l	#$2,ch2_script_pos
+
+loc_266b0:
+	move.w	(a0),d0
+	beq.w	loc_267ac
+	blt.w	loc_266d6
+	cmpi.w	#$c8,d0
+	bge.w	loc_266e6
+	cmpi.w	#$82,d0
+	bge.w	loc_266f2
+	cmpi.w	#$64,d0
+	blt.w	loc_26752
+	bra.w	loc_266fe
+
+loc_266d6:
+	cmpi.w	#$ffff,d0
+	beq.w	loc_267a0
+	move.w	d0,ch2_repeat
+	bra.s	loc_26694
+
+loc_266e6:
+	subi.w	#$c8,d0
+	move.w	d0,ch2_set_period
+	bra.s	loc_26694
+
+loc_266f2:
+	subi.w	#$82,d0
+	move.w	d0,ch2_volume
+	bra.s	loc_26694
+
+loc_266fe:
+	subi.w	#$65,d0
+	lsl.w	#$2,d0
+	movea.l	sound_table,a0
+	movea.l	(a0,d0.w),a0
+	adda.l	sound_data,a0
+	move.w	ch2_set_period,ch2_next_period
+	move.l	$2(a0),d0
+	lsr.l	#$1,d0
+	move.w	d0,$dff0c4.l
+	addq.l	#$6,a0
+	move.l	a0,$dff0c0.l
+	move.w	ch2_volume,$dff0c8.l
+	move.w	#$ff,$dff09e.l
+	move.w	#$8204,$dff096.l
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+loc_26752:
+	subq.w	#$1,d0
+	lsl.w	#$2,d0
+	movea.l	sound_table,a0
+	movea.l	(a0,d0.w),a0
+	adda.l	sound_data,a0
+	move.w	(a0),ch2_next_period
+	move.l	$2(a0),d0
+	lsr.l	#$1,d0
+	move.w	d0,$dff0c4.l
+	addq.l	#$6,a0
+	move.l	a0,$dff0c0.l
+	move.w	ch2_volume,$dff0c8.l
+	move.w	#$ff,$dff09e.l
+	move.w	#$8204,$dff096.l
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+loc_267a0:
+	move.l	ch2_script_start,ch2_script_pos
+	bra.s	loc_26752
+
+loc_267ac:
+	addq.w	#$1,ch2_ended
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+audio_reset_ch3:
+	clr.l	ch3_script_start
+	clr.l	ch3_script_pos
+	clr.w	ch3_next_period
+	move.w	#$3f,ch3_volume
+	move.w	#$780,$dff09a.l
+	move.w	#$f,$dff096.l
+	rts
+	tst.w	ch3_busy
+	beq.w	sfx_ch3
+	rts
+
+sfx_ch3:
+	move.w	#$8,$dff096.l
+	move.w	#$1,$dff0d6.l
+	tst.w	sound_off
+	bne.w	loc_26860
+	movem.l	d0-d3/a0-a2,-(a7)
+	move.l	a2,ch3_script_start
+	move.l	a2,ch3_script_pos
+	clr.l	ch3_unused
+	clr.w	ch3_repeat
+	clr.w	ch3_ended
+	move.w	#$96,ch3_next_period
+	move.w	#$3f,ch3_volume
+	move.w	#$400,$dff09c.l
+	move.w	#$8400,$dff09a.l
+	move.w	#$8400,$dff09c.l
+	move.w	#$1,ch3_busy
+	movem.l	(a7)+,d0-d3/a0-a2
+
+loc_26860:
+	rts
+	move.w	#$8,$dff096.l
+	clr.l	ch3_script_start
+	clr.l	ch3_script_pos
+	clr.w	ch3_busy
+	rts
+
+audio_irq_ch3:
+	tst.w	ch3_ended
+	bne.w	loc_268a4
+	move.w	ch3_next_period,$dff0d6.l
+	jsr	script_step_ch3
+	move.w	#$400,$dff09c.l
+	jmp	loc_26114(pc)
+
+loc_268a4:
+	clr.w	ch3_busy
+	move.w	#$400,$dff09a.l
+	move.w	#$400,$dff09c.l
+	move.w	#$8,$dff096.l
+	jmp	loc_26114(pc)
+
+script_step_ch3:
+	movem.l	d0-d2/a0-a2,-(a7)
+
+loc_268ca:
+	movea.l	ch3_script_pos,a0
+	addi.w	#$1,ch3_repeat
+	blt.w	loc_268e6
+	addi.l	#$2,ch3_script_pos
+
+loc_268e6:
+	move.w	(a0),d0
+	beq.w	loc_269e2
+	blt.w	loc_2690c
+	cmpi.w	#$c8,d0
+	bge.w	loc_2691c
+	cmpi.w	#$82,d0
+	bge.w	loc_26928
+	cmpi.w	#$64,d0
+	blt.w	loc_26988
+	bra.w	loc_26934
+
+loc_2690c:
+	cmpi.w	#$ffff,d0
+	beq.w	loc_269d6
+	move.w	d0,ch3_repeat
+	bra.s	loc_268ca
+
+loc_2691c:
+	subi.w	#$c8,d0
+	move.w	d0,ch3_set_period
+	bra.s	loc_268ca
+
+loc_26928:
+	subi.w	#$82,d0
+	move.w	d0,ch3_volume
+	bra.s	loc_268ca
+
+loc_26934:
+	subi.w	#$65,d0
+	lsl.w	#$2,d0
+	movea.l	sound_table,a0
+	movea.l	(a0,d0.w),a0
+	adda.l	sound_data,a0
+	move.w	ch3_set_period,ch3_next_period
+	move.l	$2(a0),d0
+	lsr.l	#$1,d0
+	move.w	d0,$dff0d4.l
+	addq.l	#$6,a0
+	move.l	a0,$dff0d0.l
+	move.w	ch3_volume,$dff0d8.l
+	move.w	#$ff,$dff09e.l
+	move.w	#$8208,$dff096.l
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+loc_26988:
+	subq.w	#$1,d0
+	lsl.w	#$2,d0
+	movea.l	sound_table,a0
+	movea.l	(a0,d0.w),a0
+	adda.l	sound_data,a0
+	move.w	(a0),ch3_next_period
+	move.l	$2(a0),d0
+	lsr.l	#$1,d0
+	move.w	d0,$dff0d4.l
+	addq.l	#$6,a0
+	move.l	a0,$dff0d0.l
+	move.w	ch3_volume,$dff0d8.l
+	move.w	#$ff,$dff09e.l
+	move.w	#$8208,$dff096.l
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+
+loc_269d6:
+	move.l	ch3_script_start,ch3_script_pos
+	bra.s	loc_26988
+
+loc_269e2:
+	addq.w	#$1,ch3_ended
+	movem.l	(a7)+,d0-d2/a0-a2
+	rts
+	jmp	fatal_exit
+	jmp	fatal_exit
+	dc.w	$0000

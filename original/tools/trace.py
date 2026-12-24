@@ -3,11 +3,14 @@
 import sys,struct,re,collections
 from capstone import *
 BASE=0x1b000
+from tables import CODE_END,RELOCS
+from relocs import decode
+ADDRESSES={a for a in decode(open(RELOCS,'rb').read())[0] if a>=BASE} if RELOCS else set()   # never the start of an instruction
 b=open(sys.argv[1],'rb').read(); END=BASE+len(b)
 md=Cs(CS_ARCH_M68K,CS_MODE_BIG_ENDIAN|CS_MODE_M68K_000)
 def w(a): return struct.unpack('>H',b[a-BASE:a-BASE+2])[0]
 def l(a): return struct.unpack('>I',b[a-BASE:a-BASE+4])[0]
-names={};notes=collections.defaultdict(list);extra=[];notcode=set();
+names={};notes=collections.defaultdict(list);extra=[];notcode=set();RAW=set();
 try:
     for ln in open(sys.argv[3]):
         ln=ln.rstrip('\n')
@@ -17,11 +20,13 @@ try:
         elif k=='note': notes[a].append(r)
         elif k=='code': extra.append(a)
         elif k=='data': notcode.add(a)   # looks like code but is not
+        elif k=='raw': RAW.update(range(a,int(r,16)))   # leave these bytes alone
         elif k=='table':   # table of longs to code: count
             for i in range(int(r)): extra.append(l(a+4*i))
 except IndexError: pass
 ins={};refs=collections.defaultdict(set);todo=[0x1b01c]+extra;datarefs=collections.defaultdict(set);bad=[]
 def one(a):
+    if a in ADDRESSES or a in RAW: return None
     for i in md.disasm(b[a-BASE:a-BASE+10],a): return i
 calls=set(extra)
 while todo:
@@ -39,7 +44,6 @@ while todo:
             datarefs[int(x[1],16)].add(a)
         if m.startswith(('bra','jmp','rts','rte','rtr')): break
         a=n
-CODE_END=0x27114
 def drain():
     while todo:
         a=todo.pop()
@@ -83,7 +87,7 @@ while 1:
                     if l(z) and l(z) not in ins: new.add(l(z))
                 if c>=2: tabs.append((t,(q-t)//4))
     # any long anywhere in data pointing at code just after an rts/bra
-    for z in range(0x27114,END-4,2):
+    for z in range(CODE_END,END-4,2):
         v=l(z)
         if BASE+0x1c<=v<CODE_END and v not in cov and not v&1 and w(v-2) in (0x4e75,) and plausible(v): new.add(v)
     if not new: break

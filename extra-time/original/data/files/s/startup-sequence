@@ -1,0 +1,6 @@
+echo "EXTRA-TIME by Dino Dini (C) ANCO 1989 version 2.2"
+wait 2
+kload
+echo "Please disconnect all external drives and try again."
+
+
