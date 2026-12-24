@@ -129,7 +129,7 @@ Each frame, in this order (`player_play`):
    he also has to be facing the opponent, with the ball nearer than the man.
 5. Otherwise he runs to his **formation place** for the zone the ball is in.
 
-**With the ball** (`loc_1ff82`):
+**With the ball** (`computer_on_ball`):
 
 1. Within 270 pixels of goal, **shoot**. Within 456, shoot 31% of the time.
 2. In the first or last 150 pixels of the pitch, **clear it** or cross it, high.
@@ -148,17 +148,7 @@ minus accuracy.
 
 ## The joystick
 
-Only one player per side is controlled. With FIRE pressed it is the one nearest the ball. Otherwise he may
-change to a player in the direction of the stick, seen from the ball (`choose_controlled_player`, but see the bugs below).
-
-| FIRE when | Does |
-|---|---|
-| Just after touching the ball | Shot in the direction he faces |
-| *No FIRE:* pulling back, 3 or more steps from the way he faces, just after touching the ball | Chip, in the direction he faces |
-| At the ball | Trap: hold it still while FIRE is down |
-| Letting go with a direction | Pass to a team mate 50-900 pixels that way (or one step to either side), else shoot |
-| Not at the ball, ball low | Slide, if an opponent has it |
-| Not at the ball, ball above 16 | Jump for a header |
+What each press does, set pieces, changing player and the code behind it: [CONTROLS.md](CONTROLS.md).
 
 ## Players meeting
 

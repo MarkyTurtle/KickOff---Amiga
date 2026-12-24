@@ -112,22 +112,22 @@ menu_play_again:
 	dc.w	$0064,$0064,$0000                   	; 27394
 
 team_class_table:
-	dc.l	dat_273d2                           	; 2739a
-	dc.l	dat_2742a                           	; 2739e
-	dc.l	dat_27482                           	; 273a2
-	dc.l	dat_274da                           	; 273a6
-	dc.l	dat_27532                           	; 273aa
-	dc.l	dat_2758a                           	; 273ae
-	dc.l	dat_275e2                           	; 273b2
-	dc.l	dat_2763a                           	; 273b6
-	dc.l	dat_27692                           	; 273ba
-	dc.l	dat_276ea                           	; 273be
-	dc.l	dat_27742                           	; 273c2
-	dc.l	dat_2779a                           	; 273c6
-	dc.l	dat_277f2                           	; 273ca
-	dc.l	dat_2784a                           	; 273ce
+	dc.l	class_practice                      	; 2739a
+	dc.l	class_sunday_league                 	; 2739e
+	dc.l	class_youth_league                  	; 273a2
+	dc.l	class_reserve_league                	; 273a6
+	dc.l	class_national_league               	; 273aa
+	dc.l	class_international                 	; 273ae
+	dc.l	class_france                        	; 273b2
+	dc.l	class_england                       	; 273b6
+	dc.l	class_italy                         	; 273ba
+	dc.l	class_argentina                     	; 273be
+	dc.l	class_west_germany                  	; 273c2
+	dc.l	class_holland                       	; 273c6
+	dc.l	class_ussr                          	; 273ca
+	dc.l	class_brazil                        	; 273ce
 
-dat_273d2:
+class_practice:
 	dc.w	$0082,$0064,$0064,$0000,$0082,$0064,$0064,$0000	; 273d2
 	dc.w	$0082,$0064,$0064,$0000,$0082,$0064,$0064,$0000	; 273e2
 	dc.w	$0082,$0064,$0064,$0000,$0082,$0064,$0064,$0000	; 273f2
@@ -135,7 +135,7 @@ dat_273d2:
 	dc.w	$0082,$0064,$0064,$0000,$0082,$0064,$0064,$0000	; 27412
 	dc.w	$0082,$0064,$0064,$0000             	; 27422
 
-dat_2742a:
+class_sunday_league:
 	dc.w	$006e,$003c,$000f,$0014,$0078,$0014,$0012,$0014	; 2742a
 	dc.w	$0082,$000f,$000c,$0014,$0078,$000a,$000a,$0014	; 2743a
 	dc.w	$006e,$0014,$0003,$0014,$0091,$0023,$0014,$0014	; 2744a
@@ -143,7 +143,7 @@ dat_2742a:
 	dc.w	$0073,$000a,$000e,$0014,$0082,$002a,$002e,$0046	; 2746a
 	dc.w	$0078,$000a,$000a,$0014             	; 2747a
 
-dat_27482:
+class_youth_league:
 	dc.w	$008c,$0046,$001e,$0050,$0087,$0019,$0019,$0032	; 27482
 	dc.w	$0091,$0023,$0022,$003c,$008e,$0021,$001c,$0064	; 27492
 	dc.w	$00a0,$001c,$0026,$0050,$0091,$0023,$0014,$0014	; 274a2
@@ -151,7 +151,7 @@ dat_27482:
 	dc.w	$008c,$002a,$002e,$0046,$0091,$0030,$0042,$0050	; 274c2
 	dc.w	$0087,$001d,$000a,$0064             	; 274d2
 
-dat_274da:
+class_reserve_league:
 	dc.w	$00aa,$0050,$0032,$003c,$00af,$002d,$003c,$003c	; 274da
 	dc.w	$00b4,$0028,$0028,$0046,$00a5,$002a,$002e,$0046	; 274ea
 	dc.w	$00b2,$0023,$002d,$003c,$00b1,$0041,$0035,$0032	; 274fa
@@ -159,7 +159,7 @@ dat_274da:
 	dc.w	$00b8,$0036,$0024,$0046,$00be,$0030,$0042,$0050	; 2751a
 	dc.w	$00aa,$0037,$0040,$003c             	; 2752a
 
-dat_27532:
+class_national_league:
 	dc.w	$00be,$005a,$0046,$002b,$00c8,$003c,$0046,$0022	; 27532
 	dc.w	$00b9,$0050,$003c,$0032,$00c3,$0046,$0050,$002d	; 27542
 	dc.w	$00c0,$0041,$004b,$0028,$00bb,$0037,$0041,$0023	; 27552
@@ -167,7 +167,7 @@ dat_27532:
 	dc.w	$00c3,$0046,$0053,$0014,$00c1,$004b,$004f,$001e	; 27572
 	dc.w	$00b4,$0041,$0053,$0028             	; 27582
 
-dat_2758a:
+class_international:
 	dc.w	$00c8,$0064,$005a,$0010,$00dc,$005a,$005a,$0010	; 2758a
 	dc.w	$00c3,$0046,$0046,$0004,$00e6,$0050,$0050,$000a	; 2759a
 	dc.w	$00be,$005a,$005a,$0014,$00e1,$005a,$0028,$005f	; 275aa
@@ -175,7 +175,7 @@ dat_2758a:
 	dc.w	$0118,$0064,$0046,$0046,$00fd,$005a,$0014,$0002	; 275ca
 	dc.w	$00d2,$0050,$0050,$001e             	; 275da
 
-dat_275e2:
+class_france:
 	dc.w	$00c8,$005a,$0032,$0010,$00c8,$001e,$001e,$0010	; 275e2
 	dc.w	$00c8,$001e,$001e,$0010,$00b4,$0014,$0032,$0032	; 275f2
 	dc.w	$00b4,$0028,$003c,$0010,$00b4,$0028,$003c,$0010	; 27602
@@ -183,7 +183,7 @@ dat_275e2:
 	dc.w	$00a0,$0014,$003c,$0010,$00a0,$0014,$003c,$0010	; 27622
 	dc.w	$00d2,$0050,$0050,$0005             	; 27632
 
-dat_2763a:
+class_england:
 	dc.w	$00b4,$0050,$005a,$0010,$00a0,$0028,$0028,$0010	; 2763a
 	dc.w	$00a0,$0028,$0028,$0010,$00c8,$0050,$0050,$0005	; 2764a
 	dc.w	$00e6,$0050,$0050,$000a,$00e6,$0050,$0046,$0014	; 2765a
@@ -191,7 +191,7 @@ dat_2763a:
 	dc.w	$00d2,$0032,$0032,$0032,$00d2,$0032,$0032,$0032	; 2767a
 	dc.w	$00aa,$001e,$003c,$001e             	; 2768a
 
-dat_27692:
+class_italy:
 	dc.w	$00c8,$0064,$005a,$0010,$00dc,$005a,$005a,$0010	; 27692
 	dc.w	$00dc,$005a,$005a,$0010,$00a0,$0028,$005a,$001e	; 276a2
 	dc.w	$00dc,$005a,$005a,$0010,$00dc,$005a,$0028,$0010	; 276b2
@@ -199,7 +199,7 @@ dat_27692:
 	dc.w	$00a0,$0028,$005a,$001e,$00be,$0028,$005a,$001e	; 276d2
 	dc.w	$00b4,$0028,$0028,$0028             	; 276e2
 
-dat_276ea:
+class_argentina:
 	dc.w	$00be,$0050,$001e,$0010,$00a0,$001e,$001e,$0010	; 276ea
 	dc.w	$00b4,$001e,$001e,$0010,$00af,$0028,$001e,$0014	; 276fa
 	dc.w	$00a5,$0028,$001e,$0014,$00aa,$0028,$001e,$0014	; 2770a
@@ -207,7 +207,7 @@ dat_276ea:
 	dc.w	$00e6,$005a,$0050,$001e,$00d7,$0046,$005a,$0010	; 2772a
 	dc.w	$00d2,$0050,$0050,$0032             	; 2773a
 
-dat_27742:
+class_west_germany:
 	dc.w	$00c8,$0055,$0028,$005a,$00be,$0028,$001e,$0050	; 27742
 	dc.w	$00d2,$003c,$0028,$005f,$00c3,$0032,$0032,$0050	; 27752
 	dc.w	$00b4,$001e,$0028,$005a,$00dc,$0032,$001e,$0046	; 27762
@@ -215,7 +215,7 @@ dat_27742:
 	dc.w	$00b9,$002d,$0028,$005f,$00e1,$0037,$0028,$005f	; 27782
 	dc.w	$00d5,$0036,$0032,$005f             	; 27792
 
-dat_2779a:
+class_holland:
 	dc.w	$00be,$0055,$0050,$0000,$00b4,$0050,$005a,$0004	; 2779a
 	dc.w	$00c3,$0046,$0046,$0004,$00b9,$0046,$0050,$0004	; 277aa
 	dc.w	$00c8,$0050,$003c,$0004,$00b9,$005f,$0032,$0000	; 277ba
@@ -223,7 +223,7 @@ dat_2779a:
 	dc.w	$00cc,$005f,$003c,$0000,$00b8,$005f,$003c,$0000	; 277da
 	dc.w	$00be,$005a,$0046,$0000             	; 277ea
 
-dat_277f2:
+class_ussr:
 	dc.w	$00c8,$0053,$0014,$0002,$00f5,$002d,$001e,$0002	; 277f2
 	dc.w	$00eb,$002d,$0023,$000c,$00f0,$0037,$001e,$0002	; 27802
 	dc.w	$00eb,$0028,$0014,$000c,$00e6,$003c,$0019,$0002	; 27812
@@ -231,7 +231,7 @@ dat_277f2:
 	dc.w	$00ff,$0028,$000f,$0002,$00fd,$0032,$0014,$0002	; 27832
 	dc.w	$00f6,$003c,$0019,$0002             	; 27842
 
-dat_2784a:
+class_brazil:
 	dc.w	$00b4,$005a,$005a,$001e,$00b9,$005a,$005a,$0028	; 2784a
 	dc.w	$00be,$005a,$005a,$0014,$00b9,$005a,$005a,$0046	; 2785a
 	dc.w	$00bc,$005a,$005a,$000a,$00b7,$005a,$005a,$0014	; 2786a
@@ -239,7 +239,7 @@ dat_2784a:
 	dc.w	$00d2,$0064,$005a,$001b,$00fa,$0064,$0046,$000a	; 2788a
 	dc.w	$00b4,$005a,$005a,$0021             	; 2789a
 
-dat_278a2:
+player_number_text:
 	dc.b	' 0 1 2 3 4 5 6 7 8 91011',0        	; 278a2
 	dc.b	$00                                 	; 278bb
 
@@ -265,90 +265,90 @@ menu_formation:
 
 ; 16 pointers. Each referee: booking.w, added after a yellow, added after a let-off, chance % of giving the foul, name. Card if rnd(booking) <= the offender's running total, so a bigger first number means a softer referee
 referee_table:
-	dc.l	dat_2797a                           	; 2793a
-	dc.l	dat_27992                           	; 2793e
-	dc.l	dat_279a4                           	; 27942
-	dc.l	dat_279b8                           	; 27946
-	dc.l	dat_279cc                           	; 2794a
-	dc.l	dat_279e0                           	; 2794e
-	dc.l	dat_279f6                           	; 27952
-	dc.l	dat_27a08                           	; 27956
-	dc.l	dat_27a1a                           	; 2795a
-	dc.l	dat_27a2c                           	; 2795e
-	dc.l	dat_27a3e                           	; 27962
-	dc.l	dat_27a50                           	; 27966
-	dc.l	dat_27a62                           	; 2796a
-	dc.l	dat_27a74                           	; 2796e
-	dc.l	dat_27a86                           	; 27972
-	dc.l	dat_27a98                           	; 27976
+	dc.l	referee_r_j_fernandez               	; 2793a
+	dc.l	referee_f_zappa                     	; 2793e
+	dc.l	referee_j_daniels                   	; 27942
+	dc.l	referee_s_screech                   	; 27946
+	dc.l	referee_t_blackman                  	; 2794a
+	dc.l	referee_c_winchester                	; 2794e
+	dc.l	referee_d_morgan                    	; 27952
+	dc.l	referee_t_boylan                    	; 27956
+	dc.l	referee_n_rajah                     	; 2795a
+	dc.l	referee_a_elsdon                    	; 2795e
+	dc.l	referee_j_martyn                    	; 27962
+	dc.l	referee_m_taylor                    	; 27966
+	dc.l	referee_r_harper                    	; 2796a
+	dc.l	referee_e_boylan                    	; 2796e
+	dc.l	referee_s_baker                     	; 27972
+	dc.l	referee_a_dent                      	; 27976
 
-dat_2797a:
+referee_r_j_fernandez:
 	dc.b	$00,$0f,$00,$06,$00,$04,$00         	; 2797a
 	dc.b	'PR.J. FERNANDEZ',0                 	; 27981
 	dc.b	$00                                 	; 27991
 
-dat_27992:
+referee_f_zappa:
 	dc.b	$00,$14,$00,$14,$00,$0a,$00         	; 27992
 	dc.b	'UF. ZAPPA',0                       	; 27999
 	dc.b	$00                                 	; 279a3
 
-dat_279a4:
+referee_j_daniels:
 	dc.w	$0005,$0003,$0000,$001e             	; 279a4
 	dc.b	'J. DANIELS',0                      	; 279ac
 	dc.b	$00                                 	; 279b7
 
-dat_279b8:
+referee_s_screech:
 	dc.b	$00,$01,$00,$00,$00,$00,$00         	; 279b8
 	dc.b	'(S. SCREECH',0                     	; 279bf
 	dc.b	$00                                 	; 279cb
 
-dat_279cc:
+referee_t_blackman:
 	dc.b	$00,$14,$00,$0a,$00,$00,$00         	; 279cc
 	dc.b	'ZT. BLACKMAN',0                    	; 279d3
 
-dat_279e0:
+referee_c_winchester:
 	dc.w	$0005,$0003,$0003,$000a             	; 279e0
 	dc.b	'C. WINCHESTER',0                   	; 279e8
 
-dat_279f6:
+referee_d_morgan:
 	dc.b	$00,$0a,$00,$05,$00,$02,$00         	; 279f6
 	dc.b	'FD. MORGAN',0                      	; 279fd
 
-dat_27a08:
+referee_t_boylan:
 	dc.w	$0014,$0002,$0002,$001e             	; 27a08
 	dc.b	'T. BOYLAN',0                       	; 27a10
 
-dat_27a1a:
+referee_n_rajah:
 	dc.b	$00,$0f,$00,$04,$00,$04,$00         	; 27a1a
 	dc.b	'<N. RAJAH',0                       	; 27a21
 	dc.b	$00                                 	; 27a2b
 
-dat_27a2c:
+referee_a_elsdon:
 	dc.b	$00,$0a,$00,$03,$00,$02,$00         	; 27a2c
 	dc.b	'PA. ELSDON',0                      	; 27a33
 
-dat_27a3e:
+referee_j_martyn:
 	dc.b	$00,$1e,$00,$0a,$00,$05,$00         	; 27a3e
 	dc.b	'dJ. MARTYN',0                      	; 27a45
 
-dat_27a50:
+referee_m_taylor:
 	dc.b	$00,$11,$00,$02,$00,$01,$00         	; 27a50
 	dc.b	'KM. TAYLOR',0                      	; 27a57
 
-dat_27a62:
+referee_r_harper:
 	dc.b	$00,$14,$00,$14,$00,$07,$00         	; 27a62
 	dc.b	'<R. HARPER',0                      	; 27a69
 
-dat_27a74:
+referee_e_boylan:
 	dc.b	$00,$01,$00,$00,$00,$00,$00         	; 27a74
 	dc.b	'dE. BOYLAN',0                      	; 27a7b
 
-dat_27a86:
+referee_s_baker:
 	dc.b	$00,$14,$00,$06,$00,$03,$00         	; 27a86
 	dc.b	'PS. BAKER',0                       	; 27a8d
 	dc.b	$00                                 	; 27a97
 
-dat_27a98:
+referee_a_dent:
 	dc.b	$00,$19,$00,$07,$00,$07,$00         	; 27a98
 	dc.b	'ZA. DENT',0                        	; 27a9f
 
@@ -424,13 +424,13 @@ league_colours:
 	dc.w	$080a,$0fff,$000f,$00be,$0999,$0f80,$0e00,$0fc0	; 27d1e
 
 country_names:
-	dc.l	dat_27d42                           	; 27d2e
-	dc.l	dat_27d82                           	; 27d32
-	dc.l	dat_27dcf                           	; 27d36
-	dc.l	dat_27e0b                           	; 27d3a
-	dc.l	dat_27e5a                           	; 27d3e
+	dc.l	countries_english                   	; 27d2e
+	dc.l	countries_dutch                     	; 27d32
+	dc.l	countries_french                    	; 27d36
+	dc.l	countries_german                    	; 27d3a
+	dc.l	countries_italian                   	; 27d3e
 
-dat_27d42:
+countries_english:
 	dc.b	'FRANCE',0                          	; 27d42
 	dc.b	'ENGLAND',0                         	; 27d49
 	dc.b	'ITALY',0                           	; 27d51
@@ -440,7 +440,7 @@ dat_27d42:
 	dc.b	'USSR',0                            	; 27d76
 	dc.b	'BRAZIL',0                          	; 27d7b
 
-dat_27d82:
+countries_dutch:
 	dc.b	'FRANKRIJK',0                       	; 27d82
 	dc.b	'ENGELAND',0                        	; 27d8c
 	dc.b	'ITALIE',0                          	; 27d95
@@ -450,7 +450,7 @@ dat_27d82:
 	dc.b	'RUSLAND',0                         	; 27dbe
 	dc.b	'BRAZILIE',0                        	; 27dc6
 
-dat_27dcf:
+countries_french:
 	dc.b	'FRANCE',0                          	; 27dcf
 	dc.b	'ANGLETERRE',0                      	; 27dd6
 	dc.b	'ITALIE',0                          	; 27de1
@@ -460,7 +460,7 @@ dat_27dcf:
 	dc.b	'URSS',0                            	; 27dff
 	dc.b	'BRESIL',0                          	; 27e04
 
-dat_27e0b:
+countries_german:
 	dc.b	'FRANKREICH',0                      	; 27e0b
 	dc.b	'ENGLAND',0                         	; 27e16
 	dc.b	'ITALIEN',0                         	; 27e1e
@@ -470,7 +470,7 @@ dat_27e0b:
 	dc.b	'UDSSR',0                           	; 27e4a
 	dc.b	'BRASILIEN',0                       	; 27e50
 
-dat_27e5a:
+countries_italian:
 	dc.b	'FRANCIA',0                         	; 27e5a
 	dc.b	'INGHILTERRA',0                     	; 27e62
 	dc.b	'ITALIA',0                          	; 27e6e

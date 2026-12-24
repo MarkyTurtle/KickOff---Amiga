@@ -89,7 +89,7 @@ radar_hline:
 	sub.w	d0,d3                               	; 22558
 	add.w	radar_x,d0                          	; 2255a
 	add.w	radar_y,d1                          	; 22560
-	jsr	sub_22648                           	; 22566
+	jsr	radar_pixels_across                 	; 22566
 	rts	                                    	; 2256c
 
 radar_vline:
@@ -102,7 +102,7 @@ radar_vline:
 	sub.w	d1,d3                               	; 22586
 	add.w	radar_x,d0                          	; 22588
 	add.w	radar_y,d1                          	; 2258e
-	jsr	sub_22668                           	; 22594
+	jsr	radar_pixels_down                   	; 22594
 	rts	                                    	; 2259a
 
 radar_dot:
@@ -177,7 +177,7 @@ loc_22640:
 loc_22646:
 	rts	                                    	; 22646
 
-sub_22648:
+radar_pixels_across:
 	movem.w	d0-d4,-(a7)                         	; 22648
 	subq.w	#$1,d3                              	; 2264c
 
@@ -190,7 +190,7 @@ loc_2264e:
 	movem.w	(a7)+,d0-d4                         	; 22662
 	rts	                                    	; 22666
 
-sub_22668:
+radar_pixels_down:
 	movem.w	d0-d4,-(a7)                         	; 22668
 	subq.w	#$1,d3                              	; 2266c
 

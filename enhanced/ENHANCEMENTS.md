@@ -26,7 +26,7 @@ The game plays as it did in 1989: nothing here changes the match.
 * The name was the author's idea: an unused string in the game reads `A:\*.LGE`, left from a version that saved files.
 * **Cost:** leagues saved to raw sectors by the original cannot be read.
 * DOSIO reports success on an FFS disk but writes a file AmigaDOS cannot read, so the game looks at the disk first.
-* Code: `src/game/frontend/league.s` from `sub_1ce72`; `check_disk` in `src/game/amiga/files.s`.
+* Code: `src/game/frontend/league.s` from `league_disk_init`; `check_disk` in `src/game/amiga/files.s`.
 
 ## 4. Rob Northen's loader, system switched off
 

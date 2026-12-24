@@ -1,5 +1,17 @@
 # How the game was made and how it works
 
+This is the overview. Each part has its own document:
+
+| | | Source |
+|---|---|---|
+| [CONTROLS.md](CONTROLS.md) | Joystick, FIRE and keys: how to play, and how the code decides | `engine/players.s`, `input.s`, `kicks.s` |
+| [PLAY.md](PLAY.md) | Match phases, player and goalkeeper states, computer players | `engine/rules.s`, `players.s`, `keeper.s`, `kicks.s` |
+| [DISPLAY.md](DISPLAY.md) | Scrolling, players, panel, radar, text, menus | `engine/scroll.s`, `sprites.s`, `text.s`, `panel.s`, `radar.s`, `frontend/scoreboard.s` |
+| [AUDIO.md](AUDIO.md) | Samples, scripts, which event plays what | `engine/sound.s` |
+| [IO.md](IO.md) | Joystick and keyboard hardware, files, floppy driver, interrupts | `amiga/`, `engine/input.s` |
+| [DATA.md](DATA.md) | Records and tables | `data/` |
+| [DISK.md](DISK.md) | The disk and file formats | |
+
 Addresses are run-time addresses; the game loads at `$1B000`. Timings are from FS-UAE (cycle-exact A500, 512K chip +
 512K slow, AROS ROM), not real hardware.
 
@@ -43,13 +55,15 @@ needs 76 lines for the player stage: about 7 lines a player either way.
   masks and no saved background. `$1D864` waits until the beam is clear of a player before redrawing.
 * The CPU waits for every blit to finish.
 
+More in [DISPLAY.md](DISPLAY.md).
+
 ## Ball physics (`$1EF0A`)
 
 16.16 fixed point: position, velocity and height. Each frame:
 
 * gravity `$D84`; bounce keeps 3/4 of the vertical speed;
 * drag moves the ball's speed 1/128 of the way towards the **wind** in the air, or towards zero on the ground;
-* swerve is added sideways and fades by 1/16. It is set only by the corner-kick routine, which has five types;
+* swerve is added sideways and fades by 1/16. It is set only by the corner-kick routine;
 * posts and bar reflect the ball by its angle of contact.
 
 Wind is rolled per match (`$1B9BE`): five random numbers added for a bell curve, up to about 1.5 pixels a frame.
@@ -57,7 +71,7 @@ Wind is rolled per match (`$1B9BE`): five random numbers added for a bell curve,
 ## Players
 
 * 370 (`$172`) bytes each, with 44 states and two dispatch tables: controlled player and everyone else.
-* Four skills, varied by +/-10 at random: **speed, accuracy, stamina, aggression**. Eight class rows at `$273D2`.
+* Four skills, varied by +/-10 at random: **speed, accuracy, stamina, aggression**. 14 rows of them, for the classes and the league countries (DATA.md).
 * Players tire: speed falls every 51 frames, more slowly with high stamina.
 * The ball is not attached to a player's feet. A player who reaches it knocks it ahead in the direction of travel.
 * A computer player on the ball finds the nearest player of each team in all 8 directions, then picks a pass,
@@ -65,7 +79,6 @@ Wind is rolled per match (`$1B9BE`): five random numbers added for a bell curve,
 * 16 referees, each with four numbers: leniency, two increments for later fouls, and a percentage chance of
   giving a foul (table at `$2793A`).
 
-Keys in a match: Q sound, P pause, X radar size, D radar on/off, C second effects channel at match events on/off (probably the crowd), Esc ends the half.
 
 ## Original bugs and oddities
 
@@ -79,8 +92,7 @@ Keys in a match: Q sound, P pause, X radar size, D radar on/off, C second effect
 
 ## Status
 
-* Every address is confirmed (see DISK.md). About 700 routines, tables and variables are named; the rest are `sub_`,
-  `loc_` or `dat_` plus the address, mostly steps inside a named routine.
-* The records are described in [DATA.md](DATA.md), the match phases, player states and computer play in [PLAY.md](PLAY.md).
+* Every address is confirmed (see DISK.md). **Every routine, table and variable has a name**, about 1,360 in all. The
+  labels that are still `loc_` plus an address, about 960, are steps inside a named routine.
 * Built at `$1C000`, the game was run in FS-UAE through the menus and into a match.
-* Least explored: the text drawing details and the league screens' drawing.
+* Least explored: the drawing of the league screens, and what samples 5 and 11 sound like.

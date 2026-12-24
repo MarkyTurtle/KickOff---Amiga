@@ -5,7 +5,7 @@
 ; the game's own floppy driver. League saves are raw sectors on a data disk, not AmigaDOS files
 disk_rw:
 	movem.l	d1-d3/a0-a2,-(a7)                   	; 27ea4
-	lea.l	dat_2871a(pc),a2                    	; 27ea8
+	lea.l	disk_unit(pc),a2                    	; 27ea8
 	move.w	d0,(a2)+                            	; 27eac
 	move.w	d2,(a2)+                            	; 27eae
 	move.w	d3,(a2)+                            	; 27eb0
@@ -29,15 +29,15 @@ loc_27ede:
 	bsr.w	disk_read_track                     	; 27ede
 	bne.s	loc_27f30                           	; 27ee2
 	moveq	#0,d1                               	; 27ee4
-	move.w	dat_2872a(pc),d1                    	; 27ee6
+	move.w	disk_first_sector(pc),d1            	; 27ee6
 	moveq	#11,d2                              	; 27eea
 	sub.l	d1,d2                               	; 27eec
-	cmp.w	dat_2871c(pc),d2                    	; 27eee
+	cmp.w	disk_sectors_left(pc),d2            	; 27eee
 	ble.s	loc_27ef8                           	; 27ef2
-	move.w	dat_2871c(pc),d2                    	; 27ef4
+	move.w	disk_sectors_left(pc),d2            	; 27ef4
 
 loc_27ef8:
-	move.w	dat_2871e(pc),d3                    	; 27ef8
+	move.w	disk_write_flag(pc),d3              	; 27ef8
 	bpl.s	loc_27f06                           	; 27efc
 	bsr.w	disk_encode_sectors                 	; 27efe
 	bne.s	loc_27f30                           	; 27f02
@@ -48,17 +48,17 @@ loc_27f06:
 
 loc_27f0a:
 	moveq	#0,d0                               	; 27f0a
-	lea.l	dat_2871c(pc),a0                    	; 27f0c
+	lea.l	disk_sectors_left(pc),a0            	; 27f0c
 	sub.w	d2,(a0)                             	; 27f10
 	beq.s	loc_27f30                           	; 27f12
-	lea.l	dat_28720(pc),a0                    	; 27f14
+	lea.l	disk_sector_data(pc),a0             	; 27f14
 	move.w	d2,d0                               	; 27f18
 	lsl.l	#$8,d0                              	; 27f1a
 	lsl.l	#$1,d0                              	; 27f1c
 	add.l	d0,(a0)                             	; 27f1e
-	lea.l	dat_2872a(pc),a0                    	; 27f20
+	lea.l	disk_first_sector(pc),a0            	; 27f20
 	clr.w	(a0)                                	; 27f24
-	lea.l	dat_28728(pc),a0                    	; 27f26
+	lea.l	disk_track(pc),a0                   	; 27f26
 	addi.w	#$1,(a0)                            	; 27f2a
 	bra.s	loc_27ede                           	; 27f2e
 
@@ -73,7 +73,7 @@ loc_27f38:
 	rts	                                    	; 27f3e
 
 disk_fill_gap:
-	movea.l	dat_28724(pc),a0                    	; 27f40
+	movea.l	disk_raw_track(pc),a0               	; 27f40
 	move.w	#$1a0,d0                            	; 27f44
 	move.l	#$aaaaaaaa,d1                       	; 27f48
 	cmp.l	(a0),d1                             	; 27f4e
@@ -90,14 +90,14 @@ disk_read_track:
 	moveq	#10,d3                              	; 27f5a
 
 loc_27f5c:
-	move.w	dat_28728(pc),d2                    	; 27f5c
+	move.w	disk_track(pc),d2                   	; 27f5c
 	bsr.w	disk_dma_read                       	; 27f60
 	bne.s	loc_27f80                           	; 27f64
-	bsr.w	sub_2814c                           	; 27f66
+	bsr.w	track_check                         	; 27f66
 	cmp.b	#$b,d0                              	; 27f6a
 	bcs.s	loc_27f88                           	; 27f6e
-	lea.l	dat_2872c(pc),a0                    	; 27f70
-	move.w	dat_2871a(pc),d1                    	; 27f74
+	lea.l	disk_unit_track(pc),a0              	; 27f70
+	move.w	disk_unit(pc),d1                    	; 27f74
 	lsl.w	#$1,d1                              	; 27f78
 	move.w	#$ffff,(a0,d1.w)                    	; 27f7a
 
@@ -112,7 +112,7 @@ loc_27f88:
 
 disk_encode_sectors:
 	movem.l	d2-d4/a2-a3,-(a7)                   	; 27f8c
-	movea.l	dat_28720(pc),a3                    	; 27f90
+	movea.l	disk_sector_data(pc),a3             	; 27f90
 	move.l	d0,d3                               	; 27f94
 	move.l	d1,d4                               	; 27f96
 
@@ -125,7 +125,7 @@ loc_27f98:
 
 loc_27fa4:
 	mulu.w	#$440,d0                            	; 27fa4
-	movea.l	dat_28724(pc),a4                    	; 27fa8
+	movea.l	disk_raw_track(pc),a4               	; 27fa8
 	lea.l	$684(a4),a4                         	; 27fac
 	adda.l	d0,a4                               	; 27fb0
 	movea.l	a3,a0                               	; 27fb2
@@ -134,9 +134,9 @@ loc_27fa4:
 	bsr.w	disk_mfm_encode_blit                	; 27fbe
 	lea.l	$40(a4),a0                          	; 27fc2
 	move.w	#$400,d1                            	; 27fc6
-	bsr.w	sub_28396                           	; 27fca
+	bsr.w	mfm_checksum                        	; 27fca
 	lea.l	$38(a4),a0                          	; 27fce
-	bsr.w	sub_283c0                           	; 27fd2
+	bsr.w	mfm_write_long                      	; 27fd2
 	lea.l	$200(a3),a3                         	; 27fd6
 	addq.l	#$1,d4                              	; 27fda
 	subq.l	#$1,d2                              	; 27fdc
@@ -157,7 +157,7 @@ loc_27ff2:
 disk_mfm_encode_blit:
 	movem.l	d0-d3/a0-a2,-(a7)                   	; 27ffa
 	lea.l	$dff000.l,a2                        	; 27ffe
-	bsr.w	sub_284f2                           	; 28004
+	bsr.w	disk_blit_setup                     	; 28004
 	move.w	d0,d1                               	; 28008
 	lsl.w	#$2,d1                              	; 2800a
 	ori.w	#$8,d1                              	; 2800c
@@ -199,19 +199,19 @@ disk_mfm_encode_blit:
 	bsr.w	disk_wait_blit                      	; 28098
 	move.l	d0,d1                               	; 2809c
 	movea.l	a1,a0                               	; 2809e
-	bsr.w	sub_282ca                           	; 280a0
+	bsr.w	mfm_fix_clock                       	; 280a0
 	adda.l	d1,a0                               	; 280a4
-	bsr.w	sub_282ca                           	; 280a6
+	bsr.w	mfm_fix_clock                       	; 280a6
 	adda.l	d1,a0                               	; 280aa
-	bsr.w	sub_282ca                           	; 280ac
+	bsr.w	mfm_fix_clock                       	; 280ac
 	movem.l	(a7)+,d0-d3/a0-a2                   	; 280b0
 	rts	                                    	; 280b4
 
 disk_decode_sectors:
 	movem.l	d2-d3/a2-a3,-(a7)                   	; 280b6
-	movea.l	dat_28724(pc),a2                    	; 280ba
+	movea.l	disk_raw_track(pc),a2               	; 280ba
 	lea.l	$684(a2),a2                         	; 280be
-	movea.l	dat_28720(pc),a3                    	; 280c2
+	movea.l	disk_sector_data(pc),a3             	; 280c2
 	move.l	d0,d3                               	; 280c6
 	beq.s	loc_280d2                           	; 280c8
 	subi.l	#$b,d3                              	; 280ca
@@ -245,7 +245,7 @@ loc_28102:
 disk_mfm_decode_blit:
 	move.l	a2,-(a7)                            	; 2810c
 	lea.l	$dff000.l,a2                        	; 2810e
-	bsr.w	sub_284f2                           	; 28114
+	bsr.w	disk_blit_setup                     	; 28114
 	adda.l	d0,a0                               	; 28118
 	subq.l	#$1,a0                              	; 2811a
 	move.l	a0,$50(a2)                          	; 2811c
@@ -263,19 +263,20 @@ disk_mfm_decode_blit:
 	movea.l	(a7)+,a2                            	; 28148
 	rts	                                    	; 2814a
 
-sub_2814c:
+; finds the first sync, shifts the raw track into place with the blitter, checks every sector
+track_check:
 	movem.l	d2-d6/a2,-(a7)                      	; 2814c
-	movea.l	dat_28724(pc),a0                    	; 28150
+	movea.l	disk_raw_track(pc),a0               	; 28150
 	lea.l	$684(a0),a0                         	; 28154
 	movea.l	a0,a2                               	; 28158
 	move.l	#$2748,d0                           	; 2815a
-	bsr.w	sub_28408                           	; 28160
+	bsr.w	mfm_find_sync                       	; 28160
 	cmpa.l	#$ffffffff,a0                       	; 28164
 	beq.w	loc_282b2                           	; 2816a
 	move.l	a0,d5                               	; 2816e
 	move.l	d0,d2                               	; 28170
 	addq.l	#$8,a0                              	; 28172
-	bsr.w	sub_282e8                           	; 28174
+	bsr.w	mfm_read_header                     	; 28174
 	bne.w	loc_282ac                           	; 28178
 	moveq	#0,d0                               	; 2817c
 	move.b	d3,d0                               	; 2817e
@@ -284,7 +285,7 @@ sub_2814c:
 	movea.l	a2,a1                               	; 28186
 	move.l	d2,d1                               	; 28188
 	move.l	d0,d4                               	; 2818a
-	bsr.w	sub_2849e                           	; 2818c
+	bsr.w	track_shift_keep_word               	; 2818c
 	moveq	#0,d2                               	; 28190
 	move.b	d3,d2                               	; 28192
 	subi.l	#$b,d2                              	; 28194
@@ -294,7 +295,7 @@ sub_2814c:
 	move.l	#$67c,d0                            	; 281a0
 	movea.l	d5,a0                               	; 281a6
 	addq.l	#$2,a0                              	; 281a8
-	bsr.w	sub_28408                           	; 281aa
+	bsr.w	mfm_find_sync                       	; 281aa
 	cmpa.l	#$ffffffff,a0                       	; 281ae
 	beq.w	loc_282b6                           	; 281b4
 	move.l	d0,d1                               	; 281b8
@@ -302,12 +303,12 @@ sub_2814c:
 	adda.l	d4,a1                               	; 281bc
 	move.l	d2,d0                               	; 281be
 	mulu.w	#$440,d0                            	; 281c0
-	bsr.w	sub_2849e                           	; 281c4
+	bsr.w	track_shift_keep_word               	; 281c4
 
 loc_281c8:
 	movea.l	a2,a0                               	; 281c8
 	adda.l	d4,a0                               	; 281ca
-	bsr.w	sub_282ca                           	; 281cc
+	bsr.w	mfm_fix_clock                       	; 281cc
 	lea.l	$2ec0(a2),a0                        	; 281d0
 	move.w	#$aaa8,d0                           	; 281d4
 	btst	#$0,-$1(a0)                         	; 281d8
@@ -333,20 +334,20 @@ loc_28208:
 	bne.w	loc_282ba                           	; 28210
 	lea.l	$8(a2,d4.w),a0                      	; 28214
 	moveq	#40,d1                              	; 28218
-	bsr.w	sub_28396                           	; 2821a
+	bsr.w	mfm_checksum                        	; 2821a
 	move.l	d0,d6                               	; 2821e
 	lea.l	$30(a2,d4.w),a0                     	; 28220
-	bsr.w	sub_28380                           	; 28224
+	bsr.w	mfm_decode_long                     	; 28224
 	cmp.l	d6,d0                               	; 28228
 	bne.w	loc_282be                           	; 2822a
 	lea.l	$8(a2,d4.w),a0                      	; 2822e
-	bsr.w	sub_28380                           	; 28232
+	bsr.w	mfm_decode_long                     	; 28232
 	move.l	d0,d1                               	; 28236
 	rol.l	#$8,d1                              	; 28238
 	cmp.b	#$ff,d1                             	; 2823a
 	bne.w	loc_282c2                           	; 2823e
 	rol.l	#$8,d1                              	; 28242
-	move.w	dat_28728(pc),d0                    	; 28244
+	move.w	disk_track(pc),d0                   	; 28244
 	cmp.b	d0,d1                               	; 28248
 	bne.s	loc_282c2                           	; 2824a
 	rol.l	#$8,d1                              	; 2824c
@@ -356,18 +357,18 @@ loc_28208:
 	move.l	d1,d0                               	; 28254
 	move.b	d2,d0                               	; 28256
 	lea.l	$8(a2,d4.w),a0                      	; 28258
-	bsr.w	sub_283c0                           	; 2825c
+	bsr.w	mfm_write_long                      	; 2825c
 	lea.l	$8(a2,d4.w),a0                      	; 28260
 	moveq	#40,d1                              	; 28264
-	bsr.w	sub_28396                           	; 28266
+	bsr.w	mfm_checksum                        	; 28266
 	lea.l	$30(a2,d4.w),a0                     	; 2826a
-	bsr.w	sub_283c0                           	; 2826e
+	bsr.w	mfm_write_long                      	; 2826e
 	lea.l	$40(a2,d4.w),a0                     	; 28272
 	move.w	#$400,d1                            	; 28276
-	bsr.w	sub_28396                           	; 2827a
+	bsr.w	mfm_checksum                        	; 2827a
 	move.l	d0,d6                               	; 2827e
 	lea.l	$38(a2,d4.w),a0                     	; 28280
-	bsr.w	sub_28380                           	; 28284
+	bsr.w	mfm_decode_long                     	; 28284
 	cmp.l	d6,d0                               	; 28288
 	bne.s	loc_282c6                           	; 2828a
 	subq.l	#$1,d2                              	; 2828c
@@ -413,7 +414,7 @@ loc_282c6:
 	moveq	#25,d0                              	; 282c6
 	bra.s	loc_282ac                           	; 282c8
 
-sub_282ca:
+mfm_fix_clock:
 	move.b	(a0),d0                             	; 282ca
 	btst	#$0,-$1(a0)                         	; 282cc
 	bne.s	loc_282e0                           	; 282d2
@@ -431,7 +432,7 @@ loc_282e4:
 loc_282e6:
 	rts	                                    	; 282e6
 
-sub_282e8:
+mfm_read_header:
 	link.w	a4,#$fff0                           	; 282e8
 	moveq	#9,d4                               	; 282ec
 	moveq	#0,d6                               	; 282ee
@@ -451,36 +452,36 @@ loc_28306:
 	bra.s	loc_2834e                           	; 28318
 
 loc_2831a:
-	bsr.w	sub_283b0                           	; 2831a
+	bsr.w	mfm_unshift_long                    	; 2831a
 	move.l	d0,-$8(a4)                          	; 2831e
-	bsr.w	sub_283b0                           	; 28322
+	bsr.w	mfm_unshift_long                    	; 28322
 	move.l	d0,-$4(a4)                          	; 28326
 	movea.l	d5,a0                               	; 2832a
 	addq.l	#$8,a0                              	; 2832c
 
 loc_2832e:
-	bsr.w	sub_283b0                           	; 2832e
+	bsr.w	mfm_unshift_long                    	; 2832e
 	andi.l	#$55555555,d0                       	; 28332
 	eor.l	d0,d6                               	; 28338
 	dbra	d4,loc_2832e                        	; 2833a
-	bsr.w	sub_283b0                           	; 2833e
+	bsr.w	mfm_unshift_long                    	; 2833e
 	move.l	d0,-$10(a4)                         	; 28342
-	bsr.w	sub_283b0                           	; 28346
+	bsr.w	mfm_unshift_long                    	; 28346
 	move.l	d0,-$c(a4)                          	; 2834a
 
 loc_2834e:
 	lea.l	-$10(a4),a0                         	; 2834e
-	bsr.w	sub_28380                           	; 28352
+	bsr.w	mfm_decode_long                     	; 28352
 	cmp.l	d0,d6                               	; 28356
 	bne.s	loc_2837c                           	; 28358
 	lea.l	-$8(a4),a0                          	; 2835a
-	bsr.w	sub_28380                           	; 2835e
+	bsr.w	mfm_decode_long                     	; 2835e
 	move.l	d0,d3                               	; 28362
 	rol.l	#$8,d0                              	; 28364
 	cmp.b	#$ff,d0                             	; 28366
 	bne.s	loc_2837c                           	; 2836a
 	rol.l	#$8,d0                              	; 2836c
-	move.w	dat_28728(pc),d1                    	; 2836e
+	move.w	disk_track(pc),d1                   	; 2836e
 	cmp.b	d0,d1                               	; 28372
 	bne.s	loc_2837c                           	; 28374
 	moveq	#0,d0                               	; 28376
@@ -493,7 +494,7 @@ loc_2837c:
 	moveq	#27,d0                              	; 2837c
 	bra.s	loc_28378                           	; 2837e
 
-sub_28380:
+mfm_decode_long:
 	move.l	(a0)+,d0                            	; 28380
 	move.l	(a0)+,d1                            	; 28382
 	andi.l	#$55555555,d0                       	; 28384
@@ -502,7 +503,7 @@ sub_28380:
 	or.l	d1,d0                               	; 28392
 	rts	                                    	; 28394
 
-sub_28396:
+mfm_checksum:
 	move.l	d2,-(a7)                            	; 28396
 	lsr.w	#$2,d1                              	; 28398
 	subq.w	#$1,d1                              	; 2839a
@@ -516,7 +517,7 @@ loc_2839e:
 	move.l	(a7)+,d2                            	; 283ac
 	rts	                                    	; 283ae
 
-sub_283b0:
+mfm_unshift_long:
 	move.l	(a0)+,d0                            	; 283b0
 	move.w	(a0),d1                             	; 283b2
 	moveq	#16,d3                              	; 283b4
@@ -526,18 +527,18 @@ sub_283b0:
 	or.w	d1,d0                               	; 283bc
 	rts	                                    	; 283be
 
-sub_283c0:
+mfm_write_long:
 	movem.l	d2-d3,-(a7)                         	; 283c0
 	move.l	d0,d3                               	; 283c4
 	lsr.l	#$1,d0                              	; 283c6
-	bsr.w	sub_283dc                           	; 283c8
+	bsr.w	mfm_write_half                      	; 283c8
 	move.l	d3,d0                               	; 283cc
-	bsr.w	sub_283dc                           	; 283ce
-	bsr.w	sub_282ca                           	; 283d2
+	bsr.w	mfm_write_half                      	; 283ce
+	bsr.w	mfm_fix_clock                       	; 283d2
 	movem.l	(a7)+,d2-d3                         	; 283d6
 	rts	                                    	; 283da
 
-sub_283dc:
+mfm_write_half:
 	andi.l	#$55555555,d0                       	; 283dc
 	move.l	d0,d2                               	; 283e2
 	eori.l	#$55555555,d2                       	; 283e4
@@ -555,7 +556,7 @@ loc_28404:
 	move.l	d0,(a0)+                            	; 28404
 	rts	                                    	; 28406
 
-sub_28408:
+mfm_find_sync:
 	movem.l	d2-d4/a2,-(a7)                      	; 28408
 	move.w	#$aaaa,d3                           	; 2840c
 	move.w	#$5555,d4                           	; 28410
@@ -574,12 +575,12 @@ loc_28418:
 
 loc_28428:
 	moveq	#14,d0                              	; 28428
-	lea.l	dat_2847e(pc),a1                    	; 2842a
+	lea.l	sync_shifted_odd(pc),a1             	; 2842a
 	bra.s	loc_28436                           	; 2842e
 
 loc_28430:
 	moveq	#15,d0                              	; 28430
-	lea.l	dat_2845e(pc),a1                    	; 28432
+	lea.l	sync_shifted_even(pc),a1            	; 28432
 
 loc_28436:
 	cmpa.l	a0,a2                               	; 28436
@@ -610,28 +611,28 @@ loc_28456:
 	bra.s	loc_28450                           	; 2845a
 	dc.w	$4e75                               	; 2845c
 
-dat_2845e:
+sync_shifted_even:
 	dc.w	$2244,$a244,$4891,$2891,$5224,$4a24,$5489,$1289	; 2845e
 	dc.w	$5522,$44a2,$5548,$9128,$5552,$244a,$5554,$8912	; 2846e
 
-dat_2847e:
+sync_shifted_odd:
 	dc.w	$9122,$5122,$a448,$9448,$a912,$2512,$aa44,$8944	; 2847e
 	dc.w	$aa91,$2251,$aaa4,$4894,$aaa9,$1225,$4489,$4489	; 2848e
 
-sub_2849e:
+track_shift_keep_word:
 	tst.l	d1                                  	; 2849e
-	beq.s	sub_284b0                           	; 284a0
+	beq.s	track_shift                         	; 284a0
 	subq.l	#$2,a1                              	; 284a2
 	addq.l	#$2,d0                              	; 284a4
 	move.w	(a1),-(a7)                          	; 284a6
-	bsr.w	sub_284b0                           	; 284a8
+	bsr.w	track_shift                         	; 284a8
 	move.w	(a7)+,(a1)                          	; 284ac
 	rts	                                    	; 284ae
 
-sub_284b0:
+track_shift:
 	move.l	a2,-(a7)                            	; 284b0
 	lea.l	$dff000.l,a2                        	; 284b2
-	bsr.w	sub_284f2                           	; 284b8
+	bsr.w	disk_blit_setup                     	; 284b8
 	move.l	a0,$4c(a2)                          	; 284bc
 	move.l	a1,$54(a2)                          	; 284c0
 	move.w	#$5cc,$40(a2)                       	; 284c4
@@ -650,7 +651,7 @@ disk_wait_blit:
 	bne.s	disk_wait_blit                      	; 284ee
 	rts	                                    	; 284f0
 
-sub_284f2:
+disk_blit_setup:
 	move.l	#$ffffffff,$44(a2)                  	; 284f2
 	move.w	#$5555,$70(a2)                      	; 284fa
 	clr.w	$64(a2)                             	; 28500
@@ -663,7 +664,7 @@ disk_dma_read:
 	bne.s	loc_28554                           	; 28512
 	lea.l	$dff000.l,a0                        	; 28514
 	move.w	#$4000,$24(a0)                      	; 2851a
-	movea.l	dat_28724(pc),a1                    	; 28520
+	movea.l	disk_raw_track(pc),a1               	; 28520
 	lea.l	$684(a1),a1                         	; 28524
 	move.l	a1,$20(a0)                          	; 28528
 	move.w	#$6600,$9e(a0)                      	; 2852c
@@ -678,13 +679,13 @@ loc_28554:
 	rts	                                    	; 28554
 
 disk_dma_write:
-	bsr.w	sub_286d0                           	; 28556
+	bsr.w	disk_set_side                       	; 28556
 	moveq	#28,d0                              	; 2855a
 	btst	#$3,$bfe001.l                       	; 2855c
 	beq.s	loc_285a0                           	; 28564
 	lea.l	$dff000.l,a0                        	; 28566
 	move.w	#$4000,$24(a0)                      	; 2856c
-	move.l	dat_28724(pc),$20(a0)               	; 28572
+	move.l	disk_raw_track(pc),$20(a0)          	; 28572
 	move.w	#$6600,$9e(a0)                      	; 28578
 	move.w	#$8100,$9e(a0)                      	; 2857e
 	move.w	#$8010,$96(a0)                      	; 28584
@@ -719,9 +720,9 @@ loc_285c2:
 disk_motor_off:
 	moveq	#-1,d1                              	; 285d2
 
-sub_285d4:
+disk_select_unit:
 	move.b	d1,$bfd100.l                        	; 285d4
-	move.w	dat_2871a(pc),d0                    	; 285da
+	move.w	disk_unit(pc),d0                    	; 285da
 	addq.l	#$3,d0                              	; 285de
 	bclr	d0,d1                               	; 285e0
 	move.b	d1,$bfd100.l                        	; 285e2
@@ -731,9 +732,9 @@ disk_motor_on:
 	moveq	#-1,d1                              	; 285ea
 	move.b	d1,$bfd100.l                        	; 285ec
 	bclr	#$7,d1                              	; 285f2
-	bsr.s	sub_285d4                           	; 285f6
+	bsr.s	disk_select_unit                    	; 285f6
 	move.l	#$30d40,d0                          	; 285f8
-	bsr.w	sub_286e0                           	; 285fe
+	bsr.w	disk_delay                          	; 285fe
 	move.w	#$c350,d0                           	; 28602
 
 loc_28606:
@@ -750,11 +751,11 @@ loc_28618:
 disk_seek:
 	movem.l	d2-d3,-(a7)                         	; 2861c
 	move.l	d2,d3                               	; 28620
-	bsr.w	sub_286d0                           	; 28622
+	bsr.w	disk_set_side                       	; 28622
 	moveq	#0,d0                               	; 28626
-	move.w	dat_2871a(pc),d0                    	; 28628
+	move.w	disk_unit(pc),d0                    	; 28628
 	lsl.w	#$1,d0                              	; 2862c
-	lea.l	dat_2872c(pc),a0                    	; 2862e
+	lea.l	disk_unit_track(pc),a0              	; 2862e
 	move.w	(a0,d0.w),d0                        	; 28632
 	tst.w	d0                                  	; 28636
 	bpl.s	loc_28640                           	; 28638
@@ -777,11 +778,11 @@ loc_28650:
 	bne.s	loc_28650                           	; 28656
 
 loc_28658:
-	move.w	dat_2871a(pc),d0                    	; 28658
+	move.w	disk_unit(pc),d0                    	; 28658
 	lsl.w	#$1,d0                              	; 2865c
-	lea.l	dat_2872c(pc),a0                    	; 2865e
+	lea.l	disk_unit_track(pc),a0              	; 2865e
 	move.w	d3,(a0,d0.w)                        	; 28662
-	bsr.w	sub_286d0                           	; 28666
+	bsr.w	disk_set_side                       	; 28666
 	moveq	#0,d0                               	; 2866a
 
 loc_2866c:
@@ -802,9 +803,9 @@ loc_28678:
 	bra.s	loc_286a0                           	; 2868e
 
 loc_28690:
-	move.w	dat_2871a(pc),d0                    	; 28690
+	move.w	disk_unit(pc),d0                    	; 28690
 	lsl.w	#$1,d0                              	; 28694
-	lea.l	dat_2872c(pc),a0                    	; 28696
+	lea.l	disk_unit_track(pc),a0              	; 28696
 	clr.w	(a0,d0.w)                           	; 2869a
 	moveq	#0,d0                               	; 2869e
 
@@ -813,7 +814,7 @@ loc_286a0:
 	rts	                                    	; 286a4
 
 disk_step:
-	bsr.w	sub_286e6                           	; 286a6
+	bsr.w	disk_control_bits                   	; 286a6
 	tst.b	d1                                  	; 286aa
 	bmi.s	loc_286b2                           	; 286ac
 	bclr	#$1,d0                              	; 286ae
@@ -824,29 +825,30 @@ loc_286b2:
 	bset	#$0,d0                              	; 286bc
 	move.b	d0,$bfd100.l                        	; 286c0
 	move.l	#$bb8,d0                            	; 286c6
-	bsr.s	sub_286e0                           	; 286cc
+	bsr.s	disk_delay                          	; 286cc
 	rts	                                    	; 286ce
 
-sub_286d0:
-	bsr.w	sub_286e6                           	; 286d0
+disk_set_side:
+	bsr.w	disk_control_bits                   	; 286d0
 	move.b	d0,$bfd100.l                        	; 286d4
 	move.l	#$3a98,d0                           	; 286da
 
-sub_286e0:
+; a CPU loop, so shorter on a faster processor
+disk_delay:
 	subq.l	#$1,d0                              	; 286e0
-	bne.s	sub_286e0                           	; 286e2
+	bne.s	disk_delay                          	; 286e2
 	rts	                                    	; 286e4
 
-sub_286e6:
+disk_control_bits:
 	movem.w	d1-d2,-(a7)                         	; 286e6
-	move.w	dat_2871a(pc),d0                    	; 286ea
+	move.w	disk_unit(pc),d0                    	; 286ea
 	move.b	$bfd100.l,d2                        	; 286ee
 	ori.b	#$7f,d2                             	; 286f4
 	addi.b	#$3,d0                              	; 286f8
 	bclr	d0,d2                               	; 286fc
 	subi.b	#$3,d0                              	; 286fe
 	lsl.w	#$1,d0                              	; 28702
-	move.w	dat_2872c(pc,d0.w),d1               	; 28704
+	move.w	disk_unit_track(pc,d0.w),d1         	; 28704
 	btst	#$0,d1                              	; 28708
 	beq.s	loc_28712                           	; 2870c
 	bclr	#$2,d2                              	; 2870e

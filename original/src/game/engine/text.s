@@ -11,15 +11,15 @@ load_font:
 	lea.l	file_fonts,a2                       	; 1dae0
 	move.l	a2,d1                               	; 1dae6
 	jsr	dos_open                            	; 1dae8
-	move.l	d0,dat_2b38c                        	; 1daee
+	move.l	d0,font_file                        	; 1daee
 	beq.w	loc_1e194                           	; 1daf4
 	movea.l	a5,a4                               	; 1daf8
 	adda.l	#$1fa6,a4                           	; 1dafa
 	move.l	a4,d2                               	; 1db00
 	move.l	#$1fa4,d3                           	; 1db02
-	move.l	dat_2b38c,d1                        	; 1db08
+	move.l	font_file,d1                        	; 1db08
 	jsr	dos_read                            	; 1db0e
-	move.l	dat_2b38c,d1                        	; 1db14
+	move.l	font_file,d1                        	; 1db14
 	jsr	dos_close                           	; 1db1a
 	adda.l	#$3e,a4                             	; 1db20
 	move.w	#$fa0,d0                            	; 1db26
@@ -33,17 +33,17 @@ loc_1db2a:
 test_hello:
 	move.w	#$a,print_x                         	; 1db32
 	move.w	#$28,print_y                        	; 1db3a
-	lea.l	dat_1dbc2,a4                        	; 1db42
+	lea.l	msg_hello,a4                        	; 1db42
 	move.w	#$117,print_style                   	; 1db48
 	jsr	print_string                        	; 1db50
 	move.w	#$a,print_x                         	; 1db56
 	move.w	#$46,print_y                        	; 1db5e
-	lea.l	dat_1dbc2,a4                        	; 1db66
+	lea.l	msg_hello,a4                        	; 1db66
 	move.w	#$4,print_style                     	; 1db6c
 	jsr	print_string                        	; 1db74
 	move.w	#$a,print_x                         	; 1db7a
 	move.w	#$64,print_y                        	; 1db82
-	lea.l	dat_1dbc2,a4                        	; 1db8a
+	lea.l	msg_hello,a4                        	; 1db8a
 	move.w	#$217,print_style                   	; 1db90
 	jsr	print_string                        	; 1db98
 	move.w	#$a,print_x                         	; 1db9e
@@ -53,7 +53,7 @@ test_hello:
 	jsr	print_number                        	; 1dbba
 	rts	                                    	; 1dbc0
 
-dat_1dbc2:
+msg_hello:
 	dc.b	'HELLO THERE!!! udlr',0             	; 1dbc2
 	dc.w	$0000                               	; 1dbd6
 
@@ -91,7 +91,8 @@ loc_1dc1e:
 	addi.w	#$24,d2                             	; 1dc20
 	rts	                                    	; 1dc24
 
-sub_1dc26:
+; minterm $FA: A OR C, sets the letter's pixels in one plane
+glyph_set_plane:
 	cmpi.w	#$12f,d0                            	; 1dc26
 	bcc.w	loc_1dcba                           	; 1dc2a
 	cmpi.w	#$f7,d1                             	; 1dc2e
@@ -139,7 +140,8 @@ loc_1dcae:
 loc_1dcba:
 	rts	                                    	; 1dcba
 
-sub_1dcbc:
+; minterm $0A: C AND NOT A, clears them
+glyph_clear_plane:
 	cmpi.w	#$12f,d0                            	; 1dcbc
 	bcc.w	loc_1dd50                           	; 1dcc0
 	cmpi.w	#$f7,d1                             	; 1dcc4
@@ -187,7 +189,8 @@ loc_1dd44:
 loc_1dd50:
 	rts	                                    	; 1dd50
 
-sub_1dd52:
+; minterm $5A
+glyph_xor_plane:
 	cmpi.w	#$12f,d0                            	; 1dd52
 	bcc.w	loc_1dde6                           	; 1dd56
 	cmpi.w	#$f7,d1                             	; 1dd5a
@@ -235,18 +238,19 @@ loc_1ddda:
 loc_1dde6:
 	rts	                                    	; 1dde6
 
-sub_1dde8:
+; D3 = colour, 4 planes: a set bit sets the pixels, a clear bit clears them
+glyph_draw:
 	movea.l	print_screen,a2                     	; 1dde8
 	move.w	#$3,d4                              	; 1ddee
 
 loc_1ddf2:
 	btst	#$0,d3                              	; 1ddf2
 	beq.w	loc_1de02                           	; 1ddf6
-	jsr	sub_1dc26(pc)                       	; 1ddfa
+	jsr	glyph_set_plane(pc)                 	; 1ddfa
 	bra.w	loc_1de06                           	; 1ddfe
 
 loc_1de02:
-	jsr	sub_1dcbc(pc)                       	; 1de02
+	jsr	glyph_clear_plane(pc)               	; 1de02
 
 loc_1de06:
 	adda.l	#$28,a2                             	; 1de06
@@ -254,14 +258,15 @@ loc_1de06:
 	dbra	d4,loc_1ddf2                        	; 1de0e
 	rts	                                    	; 1de12
 
-sub_1de14:
+; D3 = colour, 4 planes: only the set bits are touched, so drawing twice erases
+glyph_draw_xor:
 	movea.l	print_screen,a2                     	; 1de14
 	move.w	#$3,d4                              	; 1de1a
 
 loc_1de1e:
 	btst	#$0,d3                              	; 1de1e
 	beq.w	loc_1de2a                           	; 1de22
-	jsr	sub_1dd52(pc)                       	; 1de26
+	jsr	glyph_xor_plane(pc)                 	; 1de26
 
 loc_1de2a:
 	adda.l	#$28,a2                             	; 1de2a
@@ -273,18 +278,18 @@ print_char:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1de38
 	move.b	print_style,d1                      	; 1de3c
 	andi.w	#$f,d1                              	; 1de42
-	beq.w	loc_1de70                           	; 1de46
+	beq.w	print_small                         	; 1de46
 	cmpi.b	#$1,d1                              	; 1de4a
-	beq.w	loc_1dece                           	; 1de4e
+	beq.w	print_wide                          	; 1de4e
 	cmpi.b	#$2,d1                              	; 1de52
-	beq.w	loc_1df28                           	; 1de56
+	beq.w	print_tall                          	; 1de56
 	cmpi.b	#$3,d1                              	; 1de5a
-	beq.w	loc_1dfca                           	; 1de5e
+	beq.w	print_st_printer                    	; 1de5e
 	cmpi.b	#$4,d1                              	; 1de62
-	beq.w	loc_1dfea                           	; 1de66
+	beq.w	print_to_memory                     	; 1de66
 	jmp	fatal_exit                          	; 1de6a
 
-loc_1de70:
+print_small:
 	move.w	d0,d2                               	; 1de70
 	jsr	font_index(pc)                      	; 1de72
 	addi.w	#$b4,d2                             	; 1de76
@@ -296,7 +301,7 @@ loc_1de70:
 	beq.w	loc_1dea2                           	; 1de92
 	addi.w	#$1,d0                              	; 1de96
 	addi.w	#$1,d1                              	; 1de9a
-	jsr	sub_1de14(pc)                       	; 1de9e
+	jsr	glyph_draw_xor(pc)                  	; 1de9e
 
 loc_1dea2:
 	move.w	print_style,d3                      	; 1dea2
@@ -304,14 +309,14 @@ loc_1dea2:
 	beq.w	loc_1dec0                           	; 1deac
 	move.w	print_x,d0                          	; 1deb0
 	move.w	print_y,d1                          	; 1deb6
-	jsr	sub_1de14(pc)                       	; 1debc
+	jsr	glyph_draw_xor(pc)                  	; 1debc
 
 loc_1dec0:
 	addi.w	#$6,print_x                         	; 1dec0
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1dec8
 	rts	                                    	; 1decc
 
-loc_1dece:
+print_wide:
 	move.w	d0,d2                               	; 1dece
 	jsr	font_index(pc)                      	; 1ded0
 	move.w	print_x,d0                          	; 1ded4
@@ -322,7 +327,7 @@ loc_1dece:
 	beq.w	loc_1defc                           	; 1deec
 	addi.w	#$1,d0                              	; 1def0
 	addi.w	#$1,d1                              	; 1def4
-	jsr	sub_1dde8(pc)                       	; 1def8
+	jsr	glyph_draw(pc)                      	; 1def8
 
 loc_1defc:
 	move.w	print_style,d3                      	; 1defc
@@ -330,14 +335,14 @@ loc_1defc:
 	beq.w	loc_1df1a                           	; 1df06
 	move.w	print_x,d0                          	; 1df0a
 	move.w	print_y,d1                          	; 1df10
-	jsr	sub_1dde8(pc)                       	; 1df16
+	jsr	glyph_draw(pc)                      	; 1df16
 
 loc_1df1a:
 	addi.w	#$c,print_x                         	; 1df1a
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1df22
 	rts	                                    	; 1df26
 
-loc_1df28:
+print_tall:
 	move.w	d0,d2                               	; 1df28
 	jsr	font_index(pc)                      	; 1df2a
 	move.w	d2,d3                               	; 1df2e
@@ -356,13 +361,13 @@ loc_1df28:
 	beq.w	loc_1df88                           	; 1df5c
 	addi.w	#$1,d0                              	; 1df60
 	addi.w	#$1,d1                              	; 1df64
-	jsr	sub_1dde8(pc)                       	; 1df68
+	jsr	glyph_draw(pc)                      	; 1df68
 	move.w	print_style,d3                      	; 1df6c
 	lsr.w	#$4,d3                              	; 1df72
 	andi.w	#$f,d3                              	; 1df74
 	addi.w	#$10,d1                             	; 1df78
 	addi.w	#$14,d2                             	; 1df7c
-	jsr	sub_1dde8(pc)                       	; 1df80
+	jsr	glyph_draw(pc)                      	; 1df80
 	subi.w	#$14,d2                             	; 1df84
 
 loc_1df88:
@@ -371,19 +376,19 @@ loc_1df88:
 	beq.w	loc_1dfbc                           	; 1df92
 	move.w	print_x,d0                          	; 1df96
 	move.w	print_y,d1                          	; 1df9c
-	jsr	sub_1dde8(pc)                       	; 1dfa2
+	jsr	glyph_draw(pc)                      	; 1dfa2
 	move.w	print_style,d3                      	; 1dfa6
 	andi.w	#$f,d3                              	; 1dfac
 	addi.w	#$10,d1                             	; 1dfb0
 	addi.w	#$14,d2                             	; 1dfb4
-	jsr	sub_1dde8(pc)                       	; 1dfb8
+	jsr	glyph_draw(pc)                      	; 1dfb8
 
 loc_1dfbc:
 	addi.w	#$c,print_x                         	; 1dfbc
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1dfc4
 	rts	                                    	; 1dfc8
 
-loc_1dfca:
+print_st_printer:
 	bra.w	loc_1dfde                           	; 1dfca
 		; skipped by the BRA above. Atari ST: GEMDOS function 5 (Cprnout) sends the character to the printer
 	move.w	d0,-(a7)                            	; 1dfce
@@ -400,11 +405,11 @@ loc_1dfde:
 loc_1dfe4:
 	jmp	fatal_exit                          	; 1dfe4
 
-loc_1dfea:
+print_to_memory:
 	move.b	d0,(a3)+                            	; 1dfea
-	move.l	a3,dat_2b39a                        	; 1dfec
+	move.l	a3,print_memory_pos                 	; 1dfec
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1dff2
-	movea.l	dat_2b39a,a3                        	; 1dff6
+	movea.l	print_memory_pos,a3                 	; 1dff6
 	rts	                                    	; 1dffc
 
 print_string:
@@ -583,7 +588,7 @@ box_draw_xor:
 loc_1e194:
 	move.l	#$ff88ee8f,d0                       	; 1e194
 	jmp	fatal_exit                          	; 1e19a
-	jmp	loc_1e5b8                           	; 1e1a0
+	jmp	scroll_test                         	; 1e1a0
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1e1a6
 	move.w	#$19,d0                             	; 1e1aa
 

@@ -244,16 +244,4 @@ number in A4 into the text in the chosen language.
 
 ## Sound scripts
 
-A sound effect is a list of words, played by the audio interrupt when the sample before it ends.
-
-| Word | Meaning |
-|---|---|
-| 0 | End |
-| 1 to 99 | Play that sample at its own pitch |
-| 101 to 129 | Play sample n - 100 at the pitch set by a word of 200 or more |
-| 130 to 199 | Volume, n - 130 |
-| 200 up | Pitch (Paula period), n - 200 |
-| -2 down | Play the next word that many times |
-
-`script_kick_off`, for example, is 15, -5, 13, 14: sample 15 once, 13 five times, 14 once. Each of the four channels has
-its own 28-byte block of variables, from `dat_2ba58`.
+See [AUDIO.md](AUDIO.md).

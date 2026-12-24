@@ -25,9 +25,9 @@ main_menu:
 menu_practice_skills:
 	lea.l	menu_practice,a2                    	; 1b05c
 	lea.l	joystick1,a3                        	; 1b062
-	move.w	dat_2aeee,d0                        	; 1b068
+	move.w	choice_practice_skills,d0           	; 1b068
 	jsr	menu_select                         	; 1b06e
-	move.w	d0,dat_2aeee                        	; 1b074
+	move.w	d0,choice_practice_skills           	; 1b074
 	cmpi.w	#$2,d0                              	; 1b07a
 	beq.w	loc_1b10a                           	; 1b07e
 	move.w	d0,$9a(a6)                          	; 1b082
@@ -62,9 +62,9 @@ loc_1b10a:
 menu_practice_penalties:
 	lea.l	menu_penalties,a2                   	; 1b10c
 	lea.l	joystick1,a3                        	; 1b112
-	move.w	dat_2aef0,d0                        	; 1b118
+	move.w	choice_practice_penalties,d0        	; 1b118
 	jsr	menu_select                         	; 1b11e
-	move.w	d0,dat_2aef0                        	; 1b124
+	move.w	d0,choice_practice_penalties        	; 1b124
 	movea.l	#$0,a2                              	; 1b12a
 	cmpi.w	#$2,d0                              	; 1b130
 	beq.w	loc_1b272                           	; 1b134
@@ -137,9 +137,9 @@ loc_1b272:
 menu_single_game:
 	lea.l	menu_single,a2                      	; 1b274
 	lea.l	joystick1,a3                        	; 1b27a
-	move.w	dat_2aef2,d0                        	; 1b280
+	move.w	choice_single_game,d0               	; 1b280
 	jsr	menu_select                         	; 1b286
-	move.w	d0,dat_2aef2                        	; 1b28c
+	move.w	d0,choice_single_game               	; 1b28c
 	cmpi.w	#$3,d0                              	; 1b292
 	beq.w	loc_1b2ae                           	; 1b296
 	cmpi.w	#$2,d0                              	; 1b29a
@@ -156,15 +156,15 @@ loc_1b2b0:
 	lea.l	joystick1,a3                        	; 1b2b6
 	move.l	a3,$8a(a6)                          	; 1b2bc
 	clr.l	$8e(a6)                             	; 1b2c0
-	move.w	dat_2aef4,d0                        	; 1b2c4
+	move.w	choice_class_computer,d0            	; 1b2c4
 	jsr	menu_select                         	; 1b2ca
-	move.w	d0,dat_2aef4                        	; 1b2d0
+	move.w	d0,choice_class_computer            	; 1b2d0
 	move.w	d0,class_b                          	; 1b2d6
 	lea.l	menu_class_joystick1,a2             	; 1b2dc
 	lea.l	joystick1,a3                        	; 1b2e2
-	move.w	dat_2aef6,d0                        	; 1b2e8
+	move.w	choice_class_joystick1,d0           	; 1b2e8
 	jsr	menu_select                         	; 1b2ee
-	move.w	d0,dat_2aef6                        	; 1b2f4
+	move.w	d0,choice_class_joystick1           	; 1b2f4
 	move.w	d0,class_a                          	; 1b2fa
 	lea.l	text_joystick1,a2                   	; 1b300
 	move.l	a2,name_a                           	; 1b306
@@ -178,16 +178,16 @@ loc_1b326:
 	lea.l	menu_class_joystick1,a2             	; 1b326
 	lea.l	joystick1,a3                        	; 1b32c
 	move.l	a3,$8a(a6)                          	; 1b332
-	move.w	dat_2aef6,d0                        	; 1b336
+	move.w	choice_class_joystick1,d0           	; 1b336
 	jsr	menu_select                         	; 1b33c
-	move.w	d0,dat_2aef6                        	; 1b342
+	move.w	d0,choice_class_joystick1           	; 1b342
 	move.w	d0,class_a                          	; 1b348
 	lea.l	menu_class_b,a2                     	; 1b34e
 	lea.l	joystick2,a3                        	; 1b354
 	move.l	a3,$8e(a6)                          	; 1b35a
-	move.w	dat_2aef8,d0                        	; 1b35e
+	move.w	choice_class_joystick2,d0           	; 1b35e
 	jsr	menu_select                         	; 1b364
-	move.w	d0,dat_2aef8                        	; 1b36a
+	move.w	d0,choice_class_joystick2           	; 1b36a
 	move.w	d0,class_b                          	; 1b370
 	lea.l	text_joystick1,a2                   	; 1b376
 	move.l	a2,name_a                           	; 1b37c
@@ -203,9 +203,9 @@ loc_1b39c:
 menu_match_length:
 	lea.l	menu_length,a2                      	; 1b39e
 	lea.l	joystick1,a3                        	; 1b3a4
-	move.w	dat_2aefc,d0                        	; 1b3aa
+	move.w	choice_match_length,d0              	; 1b3aa
 	jsr	menu_select                         	; 1b3b0
-	move.w	d0,dat_2aefc                        	; 1b3b6
+	move.w	d0,choice_match_length              	; 1b3b6
 	lsl.w	#$2,d0                              	; 1b3bc
 	lea.l	match_lengths,a2                    	; 1b3be
 	move.l	(a2,d0.w),match_length              	; 1b3c4
@@ -248,14 +248,14 @@ loc_1b42e:
 
 menu_vars_reset:
 	clr.w	last_main_choice                    	; 1b454
-	clr.w	dat_2aeee                           	; 1b45a
-	clr.w	dat_2aef0                           	; 1b460
-	clr.w	dat_2aef2                           	; 1b466
-	clr.w	dat_2aef4                           	; 1b46c
-	clr.w	dat_2aef6                           	; 1b472
-	clr.w	dat_2aef8                           	; 1b478
-	clr.w	dat_2aefa                           	; 1b47e
-	clr.w	dat_2aefc                           	; 1b484
+	clr.w	choice_practice_skills              	; 1b45a
+	clr.w	choice_practice_penalties           	; 1b460
+	clr.w	choice_single_game                  	; 1b466
+	clr.w	choice_class_computer               	; 1b46c
+	clr.w	choice_class_joystick1              	; 1b472
+	clr.w	choice_class_joystick2              	; 1b478
+	clr.w	choice_unused                       	; 1b47e
+	clr.w	choice_match_length                 	; 1b484
 	move.l	#$3a98,match_length                 	; 1b48a
 	rts	                                    	; 1b494
 
@@ -271,7 +271,7 @@ loc_1b49e:
 	jsr	save_exit_sp                        	; 1b4b0
 	jsr	dos_open_library                    	; 1b4b6
 	jsr	frontend_load                       	; 1b4bc
-	move.l	a5,dat_2b330                        	; 1b4c2
+	move.l	a5,engine_memory                    	; 1b4c2
 	jsr	show_scoreboard                     	; 1b4c8
 	clr.w	language                            	; 1b4ce
 	lea.l	menu_language,a2                    	; 1b4d4
@@ -279,7 +279,7 @@ loc_1b49e:
 	clr.w	d0                                  	; 1b4e0
 	jsr	menu_select                         	; 1b4e2
 	move.w	d0,language                         	; 1b4e8
-	jsr	sub_1b928                           	; 1b4ee
+	jsr	hook_empty_2                        	; 1b4ee
 	jsr	league_init                         	; 1b4f4
 	jsr	menu_vars_reset(pc)                 	; 1b4fa
 	move.w	#$0,$9a(a6)                         	; 1b4fe
@@ -311,7 +311,7 @@ loc_1b54e:
 loc_1b55a:
 	rts	                                    	; 1b55a
 
-; D0 = class -6..+1 (row of team_class_table). Copies speed/accuracy/stamina/aggression per player, each +/- 10 at random
+; D0 = row of team_class_table minus 6: -6..-1 the classes, 0..7 the league countries. Copies speed/accuracy/stamina/aggression per player, each +/- 10 at random
 team_make_stats:
 	addi.w	#$6,d0                              	; 1b55c
 	mulu.w	#$4,d0                              	; 1b560
@@ -373,7 +373,7 @@ loc_1b628:
 	move.w	#$b,d0                              	; 1b62c
 	sub.w	d7,d0                               	; 1b630
 	lsl.w	#$1,d0                              	; 1b632
-	lea.l	dat_278a2,a4                        	; 1b634
+	lea.l	player_number_text,a4               	; 1b634
 	move.b	(a4,d0.w),-(a2)                     	; 1b63a
 	move.b	$1(a4,d0.w),$1(a2)                  	; 1b63e
 	clr.b	$2(a2)                              	; 1b644
@@ -396,11 +396,11 @@ credits_screen:
 	move.w	d0,print_x                          	; 1b686
 	move.w	d1,print_y                          	; 1b68c
 	move.w	#$102,print_style                   	; 1b692
-	lea.l	dat_1b6aa,a4                        	; 1b69a
+	lea.l	credit_title,a4                     	; 1b69a
 	jsr	print_centred                       	; 1b6a0
 	bra.w	loc_1b6ba                           	; 1b6a6
 
-dat_1b6aa:
+credit_title:
 	dc.b	'K-I-C-K   O-F-F',0                 	; 1b6aa
 
 loc_1b6ba:
@@ -413,11 +413,11 @@ loc_1b6ba:
 	move.w	d0,print_x                          	; 1b6d2
 	move.w	d1,print_y                          	; 1b6d8
 	move.w	#$10a,print_style                   	; 1b6de
-	lea.l	dat_1b6f6,a4                        	; 1b6e6
+	lea.l	credit_written_by,a4                	; 1b6e6
 	jsr	print_centred                       	; 1b6ec
 	bra.w	loc_1b702                           	; 1b6f2
 
-dat_1b6f6:
+credit_written_by:
 	dc.b	'WRITTEN BY',0                      	; 1b6f6
 	dc.b	$00                                 	; 1b701
 
@@ -431,11 +431,11 @@ loc_1b702:
 	move.w	d0,print_x                          	; 1b71a
 	move.w	d1,print_y                          	; 1b720
 	move.w	#$202,print_style                   	; 1b726
-	lea.l	dat_1b73e,a4                        	; 1b72e
+	lea.l	credit_author,a4                    	; 1b72e
 	jsr	print_centred                       	; 1b734
 	bra.w	loc_1b748                           	; 1b73a
 
-dat_1b73e:
+credit_author:
 	dc.b	'DINO DINI',0                       	; 1b73e
 
 loc_1b748:
@@ -448,37 +448,37 @@ loc_1b748:
 	move.w	d0,print_x                          	; 1b760
 	move.w	d1,print_y                          	; 1b766
 	move.w	#$10a,print_style                   	; 1b76c
-	lea.l	dat_1b784,a4                        	; 1b774
+	lea.l	credit_copyright,a4                 	; 1b774
 	jsr	print_string                        	; 1b77a
 	bra.w	loc_1b790                           	; 1b780
 
-dat_1b784:
+credit_copyright:
 	dc.b	' COPYRIGHT ',0                     	; 1b784
 
 loc_1b790:
 	move.w	#$103,print_style                   	; 1b790
-	lea.l	dat_1b7a8,a4                        	; 1b798
+	lea.l	credit_publisher,a4                 	; 1b798
 	jsr	print_string                        	; 1b79e
 	bra.w	loc_1b7ae                           	; 1b7a4
 
-dat_1b7a8:
+credit_publisher:
 	dc.b	'ANCO ',0                           	; 1b7a8
 
 loc_1b7ae:
 	move.w	#$10a,print_style                   	; 1b7ae
-	lea.l	dat_1b7c6,a4                        	; 1b7b6
+	lea.l	credit_year,a4                      	; 1b7b6
 	jsr	print_string                        	; 1b7bc
 	bra.w	loc_1b7cc                           	; 1b7c2
 
-dat_1b7c6:
+credit_year:
 	dc.b	'1989',0                            	; 1b7c6
 	dc.b	$00                                 	; 1b7cb
 
 loc_1b7cc:
 	move.w	#$12c,d2                            	; 1b7cc
-	move.w	#$f0,dat_2af40                      	; 1b7d0
-	move.w	#$f00,dat_2af42                     	; 1b7d8
-	move.w	#$ff0,dat_2af50                     	; 1b7e0
+	move.w	#$f0,target_colour2                 	; 1b7d0
+	move.w	#$f00,target_colour3                	; 1b7d8
+	move.w	#$ff0,target_colour10               	; 1b7e0
 	jsr	fade_to_palette                     	; 1b7e8
 	move.w	#$fa,d2                             	; 1b7ee
 	jsr	wait_frames                         	; 1b7f2
@@ -486,7 +486,7 @@ loc_1b7cc:
 
 frontend_load:
 	lea.l	game_block,a6                       	; 1b7fa
-	move.l	a6,dat_2af14                        	; 1b800
+	move.l	a6,game_block_pointer               	; 1b800
 	movea.l	0(a6),a2                            	; 1b806
 	jsr	(a2)                                	; 1b80a
 	lea.l	loc_1c65e,a2                        	; 1b80c
@@ -497,22 +497,22 @@ frontend_load:
 loc_1b820:
 	clr.w	(a0)+                               	; 1b820
 	dbra	d0,loc_1b820                        	; 1b822
-	clr.w	dat_2af2a                           	; 1b826
-	clr.w	dat_2af28                           	; 1b82c
+	clr.w	choice_formation_b                  	; 1b826
+	clr.w	choice_formation_a                  	; 1b82c
 	movea.l	a5,a4                               	; 1b832
 	move.l	#$3ed,d2                            	; 1b834
 	lea.l	file_scoreboard,a2                  	; 1b83a
 	move.l	a2,d1                               	; 1b840
 	jsr	dos_open                            	; 1b842
-	move.l	d0,dat_2af1e                        	; 1b848
-	beq.w	loc_1c660                           	; 1b84e
+	move.l	d0,picture_file                     	; 1b848
+	beq.w	load_failed                         	; 1b84e
 	move.l	a5,scoreboard_picture               	; 1b852
 	movea.l	menu_memory,a4                      	; 1b858
 	move.l	a4,d2                               	; 1b85e
 	move.l	#$80e8,d3                           	; 1b860
-	move.l	dat_2af1e,d1                        	; 1b866
+	move.l	picture_file,d1                     	; 1b866
 	jsr	dos_read                            	; 1b86c
-	move.l	dat_2af1e,d1                        	; 1b872
+	move.l	picture_file,d1                     	; 1b872
 	jsr	dos_close                           	; 1b878
 	movea.l	scoreboard_picture,a3               	; 1b87e
 	movea.l	a4,a2                               	; 1b884
@@ -529,12 +529,12 @@ loading_picture:
 	move.l	a0,d1                               	; 1b8ac
 	move.l	#$3ed,d2                            	; 1b8ae
 	jsr	dos_open                            	; 1b8b4
-	move.l	d0,dat_2af1e                        	; 1b8ba
+	move.l	d0,picture_file                     	; 1b8ba
 	move.l	a5,d2                               	; 1b8c0
-	move.l	dat_2af1e,d1                        	; 1b8c2
+	move.l	picture_file,d1                     	; 1b8c2
 	move.l	#$c350,d3                           	; 1b8c8
 	jsr	dos_read                            	; 1b8ce
-	move.l	dat_2af1e,d1                        	; 1b8d4
+	move.l	picture_file,d1                     	; 1b8d4
 	jsr	dos_close                           	; 1b8da
 	lea.l	$dff180.l,a3                        	; 1b8e0
 	movea.l	a5,a4                               	; 1b8e6
@@ -546,19 +546,21 @@ loading_picture:
 	move.l	#$9c40,d3                           	; 1b900
 	jsr	iff_unpack                          	; 1b906
 	movea.l	menu_memory,a2                      	; 1b90c
-	jsr	sub_26f48                           	; 1b912
+	jsr	show_screen_5pl                     	; 1b912
 	move.w	#$4881,$8e(a4)                      	; 1b918
 	move.w	#$10c1,$90(a4)                      	; 1b91e
 	rts	                                    	; 1b924
 
-sub_1b926:
+; empty. Called before every half, disk prompt and team edit: a hook that does nothing here
+hook_empty_1:
 	rts	                                    	; 1b926
 
-sub_1b928:
+; empty. Called at start-up and before each menu picture
+hook_empty_2:
 	rts	                                    	; 1b928
 	dc.w	$4e75                               	; 1b92a
 
-loc_1b92c:
+front_end_stop:
 	lea.l	game_block,a6                       	; 1b92c
 	movea.l	$8(a6),a2                           	; 1b932
 	jmp	(a2)                                	; 1b936
@@ -614,14 +616,14 @@ loc_1b9dc:
 	move.l	a3,d1                               	; 1b9dc
 	move.l	#$3ed,d2                            	; 1b9de
 	jsr	dos_open                            	; 1b9e4
-	move.l	d0,dat_2af1e                        	; 1b9ea
+	move.l	d0,picture_file                     	; 1b9ea
 	beq.s	loc_1b9dc                           	; 1b9f0
 	move.l	menu_memory,d2                      	; 1b9f2
 	addi.l	#$a028,d2                           	; 1b9f8
-	move.l	dat_2af1e,d1                        	; 1b9fe
+	move.l	picture_file,d1                     	; 1b9fe
 	move.l	#$4e20,d3                           	; 1ba04
 	jsr	dos_read                            	; 1ba0a
-	move.l	dat_2af1e,d1                        	; 1ba10
+	move.l	picture_file,d1                     	; 1ba10
 	jsr	dos_close                           	; 1ba16
 	movea.l	d2,a4                               	; 1ba1c
 	movem.l	(a7)+,d0-d7/a0-a3/a5-a6             	; 1ba1e
@@ -650,9 +652,9 @@ button_select_from:
 	movea.l	a2,a5                               	; 1ba5a
 	adda.l	#$2,a2                              	; 1ba5c
 	move.w	(a2)+,d5                            	; 1ba62
-	move.w	#$ffff,dat_2af22                    	; 1ba64
+	move.w	#$ffff,menu_last_stick              	; 1ba64
 
-loc_1ba6c:
+button_highlight:
 	movea.l	a2,a3                               	; 1ba6c
 	move.w	d6,d7                               	; 1ba6e
 	lsl.w	#$3,d7                              	; 1ba70
@@ -668,14 +670,14 @@ loc_1ba6c:
 	jsr	box_draw_xor                        	; 1ba84
 	lea.l	joystick1,a4                        	; 1ba8a
 
-loc_1ba90:
+button_wait:
 	jsr	joystick_read                       	; 1ba90
 	tst.w	$2(a4)                              	; 1ba96
-	bmi.w	loc_1baea                           	; 1ba9a
+	bmi.w	button_chosen                       	; 1ba9a
 	move.w	(a4),d7                             	; 1ba9e
-	cmp.w	dat_2af22,d7                        	; 1baa0
-	beq.s	loc_1ba90                           	; 1baa6
-	move.w	d7,dat_2af22                        	; 1baa8
+	cmp.w	menu_last_stick,d7                  	; 1baa0
+	beq.s	button_wait                         	; 1baa6
+	move.w	d7,menu_last_stick                  	; 1baa8
 	tst.w	(a5)                                	; 1baae
 	beq.w	loc_1babc                           	; 1bab0
 	subi.w	#$2,d7                              	; 1bab4
@@ -685,7 +687,7 @@ loc_1babc:
 	cmpi.w	#$2,d7                              	; 1babc
 	beq.w	loc_1baca                           	; 1bac0
 	cmpi.w	#$6,d7                              	; 1bac4
-	bne.s	loc_1ba90                           	; 1bac8
+	bne.s	button_wait                         	; 1bac8
 
 loc_1baca:
 	lsr.w	#$1,d7                              	; 1baca
@@ -701,9 +703,9 @@ loc_1bada:
 
 loc_1bae2:
 	jsr	box_draw_xor                        	; 1bae2
-	bra.s	loc_1ba6c                           	; 1bae8
+	bra.s	button_highlight                    	; 1bae8
 
-loc_1baea:
+button_chosen:
 	jsr	box_draw_xor                        	; 1baea
 	rts	                                    	; 1baf0
 

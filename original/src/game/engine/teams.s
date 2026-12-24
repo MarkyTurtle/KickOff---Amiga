@@ -188,7 +188,7 @@ loc_1f93c:
 	move.l	#$3ed,d2                            	; 1f93c
 	move.l	a2,d1                               	; 1f942
 	jsr	dos_open                            	; 1f944
-	move.l	d0,dat_2b6ce                        	; 1f94a
+	move.l	d0,tactic_file                      	; 1f94a
 	movea.l	0(a1),a5                            	; 1f950
 	adda.l	#$172,a5                            	; 1f954
 	move.w	#$9,d7                              	; 1f95a
@@ -197,11 +197,11 @@ loc_1f95e:
 	lea.l	$46(a5),a2                          	; 1f95e
 	move.l	a2,d2                               	; 1f962
 	move.l	#$40,d3                             	; 1f964
-	move.l	dat_2b6ce,d1                        	; 1f96a
+	move.l	tactic_file,d1                      	; 1f96a
 	jsr	dos_read                            	; 1f970
 	adda.l	#$172,a5                            	; 1f976
 	dbra	d7,loc_1f95e                        	; 1f97c
-	move.l	dat_2b6ce,d1                        	; 1f980
+	move.l	tactic_file,d1                      	; 1f980
 	jsr	dos_close                           	; 1f986
 	move.w	d4,$24(a1)                          	; 1f98c
 	move.w	#$46,d0                             	; 1f990
@@ -320,7 +320,7 @@ loc_1fb1e:
 	rts	                                    	; 1fb34
 	dc.w	$0000                               	; 1fb36
 
-sub_1fb38:
+aim_reset:
 	clr.w	aim_active                          	; 1fb38
 	clr.w	aim_power                           	; 1fb3e
 	rts	                                    	; 1fb44

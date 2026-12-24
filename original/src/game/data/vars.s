@@ -14,50 +14,50 @@ class_b:
 last_main_choice:
 	dc.w	$0000                               	; 2aeec
 
-dat_2aeee:
+choice_practice_skills:
 	dc.w	$0000                               	; 2aeee
 
-dat_2aef0:
+choice_practice_penalties:
 	dc.w	$0000                               	; 2aef0
 
-dat_2aef2:
+choice_single_game:
 	dc.w	$0000                               	; 2aef2
 
-dat_2aef4:
+choice_class_computer:
 	dc.w	$0000                               	; 2aef4
 
-dat_2aef6:
+choice_class_joystick1:
 	dc.w	$0000                               	; 2aef6
 
-dat_2aef8:
+choice_class_joystick2:
 	dc.w	$0000                               	; 2aef8
 
-dat_2aefa:
+choice_unused:
 	dc.w	$0000                               	; 2aefa
 
-dat_2aefc:
+choice_match_length:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 2aefc
 	dc.w	$0000,$0000,$0000,$0000             	; 2af0c
 
-dat_2af14:
+game_block_pointer:
 	dc.w	$0000,$0000                         	; 2af14
 
 fade_speed:
 	dc.w	$0000,$0000,$0000                   	; 2af18
 
-dat_2af1e:
+picture_file:
 	dc.w	$0000,$0000                         	; 2af1e
 
-dat_2af22:
+menu_last_stick:
 	dc.w	$0000                               	; 2af22
 
 scoreboard_picture:
 	dc.w	$0000,$0000                         	; 2af24
 
-dat_2af28:
+choice_formation_a:
 	dc.w	$0000                               	; 2af28
 
-dat_2af2a:
+choice_formation_b:
 	dc.w	$0000                               	; 2af2a
 
 name_a:
@@ -75,31 +75,31 @@ first_kick_off:
 target_palette:
 	dc.w	$0000                               	; 2af3c
 
-dat_2af3e:
+target_colour1:
 	dc.w	$0000                               	; 2af3e
 
-dat_2af40:
+target_colour2:
 	dc.w	$0000                               	; 2af40
 
-dat_2af42:
+target_colour3:
 	dc.w	$0000                               	; 2af42
 
-dat_2af44:
+target_colour4:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000 	; 2af44
 
-dat_2af50:
+target_colour10:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000 	; 2af50
 
 current_palette:
 	dc.w	$0000                               	; 2af5c
 
-dat_2af5e:
+current_colour1:
 	dcb.b	234,0                               	; 2af5e
 
-dat_2b048:
+name_cursor_shown:
 	dc.w	$0000                               	; 2b048
 
-dat_2b04a:
+input_held:
 	dc.w	$0000                               	; 2b04a
 
 league_file_count:
@@ -120,7 +120,7 @@ track_buffer:
 program_disk_checksum:
 	dc.w	$0000,$0000                         	; 2b05a
 
-dat_2b05e:
+file_chosen:
 	dc.w	$0000                               	; 2b05e
 
 ; 8 rows of 16 bytes, then 8 names of 16, then the number of matches played: these 258 bytes are what a save holds
@@ -136,10 +136,10 @@ league_match:
 league_file_names:
 	dcb.b	414,0                               	; 2b18e
 
-dat_2b32c:
+exit_stack_pointer:
 	dc.w	$0000,$0000                         	; 2b32c
 
-dat_2b330:
+engine_memory:
 	dcb.b	78,0                                	; 2b330
 
 radar_hidden:
@@ -149,16 +149,16 @@ radar_hidden:
 league_match_flag:
 	dc.w	$0000                               	; 2b380
 
-dat_2b382:
+saved_intena:
 	dc.w	$0000                               	; 2b382
 
-dat_2b384:
+player_sheet_file:
 	dc.w	$0000,$0000                         	; 2b384
 
 player_sheets:
 	dc.w	$0000,$0000                         	; 2b388
 
-dat_2b38c:
+font_file:
 	dc.w	$0000,$0000                         	; 2b38c
 
 font_sheet:
@@ -174,7 +174,7 @@ print_y:
 print_style:
 	dc.w	$0000                               	; 2b398
 
-dat_2b39a:
+print_memory_pos:
 	dc.w	$0000,$0000                         	; 2b39a
 
 print_screen:
@@ -183,7 +183,7 @@ print_screen:
 language:
 	dc.w	$0000,$0000,$0000                   	; 2b3a2
 
-dat_2b3a8:
+pitch_file:
 	dc.w	$0000,$0000                         	; 2b3a8
 
 ; subtract from pitch coordinates for a position in the players layer
@@ -202,16 +202,16 @@ view_y:
 camera_target:
 	dc.w	$0000,$0000                         	; 2b3bc
 
-dat_2b3c0:
+unused_stagger_1160:
 	dc.w	$0000                               	; 2b3c0
 
-dat_2b3c2:
+unused_stagger_760:
 	dc.w	$0000                               	; 2b3c2
 
-dat_2b3c4:
+unused_stagger_12a:
 	dc.w	$0000                               	; 2b3c4
 
-dat_2b3c6:
+unused_stagger_12b:
 	dc.w	$0000                               	; 2b3c6
 
 pitch_width:
@@ -331,7 +331,7 @@ radar_planes:
 tired_player:
 	dc.w	$0000                               	; 2b6cc
 
-dat_2b6ce:
+tactic_file:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 2b6ce
 	dc.w	$0000,$0000,$0000,$0000,$0000       	; 2b6de
 
@@ -350,10 +350,10 @@ second_player:
 throw_in_timer:
 	dc.w	$0000                               	; 2b6f8
 
-dat_2b6fa:
+pass_rank_found:
 	dc.w	$0000,$0000                         	; 2b6fa
 
-dat_2b6fe:
+pass_direction_found:
 	dc.w	$0000,$0000                         	; 2b6fe
 
 card_flash_timer:
@@ -417,20 +417,20 @@ radar_y:
 radar_scale:
 	dc.w	$0000,$0000                         	; 2b888
 
-dat_2b88c:
+corner_picture_file:
 	dc.w	$0000,$0000                         	; 2b88c
 
 ; direction 0-7 or -1, then fire: 0 or -1. Mouse port
 joystick2:
 	dc.w	$0000                               	; 2b890
 
-dat_2b892:
+joystick2_fire:
 	dc.w	$0000                               	; 2b892
 
 joystick1:
 	dc.w	$0000                               	; 2b894
 
-dat_2b896:
+joystick1_fire:
 	dc.w	$0000                               	; 2b896
 
 corner_cursor_blit:
@@ -550,115 +550,115 @@ simulated_score_b:
 simulated_red_cards:
 	dc.w	$0000,$0000                         	; 2ba54
 
-dat_2ba58:
+ch0_unused:
 	dc.w	$0000,$0000,$0000,$0000             	; 2ba58
 
-dat_2ba60:
+ch0_set_period:
 	dc.w	$0000                               	; 2ba60
 
-dat_2ba62:
+ch0_script_start:
 	dc.w	$0000,$0000                         	; 2ba62
 
-dat_2ba66:
+ch0_script_pos:
 	dc.w	$0000,$0000                         	; 2ba66
 
-dat_2ba6a:
+ch0_repeat:
 	dc.w	$0000                               	; 2ba6a
 
-dat_2ba6c:
+ch0_busy:
 	dc.w	$0000                               	; 2ba6c
 
-dat_2ba6e:
+ch0_next_period:
 	dc.w	$0000                               	; 2ba6e
 
-dat_2ba70:
+ch0_ended:
 	dc.w	$0000                               	; 2ba70
 
-dat_2ba72:
+ch0_volume:
 	dc.w	$0000                               	; 2ba72
 
-dat_2ba74:
+ch1_unused:
 	dc.w	$0000,$0000,$0000,$0000             	; 2ba74
 
-dat_2ba7c:
+ch1_set_period:
 	dc.w	$0000                               	; 2ba7c
 
-dat_2ba7e:
+ch1_script_start:
 	dc.w	$0000,$0000                         	; 2ba7e
 
-dat_2ba82:
+ch1_script_pos:
 	dc.w	$0000,$0000                         	; 2ba82
 
-dat_2ba86:
+ch1_repeat:
 	dc.w	$0000                               	; 2ba86
 
-dat_2ba88:
+ch1_busy:
 	dc.w	$0000                               	; 2ba88
 
-dat_2ba8a:
+ch1_next_period:
 	dc.w	$0000                               	; 2ba8a
 
-dat_2ba8c:
+ch1_ended:
 	dc.w	$0000                               	; 2ba8c
 
-dat_2ba8e:
+ch1_volume:
 	dc.w	$0000                               	; 2ba8e
 
-dat_2ba90:
+ch2_unused:
 	dc.w	$0000,$0000,$0000,$0000             	; 2ba90
 
-dat_2ba98:
+ch2_set_period:
 	dc.w	$0000                               	; 2ba98
 
-dat_2ba9a:
+ch2_script_start:
 	dc.w	$0000,$0000                         	; 2ba9a
 
-dat_2ba9e:
+ch2_script_pos:
 	dc.w	$0000,$0000                         	; 2ba9e
 
-dat_2baa2:
+ch2_repeat:
 	dc.w	$0000                               	; 2baa2
 
-dat_2baa4:
+ch2_busy:
 	dc.w	$0000                               	; 2baa4
 
-dat_2baa6:
+ch2_next_period:
 	dc.w	$0000                               	; 2baa6
 
-dat_2baa8:
+ch2_ended:
 	dc.w	$0000                               	; 2baa8
 
-dat_2baaa:
+ch2_volume:
 	dc.w	$0000                               	; 2baaa
 
-dat_2baac:
+ch3_unused:
 	dc.w	$0000,$0000,$0000,$0000             	; 2baac
 
-dat_2bab4:
+ch3_set_period:
 	dc.w	$0000                               	; 2bab4
 
-dat_2bab6:
+ch3_script_start:
 	dc.w	$0000,$0000                         	; 2bab6
 
-dat_2baba:
+ch3_script_pos:
 	dc.w	$0000,$0000                         	; 2baba
 
-dat_2babe:
+ch3_repeat:
 	dc.w	$0000                               	; 2babe
 
-dat_2bac0:
+ch3_busy:
 	dc.w	$0000                               	; 2bac0
 
-dat_2bac2:
+ch3_next_period:
 	dc.w	$0000                               	; 2bac2
 
-dat_2bac4:
+ch3_ended:
 	dc.w	$0000                               	; 2bac4
 
-dat_2bac6:
+ch3_volume:
 	dc.w	$0000                               	; 2bac6
 
-dat_2bac8:
+sound_file:
 	dc.w	$0000,$0000                         	; 2bac8
 
 sound_data:
@@ -673,11 +673,11 @@ keeper_timer:
 keeper_slide_speed:
 	dc.w	$0000,$0000,$0000                   	; 2bad6
 
-dat_2badc:
+dos_base:
 	dc.w	$0000,$0000                         	; 2badc
 
 last_key:
 	dc.w	$0000,$0000                         	; 2bae0
 
-dat_2bae4:
+program_file_end:
 	dc.w	$0000,$0000                         	; 2bae4

@@ -3,8 +3,8 @@
 
 
 save_exit_sp:
-	move.l	a7,dat_2b32c                        	; 1d628
-	addi.l	#$4,dat_2b32c                       	; 1d62e
+	move.l	a7,exit_stack_pointer               	; 1d628
+	addi.l	#$4,exit_stack_pointer              	; 1d62e
 	rts	                                    	; 1d638
 	dc.w	$4e75                               	; 1d63a
 
@@ -21,14 +21,14 @@ loc_1d65e:
 	rts	                                    	; 1d664
 
 fatal_exit:
-	movea.l	dat_2b32c,a7                        	; 1d666
+	movea.l	exit_stack_pointer,a7               	; 1d666
 	rts	                                    	; 1d66c
 	dc.w	$4efa,$fffe                         	; 1d66e
 		; load pitch, sounds, player sheets, fonts, corner selector
 	dc.w	$0000                               	; 1d672
 
 engine_load:
-	lea.l	dat_2bae4,a5                        	; 1d674
+	lea.l	program_file_end,a5                 	; 1d674
 	jsr	load_pitch                          	; 1d67a
 	jsr	loading_picture                     	; 1d680
 	jsr	load_sounds                         	; 1d686
@@ -45,7 +45,7 @@ match_run:
 	jsr	ball_reset                          	; 1d6b6
 	jsr	teams_build                         	; 1d6bc
 	jsr	radar_init                          	; 1d6c2
-	jsr	sub_1fb38                           	; 1d6c8
+	jsr	aim_reset                           	; 1d6c8
 	jsr	rules_init                          	; 1d6ce
 	jsr	panel_init                          	; 1d6d4
 	clr.l	last_team                           	; 1d6da
@@ -59,13 +59,13 @@ match_run:
 	move.w	colour_b,$dff194.l                  	; 1d70a
 	move.w	colour_a,$dff198.l                  	; 1d714
 	jsr	match_setup                         	; 1d71e
-	move.w	$dff01c.l,dat_2b382                 	; 1d724
+	move.w	$dff01c.l,saved_intena              	; 1d724
 	move.w	#$3877,$dff09a.l                    	; 1d72e
 
 ; per-frame order: scroll, ball, radar ball, joysticks, players, rules, name panel, keyboard
 match_frame:
 	tst.w	match_over                          	; 1d736
-	bne.w	loc_1d816                           	; 1d73c
+	bne.w	match_leave                         	; 1d73c
 	jsr	camera_update                       	; 1d740
 	jsr	ball_move                           	; 1d746
 	jsr	radar_ball                          	; 1d74c
@@ -78,25 +78,25 @@ match_frame:
 	tst.w	d0                                  	; 1d770
 	bmi.s	match_frame                         	; 1d772
 	cmpi.w	#$4c,d0                             	; 1d774
-	bne.w	loc_1d786                           	; 1d778
+	bne.w	key_q_sound                         	; 1d778
 	eori.w	#$1,crowd_off                       	; 1d77c
 	bra.s	match_frame                         	; 1d784
 
-loc_1d786:
+key_q_sound:
 	cmpi.w	#$6f,d0                             	; 1d786
-	bne.w	loc_1d798                           	; 1d78a
+	bne.w	key_p_pause                         	; 1d78a
 	eori.w	#$1,sound_off                       	; 1d78e
 	bra.s	match_frame                         	; 1d796
 
-loc_1d798:
+key_p_pause:
 	cmpi.w	#$66,d0                             	; 1d798
-	bne.w	loc_1d7a8                           	; 1d79c
+	bne.w	key_x_radar_size                    	; 1d79c
 	jsr	key_wait                            	; 1d7a0
 	bra.s	match_frame                         	; 1d7a6
 
-loc_1d7a8:
+key_x_radar_size:
 	cmpi.w	#$4d,d0                             	; 1d7a8
-	bne.w	loc_1d7dc                           	; 1d7ac
+	bne.w	key_d_radar                         	; 1d7ac
 	move.w	radar_x,d0                          	; 1d7b0
 	move.w	radar_y,d1                          	; 1d7b6
 	move.w	radar_scale,d2                      	; 1d7bc
@@ -109,9 +109,9 @@ loc_1d7d2:
 	jsr	radar_place                         	; 1d7d2
 	bra.w	match_frame                         	; 1d7d8
 
-loc_1d7dc:
+key_d_radar:
 	cmpi.w	#$5d,d0                             	; 1d7dc
-	bne.w	loc_1d804                           	; 1d7e0
+	bne.w	key_esc_end_half                    	; 1d7e0
 	eori.w	#$1,radar_hidden                    	; 1d7e4
 	beq.w	loc_1d7fa                           	; 1d7ec
 	jsr	radar_off                           	; 1d7f0
@@ -121,15 +121,15 @@ loc_1d7fa:
 	jsr	radar_on                            	; 1d7fa
 	bra.w	match_frame                         	; 1d800
 
-loc_1d804:
+key_esc_end_half:
 	cmpi.w	#$3a,d0                             	; 1d804
 	bne.w	match_frame                         	; 1d808
 	tst.w	league_match_flag                   	; 1d80c
 	bne.w	match_frame                         	; 1d812
 
-loc_1d816:
+match_leave:
 	jsr	panel_erase                         	; 1d816
-	move.w	dat_2b382,d0                        	; 1d81c
+	move.w	saved_intena,d0                     	; 1d81c
 	ori.w	#$8000,d0                           	; 1d822
 	move.w	d0,$dff09a.l                        	; 1d826
 	rts	                                    	; 1d82c

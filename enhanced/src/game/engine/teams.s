@@ -316,7 +316,7 @@ loc_1fb1e:
 	rts	                                    	; 1fb34
 	dc.w	$0000                               	; 1fb36
 
-sub_1fb38:
+aim_reset:
 	clr.w	aim_active                           	; 1fb38
 	clr.w	aim_power                           	; 1fb3e
 	rts	                                    	; 1fb44

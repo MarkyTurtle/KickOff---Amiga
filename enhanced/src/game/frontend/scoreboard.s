@@ -15,23 +15,12 @@ loc_1bb6a:
 	addi.w	#$1c,d1                             	; 1bb7c
 	move.w	d0,print_x                        	; 1bb80
 	move.w	d1,print_y                        	; 1bb86
-	lea.l	loc_1bb9c,a4                        	; 1bb8c
+	lea.l	board_blank_line,a4                        	; 1bb8c
 	jsr	print_string                        	; 1bb92
 	bra.w	loc_1bbb4                           	; 1bb98
 
-loc_1bb9c:
-	move.l	-(a3),-(a1)                         	; 1bb9c
-	move.l	-(a3),-(a1)                         	; 1bb9e
-	move.l	-(a3),-(a1)                         	; 1bba0
-	move.l	-(a3),-(a1)                         	; 1bba2
-	move.l	-(a3),-(a1)                         	; 1bba4
-	move.l	-(a3),-(a1)                         	; 1bba6
-	move.l	-(a3),-(a1)                         	; 1bba8
-	move.l	-(a3),-(a1)                         	; 1bbaa
-	move.l	-(a3),-(a1)                         	; 1bbac
-	move.l	-(a3),-(a1)                         	; 1bbae
-	move.l	-(a3),-(a1)                         	; 1bbb0
-	move.l	d0,-(a1)                            	; 1bbb2
+board_blank_line:
+	dc.b	'#######################',0
 
 loc_1bbb4:
 	dbra	d2,loc_1bb6a                        	; 1bbb4
@@ -53,23 +42,12 @@ loc_1bbce:
 	addi.w	#$1c,d1                             	; 1bbe0
 	move.w	d0,print_x                        	; 1bbe4
 	move.w	d1,print_y                        	; 1bbea
-	lea.l	loc_1bc00,a4                        	; 1bbf0
+	lea.l	board_blank_line_2,a4                        	; 1bbf0
 	jsr	print_string                        	; 1bbf6
 	bra.w	loc_1bc18                           	; 1bbfc
 
-loc_1bc00:
-	move.l	-(a3),-(a1)                         	; 1bc00
-	move.l	-(a3),-(a1)                         	; 1bc02
-	move.l	-(a3),-(a1)                         	; 1bc04
-	move.l	-(a3),-(a1)                         	; 1bc06
-	move.l	-(a3),-(a1)                         	; 1bc08
-	move.l	-(a3),-(a1)                         	; 1bc0a
-	move.l	-(a3),-(a1)                         	; 1bc0c
-	move.l	-(a3),-(a1)                         	; 1bc0e
-	move.l	-(a3),-(a1)                         	; 1bc10
-	move.l	-(a3),-(a1)                         	; 1bc12
-	move.l	-(a3),-(a1)                         	; 1bc14
-	move.l	d0,-(a1)                            	; 1bc16
+board_blank_line_2:
+	dc.b	'#######################',0
 
 loc_1bc18:
 	addq.w	#$1,d3                              	; 1bc18
@@ -172,7 +150,7 @@ load_menu_picture:
 	move.l	a2,-(a7)                            	; 1bd06
 	lea.l	black_palette,a2                        	; 1bd08
 	jsr	fade_to(pc)                       	; 1bd0e
-	jsr	sub_1b928(pc)                       	; 1bd12
+	jsr	hook_empty_2(pc)                       	; 1bd12
 	movea.l	(a7)+,a2                            	; 1bd16
 
 loc_1bd18:
@@ -210,9 +188,9 @@ show_scoreboard:
 	rts	                                    	; 1bdd4
 
 board_dim:
-	move.w	dat_2af44,dat_2af40                 	; 1bdd6
-	move.w	dat_2af44,dat_2af42                 	; 1bde0
-	move.w	dat_2af44,dat_2af50                 	; 1bdea
+	move.w	target_colour4,target_colour2                 	; 1bdd6
+	move.w	target_colour4,target_colour3                 	; 1bde0
+	move.w	target_colour4,target_colour10                 	; 1bdea
 	jsr	fade_to_palette(pc)                       	; 1bdf4
 	rts	                                    	; 1bdf8
 
@@ -314,7 +292,7 @@ loc_1bef6:
 
 loc_1befa:
 	dbra	d7,loc_1beb4                        	; 1befa
-	move.w	#$f00,dat_2af40                     	; 1befe
+	move.w	#$f00,target_colour2                     	; 1befe
 	jsr	fade_to_palette(pc)                       	; 1bf06
 	move.w	#$103,print_style                     	; 1bf0a
 	move.l	a2,-(a7)                            	; 1bf12
@@ -340,21 +318,21 @@ menu_select_shown:
 	ext.w	d7                                  	; 1bf3c
 	move.w	#$10a,print_style                     	; 1bf3e
 	jsr	menu_print_item(pc)                       	; 1bf46
-	move.w	#$f0,dat_2af42                      	; 1bf4a
-	move.w	#$ff0,dat_2af50                     	; 1bf52
+	move.w	#$f0,target_colour3                      	; 1bf4a
+	move.w	#$ff0,target_colour10                     	; 1bf52
 	jsr	fade_to_palette(pc)                       	; 1bf5a
-	move.w	#$ffff,dat_2af22                    	; 1bf5e
+	move.w	#$ffff,menu_last_stick                    	; 1bf5e
 
-loc_1bf66:
+menu_wait:
 	jsr	random                              	; 1bf66
 	jsr	joystick_read                       	; 1bf6c
 	move.w	(a3),d1                             	; 1bf72
-	cmp.w	dat_2af22,d1                        	; 1bf74
-	beq.w	loc_1bfc2                           	; 1bf7a
-	move.w	d1,dat_2af22                        	; 1bf7e
+	cmp.w	menu_last_stick,d1                        	; 1bf74
+	beq.w	menu_fire_test                           	; 1bf7a
+	move.w	d1,menu_last_stick                        	; 1bf7e
 	move.w	d1,d2                               	; 1bf84
 	andi.w	#$3,d2                              	; 1bf86
-	bne.w	loc_1bfc2                           	; 1bf8a
+	bne.w	menu_fire_test                           	; 1bf8a
 	move.w	#$103,print_style                     	; 1bf8e
 	jsr	menu_print_item(pc)                       	; 1bf96
 	andi.w	#$4,d1                              	; 1bf9a
@@ -373,10 +351,10 @@ loc_1bfb6:
 	move.w	#$10a,print_style                     	; 1bfb6
 	jsr	menu_print_item(pc)                       	; 1bfbe
 
-loc_1bfc2:
+menu_fire_test:
 	tst.w	$2(a3)                              	; 1bfc2
-	bpl.s	loc_1bf66                           	; 1bfc6
-	move.w	dat_2af44,dat_2af42                 	; 1bfc8
+	bpl.s	menu_wait                           	; 1bfc6
+	move.w	target_colour4,target_colour3                 	; 1bfc8
 	jsr	fade_to_palette(pc)                       	; 1bfd2
 	rts	                                    	; 1bfd6
 
@@ -424,9 +402,9 @@ show_score:
 	move.w	d1,print_y                        	; 1c094
 	move.w	$88(a6),d0                          	; 1c09a
 	jsr	print_number                        	; 1c09e
-	move.w	#$f00,dat_2af40                     	; 1c0a4
-	move.w	#$f0,dat_2af42                      	; 1c0ac
-	move.w	#$ff0,dat_2af50                     	; 1c0b4
+	move.w	#$f00,target_colour2                     	; 1c0a4
+	move.w	#$f0,target_colour3                      	; 1c0ac
+	move.w	#$ff0,target_colour10                     	; 1c0b4
 	jsr	fade_to_palette(pc)                       	; 1c0bc
 	rts	                                    	; 1c0c0
 
@@ -508,7 +486,7 @@ loc_1c1b2:
 	jsr	get_text                           	; 1c20c
 	jsr	print_centred(pc)                       	; 1c212
 	tst.l	d6                                  	; 1c216
-	bne.w	loc_1c254                           	; 1c218
+	bne.w	toss_choose                           	; 1c218
 	move.w	d5,$9c(a6)                          	; 1c21c
 	eori.w	#$1,$9c(a6)                         	; 1c220
 	jsr	random                              	; 1c226
@@ -522,7 +500,7 @@ loc_1c1b2:
 	jsr	wait_frames(pc)                       	; 1c24e
 	rts	                                    	; 1c252
 
-loc_1c254:
+toss_choose:
 	lea.l	menu_toss,a2                        	; 1c254
 	movea.l	d6,a3                               	; 1c25a
 	clr.w	d0                                  	; 1c25c
@@ -541,7 +519,7 @@ loc_1c272:
 choose_formations:
 	jsr	show_score(pc)                       	; 1c286
 	tst.l	$8a(a6)                             	; 1c28a
-	bne.w	loc_1c2be                           	; 1c28e
+	bne.w	formation_a_choose                           	; 1c28e
 	move.w	$86(a6),d0                          	; 1c292
 	cmp.w	$88(a6),d0                          	; 1c296
 	bgt.w	loc_1c312                           	; 1c29a
@@ -553,7 +531,7 @@ choose_formations:
 	move.w	d0,$92(a6)                          	; 1c2b6
 	bra.w	loc_1c312                           	; 1c2ba
 
-loc_1c2be:
+formation_a_choose:
 	movea.l	name_a,a4                        	; 1c2be
 	move.w	#$4,d0                              	; 1c2c4
 	move.w	#$4,d1                              	; 1c2c8
@@ -567,14 +545,14 @@ loc_1c2be:
 	jsr	print_centred(pc)                       	; 1c2f0
 	lea.l	menu_formation,a2                        	; 1c2f4
 	movea.l	$8a(a6),a3                          	; 1c2fa
-	move.w	dat_2af28,d0                        	; 1c2fe
+	move.w	choice_formation_a,d0                        	; 1c2fe
 	jsr	menu_select_shown(pc)                       	; 1c304
-	move.w	d0,dat_2af28                        	; 1c308
+	move.w	d0,choice_formation_a                        	; 1c308
 	move.w	d0,$92(a6)                          	; 1c30e
 
 loc_1c312:
 	tst.l	$8e(a6)                             	; 1c312
-	bne.w	loc_1c346                           	; 1c316
+	bne.w	formation_b_choose                           	; 1c316
 	move.w	$88(a6),d0                          	; 1c31a
 	cmp.w	$86(a6),d0                          	; 1c31e
 	bgt.w	loc_1c3a6                           	; 1c322
@@ -586,7 +564,7 @@ loc_1c312:
 	move.w	d0,$94(a6)                          	; 1c33e
 	bra.w	loc_1c3a6                           	; 1c342
 
-loc_1c346:
+formation_b_choose:
 	move.w	#$2,d0                              	; 1c346
 	move.w	#$5,d1                              	; 1c34a
 	jsr	board_clear_rows(pc)                       	; 1c34e
@@ -603,9 +581,9 @@ loc_1c346:
 	jsr	print_centred(pc)                       	; 1c384
 	lea.l	menu_formation,a2                        	; 1c388
 	movea.l	$8e(a6),a3                          	; 1c38e
-	move.w	dat_2af2a,d0                        	; 1c392
+	move.w	choice_formation_b,d0                        	; 1c392
 	jsr	menu_select_shown(pc)                       	; 1c398
-	move.w	d0,dat_2af2a                        	; 1c39c
+	move.w	d0,choice_formation_b                        	; 1c39c
 	move.w	d0,$94(a6)                          	; 1c3a2
 
 loc_1c3a6:
@@ -620,7 +598,7 @@ play_match:
 	jsr	match_simulate                           	; 1c3b8
 	move.w	d0,$86(a6)                          	; 1c3be
 	move.w	d1,$88(a6)                          	; 1c3c2
-	bra.w	loc_1c4c2                           	; 1c3c6
+	bra.w	full_time_screen                           	; 1c3c6
 
 loc_1c3ca:
 	clr.w	$86(a6)                             	; 1c3ca
@@ -674,7 +652,7 @@ loc_1c3ca:
 	move.l	match_length,$9e(a6)                   	; 1c4b4
 	jsr	play_half                           	; 1c4bc
 
-loc_1c4c2:
+full_time_screen:
 	move.w	#$2,fade_speed                       	; 1c4c2
 	jsr	show_scoreboard(pc)                       	; 1c4ca
 	jsr	show_score(pc)                       	; 1c4ce
@@ -752,7 +730,7 @@ loc_1c5fc:
 
 play_half:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1c602
-	jsr	sub_1b926(pc)                       	; 1c606
+	jsr	hook_empty_1(pc)                       	; 1c606
 	jsr	copy_team_names                           	; 1c60a
 	movea.l	$4(a6),a2                           	; 1c610
 	jsr	(a2)                                	; 1c614
@@ -760,7 +738,7 @@ play_half:
 	jsr	show_screen_4pl                     	; 1c61c
 	move.w	#$f,d0                              	; 1c622
 	lea.l	$dff180.l,a0                        	; 1c626
-	lea.l	dat_2af5e,a1                        	; 1c62c
+	lea.l	current_colour1,a1                        	; 1c62c
 
 loc_1c632:
 	clr.w	(a0)+                               	; 1c632

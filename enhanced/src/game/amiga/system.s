@@ -19,7 +19,7 @@ show_screen_4pl:
 	jsr	wait_top(pc)                        	; 26e98
 	lea.l	$dff000.l,a4                        	; 26e9c
 	move.w	#$3a0,$96(a4)                       	; 26ea2
-	lea.l	dat_27008,a3                        	; 26ea8
+	lea.l	menu_copper,a3                        	; 26ea8
 	move.l	a3,$80(a4)                          	; 26eae
 	move.w	$88(a4),d0                          	; 26eb2
 	move.w	#$4200,$100(a4)                     	; 26eb6
@@ -31,34 +31,34 @@ show_screen_4pl:
 	move.w	#$2c81,$8e(a4)                      	; 26eda
 	move.w	#$2cc1,$90(a4)                      	; 26ee0
 	move.l	a2,d0                               	; 26ee6
-	move.w	d0,dat_2700e                        	; 26ee8
+	move.w	d0,menu_copper_p1_low                        	; 26ee8
 	swap	d0                                  	; 26eee
-	move.w	d0,dat_2700a                        	; 26ef0
+	move.w	d0,menu_copper_p1_high                        	; 26ef0
 	swap	d0                                  	; 26ef6
 	addi.l	#$28,d0                             	; 26ef8
-	move.w	d0,dat_27016                        	; 26efe
+	move.w	d0,menu_copper_p2_low                        	; 26efe
 	swap	d0                                  	; 26f04
-	move.w	d0,dat_27012                        	; 26f06
+	move.w	d0,menu_copper_p2_high                        	; 26f06
 	swap	d0                                  	; 26f0c
 	addi.l	#$28,d0                             	; 26f0e
-	move.w	d0,dat_2701e                        	; 26f14
+	move.w	d0,menu_copper_p3_low                        	; 26f14
 	swap	d0                                  	; 26f1a
-	move.w	d0,dat_2701a                        	; 26f1c
+	move.w	d0,menu_copper_p3_high                        	; 26f1c
 	swap	d0                                  	; 26f22
 	addi.l	#$28,d0                             	; 26f24
-	move.w	d0,dat_27026                        	; 26f2a
+	move.w	d0,menu_copper_p4_low                        	; 26f2a
 	swap	d0                                  	; 26f30
-	move.w	d0,dat_27022                        	; 26f32
+	move.w	d0,menu_copper_p4_high                        	; 26f32
 	swap	d0                                  	; 26f38
 	move.w	#$8380,$96(a4)                      	; 26f3a
 	move.w	#$20,$96(a4)                        	; 26f40
 	rts	                                    	; 26f46
 
-sub_26f48:
+show_screen_5pl:
 	jsr	wait_top(pc)                        	; 26f48
 	lea.l	$dff000.l,a4                        	; 26f4c
 	move.w	#$3a0,$96(a4)                       	; 26f52
-	lea.l	dat_27008,a3                        	; 26f58
+	lea.l	menu_copper,a3                        	; 26f58
 	move.l	a3,$80(a4)                          	; 26f5e
 	move.w	$88(a4),d0                          	; 26f62
 	move.w	#$5200,$100(a4)                     	; 26f66
@@ -70,66 +70,66 @@ sub_26f48:
 	move.w	#$2c81,$8e(a4)                      	; 26f8a
 	move.w	#$2cc1,$90(a4)                      	; 26f90
 	move.l	a2,d0                               	; 26f96
-	move.w	d0,dat_2700e                        	; 26f98
+	move.w	d0,menu_copper_p1_low                        	; 26f98
 	swap	d0                                  	; 26f9e
-	move.w	d0,dat_2700a                        	; 26fa0
+	move.w	d0,menu_copper_p1_high                        	; 26fa0
 	swap	d0                                  	; 26fa6
 	addi.l	#$28,d0                             	; 26fa8
-	move.w	d0,dat_27016                        	; 26fae
+	move.w	d0,menu_copper_p2_low                        	; 26fae
 	swap	d0                                  	; 26fb4
-	move.w	d0,dat_27012                        	; 26fb6
+	move.w	d0,menu_copper_p2_high                        	; 26fb6
 	swap	d0                                  	; 26fbc
 	addi.l	#$28,d0                             	; 26fbe
-	move.w	d0,dat_2701e                        	; 26fc4
+	move.w	d0,menu_copper_p3_low                        	; 26fc4
 	swap	d0                                  	; 26fca
-	move.w	d0,dat_2701a                        	; 26fcc
+	move.w	d0,menu_copper_p3_high                        	; 26fcc
 	swap	d0                                  	; 26fd2
 	addi.l	#$28,d0                             	; 26fd4
-	move.w	d0,dat_27026                        	; 26fda
+	move.w	d0,menu_copper_p4_low                        	; 26fda
 	swap	d0                                  	; 26fe0
-	move.w	d0,dat_27022                        	; 26fe2
+	move.w	d0,menu_copper_p4_high                        	; 26fe2
 	swap	d0                                  	; 26fe8
 	addi.l	#$28,d0                             	; 26fea
-	move.w	d0,dat_2702e                        	; 26ff0
+	move.w	d0,menu_copper_p5_low                        	; 26ff0
 	swap	d0                                  	; 26ff6
-	move.w	d0,dat_2702a                        	; 26ff8
+	move.w	d0,menu_copper_p5_high                        	; 26ff8
 	swap	d0                                  	; 26ffe
 	move.w	#$8380,$96(a4)                      	; 27000
 	rts	                                    	; 27006
 
 ; copper list for the 4-plane screens
 	section	copper_menu,data_c
-dat_27008:
+menu_copper:
 	dc.w	$00e0                               	; 27008
 
-dat_2700a:
+menu_copper_p1_high:
 	dc.w	$0003,$00e2                         	; 2700a
 
-dat_2700e:
+menu_copper_p1_low:
 	dc.w	$0000,$00e4                         	; 2700e
 
-dat_27012:
+menu_copper_p2_high:
 	dc.w	$0003,$00e6                         	; 27012
 
-dat_27016:
+menu_copper_p2_low:
 	dc.w	$0000,$00e8                         	; 27016
 
-dat_2701a:
+menu_copper_p3_high:
 	dc.w	$0003,$00ea                         	; 2701a
 
-dat_2701e:
+menu_copper_p3_low:
 	dc.w	$0000,$00ec                         	; 2701e
 
-dat_27022:
+menu_copper_p4_high:
 	dc.w	$0003,$00ee                         	; 27022
 
-dat_27026:
+menu_copper_p4_low:
 	dc.w	$0000,$00f0                         	; 27026
 
-dat_2702a:
+menu_copper_p5_high:
 	dc.w	$0000,$00f2                         	; 2702a
 
-dat_2702e:
+menu_copper_p5_low:
 	dc.w	$0000,$ffff,$fffe                   	; 2702e
 
 
@@ -221,18 +221,18 @@ key_to_ascii:
 rnd_seed:
 	dc.b	$01,$c5,$be                         	; 270ec
 
-dat_270ef:
+rnd_seed_byte3:
 	dc.b	$29,$60                             	; 270ef
 
-dat_270f1:
+rnd_seed_byte5:
 	dc.b	$6e                                 	; 270f1
 
 ; shift-register generator, result in rnd_seed
 random:
 	movem.l	d0-d1/a0,-(a7)                      	; 270f2
-	move.b	dat_270ef(pc),d1                    	; 270f6
+	move.b	rnd_seed_byte3(pc),d1                    	; 270f6
 	lsr.b	#$3,d1                              	; 270fa
-	move.b	dat_270f1(pc),d0                    	; 270fc
+	move.b	rnd_seed_byte5(pc),d0                    	; 270fc
 	eor.b	d0,d1                               	; 27100
 	roxr.b	#$1,d1                              	; 27102
 	lea.l	rnd_seed(pc),a0                     	; 27104

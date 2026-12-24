@@ -112,8 +112,8 @@ loc_2158e:
 
 ; D0,D1 = target -> D4 = compass direction 0-7
 direction_to:
-	move.w	d2,dat_2160c                        	; 21590
-	move.w	d3,dat_2160e                        	; 21596
+	move.w	d2,direction_save_d2                	; 21590
+	move.w	d3,direction_save_d3                	; 21596
 	moveq	#0,d4                               	; 2159c
 	sub.w	0(a5),d0                            	; 2159e
 	sub.w	$4(a5),d1                           	; 215a2
@@ -160,19 +160,19 @@ loc_215f4:
 	eori.w	#$2,d4                              	; 215fa
 
 loc_215fe:
-	move.w	dat_2160c,d2                        	; 215fe
-	move.w	dat_2160e,d3                        	; 21604
+	move.w	direction_save_d2,d2                	; 215fe
+	move.w	direction_save_d3,d3                	; 21604
 	rts	                                    	; 2160a
 
-dat_2160c:
+direction_save_d2:
 	dc.w	$0000                               	; 2160c
 
-dat_2160e:
+direction_save_d3:
 	dc.w	$0000                               	; 2160e
 
 direction_to_ball:
-	move.w	d2,dat_2169e                        	; 21610
-	move.w	d3,dat_216a0                        	; 21616
+	move.w	d2,ball_direction_save_d2           	; 21610
+	move.w	d3,ball_direction_save_d3           	; 21616
 	move.w	0(a5),d0                            	; 2161c
 	move.w	$4(a5),d1                           	; 21620
 	moveq	#0,d4                               	; 21624
@@ -223,14 +223,14 @@ loc_21680:
 loc_2168a:
 	addq.w	#$4,d4                              	; 2168a
 	andi.w	#$7,d4                              	; 2168c
-	move.w	dat_2169e,d2                        	; 21690
-	move.w	dat_216a0,d3                        	; 21696
+	move.w	ball_direction_save_d2,d2           	; 21690
+	move.w	ball_direction_save_d3,d3           	; 21696
 	rts	                                    	; 2169c
 
-dat_2169e:
+ball_direction_save_d2:
 	dc.w	$0000                               	; 2169e
 
-dat_216a0:
+ball_direction_save_d3:
 	dc.w	$0000                               	; 216a0
 
 ; steers ahead of a fast ball using intercept_table
@@ -755,12 +755,12 @@ loc_21d1c:
 	move.w	#$548,d1                            	; 21d20
 
 loc_21d24:
-	move.w	d0,dat_21db2                        	; 21d24
-	move.w	d1,dat_21db4                        	; 21d2a
+	move.w	d0,long_kick_x                      	; 21d24
+	move.w	d1,long_kick_y                      	; 21d2a
 	jsr	direction_to(pc)                    	; 21d30
 	move.w	d4,$8(a5)                           	; 21d34
-	move.w	dat_21db2,d0                        	; 21d38
-	move.w	dat_21db4,d1                        	; 21d3e
+	move.w	long_kick_x,d0                      	; 21d38
+	move.w	long_kick_y,d1                      	; 21d3e
 	jsr	distance_sq(pc)                     	; 21d44
 	jsr	isqrt(pc)                           	; 21d48
 	asr.w	#$2,d0                              	; 21d4c
@@ -789,10 +789,10 @@ loc_21d24:
 	jsr	sfx_ch0_if_free                     	; 21daa
 	rts	                                    	; 21db0
 
-dat_21db2:
+long_kick_x:
 	dc.w	$0000                               	; 21db2
 
-dat_21db4:
+long_kick_y:
 	dc.w	$0000                               	; 21db4
 
 clear_ball:
@@ -1167,24 +1167,24 @@ chase_ball_jump:
 
 choose_controlled_player:
 	tst.l	$12(a0)                             	; 22326
-	beq.w	loc_223e8                           	; 2232a
+	beq.w	control_done                        	; 2232a
 	movea.l	$16(a0),a5                          	; 2232e
 	tst.l	$9e(a5)                             	; 22332
-	bne.w	loc_2234a                           	; 22336
+	bne.w	control_shown                       	; 22336
 	movea.l	$a(a0),a4                           	; 2233a
 	tst.w	$9e(a4)                             	; 2233e
-	bne.w	loc_223c4                           	; 22342
-	bra.w	loc_22388                           	; 22346
+	bne.w	control_nearest                     	; 22342
+	bra.w	control_by_stick                    	; 22346
 
-loc_2234a:
+control_shown:
 	cmpa.l	$a(a0),a5                           	; 2234a
-	beq.w	loc_223e8                           	; 2234e
+	beq.w	control_done                        	; 2234e
 	movea.l	$a(a0),a4                           	; 22352
 	cmpi.l	#$240,$16(a5)                       	; 22356
-	blt.w	loc_223c4                           	; 2235e
+	blt.w	control_nearest                     	; 2235e
 	movea.l	$12(a0),a2                          	; 22362
 	tst.w	$2(a2)                              	; 22366
-	bmi.w	loc_223c4                           	; 2236a
+	bmi.w	control_nearest                     	; 2236a
 		; bug: nothing loads D0,D1 (the ball was surely meant). They still hold the pattern of the bar under the player
 	jsr	direction_to(pc)                    	; 2236e
 	sub.w	$8(a5),d4                           	; 22372
@@ -1194,13 +1194,13 @@ loc_2234a:
 loc_2237e:
 	subq.w	#$3,d4                              	; 2237e
 	cmpi.w	#$3,d4                              	; 22380
-	bcc.w	loc_223e8                           	; 22384
+	bcc.w	control_done                        	; 22384
 
-loc_22388:
+control_by_stick:
 	jsr	scan_from_ball(pc)                  	; 22388
 	movea.l	$12(a0),a2                          	; 2238c
 	move.w	(a2),d6                             	; 22390
-	bmi.w	loc_223c4                           	; 22392
+	bmi.w	control_nearest                     	; 22392
 	btst	d6,d2                               	; 22396
 	bne.w	loc_223b4                           	; 22398
 	addq.w	#$1,d6                              	; 2239c
@@ -1210,29 +1210,29 @@ loc_22388:
 	subq.w	#$2,d6                              	; 223a8
 	andi.w	#$7,d6                              	; 223aa
 	btst	d6,d2                               	; 223ae
-	beq.w	loc_223e8                           	; 223b0
+	beq.w	control_done                        	; 223b0
 
 loc_223b4:
 	lea.l	near_team_player,a3                 	; 223b4
 	lsl.w	#$2,d6                              	; 223ba
 	move.l	(a3,d6.w),d0                        	; 223bc
-	bra.w	loc_223c8                           	; 223c0
+	bra.w	control_change                      	; 223c0
 
-loc_223c4:
+control_nearest:
 	move.l	$a(a0),d0                           	; 223c4
 
-loc_223c8:
+control_change:
 	movea.l	d0,a3                               	; 223c8
-	beq.w	loc_223e8                           	; 223ca
+	beq.w	control_done                        	; 223ca
 	cmpa.l	a3,a5                               	; 223ce
-	beq.w	loc_223e8                           	; 223d0
+	beq.w	control_done                        	; 223d0
 	tst.w	$14(a3)                             	; 223d4
-	beq.w	loc_223e8                           	; 223d8
+	beq.w	control_done                        	; 223d8
 	cmpa.l	$4(a0),a3                           	; 223dc
-	beq.w	loc_223e8                           	; 223e0
+	beq.w	control_done                        	; 223e0
 	move.l	d0,$16(a0)                          	; 223e4
 
-loc_223e8:
+control_done:
 	rts	                                    	; 223e8
 
 ; the keeper walks slower the further his side is ahead, and runs in the last minute if behind

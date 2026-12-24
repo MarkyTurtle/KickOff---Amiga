@@ -926,7 +926,7 @@ keeper_slide:
 ; the computer picks one of six at random; a joystick keeper picks with stick and fire
 keeper_penalty_guess:
 	move.l	$12(a0),d2                          	; 26c5c
-	beq.w	loc_26c7e                           	; 26c60
+	beq.w	keeper_guess_random                           	; 26c60
 	movea.l	d2,a2                               	; 26c64
 	tst.w	$2(a2)                              	; 26c66
 	bpl.w	loc_26c74                           	; 26c6a
@@ -937,7 +937,7 @@ loc_26c74:
 	clr.w	$a(a5)                              	; 26c74
 	jmp	keeper_run_draw                           	; 26c78
 
-loc_26c7e:
+keeper_guess_random:
 	jsr	random                              	; 26c7e
 	move.w	rnd_seed,d0                         	; 26c84
 	andi.l	#$ffff,d0                           	; 26c8a
@@ -949,16 +949,16 @@ loc_26c7e:
 	addi.w	#$3,d0                              	; 26ca0
 
 loc_26ca4:
-	jmp	loc_26caa                           	; 26ca4
+	jmp	keeper_guess_dive                           	; 26ca4
 
-loc_26caa:
+keeper_guess_dive:
 	moveq	#0,d2                               	; 26caa
 	move.w	d0,d1                               	; 26cac
 	bmi.w	loc_26cce                           	; 26cae
 	addq.w	#$1,d1                              	; 26cb2
 	andi.w	#$7,d1                              	; 26cb4
 	cmpi.w	#$3,d1                              	; 26cb8
-	blt.w	loc_26d58                           	; 26cbc
+	blt.w	keeper_guess_high                           	; 26cbc
 	move.w	#$20,d2                             	; 26cc0
 	btst	#$2,d0                              	; 26cc4
 	beq.w	loc_26cce                           	; 26cc8
@@ -968,7 +968,7 @@ loc_26cce:
 	muls.w	#$1388,d2                           	; 26cce
 	move.l	d2,keeper_slide_speed                        	; 26cd2
 	move.w	keeper_slide_speed,d0                        	; 26cd8
-	beq.w	loc_26d32                           	; 26cde
+	beq.w	keeper_guess_crouch                           	; 26cde
 	bmi.w	loc_26cfe                           	; 26ce2
 	move.w	#$1,$8(a5)                          	; 26ce6
 	tst.w	$8(a0)                              	; 26cec
@@ -990,7 +990,7 @@ loc_26d12:
 	clr.w	$a(a5)                              	; 26d28
 	jmp	keeper_dive_low_draw                           	; 26d2c
 
-loc_26d32:
+keeper_guess_crouch:
 	move.w	#$33,$c(a5)                         	; 26d32
 	move.w	#$0,$9c(a5)                         	; 26d38
 	clr.w	$10(a5)                             	; 26d3e
@@ -999,7 +999,7 @@ loc_26d32:
 	jsr	face_ball                           	; 26d4c
 	jmp	keeper_run_draw                           	; 26d52
 
-loc_26d58:
+keeper_guess_high:
 	moveq	#0,d2                               	; 26d58
 	tst.w	d0                                  	; 26d5a
 	beq.w	loc_26d6e                           	; 26d5c
@@ -1012,7 +1012,7 @@ loc_26d6e:
 	muls.w	#$1388,d2                           	; 26d6e
 	move.l	d2,keeper_slide_speed                        	; 26d72
 	move.w	keeper_slide_speed,d0                        	; 26d78
-	beq.w	loc_26dd2                           	; 26d7e
+	beq.w	keeper_guess_jump                           	; 26d7e
 	bmi.w	loc_26d9e                           	; 26d82
 	move.w	#$1,$8(a5)                          	; 26d86
 	tst.w	$8(a0)                              	; 26d8c
@@ -1034,7 +1034,7 @@ loc_26db2:
 	clr.w	$a(a5)                              	; 26dc8
 	jmp	keeper_dive_high_draw                           	; 26dcc
 
-loc_26dd2:
+keeper_guess_jump:
 	move.w	#$25,$9c(a5)                        	; 26dd2
 	move.w	#$1,$c(a5)                          	; 26dd8
 	clr.w	$10(a5)                             	; 26dde
