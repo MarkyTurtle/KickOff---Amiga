@@ -8,7 +8,9 @@ Dino Dini / Anco, 1989, version 1.1: a disassembly of the original Amiga disk.
 | [`original/docs/DISK.md`](original/docs/DISK.md) | The disk and its file formats, and the deleted file still on it |
 | [`original/docs/GAME.md`](original/docs/GAME.md) | How the game was made and how it works |
 | [`original/docs/CONTROLS.md`](original/docs/CONTROLS.md) | **How to play it**: joystick, FIRE, set pieces, keys and menus, and the code behind them |
-| [`original/docs/PLAY.md`](original/docs/PLAY.md) | How a match is played: phases, player and goalkeeper states, how the computer decides |
+| [`original/docs/PLAY.md`](original/docs/PLAY.md) | How a match is played: phases, player and goalkeeper states |
+| [`original/docs/AI.md`](original/docs/AI.md) | How the computer plays: every decision, how often it is taken, and the weak points |
+| [`original/docs/EXPANSIONS.md`](original/docs/EXPANSIONS.md) | Extra Time and the other expansion disks, and whether they work |
 | [`original/docs/DISPLAY.md`](original/docs/DISPLAY.md) | Scrolling, players, panel, radar, text and menus |
 | [`original/docs/AUDIO.md`](original/docs/AUDIO.md) | Samples, the sound scripts, and which event plays what |
 | [`original/docs/IO.md`](original/docs/IO.md) | Joystick and keyboard hardware, files, floppy driver, interrupts |

@@ -5,12 +5,14 @@ This is the overview. Each part has its own document:
 | | | Source |
 |---|---|---|
 | [CONTROLS.md](CONTROLS.md) | Joystick, FIRE and keys: how to play, and how the code decides | `engine/players.s`, `input.s`, `kicks.s` |
-| [PLAY.md](PLAY.md) | Match phases, player and goalkeeper states, computer players | `engine/rules.s`, `players.s`, `keeper.s`, `kicks.s` |
+| [AI.md](AI.md) | How the computer plays, how well, and its weak points | `engine/players.s`, `kicks.s`, `keeper.s` |
+| [PLAY.md](PLAY.md) | Match phases, player and goalkeeper states | `engine/rules.s`, `players.s`, `keeper.s`, `kicks.s` |
 | [DISPLAY.md](DISPLAY.md) | Scrolling, players, panel, radar, text, menus | `engine/scroll.s`, `sprites.s`, `text.s`, `panel.s`, `radar.s`, `frontend/scoreboard.s` |
 | [AUDIO.md](AUDIO.md) | Samples, scripts, which event plays what | `engine/sound.s` |
 | [IO.md](IO.md) | Joystick and keyboard hardware, files, floppy driver, interrupts | `amiga/`, `engine/input.s` |
 | [DATA.md](DATA.md) | Records and tables | `data/` |
 | [DISK.md](DISK.md) | The disk and file formats | |
+| [EXPANSIONS.md](EXPANSIONS.md) | Extra Time and the other expansion disks | |
 
 Addresses are run-time addresses; the game loads at `$1B000`. Timings are from FS-UAE (cycle-exact A500, 512K chip +
 512K slow, AROS ROM), not real hardware.

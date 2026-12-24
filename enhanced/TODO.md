@@ -51,6 +51,8 @@ Nothing here is started or decided.
 | Do CPU work during blits | Every blit is followed by a busy wait | Medium | Low |
 | Cheaper player stage | 85% of the work: many repeated distance and direction calculations, a divide-based square root and random ranges | Medium | Medium: must not change play |
 | Masked, double-buffered players | XOR gives wrong colours where players overlap. Needs about 30K for a second playfield. Do the two above first | High | Medium |
+| Extra Time's features: playing surfaces, more formations and referees, after-touch, shot power | Most are small changes to numbers and tables, see `original/docs/EXPANSIONS.md`. An image of the disk would show how the author did it | Low to medium each | Make them optional |
+| Better computer players | Aim away from the goalkeeper, choose formations by the score, see `original/docs/AI.md` | Low each | Changes the difficulty, so make it optional |
 
 The game already updates at 50 Hz, so a frame-rate rewrite would gain almost nothing.
 
