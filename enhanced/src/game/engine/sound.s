@@ -5,15 +5,10 @@
 load_sounds:
 	move.w	#$f,$dff096.l                       	; 254f4
 	move.l	a5,dat_2bacc                        	; 254fc
-	move.l	#$3ed,d2                            	; 25502
 	lea.l	dat_2ad70,a2                        	; 25508
 	move.l	a2,d1                               	; 2550e
-	jsr	dos_open                            	; 25510
-	move.l	d0,dat_2bac8                        	; 25516
 	move.l	a5,d2                               	; 2551c
-	move.l	#$11170,d3                          	; 2551e
-	move.l	dat_2bac8,d1                        	; 25524
-	jsr	dos_read                            	; 2552a
+	jsr	load_file
 	movea.l	(a5),a2                             	; 25530
 	adda.l	a5,a2                               	; 25532
 	move.w	(a2)+,d0                            	; 25534
@@ -22,8 +17,6 @@ load_sounds:
 	ext.l	d0                                  	; 2553e
 	add.l	a2,d0                               	; 25540
 	movea.l	d0,a5                               	; 25542
-	move.l	dat_2bac8,d1                        	; 25544
-	jsr	dos_close                           	; 2554a
 	jsr	sub_255b8                           	; 25550
 	jsr	sub_255a0                           	; 25556
 	lea.l	dat_2ae40,a2                        	; 2555c

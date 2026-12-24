@@ -19,22 +19,24 @@ loc_1d65e:
 	move.l	a5,dat_28dee                        	; 1d65e
 	rts	                                    	; 1d664
 
+; the original returned to kload. There is nothing to return to: stop, with a red screen
 fatal_exit:
-	movea.l	dat_2b32c,a7                        	; 1d666
-	rts	                                    	; 1d66c
+	move.w	#$f00,$dff180.l
+	bra.s	fatal_exit
 	dc.w	$4efa,$fffe                         	; 1d66e
 		; load pitch, sounds, player sheets, fonts, corner selector
 	dc.w	$0000                               	; 1d672
 
 engine_load:
 	lea.l	chip_heap,a5				; everything loaded or drawn goes here, in order
+	jsr	load_start_pack
 	jsr	load_pitch                          	; 1d67a
 	jsr	sub_1b8a6                           	; 1d680
 	jsr	load_sounds                         	; 1d686
 	jsr	load_player_sheets                  	; 1d68c
 	jsr	load_font                           	; 1d692
 	jsr	load_corner_selector                	; 1d698
-	jsr	resident_load				; while the title picture is up
+	jsr	load_kept_packs				; while the title picture is up
 	jsr	sub_1f74e                           	; 1d69e
 	rts	                                    	; 1d6a4
 

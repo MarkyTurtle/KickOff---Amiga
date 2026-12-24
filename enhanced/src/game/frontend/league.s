@@ -617,128 +617,139 @@ loc_1ce48:
 loc_1ce70:
 	rts	                                    	; 1ce70
 
+; buffers for league files: the menu picture's scratch memory, past the picture
 sub_1ce72:
-	movea.l	dat_2b4e4,a0                        	; 1ce72
-	adda.l	#$a000,a0                           	; 1ce78
-	move.l	a0,dat_2b052                        	; 1ce7e
-	movea.l	dat_2b4e4,a0                        	; 1ce84
-	adda.l	#$a200,a0                           	; 1ce8a
-	move.l	a0,dat_2b056                        	; 1ce90
-	move.l	#$0,d1                              	; 1ce96
-	jsr	sub_1cefe                           	; 1ce9c
-	jsr	sub_1ceb0                           	; 1cea2
-	move.l	d0,dat_2b05a                        	; 1cea8
-	rts	                                    	; 1ceae
+	movea.l	dat_2b4e4,a0
+	adda.l	#$a000,a0
+	move.l	a0,dat_2b052
+	adda.l	#$200,a0
+	move.l	a0,dat_2b056
+	rts
 
-sub_1ceb0:
-	movea.l	dat_2b052,a0                        	; 1ceb0
-	move.w	#$7f,d1                             	; 1ceb6
-	moveq	#1,d0                               	; 1ceba
-	lsr.l	#$1,d0                              	; 1cebc
+; A league is an AmigaDOS file, NAME.LGE: $FADEBADE, name (16 bytes), league (258 bytes), as the original wrote to
+; raw sectors. On the game's own disk they go in the drawer LEAGUES, on any other disk in the root
+LEAGUE_FILE	equ	4+16+258
 
-loc_1cebe:
-	move.l	(a0)+,d2                            	; 1cebe
-	addx.l	d2,d0                               	; 1cec0
-	dbra	d1,loc_1cebe                        	; 1cec2
-	neg.l	d0                                  	; 1cec6
-	rts	                                    	; 1cec8
+; checks the disk in the drive, and chooses the drawer for it. Error in D0, with the flags set for it
+league_drawer:
+	movem.l	d1/a0-a1,-(a7)
+	movea.l	dat_2b052,a0
+	jsr	check_disk
+	bne.s	.done
+	jsr	program_disk
+	seq	on_program_disk
+	lea	root_drawer,a0
+	bne.s	.copy
+	lea	leagues_drawer,a0
+.copy:
+	lea	league_path,a1
+.next:
+	move.b	(a0)+,(a1)+
+	bne.s	.next
+	subq.l	#1,a1
+	move.l	a1,league_path_end
+	moveq	#0,d0
+.done:
+	movem.l	(a7)+,d1/a0-a1
+	tst.l	d0
+	rts
 
-sub_1ceca:
-	movem.l	d0-d1/a0-a1,-(a7)                   	; 1ceca
-	movea.l	$4.w,a6                             	; 1cece
-	jsr	-$96(a6)                            	; 1ced2
-	move.l	d0,dat_1cefa                        	; 1ced6
-	movem.l	(a7)+,d0-d1/a0-a1                   	; 1cedc
-	rts	                                    	; 1cee0
+; A4 = name. Returns A0 = path of its file
+league_file:
+	movem.l	a1/a4,-(a7)
+	movea.l	league_path_end,a1
+	cmpi.b	#'/',-1(a1)
+	beq.s	.name
+	cmpi.b	#':',-1(a1)
+	beq.s	.name
+	move.b	#'/',(a1)+
+.name:
+	move.b	(a4)+,(a1)+
+	bne.s	.name
+	subq.l	#1,a1
+	lea	league_suffix,a0
+.suffix:
+	move.b	(a0)+,(a1)+
+	bne.s	.suffix
+	lea	league_path,a0
+	movem.l	(a7)+,a1/a4
+	rts
 
-sub_1cee2:
-	movem.l	d0-d1/a0-a1,-(a7)                   	; 1cee2
-	movea.l	$4.w,a6                             	; 1cee6
-	move.l	dat_1cefa,d0                        	; 1ceea
-	jsr	-$9c(a6)                            	; 1cef0
-	movem.l	(a7)+,d0-d1/a0-a1                   	; 1cef4
-	rts	                                    	; 1cef8
+on_program_disk:
+	dc.b	0
+root_drawer:
+	dc.b	'DF0:',0
+leagues_drawer:
+	dc.b	'DF0:LEAGUES',0
+league_suffix:
+	dc.b	'.LGE',0
+league_path:
+	dcb.b	40,0
+	even
+league_path_end:
+	dc.l	0
 
-dat_1cefa:
-	dc.w	$0000,$0000                         	; 1cefa
-
-sub_1cefe:
-	movem.l	d1-d7/a0-a6,-(a7)                   	; 1cefe
-	addi.l	#$2,d1                              	; 1cf02
-	jsr	sub_1ceca(pc)                       	; 1cf08
-	move.w	sr,-(a7)                            	; 1cf0c
-	ori.w	#$700,sr                            	; 1cf0e
-	move.l	#$0,d0                              	; 1cf12
-	move.l	#$1,d2                              	; 1cf18
-	move.l	#$0,d3                              	; 1cf1e
-	movea.l	dat_2b052,a0                        	; 1cf24
-	movea.l	dat_2b056,a1                        	; 1cf2a
-	jsr	disk_rw                             	; 1cf30
-	move.w	(a7)+,sr                            	; 1cf36
-	jsr	sub_1cee2(pc)                       	; 1cf38
-	movem.l	(a7)+,d1-d7/a0-a6                   	; 1cf3c
-	rts	                                    	; 1cf40
-
-sub_1cf42:
-	movem.l	d1-d7/a0-a6,-(a7)                   	; 1cf42
-	addi.l	#$2,d1                              	; 1cf46
-	jsr	sub_1ceca(pc)                       	; 1cf4c
-	move.w	sr,-(a7)                            	; 1cf50
-	ori.w	#$700,sr                            	; 1cf52
-	move.l	#$0,d0                              	; 1cf56
-	move.l	#$1,d2                              	; 1cf5c
-	move.l	#$ffffffff,d3                       	; 1cf62
-	movea.l	dat_2b052,a0                        	; 1cf68
-	movea.l	dat_2b056,a1                        	; 1cf6e
-	jsr	disk_rw                             	; 1cf74
-	move.w	(a7)+,sr                            	; 1cf7a
-	jsr	sub_1cee2(pc)                       	; 1cf7c
-	movem.l	(a7)+,d1-d7/a0-a6                   	; 1cf80
-	rts	                                    	; 1cf84
-	move.w	#$a,dat_2b394                       	; 1cf86
-	move.w	#$a,dat_2b396                       	; 1cf8e
-	jsr	print_string                        	; 1cf96
-	jsr	key_wait                            	; 1cf9c
-	jmp	fatal_exit                          	; 1cfa2
-
-sub_1cfa8:
-	move.w	#$f,d0                              	; 1cfa8
-	movea.l	dat_2b052,a4                        	; 1cfac
-	adda.l	#$4,a4                              	; 1cfb2
-
-loc_1cfb8:
-	move.b	(a4)+,(a3)+                         	; 1cfb8
-	dbra	d0,loc_1cfb8                        	; 1cfba
-	rts	                                    	; 1cfbe
-
+; lists the leagues on the disk, at most 20. Their number goes in D7 and dat_2b04c. D0 = error
 sub_1cfc0:
-	lea.l	dat_2b18e,a3                        	; 1cfc0
-	moveq	#0,d7                               	; 1cfc6
-	move.l	#$0,d6                              	; 1cfc8
-
-loc_1cfce:
-	move.l	d6,d1                               	; 1cfce
-	jsr	sub_1cefe(pc)                       	; 1cfd0
-	tst.w	d0                                  	; 1cfd4
-	bmi.w	loc_1d012                           	; 1cfd6
-	movea.l	dat_2b052,a0                        	; 1cfda
-	move.l	(a0)+,d0                            	; 1cfe0
-	cmpi.l	#$fadebade,d0                       	; 1cfe2
-	bne.w	loc_1d00a                           	; 1cfe8
-	jsr	sub_1cfa8(pc)                       	; 1cfec
-	move.w	#$f,dat_2b398                       	; 1cff0
-	jsr	sub_1d060                           	; 1cff8
-	addq.l	#$1,d6                              	; 1cffe
-	addi.w	#$1,d7                              	; 1d000
-	cmpi.w	#$14,d7                             	; 1d004
-	blt.s	loc_1cfce                           	; 1d008
-
-loc_1d00a:
-	move.w	d7,dat_2b04c                        	; 1d00a
-	clr.l	d0                                  	; 1d010
-
-loc_1d012:
-	rts	                                    	; 1d012
+	moveq	#0,d6
+	moveq	#0,d7
+	jsr	league_drawer(pc)
+	bne.w	.done
+	lea	league_path,a0
+	movea.l	dat_2b056,a1
+	moveq	#DOS_DIRECTORY,d0
+	jsr	dos_call
+	jsr	dos_motor_off
+	tst.l	dos_error
+	bne.w	.done
+	movea.l	dat_2b056,a2			; 32 bytes each: type, length of name, name
+	lea.l	dat_2b18e,a3
+	move.l	dos_length,d5
+	bra.s	.next
+.entry:
+	tst.b	(a2)				; 2 = drawer, -3 = file
+	bpl.s	.skip
+	moveq	#0,d0
+	move.b	1(a2),d0
+	subq.w	#4,d0				; without .LGE
+	ble.s	.skip
+	cmpi.w	#15,d0				; longer than the game can type
+	bgt.s	.skip
+	lea	2(a2,d0.w),a0
+	lea	league_suffix,a1
+	moveq	#3,d1
+.suffix:
+	move.b	(a0)+,d2
+	move.b	(a1)+,d3
+	eor.b	d2,d3
+	andi.b	#$df,d3
+	bne.s	.skip
+	dbra	d1,.suffix
+	lea	2(a2),a0
+	movea.l	a3,a1
+	subq.w	#1,d0
+.name:
+	move.b	(a0)+,(a1)+
+	dbra	d0,.name
+	clr.b	(a1)
+	move.w	#$f,dat_2b398
+	jsr	sub_1d060
+	lea	16(a3),a3
+	addq.l	#1,d6
+	addq.w	#1,d7
+	cmpi.w	#$14,d7
+	beq.s	.listed
+.skip:
+	lea	32(a2),a2
+.next:
+	subq.l	#1,d5
+	bpl.s	.entry
+.listed:
+	moveq	#0,d0
+.done:
+	move.w	d7,dat_2b04c
+	tst.l	d0
+	rts
 
 sub_1d014:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1d014
@@ -984,33 +995,30 @@ sub_1d316:
 	jsr	sub_1c678(pc)                       	; 1d362
 	rts	                                    	; 1d366
 
+; asks for the data disk. Any AmigaDOS disk will do, the game's own included
 sub_1d368:
-	jsr	sub_1b926                           	; 1d368
-	jsr	sub_1d2c4(pc)                       	; 1d36e
-	jsr	sub_1bb06                           	; 1d372
-	jsr	sub_1d2c4(pc)                       	; 1d378
-	move.l	#$0,d1                              	; 1d37c
-	jsr	sub_1cefe(pc)                       	; 1d382
-	tst.l	d0                                  	; 1d386
-	bne.s	sub_1d368                           	; 1d388
-	jsr	sub_1ceb0(pc)                       	; 1d38a
-	cmp.l	dat_2b05a,d0                        	; 1d38e
-	beq.s	sub_1d368                           	; 1d394
-	rts	                                    	; 1d396
+	jsr	sub_1b926
+	jsr	sub_1d2c4(pc)
+	jsr	sub_1bb06
+	jsr	sub_1d2c4(pc)
+	rts	
 
+; asks for the game's disk back, if it was taken out and the game still needs it
 sub_1d398:
-	jsr	sub_1b926                           	; 1d398
-	jsr	sub_1d316(pc)                       	; 1d39e
-	jsr	sub_1bb06                           	; 1d3a2
-	jsr	sub_1d316(pc)                       	; 1d3a8
-	move.l	#$0,d1                              	; 1d3ac
-	jsr	sub_1cefe(pc)                       	; 1d3b2
-	tst.l	d0                                  	; 1d3b6
-	bne.s	sub_1d398                           	; 1d3b8
-	jsr	sub_1ceb0(pc)                       	; 1d3ba
-	cmp.l	dat_2b05a,d0                        	; 1d3be
-	bne.s	sub_1d398                           	; 1d3c4
-	rts	                                    	; 1d3c6
+	tst.l	league_pack
+	bne.s	.done
+	tst.b	on_program_disk
+	bne.s	.done
+.ask:
+	jsr	sub_1b926
+	jsr	sub_1d316(pc)
+	jsr	sub_1bb06
+	jsr	sub_1d316(pc)
+	movea.l	dat_2b052,a0
+	jsr	program_disk
+	bne.s	.ask
+.done:
+	rts	
 
 sub_1d3c8:
 	move.l	#$27ff,d0                           	; 1d3c8
@@ -1030,22 +1038,22 @@ sub_1d3dc:
 	jsr	sub_1e068                           	; 1d3fe
 	jsr	sub_1c678(pc)                       	; 1d404
 	jsr	sub_1d368(pc)                       	; 1d408
-	jsr	sub_1cfc0(pc)                       	; 1d40c
-	tst.w	d0                                  	; 1d410
-	bmi.w	loc_1d526                           	; 1d412
-	tst.w	dat_2b04c                           	; 1d416
-	beq.w	loc_1d526                           	; 1d41c
-	jsr	sub_1d0ba(pc)                       	; 1d420
-	tst.b	(a4)                                	; 1d424
-	beq.w	loc_1d526                           	; 1d426
-	jsr	sub_1d038(pc)                       	; 1d42a
-	tst.l	d0                                  	; 1d42e
-	bmi.w	loc_1d526                           	; 1d430
-	ext.l	d0                                  	; 1d434
-	move.l	d0,d1                               	; 1d436
-	jsr	sub_1cefe(pc)                       	; 1d438
-	tst.l	d0                                  	; 1d43c
-	bne.w	loc_1d526                           	; 1d43e
+	jsr	sub_1cfc0(pc)
+	bne.w	loc_1d526
+	tst.w	dat_2b04c
+	beq.w	loc_1d526
+	jsr	sub_1d0ba(pc)
+	tst.b	(a4)
+	beq.w	loc_1d526
+	jsr	league_file(pc)
+	movea.l	dat_2b052,a1
+	moveq	#DOS_LOAD,d0
+	jsr	dos_call
+	jsr	dos_motor_off
+	tst.l	dos_error
+	bne.w	loc_1d526
+	cmpi.l	#LEAGUE_FILE,dos_length
+	bne.w	loc_1d526
 	movea.l	dat_2b052,a0                        	; 1d442
 	cmpi.l	#$fadebade,(a0)                     	; 1d448
 	bne.w	loc_1d526                           	; 1d44e
@@ -1069,31 +1077,18 @@ sub_1d472:
 	jsr	sub_1e068                           	; 1d494
 	jsr	sub_1c678(pc)                       	; 1d49a
 	jsr	sub_1d368(pc)                       	; 1d49e
-	jsr	sub_1cfc0(pc)                       	; 1d4a2
-	tst.l	d0                                  	; 1d4a6
-	bmi.w	loc_1d570                           	; 1d4a8
-	jsr	sub_1d0ba(pc)                       	; 1d4ac
-	tst.b	(a4)                                	; 1d4b0
-	beq.w	loc_1d570                           	; 1d4b2
-	jsr	sub_1d038(pc)                       	; 1d4b6
-	tst.w	d0                                  	; 1d4ba
-	bge.w	loc_1d4e8                           	; 1d4bc
-	tst.w	dat_2b05e                           	; 1d4c0
-	bmi.w	loc_1d4d4                           	; 1d4c6
-	move.w	dat_2b05e,d0                        	; 1d4ca
-	bra.w	loc_1d4e2                           	; 1d4d0
-
-loc_1d4d4:
-	move.w	dat_2b04c,d0                        	; 1d4d4
-	cmpi.w	#$14,d0                             	; 1d4da
-	beq.w	loc_1d570                           	; 1d4de
-
-loc_1d4e2:
-	lea.l	dat_28d10,a3                        	; 1d4e2
-
-loc_1d4e8:
-	ext.l	d0                                  	; 1d4e8
-	move.l	d0,d1                               	; 1d4ea
+	jsr	sub_1cfc0(pc)
+	bne.w	loc_1d570
+	jsr	sub_1d0ba(pc)
+	tst.b	(a4)
+	beq.w	loc_1d570
+	jsr	sub_1d038(pc)
+	tst.w	d0
+	bge.s	.save				; replaces the old one
+	cmpi.w	#$14,dat_2b04c
+	bge.w	loc_1d570
+.save:
+	lea.l	dat_28d10,a3
 	movea.l	dat_2b052,a0                        	; 1d4ec
 	move.l	#$fadebade,(a0)+                    	; 1d4f2
 	move.w	#$f,d0                              	; 1d4f8
@@ -1107,9 +1102,15 @@ loc_1d4fc:
 loc_1d50c:
 	move.b	(a1)+,(a0)+                         	; 1d50c
 	dbra	d0,loc_1d50c                        	; 1d50e
-	jsr	sub_1cf42(pc)                       	; 1d512
-	tst.l	d0                                  	; 1d516
-	bne.w	loc_1d570                           	; 1d518
+	lea.l	dat_28d10,a4
+	jsr	league_file(pc)
+	movea.l	dat_2b052,a1
+	move.l	#LEAGUE_FILE,d1
+	moveq	#DOS_SAVE,d0
+	jsr	dos_call
+	jsr	dos_motor_off
+	tst.l	dos_error
+	bne.w	loc_1d570
 	jsr	sub_1d398(pc)                       	; 1d51c
 	move.w	#$0,d0                              	; 1d520
 	rts	                                    	; 1d524
@@ -1127,6 +1128,7 @@ dat_1d54e:
 	dc.b	$00                                 	; 1d55b
 
 loc_1d55c:
+	jsr	disk_reason(pc)
 	move.w	#$64,d2                             	; 1d55c
 	jsr	sub_1baf2                           	; 1d560
 	jsr	sub_1d398(pc)                       	; 1d566
@@ -1146,11 +1148,52 @@ dat_1d598:
 	dc.b	$00                                 	; 1d5a5
 
 loc_1d5a6:
+	jsr	disk_reason(pc)
 	move.w	#$64,d2                             	; 1d5a6
 	jsr	sub_1baf2                           	; 1d5aa
 	jsr	sub_1d398(pc)                       	; 1d5b0
 	move.w	#$ffff,d0                           	; 1d5b4
 	rts	                                    	; 1d5b8
+
+; prints why the last disk operation failed, if there is something the player can do about it
+disk_reason:
+	move.l	dos_error,d0
+	lea	disk_reasons,a0
+.find:
+	move.w	(a0)+,d1
+	beq.s	.none
+	movea.l	(a0)+,a4
+	cmp.w	d0,d1
+	bne.s	.find
+	move.w	#$78,dat_2b394
+	move.w	#$66,dat_2b396
+	jsr	print_string
+.none:
+	rts
+
+disk_reasons:
+	dc.w	28
+	dc.l	reason_protected
+	dc.w	29
+	dc.l	reason_no_disk
+	dc.w	221
+	dc.l	reason_full
+	dc.w	ERROR_NOT_DOS
+	dc.l	reason_not_dos
+	dc.w	ERROR_NOT_OFS
+	dc.l	reason_not_ofs
+	dc.w	0
+reason_protected:
+	dc.b	'DISK IS WRITE PROTECTED.',0
+reason_no_disk:
+	dc.b	'NO DISK IN DRIVE.',0
+reason_full:
+	dc.b	'DISK IS FULL.',0
+reason_not_dos:
+	dc.b	'NOT AN AMIGADOS DISK.',0
+reason_not_ofs:
+	dc.b	'NEEDS AN OFS DISK. THIS IS FFS.',0
+	even
 
 sub_1d5ba:
 	lea.l	dat_27b17,a3                        	; 1d5ba

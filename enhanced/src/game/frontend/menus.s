@@ -255,17 +255,14 @@ menu_vars_reset:
 	move.l	#$3a98,dat_2af34                    	; 1b48a
 	rts	                                    	; 1b494
 
-; Forbid(), wait for top of frame, sprites off, open DOS, load everything, then loop forever on main_menu
+; wait for top of frame, sprites off, load everything, then loop forever on main_menu
 game_init:
-	movea.l	$4.w,a6                             	; 1b496
-	jsr	-$84(a6)                            	; 1b49a
 
 loc_1b49e:
 	cmpi.b	#$0,$dff006.l                       	; 1b49e
 	bne.s	loc_1b49e                           	; 1b4a6
 	move.w	#$20,$dff096.l                      	; 1b4a8
 	jsr	save_exit_sp                        	; 1b4b0
-	jsr	dos_open_library                    	; 1b4b6
 	jsr	frontend_load                       	; 1b4bc
 	jsr	loading_done
 	move.l	a5,dat_2b330                        	; 1b4c2
@@ -497,20 +494,12 @@ loc_1b820:
 	clr.w	dat_2af2a                           	; 1b826
 	clr.w	dat_2af28                           	; 1b82c
 	movea.l	a5,a4                               	; 1b832
-	move.l	#$3ed,d2                            	; 1b834
 	lea.l	dat_278bc,a2                        	; 1b83a
 	move.l	a2,d1                               	; 1b840
-	jsr	dos_open                            	; 1b842
-	move.l	d0,dat_2af1e                        	; 1b848
-	beq.w	loc_1c660                           	; 1b84e
 	move.l	a5,dat_2af24                        	; 1b852
 	movea.l	dat_2b4e4,a4                        	; 1b858
 	move.l	a4,d2                               	; 1b85e
-	move.l	#$80e8,d3                           	; 1b860
-	move.l	dat_2af1e,d1                        	; 1b866
-	jsr	dos_read                            	; 1b86c
-	move.l	dat_2af1e,d1                        	; 1b872
-	jsr	dos_close                           	; 1b878
+	jsr	load_file
 	movea.l	dat_2af24,a3                        	; 1b87e
 	movea.l	a4,a2                               	; 1b884
 	move.w	#$f,d3                              	; 1b886
@@ -524,15 +513,8 @@ loc_1b820:
 sub_1b8a6:
 	lea.l	dat_278c9,a0                        	; 1b8a6
 	move.l	a0,d1                               	; 1b8ac
-	move.l	#$3ed,d2                            	; 1b8ae
-	jsr	dos_open                            	; 1b8b4
-	move.l	d0,dat_2af1e                        	; 1b8ba
 	move.l	a5,d2                               	; 1b8c0
-	move.l	dat_2af1e,d1                        	; 1b8c2
-	move.l	#$c350,d3                           	; 1b8c8
-	jsr	dos_read                            	; 1b8ce
-	move.l	dat_2af1e,d1                        	; 1b8d4
-	jsr	dos_close                           	; 1b8da
+	jsr	load_file
 	lea.l	$dff180.l,a3                        	; 1b8e0
 	movea.l	a5,a4                               	; 1b8e6
 	movea.l	a4,a2                               	; 1b8e8
@@ -609,17 +591,9 @@ sub_1b9d8:
 
 loc_1b9dc:
 	move.l	a3,d1                               	; 1b9dc
-	move.l	#$3ed,d2                            	; 1b9de
-	jsr	dos_open                            	; 1b9e4
-	move.l	d0,dat_2af1e                        	; 1b9ea
-	beq.s	loc_1b9dc                           	; 1b9f0
 	move.l	dat_2b4e4,d2                        	; 1b9f2
 	addi.l	#$a028,d2                           	; 1b9f8
-	move.l	dat_2af1e,d1                        	; 1b9fe
-	move.l	#$4e20,d3                           	; 1ba04
-	jsr	dos_read                            	; 1ba0a
-	move.l	dat_2af1e,d1                        	; 1ba10
-	jsr	dos_close                           	; 1ba16
+	jsr	load_file
 	movea.l	d2,a4                               	; 1ba1c
 	movem.l	(a7)+,d0-d7/a0-a3/a5-a6             	; 1ba1e
 	rts	                                    	; 1ba22
