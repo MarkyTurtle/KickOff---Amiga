@@ -1,7 +1,7 @@
 # How a match is played
 
-The three state machines behind a match, and how the computer decides. The records are in [DATA.md](DATA.md); the ball,
-the display and the timing are in [GAME.md](GAME.md).
+The three state machines behind a match. How the computer decides is in [AI.md](AI.md), the records are in
+[DATA.md](DATA.md), and the ball and the timing are in [GAME.md](GAME.md).
 
 Read from the code, then checked by logging every change of state in simulated matches. All of them took place as
 described except those marked *not seen*.
@@ -105,60 +105,15 @@ the outfield ones, 17 is standing still.
 | 51 | `keeper_crouch` | Low and straight |
 | 43, 52 | `keeper_penalty_line`, `keeper_penalty_guess` | Penalty |
 
-**Guarding.** He stands where the ball would cross his line, taking the middle of three guesses: straight and on both
-diagonals. If the ball is within 120 pixels, lower than 56 and coming at him, he works out the point exactly and whether
-it will be low or high, and dives, jumps or crouches. For a ball within 80 pixels in his own area he comes out.
+How he decides: [AI.md](AI.md).
 
-**Saving** (`keeper_save_roll`). Two rolls against his accuracy. If rnd(110) is more than his accuracy the ball gets past
-him, knocked off its line. If not, and rnd(150) is more, he parries it back out. Otherwise he holds it. With accuracy 100
-that is a 92% chance to get to it, and 62% to hold it.
+## The computer's players
 
-**Time wasting** (`keeper_time_wasting`). With the ball in his hands or at a goal kick he walks 60 slower, and 8 more for
-each goal his side is ahead. If it is behind he hurries: 30 slower, 8 less for each goal, and at full speed in the last
-minute of the half.
-
-## The computer's outfield players
-
-Each frame, in this order (`player_play`):
-
-1. **On the ball?** See below.
-2. A ball above 16 and within 30 pixels: 2% chance to **jump for a header**.
-3. Nearest or second nearest to the ball, or within 50 pixels (100 when the ball is in the middle of either goal area
-   zone): **go for the ball**. The second nearest holds back when the nearest is within 30 pixels of him.
-4. An opponent has the ball within 60 pixels: chance of aggression in 2500, each frame, to **tackle**. Three times in four
-   he also has to be facing the opponent, with the ball nearer than the man.
-5. Otherwise he runs to his **formation place** for the zone the ball is in.
-
-**With the ball** (`loc_1ff82`):
-
-1. Within 270 pixels of goal, **shoot**. Within 456, shoot 31% of the time.
-2. In the first or last 150 pixels of the pitch, **clear it** or cross it, high.
-3. Otherwise rank the eight directions by how well they lead to goal. If one of the best three has a team mate at least 70
-   pixels away with no opponent nearer in that direction, **pass**.
-4. If the way is clear in one of the best three directions, **dribble**.
-5. Failing that, a worse pass, a sideways dribble, or a long kick.
-
-He never plans ahead or remembers anything: every choice uses only the present positions.
-
-**Shooting** (`shoot`). The sideways error is four random numbers up to 110 minus accuracy, added and subtracted, so it is
-usually small. The height gets six up to 101 minus accuracy. At a penalty the sideways error is one number, up to 400
-minus accuracy.
-
-**Passing** (`pass_to_player`). Speed follows the distance. The receiver counts as the owner while the ball is on its way.
+What they do with and without the ball, how they shoot and pass, and how well: [AI.md](AI.md).
 
 ## The joystick
 
-Only one player per side is controlled. With FIRE pressed it is the one nearest the ball. Otherwise he may
-change to a player in the direction of the stick, seen from the ball (`choose_controlled_player`, but see the bugs below).
-
-| FIRE when | Does |
-|---|---|
-| Just after touching the ball | Shot in the direction he faces |
-| *No FIRE:* pulling back, 3 or more steps from the way he faces, just after touching the ball | Chip, in the direction he faces |
-| At the ball | Trap: hold it still while FIRE is down |
-| Letting go with a direction | Pass to a team mate 50-900 pixels that way (or one step to either side), else shoot |
-| Not at the ball, ball low | Slide, if an opponent has it |
-| Not at the ball, ball above 16 | Jump for a header |
+What each press does, set pieces, changing player and the code behind it: [CONTROLS.md](CONTROLS.md).
 
 ## Players meeting
 

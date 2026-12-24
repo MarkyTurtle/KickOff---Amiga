@@ -130,7 +130,7 @@ loc_1ef6a:
 	asr.l	#$7,d3                              	; 1ef82
 	add.l	d3,d2                               	; 1ef84
 	add.l	d2,ball_z                           	; 1ef86
-	bpl.w	loc_1efd4                           	; 1ef8c
+	bpl.w	ball_move_x                           	; 1ef8c
 		; bounce: vz = -vz * 3/4, vx and vy lose 1/32
 	neg.l	d2                                  	; 1ef90
 	move.l	d2,d3                               	; 1ef92
@@ -160,57 +160,57 @@ loc_1efbc:
 	asr.l	#$5,d3                              	; 1efd0
 	sub.l	d3,d1                               	; 1efd2
 
-loc_1efd4:
+ball_move_x:
 	add.l	d0,ball_x                           	; 1efd4
 	cmpi.w	#$390,ball_x                        	; 1efda
 	bcs.w	loc_1f012                           	; 1efe2
 	tst.w	ball_out_state                      	; 1efe6
-	bne.w	loc_1f024                           	; 1efec
+	bne.w	ball_move_y                           	; 1efec
 	move.w	#$1,ball_out_state                  	; 1eff0
 	move.w	ball_x,ball_out_x                    	; 1eff8
 	move.w	ball_y,ball_out_y                    	; 1f002
-	jmp	loc_1f024                           	; 1f00c
+	jmp	ball_move_y                           	; 1f00c
 
 loc_1f012:
 	cmpi.w	#$1,ball_out_state                  	; 1f012
-	bne.w	loc_1f024                           	; 1f01a
+	bne.w	ball_move_y                           	; 1f01a
 	clr.w	ball_out_state                      	; 1f01e
 
-loc_1f024:
+ball_move_y:
 	add.l	d1,ball_y                           	; 1f024
 	cmpi.w	#$570,ball_y                        	; 1f02a
 	bcs.w	loc_1f2f8                           	; 1f032
 	cmpi.w	#$3,ball_out_state                  	; 1f036
-	beq.w	loc_1f2a6                           	; 1f03e
+	beq.w	ball_in_net                           	; 1f03e
 	cmpi.w	#$4,ball_out_state                  	; 1f042
-	beq.w	loc_1f2a6                           	; 1f04a
+	beq.w	ball_in_net                           	; 1f04a
 	cmpi.w	#$2,ball_out_state                  	; 1f04e
-	beq.w	loc_1f316                           	; 1f056
+	beq.w	ball_behind_goal                           	; 1f056
 	tst.w	in_goal_timer                           	; 1f05a
 	ble.w	loc_1f070                           	; 1f060
 	subi.w	#$1,in_goal_timer                       	; 1f064
-	bra.w	loc_1f3aa                           	; 1f06c
+	bra.w	ball_store_speed                           	; 1f06c
 
 loc_1f070:
 	cmpi.w	#$194,ball_x                        	; 1f070
-	blt.w	loc_1f27c                           	; 1f078
+	blt.w	ball_over_goal_line                           	; 1f078
 	cmpi.w	#$1fc,ball_x                        	; 1f07c
-	bgt.w	loc_1f27c                           	; 1f084
+	bgt.w	ball_over_goal_line                           	; 1f084
 	cmpi.w	#$24,ball_z                         	; 1f088
-	bgt.w	loc_1f27c                           	; 1f090
+	bgt.w	ball_over_goal_line                           	; 1f090
 	tst.w	ball_y                              	; 1f094
 	bmi.w	loc_1f0b8                           	; 1f09a
 	cmpi.w	#$58c,ball_y                        	; 1f09e
-	bgt.w	loc_1f27c                           	; 1f0a6
+	bgt.w	ball_over_goal_line                           	; 1f0a6
 	tst.w	in_goal_timer                           	; 1f0aa
-	bmi.w	loc_1f112                           	; 1f0b0
+	bmi.w	ball_hit_frame                           	; 1f0b0
 	bra.w	loc_1f0ce                           	; 1f0b4
 
 loc_1f0b8:
 	cmpi.w	#$ffe4,ball_y                       	; 1f0b8
-	blt.w	loc_1f27c                           	; 1f0c0
+	blt.w	ball_over_goal_line                           	; 1f0c0
 	tst.w	in_goal_timer                           	; 1f0c4
-	bmi.w	loc_1f112                           	; 1f0ca
+	bmi.w	ball_hit_frame                           	; 1f0ca
 
 loc_1f0ce:
 	cmpi.w	#$19c,ball_x                        	; 1f0ce
@@ -219,29 +219,29 @@ loc_1f0ce:
 	bge.w	loc_1f104                           	; 1f0e2
 	cmpi.w	#$1c,ball_z                         	; 1f0e6
 	bge.w	loc_1f0f6                           	; 1f0ee
-	bra.w	loc_1f248                           	; 1f0f2
+	bra.w	ball_goal                           	; 1f0f2
 
 loc_1f0f6:
 	neg.l	d2                                  	; 1f0f6
 	add.l	d2,ball_z                           	; 1f0f8
 	asr.l	#$1,d2                              	; 1f0fe
-	bra.w	loc_1f27c                           	; 1f100
+	bra.w	ball_over_goal_line                           	; 1f100
 
 loc_1f104:
 	neg.l	d0                                  	; 1f104
 	add.l	d0,ball_x                           	; 1f106
 	asr.l	#$1,d0                              	; 1f10c
-	bra.w	loc_1f27c                           	; 1f10e
+	bra.w	ball_over_goal_line                           	; 1f10e
 
 ; post and bar: reflect using the angle table at $2A858 (sin,cos * 10000), then halve all speeds
-loc_1f112:
+ball_hit_frame:
 	move.w	#$5,in_goal_timer                       	; 1f112
 	cmpi.w	#$1c,ball_z                         	; 1f11a
-	bgt.w	loc_1f1c4                           	; 1f122
+	bgt.w	ball_hit_bar                           	; 1f122
 	cmpi.w	#$19c,ball_x                        	; 1f126
 	ble.w	loc_1f14c                           	; 1f12e
 	cmpi.w	#$1f4,ball_x                        	; 1f132
-	blt.w	loc_1f1c4                           	; 1f13a
+	blt.w	ball_hit_bar                           	; 1f13a
 	move.w	ball_x,d3                           	; 1f13e
 	subi.w	#$1f4,d3                            	; 1f144
 	bra.w	loc_1f156                           	; 1f148
@@ -291,11 +291,11 @@ loc_1f1ae:
 	move.l	d2,d3                               	; 1f1ba
 	asr.l	#$1,d3                              	; 1f1bc
 	sub.l	d3,d2                               	; 1f1be
-	bra.w	loc_1f3aa                           	; 1f1c0
+	bra.w	ball_store_speed                           	; 1f1c0
 
-loc_1f1c4:
+ball_hit_bar:
 	cmpi.w	#$1c,ball_z                         	; 1f1c4
-	blt.w	loc_1f248                           	; 1f1cc
+	blt.w	ball_goal                           	; 1f1cc
 	move.w	ball_z,d3                           	; 1f1d0
 	subi.w	#$1c,d3                             	; 1f1d6
 	lea.l	sound_post,a2                        	; 1f1da
@@ -338,10 +338,10 @@ loc_1f232:
 	move.l	d2,d3                               	; 1f23e
 	asr.l	#$1,d3                              	; 1f240
 	sub.l	d3,d2                               	; 1f242
-	bra.w	loc_1f3aa                           	; 1f244
+	bra.w	ball_store_speed                           	; 1f244
 
 ; ball over the line between posts and under the bar = goal
-loc_1f248:
+ball_goal:
 	tst.w	ball_y                              	; 1f248
 	bpl.w	loc_1f25e                           	; 1f24e
 	move.w	#$3,ball_out_state                  	; 1f252
@@ -352,19 +352,19 @@ loc_1f25e:
 
 loc_1f266:
 	tst.w	ends_swapped                           	; 1f266
-	beq.w	loc_1f3aa                           	; 1f26c
+	beq.w	ball_store_speed                           	; 1f26c
 	eori.w	#$7,ball_out_state                  	; 1f270
-	bra.w	loc_1f3aa                           	; 1f278
+	bra.w	ball_store_speed                           	; 1f278
 
-loc_1f27c:
+ball_over_goal_line:
 	tst.w	ball_out_state                      	; 1f27c
-	bne.w	loc_1f3aa                           	; 1f282
+	bne.w	ball_store_speed                           	; 1f282
 	move.w	#$2,ball_out_state                  	; 1f286
 	move.w	ball_x,ball_out_x                    	; 1f28e
 	move.w	ball_y,ball_out_y                    	; 1f298
-	bra.w	loc_1f3aa                           	; 1f2a2
+	bra.w	ball_store_speed                           	; 1f2a2
 
-loc_1f2a6:
+ball_in_net:
 	cmpi.w	#$ffec,ball_y                       	; 1f2a6
 	bgt.w	loc_1f2ba                           	; 1f2ae
 	asr.l	#$1,d0                              	; 1f2b2
@@ -389,28 +389,28 @@ loc_1f2e2:
 
 loc_1f2e6:
 	cmpi.w	#$1c,ball_z                         	; 1f2e6
-	blt.w	loc_1f3aa                           	; 1f2ee
+	blt.w	ball_store_speed                           	; 1f2ee
 	neg.l	d2                                  	; 1f2f2
-	bra.w	loc_1f3aa                           	; 1f2f4
+	bra.w	ball_store_speed                           	; 1f2f4
 
 loc_1f2f8:
 	move.w	#$ffff,in_goal_timer                    	; 1f2f8
 	cmpi.w	#$2,ball_out_state                  	; 1f300
-	bne.w	loc_1f3aa                           	; 1f308
+	bne.w	ball_store_speed                           	; 1f308
 	clr.w	ball_out_state                      	; 1f30c
-	bra.w	loc_1f3aa                           	; 1f312
+	bra.w	ball_store_speed                           	; 1f312
 
-loc_1f316:
+ball_behind_goal:
 	cmpi.w	#$ffe8,ball_y                       	; 1f316
-	blt.w	loc_1f3aa                           	; 1f31e
+	blt.w	ball_store_speed                           	; 1f31e
 	cmpi.w	#$588,ball_y                        	; 1f322
-	bgt.w	loc_1f3aa                           	; 1f32a
+	bgt.w	ball_store_speed                           	; 1f32a
 	cmpi.w	#$194,ball_x                        	; 1f32e
-	blt.w	loc_1f3aa                           	; 1f336
+	blt.w	ball_store_speed                           	; 1f336
 	cmpi.w	#$1fc,ball_x                        	; 1f33a
-	bgt.w	loc_1f3aa                           	; 1f342
+	bgt.w	ball_store_speed                           	; 1f342
 	cmpi.w	#$24,ball_z                         	; 1f346
-	bgt.w	loc_1f3aa                           	; 1f34e
+	bgt.w	ball_store_speed                           	; 1f34e
 	cmpi.w	#$20,ball_z                         	; 1f352
 	bgt.w	loc_1f376                           	; 1f35a
 	cmpi.w	#$19c,ball_x                        	; 1f35e
@@ -425,27 +425,28 @@ loc_1f376:
 	cmpi.w	#$2b8,ball_y                        	; 1f380
 	bgt.w	loc_1f396                           	; 1f388
 	subi.l	#$4e20,d1                           	; 1f38c
-	bra.w	loc_1f3aa                           	; 1f392
+	bra.w	ball_store_speed                           	; 1f392
 
 loc_1f396:
 	addi.l	#$4e20,d1                           	; 1f396
-	bra.w	loc_1f3aa                           	; 1f39c
+	bra.w	ball_store_speed                           	; 1f39c
 
 loc_1f3a0:
 	sub.l	d0,ball_x                           	; 1f3a0
 	neg.l	d0                                  	; 1f3a6
 	asr.l	#$2,d0                              	; 1f3a8
 
-loc_1f3aa:
+ball_store_speed:
 	move.l	d0,ball_vx                          	; 1f3aa
 	move.l	d1,ball_vy                          	; 1f3b0
 	move.l	d2,ball_vz                          	; 1f3b6
 	tst.w	ball_visible                           	; 1f3bc
-	beq.w	loc_1f3d0                           	; 1f3c2
+	beq.w	ball_find_zone                           	; 1f3c2
 	jsr	ball_draw(pc)                       	; 1f3c6
 	jsr	ball_hit_boards                           	; 1f3ca
 
-loc_1f3d0:
+; direction and speed, then the pitch zone: x/304 * 4 + y/348, 3 columns by 4 rows
+ball_find_zone:
 	moveq	#0,d4                               	; 1f3d0
 	move.w	ball_vx,d2                          	; 1f3d2
 	move.w	ball_vy,d3                          	; 1f3d8
@@ -562,9 +563,9 @@ ball_hit_boards:
 	cmpi.w	#$580,d3                            	; 1f508
 	bgt.w	loc_1f590                           	; 1f50c
 	cmpi.w	#$2a4,d3                            	; 1f510
-	blt.w	loc_1f5d2                           	; 1f514
+	blt.w	board_left                           	; 1f514
 	cmpi.w	#$2cc,d3                            	; 1f518
-	bgt.w	loc_1f5d2                           	; 1f51c
+	bgt.w	board_left                           	; 1f51c
 	bra.w	loc_1f590                           	; 1f520
 
 loc_1f524:
@@ -576,7 +577,7 @@ loc_1f524:
 	blt.w	loc_1f590                           	; 1f538
 	cmpi.w	#$580,d3                            	; 1f53c
 	bgt.w	loc_1f590                           	; 1f540
-	bra.w	loc_1f60c                           	; 1f544
+	bra.w	board_right                           	; 1f544
 
 loc_1f548:
 	cmpi.w	#$ffd2,d3                           	; 1f548
@@ -587,7 +588,7 @@ loc_1f548:
 	blt.w	loc_1f590                           	; 1f55c
 	cmpi.w	#$3b0,d2                            	; 1f560
 	bgt.w	loc_1f590                           	; 1f564
-	bra.w	loc_1f646                           	; 1f568
+	bra.w	board_top                           	; 1f568
 
 loc_1f56c:
 	cmpi.w	#$5a0,d3                            	; 1f56c
@@ -598,7 +599,7 @@ loc_1f56c:
 	blt.w	loc_1f590                           	; 1f580
 	cmpi.w	#$3b0,d2                            	; 1f584
 	bgt.w	loc_1f590                           	; 1f588
-	bra.w	loc_1f67c                           	; 1f58c
+	bra.w	board_bottom                           	; 1f58c
 
 loc_1f590:
 	clr.w	hit_board                           	; 1f590
@@ -609,9 +610,9 @@ loc_1f598:
 
 loc_1f5a0:
 	cmpi.w	#$ff94,d2                           	; 1f5a0
-	blt.w	loc_1f6c0                           	; 1f5a4
+	blt.w	wall_side                           	; 1f5a4
 	cmpi.w	#$40c,d2                            	; 1f5a8
-	bgt.w	loc_1f6c0                           	; 1f5ac
+	bgt.w	wall_side                           	; 1f5ac
 	bra.w	loc_1f5ba                           	; 1f5b0
 
 loc_1f5b4:
@@ -619,16 +620,16 @@ loc_1f5b4:
 
 loc_1f5ba:
 	cmpi.w	#$ffc6,d3                           	; 1f5ba
-	blt.w	loc_1f6e2                           	; 1f5be
+	blt.w	wall_end                           	; 1f5be
 	cmpi.w	#$5be,d3                            	; 1f5c2
-	bgt.w	loc_1f6e2                           	; 1f5c6
+	bgt.w	wall_end                           	; 1f5c6
 	clr.w	hit_outer_wall                           	; 1f5ca
 	rts	                                    	; 1f5d0
 
-loc_1f5d2:
+board_left:
 	addi.l	#$fa0,ball_vx                       	; 1f5d2
 	tst.w	hit_board                           	; 1f5dc
-	bmi.w	loc_1f6b2                           	; 1f5e2
+	bmi.w	ball_stop                           	; 1f5e2
 	bne.w	loc_1f60a                           	; 1f5e6
 	addq.w	#$1,hit_board                       	; 1f5ea
 	move.l	ball_vx,d0                          	; 1f5f0
@@ -643,10 +644,10 @@ loc_1f604:
 loc_1f60a:
 	rts	                                    	; 1f60a
 
-loc_1f60c:
+board_right:
 	subi.l	#$fa0,ball_vx                       	; 1f60c
 	tst.w	hit_board                           	; 1f616
-	bmi.w	loc_1f6b2                           	; 1f61c
+	bmi.w	ball_stop                           	; 1f61c
 	bne.w	loc_1f644                           	; 1f620
 	addq.w	#$1,hit_board                       	; 1f624
 	move.l	ball_vx,d0                          	; 1f62a
@@ -661,7 +662,7 @@ loc_1f63e:
 loc_1f644:
 	rts	                                    	; 1f644
 
-loc_1f646:
+board_top:
 	addi.l	#$fa0,ball_vy                       	; 1f646
 	tst.w	hit_board                           	; 1f650
 	bne.w	loc_1f67a                           	; 1f656
@@ -678,7 +679,7 @@ loc_1f674:
 loc_1f67a:
 	rts	                                    	; 1f67a
 
-loc_1f67c:
+board_bottom:
 	subi.l	#$fa0,ball_vy                       	; 1f67c
 	tst.w	hit_board                           	; 1f686
 	bne.w	loc_1f6b0                           	; 1f68c
@@ -695,12 +696,12 @@ loc_1f6aa:
 loc_1f6b0:
 	rts	                                    	; 1f6b0
 
-loc_1f6b2:
+ball_stop:
 	clr.l	ball_vx                             	; 1f6b2
 	clr.l	ball_vy                             	; 1f6b8
 	rts	                                    	; 1f6be
 
-loc_1f6c0:
+wall_side:
 	tst.w	hit_outer_wall                           	; 1f6c0
 	bne.w	loc_1f6e0                           	; 1f6c6
 	addq.w	#$1,hit_outer_wall                       	; 1f6ca
@@ -712,7 +713,7 @@ loc_1f6c0:
 loc_1f6e0:
 	rts	                                    	; 1f6e0
 
-loc_1f6e2:
+wall_end:
 	tst.w	hit_outer_wall                           	; 1f6e2
 	bne.w	loc_1f704                           	; 1f6e8
 	addq.w	#$1,hit_outer_wall                       	; 1f6ec

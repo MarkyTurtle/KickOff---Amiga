@@ -1344,11 +1344,11 @@ draw_card_totals:
 	jsr	print_string                        	; 254ac
 	move.w	simulated_score_b,d0                	; 254b2
 	jsr	print_number                        	; 254b8
-	lea.l	dat_254ce,a4                        	; 254be
+	lea.l	text_card_letters,a4                	; 254be
 	jsr	print_string                        	; 254c4
 	bra.w	loc_254da                           	; 254ca
 
-dat_254ce:
+text_card_letters:
 	dc.b	'red cards: ',0                     	; 254ce
 
 loc_254da:

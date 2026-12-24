@@ -4,8 +4,8 @@
 load_corner_selector:
 	move.w	#$ffff,joystick2                    	; 22774
 	move.w	#$ffff,joystick1                    	; 2277c
-	clr.w	dat_2b892                           	; 22784
-	clr.w	dat_2b896                           	; 2278a
+	clr.w	joystick2_fire                           	; 22784
+	clr.w	joystick1_fire                           	; 2278a
 	move.l	a5,corner_picture_left                        	; 22790
 	lea.l	file_cornsel1,a2                        	; 2279c
 	move.l	a2,d1                               	; 227a2
@@ -47,7 +47,7 @@ joystick_read:
 	btst	#$6,$bfe001.l                       	; 2287a
 	seq.b	d0                                  	; 22882
 	ext.w	d0                                  	; 22884
-	move.w	d0,dat_2b892                        	; 22886
+	move.w	d0,joystick2_fire                        	; 22886
 	move.w	$c(a2),d0                           	; 2288c
 	andi.w	#$303,d0                            	; 22890
 	move.w	d0,d1                               	; 22894
@@ -59,7 +59,7 @@ joystick_read:
 	btst	#$7,$bfe001.l                       	; 228a6
 	seq.b	d0                                  	; 228ae
 	ext.w	d0                                  	; 228b0
-	move.w	d0,dat_2b896                        	; 228b2
+	move.w	d0,joystick1_fire                        	; 228b2
 	movem.l	(a7)+,d0-d1/a2                      	; 228b8
 	rts	                                    	; 228bc
 

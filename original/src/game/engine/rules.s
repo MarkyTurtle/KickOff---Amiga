@@ -7,7 +7,7 @@
 	clr.l	corner_cursor_blit                  	; 229c2
 	move.w	#$ffff,d4                           	; 229c8
 
-loc_229cc:
+corner_selector_loop:
 	jsr	joystick_read(pc)                   	; 229cc
 	move.w	corner_picture_x,d0                 	; 229d0
 	move.w	corner_picture_y,d1                 	; 229d6
@@ -15,7 +15,7 @@ loc_229cc:
 	move.w	(a2),d2                             	; 229e0
 	addi.w	#$1,d2                              	; 229e2
 	cmp.w	d2,d4                               	; 229e6
-	beq.w	loc_22a1a                           	; 229e8
+	beq.w	corner_chosen                       	; 229e8
 	lea.l	corner_cursor_blit,a3               	; 229ec
 	jsr	xor_erase                           	; 229f2
 	move.w	d2,d4                               	; 229f8
@@ -27,9 +27,9 @@ loc_229cc:
 	move.w	#$27c,d3                            	; 22a10
 	jsr	ball_draw_xor                       	; 22a14
 
-loc_22a1a:
+corner_chosen:
 	tst.w	$2(a2)                              	; 22a1a
-	bpl.s	loc_229cc                           	; 22a1e
+	bpl.s	corner_selector_loop                	; 22a1e
 	lea.l	corner_cursor_blit,a3               	; 22a20
 	jsr	xor_erase                           	; 22a26
 	move.w	corner_picture_x,d0                 	; 22a2c

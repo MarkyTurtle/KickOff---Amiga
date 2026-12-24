@@ -44,11 +44,15 @@ Nothing here is started or decided.
 | After-touch | The swerve force exists but only corners use it, so shots could use it too. Suggested next: small, and the most noticeable | Low | Changes the feel, so make it optional |
 | Second fire button / CD32 pad | One button does everything | Low-medium | Changes the feel, so make it optional |
 | Formation editor or new formations | Four plain tables of 640 bytes | Low | Low |
+| Better sound | The samples are played at 2-7 kHz, and two heard only at start-up take 43% of the space. Channel 3 is free in a match | Medium: needs new samples | Low |
+| Easier penalties | The shot goes nearly three times as wide as the marker shows, and FIRE for over 0.14 seconds hits the bar or goes over. Three numbers | Low | Changes the feel, so make it optional |
 | Options for wind, referee and team skills | All are already small tables or two variables | Low | Low |
 | Use less chip memory | 10,000 spare bytes after the players layer; the menu picture could share the match buffers | Medium | Low |
 | Do CPU work during blits | Every blit is followed by a busy wait | Medium | Low |
 | Cheaper player stage | 85% of the work: many repeated distance and direction calculations, a divide-based square root and random ranges | Medium | Medium: must not change play |
 | Masked, double-buffered players | XOR gives wrong colours where players overlap. Needs about 30K for a second playfield. Do the two above first | High | Medium |
+| Extra Time's features: playing surfaces, more formations and referees, after-touch, shot power | Most are small changes to numbers and tables, see `original/docs/EXPANSIONS.md`. An image of the disk would show how the author did it | Low to medium each | Make them optional |
+| Better computer players | Aim away from the goalkeeper, choose formations by the score, see `original/docs/AI.md` | Low each | Changes the difficulty, so make it optional |
 
 The game already updates at 50 Hz, so a frame-rate rewrite would gain almost nothing.
 
@@ -57,3 +61,6 @@ The game already updates at 50 Hz, so a frame-rate rewrite would gain almost not
 - [ ] Remove variables that nothing uses now: file handles in `data/vars.s`, the old disk driver's in `data/engine_vars.s`
 - [x] Name the player and keeper states and the match phases (`original/docs/PLAY.md`), and describe the records
   (`original/docs/DATA.md`)
+- [x] Name every routine, table and variable, and document the controls, display, sound and input/output
+  (`original/docs/GAME.md` has the list)
+- [ ] About 960 steps inside routines are still `loc_` plus an address. Name them when a routine is worked on

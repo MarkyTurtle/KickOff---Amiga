@@ -7,7 +7,7 @@ b=open(sys.argv[1],'rb').read(); END=BASE+len(b)
 md=Cs(CS_ARCH_M68K,CS_MODE_BIG_ENDIAN|CS_MODE_M68K_000)
 def w(a): return struct.unpack('>H',b[a-BASE:a-BASE+2])[0]
 def l(a): return struct.unpack('>I',b[a-BASE:a-BASE+4])[0]
-names={};notes=collections.defaultdict(list);extra=[];
+names={};notes=collections.defaultdict(list);extra=[];notcode=set();
 try:
     for ln in open(sys.argv[3]):
         ln=ln.rstrip('\n')
@@ -16,6 +16,7 @@ try:
         if k=='name': names[a]=r.strip()
         elif k=='note': notes[a].append(r)
         elif k=='code': extra.append(a)
+        elif k=='data': notcode.add(a)   # looks like code but is not
         elif k=='table':   # table of longs to code: count
             for i in range(int(r)): extra.append(l(a+4*i))
 except IndexError: pass
@@ -56,7 +57,7 @@ def drain():
             a=n
 def plausible(a,seen=None):
     # decodes cleanly to a flow end without illegal ops / odd targets
-    if a&1 or not BASE+0x1c<=a<CODE_END or w(a)<0x400: return False
+    if a in notcode or a&1 or not BASE+0x1c<=a<CODE_END or w(a)<0x400: return False
     for _ in range(400):
         if a in ins: return True
         i=one(a)

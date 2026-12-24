@@ -14,7 +14,7 @@ file_pitch_map:
 	dc.b	'PITCH.DAT',0                       	; 2a2d3
 	dc.b	$00                                 	; 2a2dd
 
-dat_2a2de:
+camera_centre_spot:
 	dc.w	$01c8,$0000,$02b8,$0000,$0090,$0c02,$0567,$09a0	; 2a2de
 	dc.w	$05a0,$00b0,$0fff,$0080             	; 2a2ee
 
@@ -104,135 +104,136 @@ match_copper:
 	dc.w	$0100,$6600,$0104,$0064,$01a2,$0ccc,$01aa,$0ccc	; 2a6ea
 	dc.w	$01b2,$0ccc,$01ba,$0ccc             	; 2a6fa
 
-dat_2a702:
+copper_sprites:
 	dc.w	$0120,$0000,$0122,$0000,$0124,$0000,$0126,$0000	; 2a702
 	dc.w	$0128,$0000,$012a,$0000,$012c,$0000,$012e,$0000	; 2a712
 	dc.w	$0130,$0000,$0132,$0000,$0134,$0000,$0136,$0000	; 2a722
 	dc.w	$0138,$0000,$013a,$0000,$013c,$0000,$013e,$0000	; 2a732
 	dc.w	$2a01,$ff00,$0108,$0054,$010a,$0054,$0102	; 2a742
 
-dat_2a750:
+copper_scroll:
 	dc.w	$0000,$00e0                         	; 2a750
 
-dat_2a754:
+copper_pitch_p1_high:
 	dc.w	$0000,$00e2                         	; 2a754
 
-dat_2a758:
+copper_pitch_p1_low:
 	dc.w	$0000,$00e8                         	; 2a758
 
-dat_2a75c:
+copper_pitch_p2_high:
 	dc.w	$0000,$00ea                         	; 2a75c
 
-dat_2a760:
+copper_pitch_p2_low:
 	dc.w	$0000,$00f0                         	; 2a760
 
-dat_2a764:
+copper_pitch_p3_high:
 	dc.w	$0000,$00f2                         	; 2a764
 
-dat_2a768:
+copper_pitch_p3_low:
 	dc.w	$0000,$00e4                         	; 2a768
 
-dat_2a76c:
+copper_players_p1_high:
 	dc.w	$0000,$00e6                         	; 2a76c
 
-dat_2a770:
+copper_players_p1_low:
 	dc.w	$0000,$00ec                         	; 2a770
 
-dat_2a774:
+copper_players_p2_high:
 	dc.w	$0000,$00ee                         	; 2a774
 
-dat_2a778:
+copper_players_p2_low:
 	dc.w	$0000,$00f4                         	; 2a778
 
-dat_2a77c:
+copper_players_p3_high:
 	dc.w	$0000,$00f6                         	; 2a77c
 
-dat_2a780:
+copper_players_p3_low:
 	dc.w	$0000,$0180                         	; 2a780
 
-dat_2a784:
+copper_pitch_colours:
 	dc.w	$0000,$0182,$0000,$0184,$0000,$0186,$0000,$0188	; 2a784
 	dc.w	$0000,$018a,$0000,$018c,$0000,$018e,$0000,$0080	; 2a794
 
-dat_2a7a4:
+copper_next_high:
 	dc.w	$0000,$0082                         	; 2a7a4
 
-dat_2a7a8:
+copper_next_low:
 	dc.w	$0000                               	; 2a7a8
 
-dat_2a7aa:
+; $88 = COPJMP1, skips the wrap; $86 = harmless write to COP2LCL
+copper_jump_or_not:
 	dc.w	$0086,$0000                         	; 2a7aa
 
-dat_2a7ae:
+copper_wrap_line:
 	dc.b	$2c                                 	; 2a7ae
 
-dat_2a7af:
+copper_wrap_column:
 	dc.b	$e1,$ff,$fe                         	; 2a7af
 
-dat_2a7b2:
+copper_wrap_line_2:
 	dc.w	$0001,$bf00,$00e0                   	; 2a7b2
 
-dat_2a7b8:
+copper_wrap_p1_high:
 	dc.w	$0000,$00e2                         	; 2a7b8
 
-dat_2a7bc:
+copper_wrap_p1_low:
 	dc.w	$0000,$00e8                         	; 2a7bc
 
-dat_2a7c0:
+copper_wrap_p2_high:
 	dc.w	$0000,$00ea                         	; 2a7c0
 
-dat_2a7c4:
+copper_wrap_p2_low:
 	dc.w	$0000,$00f0                         	; 2a7c4
 
-dat_2a7c8:
+copper_wrap_p3_high:
 	dc.w	$0000,$00f2                         	; 2a7c8
 
-dat_2a7cc:
+copper_wrap_p3_low:
 	dc.w	$0000                               	; 2a7cc
 
-dat_2a7ce:
+copper_panel_line:
 	dc.b	$0c                                 	; 2a7ce
 
-dat_2a7cf:
+copper_panel_column:
 	dc.b	$e1,$ff,$fe                         	; 2a7cf
 
-dat_2a7d2:
+copper_panel_line_2:
 	dc.w	$0001,$bf00,$00e0                   	; 2a7d2
 
-dat_2a7d8:
+copper_panel_p1_high:
 	dc.w	$0000,$00e2                         	; 2a7d8
 
-dat_2a7dc:
+copper_panel_p1_low:
 	dc.w	$0000,$00e4                         	; 2a7dc
 
-dat_2a7e0:
+copper_panel_p2_high:
 	dc.w	$0000,$00e6                         	; 2a7e0
 
-dat_2a7e4:
+copper_panel_p2_low:
 	dc.w	$0000,$00e8                         	; 2a7e4
 
-dat_2a7e8:
+copper_panel_p3_high:
 	dc.w	$0000,$00ea                         	; 2a7e8
 
-dat_2a7ec:
+copper_panel_p3_low:
 	dc.w	$0000,$00ec                         	; 2a7ec
 
-dat_2a7f0:
+copper_panel_p4_high:
 	dc.w	$0000,$00ee                         	; 2a7f0
 
-dat_2a7f4:
+copper_panel_p4_low:
 	dc.w	$0000,$0100,$4200,$0102,$0000,$0180 	; 2a7f4
 
-dat_2a800:
+copper_panel_colours:
 	dc.w	$0000,$0182,$0000,$0184,$0000,$0186,$0000,$0188	; 2a800
 	dc.w	$0000,$018a,$0000,$018c,$0000,$018e,$0000,$0108	; 2a810
 	dc.w	$0076,$010a,$0076,$0104,$0040,$01a2,$0000,$01aa	; 2a820
 	dc.w	$0000,$01b2,$0000,$01ba,$0000,$0080 	; 2a830
 
-dat_2a83c:
+copper_restart_high:
 	dc.w	$0000,$0082                         	; 2a83c
 
-dat_2a840:
+copper_restart_low:
 	dc.w	$0000,$ffff,$fffe,$0000,$00ff,$ff00,$ff00,$a0a0	; 2a840
 	dc.w	$5050,$0a0a,$0505,$0000             	; 2a850
 
@@ -444,16 +445,17 @@ file_sounds:
 	dc.b	'SOUNDS',0                          	; 2ad70
 	dcb.b	201,0                               	; 2ad77
 
-dat_2ae40:
+; played on all four channels, each 19 frames later and quieter: an echo
+script_intro:
 	dc.w	$0005,$000d,$0011,$fff8,$000b,$0000 	; 2ae40
 
-dat_2ae4c:
+script_intro_echo1:
 	dc.w	$009a,$0005,$000d,$0011,$0000       	; 2ae4c
 
-dat_2ae56:
+script_intro_echo2:
 	dc.w	$008e,$0005,$000d,$0011,$0000       	; 2ae56
 
-dat_2ae60:
+script_intro_echo3:
 	dc.w	$0088,$0005,$000d,$0011,$0000       	; 2ae60
 
 sound_off:
@@ -465,7 +467,7 @@ sound_parry:
 sound_beaten:
 	dc.w	$000a,$0000                         	; 2ae70
 
-dat_2ae74:
+dos_library_name:
 	dc.b	'dos.library',0                     	; 2ae74
 	dc.b	$00                                 	; 2ae80
 

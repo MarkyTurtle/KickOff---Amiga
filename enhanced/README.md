@@ -1,7 +1,7 @@
 # Kick Off: the enhanced version
 
 `build.sh` makes `build/KickOff_enhanced.adf`, a bootable AmigaDOS (OFS) disk for WinUAE or a real floppy. The source
-in `src/` is edited by hand; labels such as `sub_1b8a6` keep the address the routine has in the original.
+in `src/` is edited by hand; the names are the same as in `original/src/`, and labels such as `loc_1ba90` keep the address from there.
 
 The game plays as it did in 1989. What has changed is where it runs, how it loads and how leagues are saved.
 

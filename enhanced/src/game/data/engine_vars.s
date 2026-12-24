@@ -1,28 +1,29 @@
 ; engine_vars.s - floppy variables, left-over data, shared game block
 
 
-dat_2871a:
+disk_unit:
 	dc.w	$0000                               	; 2871a
 
-dat_2871c:
+disk_sectors_left:
 	dc.w	$0000                               	; 2871c
 
-dat_2871e:
+disk_write_flag:
 	dc.w	$0000                               	; 2871e
 
-dat_28720:
+disk_sector_data:
 	dc.w	$0000,$0000                         	; 28720
 
-dat_28724:
+disk_raw_track:
 	dc.w	$0000,$0000                         	; 28724
 
-dat_28728:
+disk_track:
 	dc.w	$0000                               	; 28728
 
-dat_2872a:
+disk_first_sector:
 	dc.w	$0000                               	; 2872a
 
-dat_2872c:
+; where each drive's head is, -1 = unknown
+disk_unit_track:
 	dc.w	$ffff,$ffff,$ffff,$ffff,$6000,$00ba,$0000,$0000	; 2872c
 	dcb.b	162,0                               	; 2873c
 	dc.w	$ffff,$ffff,$0000,$0001,$0000,$0000,$0000,$0000	; 287de
