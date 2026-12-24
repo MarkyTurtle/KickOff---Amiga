@@ -23,72 +23,73 @@ loc_25f26:
 
 ; 54 goalkeeper states
 keeper_state_table:
-	dc.l	sub_26006                           	; 25f28
-	dc.l	sub_261a0                           	; 25f2c
-	dc.l	sub_26502                           	; 25f30
-	dc.l	sub_26516                           	; 25f34
-	dc.l	sub_2652a                           	; 25f38
-	dc.l	sub_26550                           	; 25f3c
-	dc.l	sub_2655c                           	; 25f40
-	dc.l	sub_26000                           	; 25f44
-	dc.l	sub_26000                           	; 25f48
-	dc.l	sub_26000                           	; 25f4c
-	dc.l	sub_26000                           	; 25f50
-	dc.l	sub_26000                           	; 25f54
-	dc.l	sub_26000                           	; 25f58
-	dc.l	sub_26000                           	; 25f5c
-	dc.l	sub_26000                           	; 25f60
-	dc.l	sub_26000                           	; 25f64
-	dc.l	sub_26568                           	; 25f68
-	dc.l	sub_2666c                           	; 25f6c
-	dc.l	sub_26676                           	; 25f70
-	dc.l	sub_266dc                           	; 25f74
-	dc.l	sub_2670a                           	; 25f78
-	dc.l	sub_267f8                           	; 25f7c
-	dc.l	sub_26804                           	; 25f80
-	dc.l	sub_26000                           	; 25f84
-	dc.l	sub_26000                           	; 25f88
-	dc.l	sub_26000                           	; 25f8c
-	dc.l	sub_26810                           	; 25f90
-	dc.l	sub_2681c                           	; 25f94
-	dc.l	sub_26000                           	; 25f98
-	dc.l	sub_26000                           	; 25f9c
-	dc.l	sub_26000                           	; 25fa0
-	dc.l	sub_26000                           	; 25fa4
-	dc.l	sub_26000                           	; 25fa8
-	dc.l	sub_26828                           	; 25fac
-	dc.l	sub_26000                           	; 25fb0
-	dc.l	sub_26000                           	; 25fb4
-	dc.l	sub_26000                           	; 25fb8
-	dc.l	sub_26866                           	; 25fbc
-	dc.l	sub_268da                           	; 25fc0
-	dc.l	sub_26948                           	; 25fc4
-	dc.l	sub_26000                           	; 25fc8
-	dc.l	sub_26000                           	; 25fcc
-	dc.l	sub_26000                           	; 25fd0
-	dc.l	sub_2698e                           	; 25fd4
-	dc.l	sub_269ca                           	; 25fd8
-	dc.l	sub_26a18                           	; 25fdc
-	dc.l	sub_26a74                           	; 25fe0
-	dc.l	sub_26ade                           	; 25fe4
-	dc.l	sub_26b1a                           	; 25fe8
-	dc.l	sub_26b86                           	; 25fec
-	dc.l	sub_26bc6                           	; 25ff0
-	dc.l	sub_26c00                           	; 25ff4
-	dc.l	sub_26c5c                           	; 25ff8
-	dc.l	sub_2657c                           	; 25ffc
+	dc.l	keeper_absent                       	; 25f28
+	dc.l	keeper_guard                        	; 25f2c
+	dc.l	keeper_our_kick_off                 	; 25f30
+	dc.l	keeper_their_kick_off               	; 25f34
+	dc.l	keeper_walk_off                     	; 25f38
+	dc.l	keeper_our_throw                    	; 25f3c
+	dc.l	keeper_their_throw                  	; 25f40
+	dc.l	keeper_bad_state                    	; 25f44
+	dc.l	keeper_bad_state                    	; 25f48
+	dc.l	keeper_bad_state                    	; 25f4c
+	dc.l	keeper_bad_state                    	; 25f50
+	dc.l	keeper_bad_state                    	; 25f54
+	dc.l	keeper_bad_state                    	; 25f58
+	dc.l	keeper_bad_state                    	; 25f5c
+	dc.l	keeper_bad_state                    	; 25f60
+	dc.l	keeper_bad_state                    	; 25f64
+	dc.l	keeper_goal_kick                    	; 25f68
+	dc.l	keeper_stand                        	; 25f6c
+	dc.l	keeper_goal_kick_run                	; 25f70
+	dc.l	keeper_thrown                       	; 25f74
+	dc.l	keeper_carry_ball                   	; 25f78
+	dc.l	keeper_our_corner                   	; 25f7c
+	dc.l	keeper_their_corner                 	; 25f80
+	dc.l	keeper_bad_state                    	; 25f84
+	dc.l	keeper_bad_state                    	; 25f88
+	dc.l	keeper_bad_state                    	; 25f8c
+	dc.l	keeper_our_free_kick                	; 25f90
+	dc.l	keeper_their_free_kick              	; 25f94
+	dc.l	keeper_bad_state                    	; 25f98
+	dc.l	keeper_bad_state                    	; 25f9c
+	dc.l	keeper_bad_state                    	; 25fa0
+	dc.l	keeper_bad_state                    	; 25fa4
+	dc.l	keeper_bad_state                    	; 25fa8
+	dc.l	keeper_line_up                      	; 25fac
+	dc.l	keeper_bad_state                    	; 25fb0
+	dc.l	keeper_bad_state                    	; 25fb4
+	dc.l	keeper_bad_state                    	; 25fb8
+	dc.l	keeper_jump                         	; 25fbc
+	dc.l	keeper_land                         	; 25fc0
+	dc.l	keeper_land_ball                    	; 25fc4
+	dc.l	keeper_bad_state                    	; 25fc8
+	dc.l	keeper_bad_state                    	; 25fcc
+	dc.l	keeper_bad_state                    	; 25fd0
+	dc.l	keeper_penalty_line                 	; 25fd4
+	dc.l	keeper_hold_ball                    	; 25fd8
+	dc.l	keeper_dive_low                     	; 25fdc
+	dc.l	keeper_lie                          	; 25fe0
+	dc.l	keeper_dive_low_ball                	; 25fe4
+	dc.l	keeper_dive_high                    	; 25fe8
+	dc.l	keeper_dive_high_ball               	; 25fec
+	dc.l	keeper_lie_ball                     	; 25ff0
+	dc.l	keeper_crouch                       	; 25ff4
+	dc.l	keeper_penalty_guess                	; 25ff8
+	dc.l	keeper_place_ball                   	; 25ffc
 
-sub_26000:
+keeper_bad_state:
 	jmp	fatal_exit                          	; 26000
 
-sub_26006:
+keeper_absent:
 	rts	                                    	; 26006
 
+; returns 0 if he holds the ball. Two rolls against his accuracy: miss the first and it goes past or loops off him, miss the second and he parries it
 keeper_save_roll:
 	jsr	note_ball_owner                     	; 26008
 	tst.w	$1c(a5)                             	; 2600e
 	bgt.w	loc_260fa                           	; 26012
-	tst.w	dat_28df2                           	; 26016
+	tst.w	foul_flag                           	; 26016
 	bne.w	loc_260fa                           	; 2601c
 	tst.w	ball_out_state                      	; 26020
 	bne.w	loc_260fa                           	; 26026
@@ -106,14 +107,14 @@ keeper_save_roll:
 	swap	d0                                  	; 26060
 	cmp.w	$28(a5),d0                          	; 26062
 	ble.w	loc_260fe                           	; 26066
-	lea.l	dat_2ae6c,a2                        	; 2606a
+	lea.l	sound_parry,a2                      	; 2606a
 	jsr	sfx_ch0_if_free                     	; 26070
 	neg.l	ball_vy                             	; 26076
 	asr.w	ball_vy                             	; 2607c
 	bra.w	loc_26092                           	; 26082
 
 loc_26086:
-	lea.l	dat_2ae70,a2                        	; 26086
+	lea.l	sound_beaten,a2                     	; 26086
 	jsr	sfx_ch0_if_free                     	; 2608c
 
 loc_26092:
@@ -153,7 +154,7 @@ loc_260fe:
 	moveq	#0,d0                               	; 260fe
 	rts	                                    	; 26100
 
-sub_26102:
+keeper_has_ball:
 	move.l	a5,$4(a0)                           	; 26102
 	clr.l	$4(a1)                              	; 26106
 	clr.l	ball_vx                             	; 2610a
@@ -164,10 +165,10 @@ sub_26102:
 	move.w	$4(a5),ball_y                       	; 2612a
 	move.w	#$10,d0                             	; 26132
 	movea.l	a0,a2                               	; 26136
-	jsr	sub_214a8                           	; 26138
+	jsr	team_set_state                      	; 26138
 	move.w	#$11,d0                             	; 2613e
 	movea.l	a1,a2                               	; 26142
-	jsr	sub_214a8                           	; 26144
+	jsr	team_set_state                      	; 26144
 	jsr	random                              	; 2614a
 	move.w	rnd_seed,d0                         	; 26150
 	andi.l	#$ffff,d0                           	; 26156
@@ -184,16 +185,17 @@ sub_26102:
 loc_26182:
 	jsr	ball_hide                           	; 26182
 	move.w	#$ffff,$12(a5)                      	; 26188
-	move.w	#$32,dat_2bad4                      	; 2618e
-	move.w	#$0,dat_2b9ea                       	; 26196
+	move.w	#$32,keeper_timer                   	; 2618e
+	move.w	#$0,keeper_steps                    	; 26196
 	rts	                                    	; 2619e
 
-sub_261a0:
+; if the ball is within 120 and coming, works out where it will cross and dives, jumps or crouches; otherwise stands on the line between ball and goal, or comes out for a ball within 80 in his area
+keeper_guard:
 	cmpi.l	#$3840,$16(a5)                      	; 261a0
 	bgt.w	loc_263b0                           	; 261a8
-	move.w	dat_2b50c,d2                        	; 261ac
+	move.w	ball_direction,d2                   	; 261ac
 	eori.w	#$4,d2                              	; 261b2
-	jsr	sub_21610                           	; 261b6
+	jsr	direction_to_ball                   	; 261b6
 	cmp.w	d4,d2                               	; 261bc
 	bne.w	loc_263b0                           	; 261be
 	cmpi.w	#$38,ball_z                         	; 261c2
@@ -226,7 +228,7 @@ loc_261f6:
 	add.w	ball_x,d0                           	; 2621e
 	move.w	d0,d1                               	; 26224
 	sub.w	0(a5),d1                            	; 26226
-	move.w	d1,dat_2bad6                        	; 2622a
+	move.w	d1,keeper_slide_speed               	; 2622a
 	cmpi.w	#$18c,d0                            	; 26230
 	blt.w	loc_263b0                           	; 26234
 	cmpi.w	#$204,d0                            	; 26238
@@ -257,14 +259,14 @@ loc_26282:
 
 loc_2628e:
 	muls.w	#$1388,d0                           	; 2628e
-	move.l	d0,dat_2bad6                        	; 26292
+	move.l	d0,keeper_slide_speed               	; 26292
 	move.l	ball_vz,d0                          	; 26298
 	asl.l	#$4,d0                              	; 2629e
 	add.l	ball_z,d0                           	; 262a0
 	swap	d0                                  	; 262a6
 	cmpi.w	#$12,d0                             	; 262a8
 	bgt.w	loc_26330                           	; 262ac
-	move.w	dat_2bad6,d0                        	; 262b0
+	move.w	keeper_slide_speed,d0               	; 262b0
 	beq.w	loc_2630a                           	; 262b6
 	bmi.w	loc_262d6                           	; 262ba
 	move.w	#$1,$8(a5)                          	; 262be
@@ -285,7 +287,7 @@ loc_262ea:
 	clr.w	$10(a5)                             	; 262f6
 	move.w	#$ffff,$12(a5)                      	; 262fa
 	clr.w	$a(a5)                              	; 26300
-	jmp	loc_24930                           	; 26304
+	jmp	keeper_dive_low_draw                	; 26304
 
 loc_2630a:
 	move.w	#$33,$c(a5)                         	; 2630a
@@ -293,11 +295,11 @@ loc_2630a:
 	clr.w	$10(a5)                             	; 26316
 	move.w	#$ffff,$12(a5)                      	; 2631a
 	clr.w	$a(a5)                              	; 26320
-	jsr	sub_214c8                           	; 26324
-	jmp	loc_24636                           	; 2632a
+	jsr	face_ball                           	; 26324
+	jmp	keeper_run_draw                     	; 2632a
 
 loc_26330:
-	move.w	dat_2bad6,d0                        	; 26330
+	move.w	keeper_slide_speed,d0               	; 26330
 	beq.w	loc_2638a                           	; 26336
 	bmi.w	loc_26356                           	; 2633a
 	move.w	#$1,$8(a5)                          	; 2633e
@@ -318,7 +320,7 @@ loc_2636a:
 	clr.w	$10(a5)                             	; 26376
 	move.w	#$ffff,$12(a5)                      	; 2637a
 	clr.w	$a(a5)                              	; 26380
-	jmp	loc_24a44                           	; 26384
+	jmp	keeper_dive_high_draw               	; 26384
 
 loc_2638a:
 	move.w	#$25,$9c(a5)                        	; 2638a
@@ -326,27 +328,27 @@ loc_2638a:
 	clr.w	$10(a5)                             	; 26396
 	move.w	#$ffff,$12(a5)                      	; 2639a
 	clr.w	$a(a5)                              	; 263a0
-	jsr	sub_214c8                           	; 263a4
-	jmp	loc_2477a                           	; 263aa
+	jsr	face_ball                           	; 263a4
+	jmp	keeper_jump_draw                    	; 263aa
 
 loc_263b0:
 	cmpi.l	#$1900,$16(a5)                      	; 263b0
 	blt.w	loc_2645a                           	; 263b8
 
 loc_263bc:
-	move.w	dat_2b51c,d0                        	; 263bc
+	move.w	ball_line_x1,d0                     	; 263bc
 	subi.w	#$1c8,d0                            	; 263c2
 	bpl.w	loc_263cc                           	; 263c6
 	neg.w	d0                                  	; 263ca
 
 loc_263cc:
-	move.w	dat_2b51e,d1                        	; 263cc
+	move.w	ball_line_x2,d1                     	; 263cc
 	subi.w	#$1c8,d1                            	; 263d2
 	bpl.w	loc_263dc                           	; 263d6
 	neg.w	d1                                  	; 263da
 
 loc_263dc:
-	move.w	dat_2b520,d2                        	; 263dc
+	move.w	ball_line_x3,d2                     	; 263dc
 	subi.w	#$1c8,d2                            	; 263e2
 	bpl.w	loc_263ec                           	; 263e6
 	neg.w	d2                                  	; 263ea
@@ -361,15 +363,15 @@ loc_263ec:
 loc_263fc:
 	cmp.w	d0,d2                               	; 263fc
 	blt.w	loc_26416                           	; 263fe
-	move.w	dat_2b51c,d0                        	; 26402
+	move.w	ball_line_x1,d0                     	; 26402
 	bra.w	loc_2641c                           	; 26408
 
 loc_2640c:
-	move.w	dat_2b51e,d0                        	; 2640c
+	move.w	ball_line_x2,d0                     	; 2640c
 	bra.w	loc_2641c                           	; 26412
 
 loc_26416:
-	move.w	dat_2b520,d0                        	; 26416
+	move.w	ball_line_x3,d0                     	; 26416
 
 loc_2641c:
 	move.w	#$56a,d1                            	; 2641c
@@ -389,9 +391,10 @@ loc_26438:
 
 loc_26444:
 	jsr	run_to                              	; 26444
-	jmp	loc_24636                           	; 2644a
-	dc.w	$426d,$000a                         	; 26450
-	jmp	loc_24636                           	; 26454
+	jmp	keeper_run_draw                     	; 2644a
+		; never reached
+	clr.w	$a(a5)                              	; 26450
+	jmp	keeper_run_draw                     	; 26454
 
 loc_2645a:
 	tst.w	$8(a0)                              	; 2645a
@@ -421,33 +424,33 @@ loc_26486:
 	jsr	note_ball_owner                     	; 264c2
 	tst.w	ball_out_state                      	; 264c8
 	bne.w	loc_264ea                           	; 264ce
-	tst.w	dat_28df2                           	; 264d2
+	tst.w	foul_flag                           	; 264d2
 	bne.w	loc_264ea                           	; 264d8
-	jsr	sub_26102(pc)                       	; 264dc
+	jsr	keeper_has_ball(pc)                 	; 264dc
 	move.w	#$2c,$c(a5)                         	; 264e0
 	clr.w	$9c(a5)                             	; 264e6
 
 loc_264ea:
-	jmp	loc_24636                           	; 264ea
+	jmp	keeper_run_draw                     	; 264ea
 
 loc_264f0:
 	move.w	$24(a5),$a(a5)                      	; 264f0
-	jsr	sub_216a2                           	; 264f6
-	jmp	loc_24636                           	; 264fc
+	jsr	run_at_ball                         	; 264f6
+	jmp	keeper_run_draw                     	; 264fc
 
-sub_26502:
+keeper_our_kick_off:
 	move.w	$76(a5),d0                          	; 26502
 	move.w	$78(a5),d1                          	; 26506
 	jsr	run_to                              	; 2650a
-	jmp	loc_24636                           	; 26510
+	jmp	keeper_run_draw                     	; 26510
 
-sub_26516:
+keeper_their_kick_off:
 	move.w	$7a(a5),d0                          	; 26516
 	move.w	$7c(a5),d1                          	; 2651a
 	jsr	run_to                              	; 2651e
-	jmp	loc_24636                           	; 26524
+	jmp	keeper_run_draw                     	; 26524
 
-sub_2652a:
+keeper_walk_off:
 	move.w	#$fe70,d0                           	; 2652a
 	move.w	#$2a8,d1                            	; 2652e
 	tst.w	$8(a0)                              	; 26532
@@ -457,22 +460,22 @@ sub_2652a:
 loc_2653e:
 	move.w	#$64,$a(a5)                         	; 2653e
 	jsr	run_to                              	; 26544
-	jmp	loc_24636                           	; 2654a
+	jmp	keeper_run_draw                     	; 2654a
 
-sub_26550:
-	jsr	sub_222b6                           	; 26550
-	jmp	loc_24636                           	; 26556
+keeper_our_throw:
+	jsr	run_to_formation_place              	; 26550
+	jmp	keeper_run_draw                     	; 26556
 
-sub_2655c:
-	jsr	sub_222b6                           	; 2655c
-	jmp	loc_24636                           	; 26562
+keeper_their_throw:
+	jsr	run_to_formation_place              	; 2655c
+	jmp	keeper_run_draw                     	; 26562
 
-sub_26568:
-	move.w	#$64,dat_2bad4                      	; 26568
+keeper_goal_kick:
+	move.w	#$64,keeper_timer                   	; 26568
 	move.w	#$35,$c(a5)                         	; 26570
 	move.w	#$0,$9c(a5)                         	; 26576
 
-sub_2657c:
+keeper_place_ball:
 	move.w	#$15c,d0                            	; 2657c
 	cmpi.w	#$1c8,ball_x                        	; 26580
 	blt.w	loc_26590                           	; 26588
@@ -487,7 +490,7 @@ loc_26590:
 loc_265a0:
 	jsr	run_to                              	; 265a0
 	bne.w	loc_26660                           	; 265a6
-	subi.w	#$1,dat_2bad4                       	; 265aa
+	subi.w	#$1,keeper_timer                    	; 265aa
 	bgt.w	loc_26660                           	; 265b2
 	move.w	#$15c,d0                            	; 265b6
 	cmpi.w	#$1c8,ball_x                        	; 265ba
@@ -511,7 +514,7 @@ loc_265da:
 	move.w	#$12,$c(a5)                         	; 26604
 	clr.w	$9c(a5)                             	; 2660a
 	move.w	#$ffff,$12(a5)                      	; 2660e
-	jsr	sub_223ea                           	; 26614
+	jsr	keeper_time_wasting                 	; 26614
 	jsr	random                              	; 2661a
 	move.w	rnd_seed,d0                         	; 26620
 	andi.l	#$ffff,d0                           	; 26626
@@ -524,22 +527,22 @@ loc_265da:
 	move.w	#$19,d0                             	; 26642
 
 loc_26646:
-	move.w	d0,dat_2bad4                        	; 26646
+	move.w	d0,keeper_timer                     	; 26646
 	clr.w	$10(a5)                             	; 2664c
-	jsr	sub_214c8                           	; 26650
+	jsr	face_ball                           	; 26650
 	clr.w	$a(a5)                              	; 26656
-	jmp	loc_24636                           	; 2665a
+	jmp	keeper_run_draw                     	; 2665a
 
 loc_26660:
-	jsr	sub_223ea                           	; 26660
-	jmp	loc_24636                           	; 26666
+	jsr	keeper_time_wasting                 	; 26660
+	jmp	keeper_run_draw                     	; 26666
 
-sub_2666c:
+keeper_stand:
 	clr.w	$a(a5)                              	; 2666c
-	jmp	loc_24636                           	; 26670
+	jmp	keeper_run_draw                     	; 26670
 
-sub_26676:
-	subi.w	#$1,dat_2bad4                       	; 26676
+keeper_goal_kick_run:
+	subi.w	#$1,keeper_timer                    	; 26676
 	bpl.w	loc_266d6                           	; 2667e
 	move.w	ball_x,d0                           	; 26682
 	move.w	ball_y,d1                           	; 26688
@@ -548,8 +551,8 @@ sub_26676:
 	clr.l	$4(a1)                              	; 26698
 	clr.l	$4(a0)                              	; 2669c
 	jsr	note_ball_owner                     	; 266a0
-	move.l	a5,dat_28e30                        	; 266a6
-	jsr	sub_21760                           	; 266ac
+	move.l	a5,last_kicker                      	; 266a6
+	jsr	face_goal                           	; 266ac
 	move.b	(a6),d0                             	; 266b2
 	ext.w	d0                                  	; 266b4
 	move.w	d0,$8(a5)                           	; 266b6
@@ -560,9 +563,9 @@ sub_26676:
 	move.w	#$ffff,$12(a5)                      	; 266d0
 
 loc_266d6:
-	jmp	loc_24636                           	; 266d6
+	jmp	keeper_run_draw                     	; 266d6
 
-sub_266dc:
+keeper_thrown:
 	tst.w	$10(a5)                             	; 266dc
 	bpl.w	loc_26704                           	; 266e0
 	move.w	#$1,$c(a5)                          	; 266e4
@@ -570,13 +573,13 @@ sub_266dc:
 	clr.w	$10(a5)                             	; 266ee
 	move.w	#$ffff,$12(a5)                      	; 266f2
 	jsr	ball_draw                           	; 266f8
-	jmp	loc_24636                           	; 266fe
+	jmp	keeper_run_draw                     	; 266fe
 
 loc_26704:
-	jmp	loc_24b7a                           	; 26704
+	jmp	keeper_throw_draw                   	; 26704
 
-sub_2670a:
-	cmpi.w	#$2,dat_2b9ea                       	; 2670a
+keeper_carry_ball:
+	cmpi.w	#$2,keeper_steps                    	; 2670a
 	blt.w	loc_2671e                           	; 26712
 	clr.w	$a(a5)                              	; 26716
 	bra.w	loc_26738                           	; 2671a
@@ -584,16 +587,16 @@ sub_2670a:
 loc_2671e:
 	move.l	0(a5),ball_x                        	; 2671e
 	move.l	$4(a5),ball_y                       	; 26726
-	jsr	sub_222de                           	; 2672e
+	jsr	run_to_own_target                   	; 2672e
 	bne.w	loc_267ec                           	; 26734
 
 loc_26738:
-	jsr	sub_21760                           	; 26738
+	jsr	face_goal                           	; 26738
 	move.b	(a6),d0                             	; 2673e
 	ext.w	d0                                  	; 26740
 	move.w	d0,$8(a5)                           	; 26742
 	jsr	scan_neighbours                     	; 26746
-	jsr	sub_21bdc                           	; 2674c
+	jsr	keeper_choose_throw                 	; 2674c
 	cmpi.w	#$8,d5                              	; 26752
 	blt.w	loc_267a0                           	; 26756
 	jsr	keeper_kick                         	; 2675a
@@ -604,51 +607,51 @@ loc_26738:
 	jsr	ball_draw                           	; 26776
 	movea.l	a0,a2                               	; 2677c
 	move.w	#$1,d0                              	; 2677e
-	jsr	sub_214a8                           	; 26782
+	jsr	team_set_state                      	; 26782
 	movea.l	a1,a2                               	; 26788
 	move.w	#$1,d0                              	; 2678a
-	jsr	sub_214a8                           	; 2678e
+	jsr	team_set_state                      	; 2678e
 	jsr	note_ball_owner                     	; 26794
-	jmp	loc_24636                           	; 2679a
+	jmp	keeper_run_draw                     	; 2679a
 
 loc_267a0:
 	jsr	keeper_throw                        	; 267a0
 	move.w	#$8,ball_z                          	; 267a6
 	movea.l	a0,a2                               	; 267ae
 	move.w	#$1,d0                              	; 267b0
-	jsr	sub_214a8                           	; 267b4
+	jsr	team_set_state                      	; 267b4
 	movea.l	a1,a2                               	; 267ba
 	move.w	#$1,d0                              	; 267bc
-	jsr	sub_214a8                           	; 267c0
+	jsr	team_set_state                      	; 267c0
 	move.w	#$13,$c(a5)                         	; 267c6
 	clr.w	$9c(a5)                             	; 267cc
 	move.w	#$ffff,$12(a5)                      	; 267d0
 	clr.w	$10(a5)                             	; 267d6
 	jsr	note_ball_owner                     	; 267da
-	move.l	a5,dat_28e30                        	; 267e0
-	jmp	loc_24b7a                           	; 267e6
+	move.l	a5,last_kicker                      	; 267e0
+	jmp	keeper_throw_draw                   	; 267e6
 
 loc_267ec:
-	jsr	sub_223ea                           	; 267ec
-	jmp	loc_246d8                           	; 267f2
+	jsr	keeper_time_wasting                 	; 267ec
+	jmp	keeper_carry_draw                   	; 267f2
 
-sub_267f8:
-	jsr	sub_222b6                           	; 267f8
-	jmp	loc_24636                           	; 267fe
+keeper_our_corner:
+	jsr	run_to_formation_place              	; 267f8
+	jmp	keeper_run_draw                     	; 267fe
 
-sub_26804:
-	jsr	sub_222b6                           	; 26804
-	jmp	loc_24636                           	; 2680a
+keeper_their_corner:
+	jsr	run_to_formation_place              	; 26804
+	jmp	keeper_run_draw                     	; 2680a
 
-sub_26810:
-	jsr	sub_222b6                           	; 26810
-	jmp	loc_24636                           	; 26816
+keeper_our_free_kick:
+	jsr	run_to_formation_place              	; 26810
+	jmp	keeper_run_draw                     	; 26816
 
-sub_2681c:
-	jsr	sub_222b6                           	; 2681c
-	jmp	loc_24636                           	; 26822
+keeper_their_free_kick:
+	jsr	run_to_formation_place              	; 2681c
+	jmp	keeper_run_draw                     	; 26822
 
-sub_26828:
+keeper_line_up:
 	move.w	$86(a5),d0                          	; 26828
 	move.w	$88(a5),d1                          	; 2682c
 	jsr	run_to                              	; 26830
@@ -665,10 +668,10 @@ loc_26852:
 	move.w	#$a0,$a(a5)                         	; 2685a
 
 loc_26860:
-	jmp	loc_24636                           	; 26860
+	jmp	keeper_run_draw                     	; 26860
 
-sub_26866:
-	jsr	sub_26c48                           	; 26866
+keeper_jump:
+	jsr	keeper_slide                        	; 26866
 	move.w	$10(a5),d0                          	; 2686c
 	bmi.w	loc_268be                           	; 26870
 	cmpi.l	#$40,$16(a5)                        	; 26874
@@ -679,24 +682,24 @@ sub_26866:
 	blt.w	loc_268d4                           	; 26894
 	jsr	keeper_save_roll(pc)                	; 26898
 	bne.w	loc_268d4                           	; 2689c
-	jsr	sub_26102(pc)                       	; 268a0
+	jsr	keeper_has_ball(pc)                 	; 268a0
 	move.w	#$27,$c(a5)                         	; 268a4
 	clr.w	$9c(a5)                             	; 268aa
 	move.w	#$ffff,$12(a5)                      	; 268ae
 	clr.w	$10(a5)                             	; 268b4
-	jmp	loc_2489e                           	; 268b8
+	jmp	keeper_land_ball_draw               	; 268b8
 
 loc_268be:
 	move.w	#$26,$9c(a5)                        	; 268be
 	move.w	#$ffff,$12(a5)                      	; 268c4
 	clr.w	$10(a5)                             	; 268ca
-	jmp	loc_2480c                           	; 268ce
+	jmp	keeper_land_draw                    	; 268ce
 
 loc_268d4:
-	jmp	loc_2477a                           	; 268d4
+	jmp	keeper_jump_draw                    	; 268d4
 
-sub_268da:
-	jsr	sub_26c48                           	; 268da
+keeper_land:
+	jsr	keeper_slide                        	; 268da
 	move.w	$10(a5),d0                          	; 268e0
 	bmi.w	loc_2692e                           	; 268e4
 	cmpi.l	#$40,$16(a5)                        	; 268e8
@@ -707,38 +710,38 @@ sub_268da:
 	blt.w	loc_26942                           	; 26908
 	jsr	keeper_save_roll(pc)                	; 2690c
 	bne.w	loc_26942                           	; 26910
-	jsr	sub_26102(pc)                       	; 26914
+	jsr	keeper_has_ball(pc)                 	; 26914
 	move.w	#$27,$c(a5)                         	; 26918
 	clr.w	$9c(a5)                             	; 2691e
 	move.w	#$ffff,$12(a5)                      	; 26922
-	jmp	loc_2489e                           	; 26928
+	jmp	keeper_land_ball_draw               	; 26928
 
 loc_2692e:
 	clr.w	$9c(a5)                             	; 2692e
 	move.w	#$ffff,$12(a5)                      	; 26932
 	clr.w	$10(a5)                             	; 26938
-	jmp	loc_24636                           	; 2693c
+	jmp	keeper_run_draw                     	; 2693c
 
 loc_26942:
-	jmp	loc_2480c                           	; 26942
+	jmp	keeper_land_draw                    	; 26942
 
-sub_26948:
-	jsr	sub_26c48                           	; 26948
+keeper_land_ball:
+	jsr	keeper_slide                        	; 26948
 	move.w	$10(a5),d0                          	; 2694e
 	bmi.w	loc_2696c                           	; 26952
 	move.l	0(a5),ball_x                        	; 26956
 	move.l	$4(a5),ball_y                       	; 2695e
-	jmp	loc_2489e                           	; 26966
+	jmp	keeper_land_ball_draw               	; 26966
 
 loc_2696c:
 	clr.w	$9c(a5)                             	; 2696c
 	move.w	#$2c,$c(a5)                         	; 26970
-	move.w	#$32,dat_2bad4                      	; 26976
+	move.w	#$32,keeper_timer                   	; 26976
 	move.w	#$ffff,$12(a5)                      	; 2697e
 	clr.w	$10(a5)                             	; 26984
-	jmp	loc_246d8                           	; 26988
+	jmp	keeper_carry_draw                   	; 26988
 
-sub_2698e:
+keeper_penalty_line:
 	tst.w	$8(a0)                              	; 2698e
 	bne.w	loc_269a2                           	; 26992
 	move.w	#$1c8,d0                            	; 26996
@@ -758,12 +761,12 @@ loc_269aa:
 	move.l	a5,$16(a0)                          	; 269c0
 
 loc_269c4:
-	jmp	loc_24636                           	; 269c4
+	jmp	keeper_run_draw                     	; 269c4
 
-sub_269ca:
-	subi.w	#$1,dat_2bad4                       	; 269ca
+keeper_hold_ball:
+	subi.w	#$1,keeper_timer                    	; 269ca
 	bgt.w	loc_269ea                           	; 269d2
-	tst.w	dat_28e34                           	; 269d6
+	tst.w	practice_penalties                  	; 269d6
 	bne.w	loc_269ea                           	; 269dc
 	move.w	#$14,$c(a5)                         	; 269e0
 	clr.w	$9c(a5)                             	; 269e6
@@ -778,75 +781,75 @@ loc_269fe:
 	clr.w	$a(a5)                              	; 269fe
 	move.l	0(a5),ball_x                        	; 26a02
 	move.l	$4(a5),ball_y                       	; 26a0a
-	jmp	loc_246d8                           	; 26a12
+	jmp	keeper_carry_draw                   	; 26a12
 
-sub_26a18:
+keeper_dive_low:
 	move.w	$10(a5),d0                          	; 26a18
 	bmi.w	loc_26a60                           	; 26a1c
-	jsr	sub_26c48                           	; 26a20
+	jsr	keeper_slide                        	; 26a20
 	cmpi.l	#$40,$16(a5)                        	; 26a26
 	bgt.w	loc_26a5a                           	; 26a2e
 	cmpi.w	#$12,ball_z                         	; 26a32
 	bgt.w	loc_26a5a                           	; 26a3a
 	jsr	keeper_save_roll(pc)                	; 26a3e
 	bne.w	loc_26a5a                           	; 26a42
-	jsr	sub_26102(pc)                       	; 26a46
+	jsr	keeper_has_ball(pc)                 	; 26a46
 	move.w	#$2f,$c(a5)                         	; 26a4a
 	clr.w	$9c(a5)                             	; 26a50
 	move.w	#$ffff,$12(a5)                      	; 26a54
 
 loc_26a5a:
-	jmp	loc_24930                           	; 26a5a
+	jmp	keeper_dive_low_draw                	; 26a5a
 
 loc_26a60:
 	move.w	#$2e,$9c(a5)                        	; 26a60
-	move.w	#$19,dat_2bad4                      	; 26a66
-	jmp	loc_24930                           	; 26a6e
+	move.w	#$19,keeper_timer                   	; 26a66
+	jmp	keeper_dive_low_draw                	; 26a6e
 
-sub_26a74:
-	jsr	sub_26c48                           	; 26a74
+keeper_lie:
+	jsr	keeper_slide                        	; 26a74
 	cmpi.l	#$40,$16(a5)                        	; 26a7a
 	bgt.w	loc_26aae                           	; 26a82
 	cmpi.w	#$8,ball_z                          	; 26a86
 	bgt.w	loc_26aae                           	; 26a8e
 	jsr	keeper_save_roll(pc)                	; 26a92
 	bne.w	loc_26aae                           	; 26a96
-	jsr	sub_26102(pc)                       	; 26a9a
+	jsr	keeper_has_ball(pc)                 	; 26a9a
 	move.w	#$32,$c(a5)                         	; 26a9e
 	clr.w	$9c(a5)                             	; 26aa4
-	jmp	loc_249ba                           	; 26aa8
+	jmp	keeper_dive_low_ball_draw           	; 26aa8
 
 loc_26aae:
-	subi.w	#$1,dat_2bad4                       	; 26aae
+	subi.w	#$1,keeper_timer                    	; 26aae
 	bgt.w	loc_26ad8                           	; 26ab6
-	tst.w	dat_28e34                           	; 26aba
+	tst.w	practice_penalties                  	; 26aba
 	bne.w	loc_26ad8                           	; 26ac0
 	clr.w	$9c(a5)                             	; 26ac4
 	move.w	#$ffff,$12(a5)                      	; 26ac8
 	clr.w	$10(a5)                             	; 26ace
-	jmp	loc_24636                           	; 26ad2
+	jmp	keeper_run_draw                     	; 26ad2
 
 loc_26ad8:
-	jmp	loc_24930                           	; 26ad8
+	jmp	keeper_dive_low_draw                	; 26ad8
 
-sub_26ade:
-	jsr	sub_26c48                           	; 26ade
+keeper_dive_low_ball:
+	jsr	keeper_slide                        	; 26ade
 	move.w	$10(a5),d0                          	; 26ae4
 	bmi.w	loc_26b02                           	; 26ae8
 	move.l	0(a5),ball_x                        	; 26aec
 	move.l	$4(a5),ball_y                       	; 26af4
-	jmp	loc_249ba                           	; 26afc
+	jmp	keeper_dive_low_ball_draw           	; 26afc
 
 loc_26b02:
 	move.w	#$32,$c(a5)                         	; 26b02
 	clr.w	$9c(a5)                             	; 26b08
-	move.w	#$64,dat_2bad4                      	; 26b0c
-	jmp	loc_249ba                           	; 26b14
+	move.w	#$64,keeper_timer                   	; 26b0c
+	jmp	keeper_dive_low_ball_draw           	; 26b14
 
-sub_26b1a:
+keeper_dive_high:
 	move.w	$10(a5),d0                          	; 26b1a
 	bmi.w	loc_26b72                           	; 26b1e
-	move.l	dat_2bad6,d0                        	; 26b22
+	move.l	keeper_slide_speed,d0               	; 26b22
 	add.l	d0,0(a5)                            	; 26b28
 	cmpi.l	#$40,$16(a5)                        	; 26b2c
 	bgt.w	loc_26b6c                           	; 26b34
@@ -856,73 +859,74 @@ sub_26b1a:
 	blt.w	loc_26b6c                           	; 26b4c
 	jsr	keeper_save_roll(pc)                	; 26b50
 	bne.w	loc_26b6c                           	; 26b54
-	jsr	sub_26102(pc)                       	; 26b58
+	jsr	keeper_has_ball(pc)                 	; 26b58
 	move.w	#$31,$c(a5)                         	; 26b5c
 	clr.w	$9c(a5)                             	; 26b62
 	move.w	#$ffff,$12(a5)                      	; 26b66
 
 loc_26b6c:
-	jmp	loc_24a44                           	; 26b6c
+	jmp	keeper_dive_high_draw               	; 26b6c
 
 loc_26b72:
 	move.w	#$2e,$9c(a5)                        	; 26b72
-	move.w	#$19,dat_2bad4                      	; 26b78
-	jmp	loc_24a44                           	; 26b80
+	move.w	#$19,keeper_timer                   	; 26b78
+	jmp	keeper_dive_high_draw               	; 26b80
 
-sub_26b86:
+keeper_dive_high_ball:
 	move.w	$10(a5),d0                          	; 26b86
 	bmi.w	loc_26bae                           	; 26b8a
-	move.l	dat_2bad6,d0                        	; 26b8e
+	move.l	keeper_slide_speed,d0               	; 26b8e
 	add.l	d0,0(a5)                            	; 26b94
 	move.l	0(a5),ball_x                        	; 26b98
 	move.l	$4(a5),ball_y                       	; 26ba0
-	jmp	loc_24ace                           	; 26ba8
+	jmp	keeper_dive_high_ball_draw          	; 26ba8
 
 loc_26bae:
 	move.w	#$32,$c(a5)                         	; 26bae
 	clr.w	$9c(a5)                             	; 26bb4
-	move.w	#$64,dat_2bad4                      	; 26bb8
-	jmp	loc_24ace                           	; 26bc0
+	move.w	#$64,keeper_timer                   	; 26bb8
+	jmp	keeper_dive_high_ball_draw          	; 26bc0
 
-sub_26bc6:
-	jsr	sub_26c48                           	; 26bc6
-	subi.w	#$1,dat_2bad4                       	; 26bcc
+keeper_lie_ball:
+	jsr	keeper_slide                        	; 26bc6
+	subi.w	#$1,keeper_timer                    	; 26bcc
 	bgt.w	loc_26bfa                           	; 26bd4
 	move.w	#$2c,$c(a5)                         	; 26bd8
 	clr.w	$9c(a5)                             	; 26bde
-	move.w	#$32,dat_2bad4                      	; 26be2
+	move.w	#$32,keeper_timer                   	; 26be2
 	move.w	#$ffff,$12(a5)                      	; 26bea
 	clr.w	$10(a5)                             	; 26bf0
-	jmp	loc_246d8                           	; 26bf4
+	jmp	keeper_carry_draw                   	; 26bf4
 
 loc_26bfa:
-	jmp	loc_249ba                           	; 26bfa
+	jmp	keeper_dive_low_ball_draw           	; 26bfa
 
-sub_26c00:
-	jsr	sub_26c48                           	; 26c00
+keeper_crouch:
+	jsr	keeper_slide                        	; 26c00
 	cmpi.l	#$40,$16(a5)                        	; 26c06
 	bgt.w	loc_26c42                           	; 26c0e
 	cmpi.w	#$12,ball_z                         	; 26c12
 	bgt.w	loc_26c42                           	; 26c1a
 	jsr	keeper_save_roll(pc)                	; 26c1e
 	bne.w	loc_26c42                           	; 26c22
-	jsr	sub_26102(pc)                       	; 26c26
+	jsr	keeper_has_ball(pc)                 	; 26c26
 	move.w	#$2c,$c(a5)                         	; 26c2a
 	clr.w	$9c(a5)                             	; 26c30
-	move.w	#$64,dat_2bad4                      	; 26c34
-	jmp	loc_246d8                           	; 26c3c
+	move.w	#$64,keeper_timer                   	; 26c34
+	jmp	keeper_carry_draw                   	; 26c3c
 
 loc_26c42:
-	jmp	loc_24636                           	; 26c42
+	jmp	keeper_run_draw                     	; 26c42
 
-sub_26c48:
-	move.l	dat_2bad6,d0                        	; 26c48
+keeper_slide:
+	move.l	keeper_slide_speed,d0               	; 26c48
 	add.l	d0,0(a5)                            	; 26c4e
 	asr.l	#$4,d0                              	; 26c52
-	sub.l	d0,dat_2bad6                        	; 26c54
+	sub.l	d0,keeper_slide_speed               	; 26c54
 	rts	                                    	; 26c5a
 
-sub_26c5c:
+; the computer picks one of six at random; a joystick keeper picks with stick and fire
+keeper_penalty_guess:
 	move.l	$12(a0),d2                          	; 26c5c
 	beq.w	loc_26c7e                           	; 26c60
 	movea.l	d2,a2                               	; 26c64
@@ -933,7 +937,7 @@ sub_26c5c:
 
 loc_26c74:
 	clr.w	$a(a5)                              	; 26c74
-	jmp	loc_24636                           	; 26c78
+	jmp	keeper_run_draw                     	; 26c78
 
 loc_26c7e:
 	jsr	random                              	; 26c7e
@@ -964,8 +968,8 @@ loc_26caa:
 
 loc_26cce:
 	muls.w	#$1388,d2                           	; 26cce
-	move.l	d2,dat_2bad6                        	; 26cd2
-	move.w	dat_2bad6,d0                        	; 26cd8
+	move.l	d2,keeper_slide_speed               	; 26cd2
+	move.w	keeper_slide_speed,d0               	; 26cd8
 	beq.w	loc_26d32                           	; 26cde
 	bmi.w	loc_26cfe                           	; 26ce2
 	move.w	#$1,$8(a5)                          	; 26ce6
@@ -986,7 +990,7 @@ loc_26d12:
 	clr.w	$10(a5)                             	; 26d1e
 	move.w	#$ffff,$12(a5)                      	; 26d22
 	clr.w	$a(a5)                              	; 26d28
-	jmp	loc_24930                           	; 26d2c
+	jmp	keeper_dive_low_draw                	; 26d2c
 
 loc_26d32:
 	move.w	#$33,$c(a5)                         	; 26d32
@@ -994,8 +998,8 @@ loc_26d32:
 	clr.w	$10(a5)                             	; 26d3e
 	move.w	#$ffff,$12(a5)                      	; 26d42
 	clr.w	$a(a5)                              	; 26d48
-	jsr	sub_214c8                           	; 26d4c
-	jmp	loc_24636                           	; 26d52
+	jsr	face_ball                           	; 26d4c
+	jmp	keeper_run_draw                     	; 26d52
 
 loc_26d58:
 	moveq	#0,d2                               	; 26d58
@@ -1008,8 +1012,8 @@ loc_26d58:
 
 loc_26d6e:
 	muls.w	#$1388,d2                           	; 26d6e
-	move.l	d2,dat_2bad6                        	; 26d72
-	move.w	dat_2bad6,d0                        	; 26d78
+	move.l	d2,keeper_slide_speed               	; 26d72
+	move.w	keeper_slide_speed,d0               	; 26d78
 	beq.w	loc_26dd2                           	; 26d7e
 	bmi.w	loc_26d9e                           	; 26d82
 	move.w	#$1,$8(a5)                          	; 26d86
@@ -1030,7 +1034,7 @@ loc_26db2:
 	clr.w	$10(a5)                             	; 26dbe
 	move.w	#$ffff,$12(a5)                      	; 26dc2
 	clr.w	$a(a5)                              	; 26dc8
-	jmp	loc_24a44                           	; 26dcc
+	jmp	keeper_dive_high_draw               	; 26dcc
 
 loc_26dd2:
 	move.w	#$25,$9c(a5)                        	; 26dd2
@@ -1038,5 +1042,5 @@ loc_26dd2:
 	clr.w	$10(a5)                             	; 26dde
 	move.w	#$ffff,$12(a5)                      	; 26de2
 	clr.w	$a(a5)                              	; 26de8
-	jsr	sub_214c8                           	; 26dec
-	jmp	loc_2477a                           	; 26df2
+	jsr	face_ball                           	; 26dec
+	jmp	keeper_jump_draw                    	; 26df2

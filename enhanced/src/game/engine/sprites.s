@@ -9,9 +9,9 @@ ball_draw_xor:
 	movem.l	d0-d2/a0-a1/a3,-(a7)                	; 1d840
 	ext.l	d3                                  	; 1d844
 	lsl.w	#$1,d3                              	; 1d846
-	movea.l	dat_2b4e8,a0                        	; 1d848
+	movea.l	frame_offsets,a0                        	; 1d848
 	move.w	(a0,d3.w),d3                        	; 1d84e
-	movea.l	dat_2b388,a1                        	; 1d852
+	movea.l	player_sheets,a1                        	; 1d852
 	adda.l	d3,a1                               	; 1d858
 	jmp	xor_blit                            	; 1d85a
 
@@ -41,9 +41,9 @@ loc_1d896:
 	jsr	xor_erase                           	; 1d896
 	ext.l	d3                                  	; 1d89c
 	lsl.w	#$1,d3                              	; 1d89e
-	movea.l	dat_2b4e8,a0                        	; 1d8a0
+	movea.l	frame_offsets,a0                        	; 1d8a0
 	move.w	(a0,d3.w),d3                        	; 1d8a6
-	movea.l	dat_2b388,a1                        	; 1d8aa
+	movea.l	player_sheets,a1                        	; 1d8aa
 	adda.l	d3,a1                               	; 1d8b0
 	jmp	xor_blit                            	; 1d8b2
 
@@ -64,7 +64,7 @@ xor_blit:
 	divu.w	#$10,d0                             	; 1d8dc
 	lsl.w	#$1,d0                              	; 1d8e0
 	add.w	d0,d1                               	; 1d8e2
-	movea.l	dat_28d48,a0                        	; 1d8e4
+	movea.l	players_layer,a0                        	; 1d8e4
 	adda.l	d1,a0                               	; 1d8ea
 	swap	d0                                  	; 1d8ec
 	move.l	a0,(a3)                             	; 1d8ee
@@ -139,15 +139,15 @@ loc_1d9c4:
 	rts	                                    	; 1d9d2
 
 load_player_sheets:
-	move.l	a5,dat_2b388                        	; 1d9d4
-	lea.l	dat_28ea0,a2                        	; 1d9e0
+	move.l	a5,player_sheets                        	; 1d9d4
+	lea.l	file_player_sheet1,a2                        	; 1d9e0
 	move.l	a2,d1                               	; 1d9e6
 	movea.l	a5,a4                               	; 1d9f8
 	adda.l	#$7918,a4                           	; 1d9fa
 	move.l	a4,d2                               	; 1da00
 	jsr	load_file
 	movea.l	a4,a2                               	; 1da20
-	lea.l	dat_28e08,a3                        	; 1da22
+	lea.l	player_palette,a3                        	; 1da22
 	move.w	#$7,d3                              	; 1da28
 	jsr	iff_palette                         	; 1da2c
 	move.l	#$7800,d3                           	; 1da32
@@ -155,14 +155,14 @@ load_player_sheets:
 	adda.l	#$100,a4                            	; 1da3a
 	jsr	iff_unpack                          	; 1da40
 	movea.l	a3,a5                               	; 1da46
-	lea.l	dat_28eac,a2                        	; 1da4e
+	lea.l	file_player_sheet2,a2                        	; 1da4e
 	move.l	a2,d1                               	; 1da54
 	movea.l	a5,a4                               	; 1da66
 	adda.l	#$7918,a4                           	; 1da68
 	move.l	a4,d2                               	; 1da6e
 	jsr	load_file
 	movea.l	a4,a2                               	; 1da8e
-	lea.l	dat_28e08,a3                        	; 1da90
+	lea.l	player_palette,a3                        	; 1da90
 	move.w	#$7,d3                              	; 1da96
 	jsr	iff_palette                         	; 1da9a
 	move.l	#$7800,d3                           	; 1daa0

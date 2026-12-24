@@ -111,7 +111,7 @@ dat_2872c:
 	dc.w	$0000,$0008,$4cfa,$7fff,$fa78,$4e73,$4e75,$6466	; 28cfe
 	dc.w	$303a                               	; 28d0e
 
-dat_28d10:
+league_file_name:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 28d10
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 28d20
 	dc.b	'A:\*.LGE',0                        	; 28d2e
@@ -123,13 +123,14 @@ game_block:
 	dc.l	match_run                           	; 28d3c
 	dc.l	fatal_exit                          	; 28d40
 
-dat_28d44:
+; called every frame with D0 = match phase, returns the phase to use. The front end installs a plain RTS
+frame_hook:
 	dc.w	$0000,$0000                         	; 28d44
 
-dat_28d48:
+players_layer:
 	dc.w	$0000,$0000                         	; 28d48
 
-dat_28d4c:
+practice_mode:
 	dc.w	$0000                               	; 28d4c
 
 team_a:
@@ -138,82 +139,85 @@ team_a:
 team_b:
 	dcb.b	56,0                                	; 28d86
 
-dat_28dbe:
+score_a:
 	dc.w	$0000                               	; 28dbe
 
-dat_28dc0:
+score_b:
 	dc.w	$0000                               	; 28dc0
 
-dat_28dc2:
+; -> joystick1 or joystick2, 0 = computer plays the team
+joystick_a:
 	dc.w	$0000,$0000                         	; 28dc2
 
-dat_28dc6:
+joystick_b:
 	dc.w	$0000,$0000                         	; 28dc6
 
-dat_28dca:
+formation_a:
 	dc.w	$0000                               	; 28dca
 
-dat_28dcc:
+formation_b:
 	dc.w	$0000                               	; 28dcc
 
-dat_28dce:
+colour_a:
 	dc.w	$0000                               	; 28dce
 
-dat_28dd0:
+colour_b:
 	dc.w	$0000                               	; 28dd0
 
-dat_28dd2:
+; 0: team A defends the bottom goal (y = 1392) and attacks the top one. 1: the other way round
+ends_swapped:
 	dc.w	$0000                               	; 28dd2
 
-dat_28dd4:
+; 0 = team A, 1 = team B
+kick_off_team:
 	dc.w	$0000                               	; 28dd4
 
 match_clock:
 	dc.w	$0000,$0000                         	; 28dd6
 
-dat_28dda:
+match_end_time:
 	dc.w	$0000,$0000                         	; 28dda
 
-dat_28dde:
+injury_time:
 	dc.w	$0000,$0000                         	; 28dde
 
-dat_28de2:
+clock_running:
 	dc.w	$0000                               	; 28de2
 
 match_over:
 	dc.w	$0000                               	; 28de4
 
-dat_28de6:
+last_team:
 	dc.w	$0000,$0000                         	; 28de6
 
-dat_28dea:
+other_team:
 	dc.w	$0000,$0000                         	; 28dea
 
-dat_28dee:
+last_player:
 	dc.w	$0000,$0000                         	; 28dee
 
-dat_28df2:
+foul_flag:
 	dc.w	$0000                               	; 28df2
 
-dat_28df4:
+foul_x:
 	dc.w	$0000                               	; 28df4
 
-dat_28df6:
+foul_y:
 	dc.w	$0000                               	; 28df6
 
-dat_28df8:
+fouled_team:
 	dc.w	$0000,$0000                         	; 28df8
 
-dat_28dfc:
+fouling_team:
 	dc.w	$0000,$0000                         	; 28dfc
 
-dat_28e00:
+fouled_player:
 	dc.w	$0000,$0000                         	; 28e00
 
-dat_28e04:
+fouling_player:
 	dc.w	$0000,$0000                         	; 28e04
 
-dat_28e08:
+player_palette:
 	dcb.b	32,0                                	; 28e08
 
 wind_x:
@@ -222,10 +226,11 @@ wind_x:
 wind_y:
 	dc.w	$0000,$0000                         	; 28e2c
 
-dat_28e30:
+; credited with a goal; if he is on the other side it is an own goal and nobody celebrates
+last_kicker:
 	dc.w	$0000,$0000                         	; 28e30
 
-dat_28e34:
+practice_penalties:
 	dc.w	$0000,$0040,$0700,$0500,$0770,$0750,$0007,$0005	; 28e34
 	dc.w	$0000,$0777,$0700,$0500,$0770,$0750,$0007,$0005	; 28e44
 	dc.w	$0000,$0000,$0777,$0006,$0750,$0777,$0777,$0777	; 28e54
@@ -234,14 +239,15 @@ dat_28e34:
 	dc.w	$ffff,$ffff,$0001,$0000,$0000,$0000,$ffff,$0000	; 28e84
 	dc.w	$0001,$0001,$0000,$0001,$ffff,$0001 	; 28e94
 
-dat_28ea0:
+file_player_sheet1:
 	dc.b	'FBGRAPH.NEW',0                     	; 28ea0
 
-dat_28eac:
+file_player_sheet2:
 	dc.b	'FBGRAPH2.NEW',0                    	; 28eac
 	dc.b	$00,$00,$00                         	; 28eb9
 
-dat_28ebc:
+; characters after A-Z and 0-9, in the order of the font sheet
+font_symbols:
 	dc.b	$28                                 	; 28ebc
 	dc.b	$29                                 	; 28ebd
 	dc.b	$2d                                 	; 28ebe
@@ -256,5 +262,5 @@ dat_28ebc:
 	dc.b	$27                                 	; 28ec7
 	dc.b	'/\=?_.*!: #',0                     	; 28ec8
 
-dat_28ed4:
+file_fonts:
 	dc.b	'FONTS.BL3',0                       	; 28ed4

@@ -15,7 +15,7 @@ scroll_sync:
 	bra.w	loc_1e214                           	; 1e1ee
 
 loc_1e1f2:
-	move.w	dat_2b3c8,d7                        	; 1e1f2
+	move.w	pitch_width,d7                        	; 1e1f2
 	lsl.w	#$4,d7                              	; 1e1f8
 	subi.w	#$140,d7                            	; 1e1fa
 	cmp.w	view_x,d7                           	; 1e1fe
@@ -33,7 +33,7 @@ loc_1e214:
 	bra.w	loc_1e244                           	; 1e222
 
 loc_1e226:
-	move.w	dat_2b3ca,d6                        	; 1e226
+	move.w	pitch_height,d6                        	; 1e226
 	lsl.w	#$4,d6                              	; 1e22c
 	subi.w	#$e0,d6                             	; 1e22e
 	swap	d6                                  	; 1e232
@@ -61,10 +61,10 @@ loc_1e244:
 	asr.w	#$4,d4                              	; 1e27c
 	addi.w	#$14,d2                             	; 1e27e
 	jsr	draw_tile_column                    	; 1e282
-	addq.l	#$2,dat_2b4c4                       	; 1e288
-	addq.l	#$2,dat_2b4c8                       	; 1e28e
-	addq.l	#$2,dat_2b4cc                       	; 1e294
-	move.l	dat_2b4c8,d4                        	; 1e29a
+	addq.l	#$2,pitch_buffer_view                       	; 1e288
+	addq.l	#$2,pitch_buffer_left                       	; 1e28e
+	addq.l	#$2,pitch_buffer                       	; 1e294
+	move.l	pitch_buffer_left,d4                        	; 1e29a
 	move.w	d4,dat_2a7bc                        	; 1e2a0
 	swap	d4                                  	; 1e2a6
 	move.w	d4,dat_2a7b8                        	; 1e2a8
@@ -81,16 +81,16 @@ loc_1e244:
 	bra.w	loc_1e348                           	; 1e2da
 
 loc_1e2de:
-	subq.l	#$2,dat_2b4c4                       	; 1e2de
-	subq.l	#$2,dat_2b4c8                       	; 1e2e4
-	subq.l	#$2,dat_2b4cc                       	; 1e2ea
+	subq.l	#$2,pitch_buffer_view                       	; 1e2de
+	subq.l	#$2,pitch_buffer_left                       	; 1e2e4
+	subq.l	#$2,pitch_buffer                       	; 1e2ea
 	move.w	view_x,d2                           	; 1e2f0
 	move.w	view_y,d4                           	; 1e2f6
 	asr.w	#$4,d2                              	; 1e2fc
 	asr.w	#$4,d4                              	; 1e2fe
 	moveq	#0,d6                               	; 1e300
 	jsr	draw_tile_column                    	; 1e302
-	move.l	dat_2b4c8,d4                        	; 1e308
+	move.l	pitch_buffer_left,d4                        	; 1e308
 	move.w	d4,dat_2a7bc                        	; 1e30e
 	swap	d4                                  	; 1e314
 	move.w	d4,dat_2a7b8                        	; 1e316
@@ -116,22 +116,22 @@ loc_1e348:
 	asr.w	#$4,d4                              	; 1e366
 	addi.w	#$e,d4                              	; 1e368
 	jsr	draw_tile_row                       	; 1e36c
-	addi.l	#$7e0,dat_2b4c4                     	; 1e372
-	movea.l	dat_2b4cc,a1                        	; 1e37c
+	addi.l	#$7e0,pitch_buffer_view                     	; 1e372
+	movea.l	pitch_buffer,a1                        	; 1e37c
 	adda.l	#$7620,a1                           	; 1e382
-	cmpa.l	dat_2b4c4,a1                        	; 1e388
+	cmpa.l	pitch_buffer_view,a1                        	; 1e388
 	bgt.w	loc_1e39c                           	; 1e38e
-	subi.l	#$7620,dat_2b4c4                    	; 1e392
+	subi.l	#$7620,pitch_buffer_view                    	; 1e392
 
 loc_1e39c:
 	bra.w	loc_1e3da                           	; 1e39c
 
 loc_1e3a0:
-	subi.l	#$7e0,dat_2b4c4                     	; 1e3a0
-	movea.l	dat_2b4cc,a1                        	; 1e3aa
-	cmpa.l	dat_2b4c4,a1                        	; 1e3b0
+	subi.l	#$7e0,pitch_buffer_view                     	; 1e3a0
+	movea.l	pitch_buffer,a1                        	; 1e3aa
+	cmpa.l	pitch_buffer_view,a1                        	; 1e3b0
 	ble.w	loc_1e3c4                           	; 1e3b6
-	addi.l	#$7620,dat_2b4c4                    	; 1e3ba
+	addi.l	#$7620,pitch_buffer_view                    	; 1e3ba
 
 loc_1e3c4:
 	move.w	view_x,d2                           	; 1e3c4
@@ -149,7 +149,7 @@ loc_1e3da:
 	move.w	view_y,d3                           	; 1e3f0
 	andi.w	#$f,d3                              	; 1e3f6
 	mulu.w	#$7e,d3                             	; 1e3fa
-	add.l	dat_2b4c4,d3                        	; 1e3fe
+	add.l	pitch_buffer_view,d3                        	; 1e3fe
 	move.w	d3,dat_2a758                        	; 1e404
 	swap	d3                                  	; 1e40a
 	move.w	d3,dat_2a754                        	; 1e40c
@@ -224,7 +224,7 @@ loc_1e526:
 	cmpi.w	#$140,d1                            	; 1e542
 	bgt.w	loc_1e55a                           	; 1e546
 	move.w	#$8020,$dff096.l                    	; 1e54a
-	jsr	sub_1e7e0                           	; 1e552
+	jsr	net_sprites_place                           	; 1e552
 	rts	                                    	; 1e558
 
 loc_1e55a:
@@ -289,46 +289,46 @@ loc_1e5f0:
 
 ; PITCH.DAT = width.w, height.w, then width*height tile numbers (1-based). Tiles are 16x16 from FBGRAPH4.IFF
 load_pitch:
-	lea.l	dat_2a2d3,a2                        	; 1e604
+	lea.l	file_pitch_map,a2                        	; 1e604
 	move.l	a2,d1                               	; 1e60a
 	move.l	a5,d2                               	; 1e618
 	jsr	load_file
 	move.w	(a5),d0                             	; 1e638
 	mulu.w	$2(a5),d0                           	; 1e63a
-	move.w	(a5)+,dat_2b3c8                     	; 1e63e
-	move.w	(a5)+,dat_2b3ca                     	; 1e644
-	move.l	a5,dat_2b4dc                        	; 1e64a
+	move.w	(a5)+,pitch_width                     	; 1e63e
+	move.w	(a5)+,pitch_height                     	; 1e644
+	move.l	a5,pitch_map                        	; 1e64a
 	adda.l	d0,a5                               	; 1e650
-	lea.l	dat_2a2bc,a2                        	; 1e658
+	lea.l	file_pitch_tiles,a2                        	; 1e658
 	move.l	a2,d1                               	; 1e65e
 	move.l	a5,d2                               	; 1e66c
 	addi.l	#$7530,d2                           	; 1e66e
 	jsr	load_file
 	movea.l	d2,a2                               	; 1e692
-	lea.l	dat_2b494,a3                        	; 1e694
+	lea.l	pitch_palette,a3                        	; 1e694
 	move.w	#$7,d3                              	; 1e69a
 	jsr	iff_palette                         	; 1e69e
 	movea.l	d2,a4                               	; 1e6a4
 	adda.l	#$100,a4                            	; 1e6a6
 	movea.l	a5,a3                               	; 1e6ac
-	move.l	a5,dat_2b4d8                        	; 1e6ae
+	move.l	a5,pitch_tiles                        	; 1e6ae
 	move.l	#$5a00,d3                           	; 1e6b4
 	jsr	iff_unpack                          	; 1e6ba
-	move.l	a3,dat_2b4e4                        	; 1e6c0
-	move.l	a3,dat_2b4d0                        	; 1e6c6
+	move.l	a3,menu_memory                        	; 1e6c0
+	move.l	a3,match_memory                        	; 1e6c6
 	adda.l	#$7a20,a3                           	; 1e6cc
 	movea.l	a3,a5                               	; 1e6d2
-	move.l	a5,dat_2b4d4                        	; 1e6d4
+	move.l	a5,players_buffer                        	; 1e6d4
 	adda.l	#$7e00,a5                           	; 1e6da
 	adda.l	#$2710,a5                           	; 1e6e0
-	move.l	a5,dat_2b4e0                        	; 1e6e6
-	lea.l	dat_2a2c9,a2                        	; 1e6f2
+	move.l	a5,panel_picture                        	; 1e6e6
+	lea.l	file_panel,a2                        	; 1e6f2
 	move.l	a2,d1                               	; 1e6f8
 	move.l	a5,d2                               	; 1e706
 	addi.l	#$1770,d2                           	; 1e708
 	jsr	load_file
 	movea.l	d2,a2                               	; 1e72c
-	lea.l	dat_2b4b4,a3                        	; 1e72e
+	lea.l	panel_palette,a3                        	; 1e72e
 	move.w	#$7,d3                              	; 1e734
 	jsr	iff_palette                         	; 1e738
 	movea.l	d2,a4                               	; 1e73e
@@ -337,7 +337,7 @@ load_pitch:
 	move.l	#$1400,d3                           	; 1e748
 	jsr	iff_unpack                          	; 1e74e
 	movea.l	a3,a5                               	; 1e754
-	move.l	a5,dat_2b4e8                        	; 1e756
+	move.l	a5,frame_offsets                        	; 1e756
 	moveq	#0,d0                               	; 1e75c
 	move.w	#$1f,d2                             	; 1e75e
 
@@ -352,7 +352,7 @@ loc_1e766:
 	dbra	d2,loc_1e762                        	; 1e772
 	rts	                                    	; 1e776
 
-sub_1e778:
+sprite_set_pointer:
 	movem.l	d0-d1/a0,-(a7)                      	; 1e778
 	move.l	a0,d1                               	; 1e77c
 	lea.l	dat_2a702,a0                        	; 1e77e
@@ -363,30 +363,30 @@ sub_1e778:
 	movem.l	(a7)+,d0-d1/a0                      	; 1e790
 	rts	                                    	; 1e794
 
-sub_1e796:
-	lea.l	dat_2a2f6,a0                        	; 1e796
+net_sprites_on:
+	lea.l	net_sprite0,a0                        	; 1e796
 	moveq	#0,d0                               	; 1e79c
-	jsr	sub_1e778(pc)                       	; 1e79e
-	lea.l	dat_2a39e,a0                        	; 1e7a2
+	jsr	sprite_set_pointer(pc)                       	; 1e79e
+	lea.l	net_sprite1,a0                        	; 1e7a2
 	moveq	#1,d0                               	; 1e7a8
-	jsr	sub_1e778(pc)                       	; 1e7aa
-	lea.l	dat_2a446,a0                        	; 1e7ae
+	jsr	sprite_set_pointer(pc)                       	; 1e7aa
+	lea.l	net_sprite2,a0                        	; 1e7ae
 	moveq	#2,d0                               	; 1e7b4
-	jsr	sub_1e778(pc)                       	; 1e7b6
-	lea.l	dat_2a4ee,a0                        	; 1e7ba
+	jsr	sprite_set_pointer(pc)                       	; 1e7b6
+	lea.l	net_sprite3,a0                        	; 1e7ba
 	moveq	#3,d0                               	; 1e7c0
-	jsr	sub_1e778(pc)                       	; 1e7c2
-	lea.l	dat_2a596,a0                        	; 1e7c6
+	jsr	sprite_set_pointer(pc)                       	; 1e7c2
+	lea.l	net_sprite4,a0                        	; 1e7c6
 	moveq	#4,d0                               	; 1e7cc
-	jsr	sub_1e778(pc)                       	; 1e7ce
-	lea.l	dat_2a63e,a0                        	; 1e7d2
+	jsr	sprite_set_pointer(pc)                       	; 1e7ce
+	lea.l	net_sprite5,a0                        	; 1e7d2
 	moveq	#5,d0                               	; 1e7d8
-	jsr	sub_1e778(pc)                       	; 1e7da
+	jsr	sprite_set_pointer(pc)                       	; 1e7da
 	rts	                                    	; 1e7de
 
-sub_1e7e0:
+net_sprites_place:
 	add.w	d1,d2                               	; 1e7e0
-	lea.l	dat_2a2f6,a0                        	; 1e7e2
+	lea.l	net_sprite0,a0                        	; 1e7e2
 	clr.w	$2(a0)                              	; 1e7e8
 	move.b	d1,(a0)                             	; 1e7ec
 	move.b	d2,$2(a0)                           	; 1e7ee
@@ -404,27 +404,27 @@ sub_1e7e0:
 	move.w	d3,$64(a0)                          	; 1e816
 	move.w	(a0),d0                             	; 1e81a
 	move.w	$2(a0),d1                           	; 1e81c
-	lea.l	dat_2a39e,a0                        	; 1e820
+	lea.l	net_sprite1,a0                        	; 1e820
 	addi.b	#$8,d0                              	; 1e826
 	move.w	d0,(a0)                             	; 1e82a
 	move.w	d1,$2(a0)                           	; 1e82c
 	move.w	d3,$64(a0)                          	; 1e830
-	lea.l	dat_2a446,a0                        	; 1e834
+	lea.l	net_sprite2,a0                        	; 1e834
 	addi.b	#$8,d0                              	; 1e83a
 	move.w	d0,(a0)                             	; 1e83e
 	move.w	d1,$2(a0)                           	; 1e840
 	move.w	d3,$64(a0)                          	; 1e844
-	lea.l	dat_2a4ee,a0                        	; 1e848
+	lea.l	net_sprite3,a0                        	; 1e848
 	addi.b	#$8,d0                              	; 1e84e
 	move.w	d0,(a0)                             	; 1e852
 	move.w	d1,$2(a0)                           	; 1e854
 	move.w	d3,$64(a0)                          	; 1e858
-	lea.l	dat_2a596,a0                        	; 1e85c
+	lea.l	net_sprite4,a0                        	; 1e85c
 	addi.b	#$8,d0                              	; 1e862
 	move.w	d0,(a0)                             	; 1e866
 	move.w	d1,$2(a0)                           	; 1e868
 	move.w	d3,$64(a0)                          	; 1e86c
-	lea.l	dat_2a63e,a0                        	; 1e870
+	lea.l	net_sprite5,a0                        	; 1e870
 	addi.b	#$8,d0                              	; 1e876
 	move.w	d0,(a0)                             	; 1e87a
 	move.w	d1,$2(a0)                           	; 1e87c
@@ -443,36 +443,36 @@ display_init:
 	muls.w	#$74,d0                             	; 1e8a6
 	move.w	d0,dat_2b3c0                        	; 1e8aa
 	lea.l	dat_2a2de,a0                        	; 1e8b0
-	move.l	a0,dat_2b3bc                        	; 1e8b6
+	move.l	a0,camera_target                        	; 1e8b6
 	move.l	#$0,view_x                          	; 1e8bc
 	move.l	#$0,view_y                          	; 1e8c6
-	move.l	#$0,dat_2b3ac                       	; 1e8d0
-	move.l	#$0,dat_2b3b0                       	; 1e8da
+	move.l	#$0,draw_offset_x                       	; 1e8d0
+	move.l	#$0,draw_offset_y                       	; 1e8da
 	lea.l	$dff000.l,a0                        	; 1e8e4
 	move.w	#$100,$96(a0)                       	; 1e8ea
-	move.l	dat_2b4d0,dat_2b4cc                 	; 1e8f0
-	addi.l	#$200,dat_2b4cc                     	; 1e8fa
-	movea.l	dat_2b4d4,a1                        	; 1e904
-	move.l	a1,dat_28d48                        	; 1e90a
+	move.l	match_memory,pitch_buffer                 	; 1e8f0
+	addi.l	#$200,pitch_buffer                     	; 1e8fa
+	movea.l	players_buffer,a1                        	; 1e904
+	move.l	a1,players_layer                        	; 1e90a
 	move.w	#$7dff,d0                           	; 1e910
 
 loc_1e914:
 	move.b	#$0,(a1)+                           	; 1e914
 	dbra	d0,loc_1e914                        	; 1e918
-	movea.l	dat_2b4cc,a1                        	; 1e91c
+	movea.l	pitch_buffer,a1                        	; 1e91c
 	move.w	#$761f,d0                           	; 1e922
 
 loc_1e926:
 	move.b	#$0,(a1)+                           	; 1e926
 	dbra	d0,loc_1e926                        	; 1e92a
 	move.w	#$7,d0                              	; 1e92e
-	lea.l	dat_2a6e6,a0                        	; 1e932
+	lea.l	blank_sprite,a0                        	; 1e932
 
 loc_1e938:
-	jsr	sub_1e778(pc)                       	; 1e938
+	jsr	sprite_set_pointer(pc)                       	; 1e938
 	dbra	d0,loc_1e938                        	; 1e93c
 	lea.l	$dff000.l,a0                        	; 1e940
-	lea.l	dat_2a6ea,a1                        	; 1e946
+	lea.l	match_copper,a1                        	; 1e946
 	move.l	a1,$80(a0)                          	; 1e94c
 	move.l	a1,d0                               	; 1e950
 	move.w	d0,dat_2a840                        	; 1e952
@@ -494,9 +494,9 @@ loc_1e938:
 	move.w	#$d0,$94(a0)                        	; 1e9a4
 	move.w	#$2c81,$8e(a0)                      	; 1e9aa
 	move.w	#$2cc1,$90(a0)                      	; 1e9b0
-	movea.l	dat_2b4cc,a2                        	; 1e9b6
-	move.l	a2,dat_2b4c4                        	; 1e9bc
-	move.l	a2,dat_2b4c8                        	; 1e9c2
+	movea.l	pitch_buffer,a2                        	; 1e9b6
+	move.l	a2,pitch_buffer_view                        	; 1e9bc
+	move.l	a2,pitch_buffer_left                        	; 1e9c2
 	movea.l	a2,a1                               	; 1e9c8
 	move.l	a1,d0                               	; 1e9ca
 	move.w	d0,dat_2a7bc                        	; 1e9cc
@@ -518,7 +518,7 @@ loc_1e938:
 	swap	d0                                  	; 1ea1c
 	move.w	d0,dat_2a7c8                        	; 1ea1e
 	move.w	d0,dat_2a764                        	; 1ea24
-	movea.l	dat_2b4d4,a1                        	; 1ea2a
+	movea.l	players_buffer,a1                        	; 1ea2a
 	adda.l	#$7e0,a1                            	; 1ea30
 	move.l	a1,d0                               	; 1ea36
 	move.w	d0,dat_2a770                        	; 1ea38
@@ -534,7 +534,7 @@ loc_1e938:
 	move.w	d0,dat_2a780                        	; 1ea64
 	swap	d0                                  	; 1ea6a
 	move.w	d0,dat_2a77c                        	; 1ea6c
-	move.l	dat_2b4e0,d0                        	; 1ea72
+	move.l	panel_picture,d0                        	; 1ea72
 	subq.l	#$2,d0                              	; 1ea78
 	move.w	d0,dat_2a7dc                        	; 1ea7a
 	swap	d0                                  	; 1ea80
@@ -556,7 +556,7 @@ loc_1e938:
 	move.w	d0,dat_2a7f0                        	; 1eac4
 	move.w	#$7,d3                              	; 1eaca
 	lea.l	dat_2a784,a3                        	; 1eace
-	lea.l	dat_2b494,a2                        	; 1ead4
+	lea.l	pitch_palette,a2                        	; 1ead4
 
 loc_1eada:
 	move.w	(a2)+,(a3)                          	; 1eada
@@ -564,7 +564,7 @@ loc_1eada:
 	dbra	d3,loc_1eada                        	; 1eade
 	move.w	#$7,d3                              	; 1eae2
 	lea.l	dat_2a800,a3                        	; 1eae6
-	lea.l	dat_2b4b4,a2                        	; 1eaec
+	lea.l	panel_palette,a2                        	; 1eaec
 
 loc_1eaf2:
 	move.w	(a2)+,(a3)                          	; 1eaf2
@@ -572,7 +572,7 @@ loc_1eaf2:
 	dbra	d3,loc_1eaf2                        	; 1eaf6
 	move.w	#$7,d3                              	; 1eafa
 	lea.l	$dff190.l,a3                        	; 1eafe
-	lea.l	dat_28e08,a2                        	; 1eb04
+	lea.l	player_palette,a2                        	; 1eb04
 
 loc_1eb0a:
 	move.w	(a2)+,(a3)+                         	; 1eb0a
@@ -586,7 +586,7 @@ loc_1eb0a:
 loc_1eb22:
 	move.w	#$0,(a0)+                           	; 1eb22
 	dbra	d0,loc_1eb22                        	; 1eb26
-	jsr	sub_1e796(pc)                       	; 1eb2a
+	jsr	net_sprites_on(pc)                       	; 1eb2a
 	lea.l	$dff000.l,a0                        	; 1eb2e
 	move.w	#$8380,$96(a0)                      	; 1eb34
 	rts	                                    	; 1eb3a
@@ -599,20 +599,20 @@ draw_tile_row:
 	move.w	#$5cc,$40(a6)                       	; 1eb56
 	clr.w	$42(a6)                             	; 1eb5c
 	move.w	#$8400,$96(a6)                      	; 1eb60
-	mulu.w	dat_2b3c8,d4                        	; 1eb66
+	mulu.w	pitch_width,d4                        	; 1eb66
 	add.w	d2,d4                               	; 1eb6c
 	move.w	#$14,d2                             	; 1eb6e
-	move.l	dat_2b4c4,d1                        	; 1eb72
-	movea.l	dat_2b4dc,a2                        	; 1eb78
+	move.l	pitch_buffer_view,d1                        	; 1eb72
+	movea.l	pitch_map,a2                        	; 1eb78
 
 loc_1eb7e:
 	moveq	#0,d0                               	; 1eb7e
 	move.b	(a2,d4.w),d0                        	; 1eb80
 	subq.w	#$1,d0                              	; 1eb84
 	lsl.w	#$1,d0                              	; 1eb86
-	movea.l	dat_2b4e8,a3                        	; 1eb88
+	movea.l	frame_offsets,a3                        	; 1eb88
 	move.w	(a3,d0.w),d0                        	; 1eb8e
-	add.l	dat_2b4d8,d0                        	; 1eb92
+	add.l	pitch_tiles,d0                        	; 1eb92
 	move.l	d1,$54(a6)                          	; 1eb98
 	move.l	d0,$4c(a6)                          	; 1eb9c
 	move.w	#$c01,$58(a6)                       	; 1eba0
@@ -638,11 +638,11 @@ draw_tile_column:
 	move.w	#$5cc,$40(a6)                       	; 1ec1a
 	clr.w	$42(a6)                             	; 1ec20
 	move.w	#$8400,$96(a6)                      	; 1ec24
-	mulu.w	dat_2b3c8,d4                        	; 1ec2a
+	mulu.w	pitch_width,d4                        	; 1ec2a
 	add.w	d2,d4                               	; 1ec30
-	move.l	dat_2b4c4,d1                        	; 1ec32
+	move.l	pitch_buffer_view,d1                        	; 1ec32
 	add.l	d6,d1                               	; 1ec38
-	movea.l	dat_2b4dc,a2                        	; 1ec3a
+	movea.l	pitch_map,a2                        	; 1ec3a
 	move.w	#$e,d2                              	; 1ec40
 
 loc_1ec44:
@@ -650,9 +650,9 @@ loc_1ec44:
 	move.b	(a2,d4.w),d0                        	; 1ec46
 	subq.w	#$1,d0                              	; 1ec4a
 	lsl.w	#$1,d0                              	; 1ec4c
-	movea.l	dat_2b4e8,a3                        	; 1ec4e
+	movea.l	frame_offsets,a3                        	; 1ec4e
 	move.w	(a3,d0.w),d0                        	; 1ec54
-	add.l	dat_2b4d8,d0                        	; 1ec58
+	add.l	pitch_tiles,d0                        	; 1ec58
 	move.l	d1,$54(a6)                          	; 1ec5e
 	move.l	d0,$4c(a6)                          	; 1ec62
 	move.w	#$c01,$58(a6)                       	; 1ec66
@@ -661,9 +661,9 @@ loc_1ec44:
 loc_1ec6c:
 	btst	#$e,$2(a6)                          	; 1ec6c
 	bne.s	loc_1ec6c                           	; 1ec72
-	add.w	dat_2b3c8,d4                        	; 1ec74
+	add.w	pitch_width,d4                        	; 1ec74
 	addi.l	#$7e0,d1                            	; 1ec7a
-	movea.l	dat_2b4cc,a1                        	; 1ec80
+	movea.l	pitch_buffer,a1                        	; 1ec80
 	adda.l	#$7620,a1                           	; 1ec86
 	cmp.l	a1,d1                               	; 1ec8c
 	blt.w	loc_1ec98                           	; 1ec8e
@@ -679,7 +679,7 @@ dat_1eca6:
 
 ; camera moves 1/8 of the distance to its target per frame, limited to 16 px
 camera_update:
-	movea.l	dat_2b3bc,a0                        	; 1ece6
+	movea.l	camera_target,a0                        	; 1ece6
 	move.l	(a0),d2                             	; 1ecec
 	move.l	$4(a0),d3                           	; 1ecee
 	subi.l	#$fff00000,d2                       	; 1ecf2
@@ -713,8 +713,8 @@ loc_1ed4a:
 
 loc_1ed5a:
 	jsr	scroll_sync(pc)                     	; 1ed5a
-	move.l	view_x,dat_2b3ac                    	; 1ed5e
-	move.l	view_y,dat_2b3b0                    	; 1ed68
-	subi.l	#$c00000,dat_2b3ac                  	; 1ed72
-	subi.l	#$500000,dat_2b3b0                  	; 1ed7c
+	move.l	view_x,draw_offset_x                    	; 1ed5e
+	move.l	view_y,draw_offset_y                    	; 1ed68
+	subi.l	#$c00000,draw_offset_x                  	; 1ed72
+	subi.l	#$500000,draw_offset_y                  	; 1ed7c
 	rts	                                    	; 1ed86

@@ -5,13 +5,13 @@
 	dc.w	$0080,$8182,$8384,$8586,$8788,$8900,$0000,$0000	; 2aed0
 	dc.w	$0000,$0000,$0000,$0000             	; 2aee0
 
-dat_2aee8:
+class_a:
 	dc.w	$0000                               	; 2aee8
 
-dat_2aeea:
+class_b:
 	dc.w	$0000                               	; 2aeea
 
-dat_2aeec:
+last_main_choice:
 	dc.w	$0000                               	; 2aeec
 
 dat_2aeee:
@@ -42,7 +42,7 @@ dat_2aefc:
 dat_2af14:
 	dc.w	$0000,$0000                         	; 2af14
 
-dat_2af18:
+fade_speed:
 	dc.w	$0000,$0000,$0000                   	; 2af18
 
 dat_2af1e:
@@ -51,7 +51,7 @@ dat_2af1e:
 dat_2af22:
 	dc.w	$0000                               	; 2af22
 
-dat_2af24:
+scoreboard_picture:
 	dc.w	$0000,$0000                         	; 2af24
 
 dat_2af28:
@@ -60,19 +60,19 @@ dat_2af28:
 dat_2af2a:
 	dc.w	$0000                               	; 2af2a
 
-dat_2af2c:
+name_a:
 	dc.w	$0000,$0000                         	; 2af2c
 
-dat_2af30:
+name_b:
 	dc.w	$0000,$0000                         	; 2af30
 
-dat_2af34:
+match_length:
 	dc.w	$0000,$0000                         	; 2af34
 
-dat_2af38:
+first_kick_off:
 	dc.w	$0000,$0000                         	; 2af38
 
-dat_2af3c:
+target_palette:
 	dc.w	$0000                               	; 2af3c
 
 dat_2af3e:
@@ -90,7 +90,7 @@ dat_2af44:
 dat_2af50:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000 	; 2af50
 
-dat_2af5c:
+current_palette:
 	dc.w	$0000                               	; 2af5c
 
 dat_2af5e:
@@ -102,37 +102,38 @@ dat_2b048:
 dat_2b04a:
 	dc.w	$0000                               	; 2b04a
 
-dat_2b04c:
+league_file_count:
 	dc.w	$0000                               	; 2b04c
 
-dat_2b04e:
+home_row:
 	dc.w	$0000                               	; 2b04e
 
-dat_2b050:
+away_row:
 	dc.w	$0000                               	; 2b050
 
-dat_2b052:
+sector_buffer:
 	dc.w	$0000,$0000                         	; 2b052
 
-dat_2b056:
+track_buffer:
 	dc.w	$0000,$0000                         	; 2b056
 
-dat_2b05a:
+program_disk_checksum:
 	dc.w	$0000,$0000                         	; 2b05a
 
 dat_2b05e:
 	dc.w	$0000                               	; 2b05e
 
-dat_2b060:
+; 8 rows of 16 bytes, then 8 names of 16, then the number of matches played: these 258 bytes are what a save holds
+league_table:
 	dcb.b	128,0                               	; 2b060
 
-dat_2b0e0:
+league_names:
 	dcb.b	128,0                               	; 2b0e0
 
-dat_2b160:
+league_match:
 	dcb.b	46,0                                	; 2b160
 
-dat_2b18e:
+league_file_names:
 	dcb.b	414,0                               	; 2b18e
 
 dat_2b32c:
@@ -141,10 +142,11 @@ dat_2b32c:
 dat_2b330:
 	dcb.b	78,0                                	; 2b330
 
-dat_2b37e:
+radar_hidden:
 	dc.w	$0000                               	; 2b37e
 
-dat_2b380:
+; while set, Esc does not end the half
+league_match_flag:
 	dc.w	$0000                               	; 2b380
 
 dat_2b382:
@@ -153,40 +155,42 @@ dat_2b382:
 dat_2b384:
 	dc.w	$0000,$0000                         	; 2b384
 
-dat_2b388:
+player_sheets:
 	dc.w	$0000,$0000                         	; 2b388
 
 dat_2b38c:
 	dc.w	$0000,$0000                         	; 2b38c
 
-dat_2b390:
+font_sheet:
 	dc.w	$0000,$0000                         	; 2b390
 
-dat_2b394:
+print_x:
 	dc.w	$0000                               	; 2b394
 
-dat_2b396:
+print_y:
 	dc.w	$0000                               	; 2b396
 
-dat_2b398:
+; high byte: 0 small, 1 wide, 2 big, 3 printer, 4 to memory at A3. Low byte: shadow colour, colour
+print_style:
 	dc.w	$0000                               	; 2b398
 
 dat_2b39a:
 	dc.w	$0000,$0000                         	; 2b39a
 
-dat_2b39e:
+print_screen:
 	dc.w	$0000,$0000                         	; 2b39e
 
-dat_2b3a2:
+language:
 	dc.w	$0000,$0000,$0000                   	; 2b3a2
 
 dat_2b3a8:
 	dc.w	$0000,$0000                         	; 2b3a8
 
-dat_2b3ac:
+; subtract from pitch coordinates for a position in the players layer
+draw_offset_x:
 	dc.w	$0000,$0000                         	; 2b3ac
 
-dat_2b3b0:
+draw_offset_y:
 	dc.w	$0000,$0000                         	; 2b3b0
 
 view_x:
@@ -195,7 +199,7 @@ view_x:
 view_y:
 	dc.w	$0000,$0000                         	; 2b3b8
 
-dat_2b3bc:
+camera_target:
 	dc.w	$0000,$0000                         	; 2b3bc
 
 dat_2b3c0:
@@ -210,52 +214,53 @@ dat_2b3c4:
 dat_2b3c6:
 	dc.w	$0000                               	; 2b3c6
 
-dat_2b3c8:
+pitch_width:
 	dc.w	$0000                               	; 2b3c8
 
-dat_2b3ca:
+pitch_height:
 	dcb.b	202,0                               	; 2b3ca
 
-dat_2b494:
+pitch_palette:
 	dcb.b	32,0                                	; 2b494
 
-dat_2b4b4:
+panel_palette:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 2b4b4
 
-dat_2b4c4:
+pitch_buffer_view:
 	dc.w	$0000,$0000                         	; 2b4c4
 
-dat_2b4c8:
+pitch_buffer_left:
 	dc.w	$0000,$0000                         	; 2b4c8
 
-dat_2b4cc:
+pitch_buffer:
 	dc.w	$0000,$0000                         	; 2b4cc
 
-dat_2b4d0:
+match_memory:
 	dc.w	$0000,$0000                         	; 2b4d0
 
-dat_2b4d4:
+players_buffer:
 	dc.w	$0000,$0000                         	; 2b4d4
 
-dat_2b4d8:
+pitch_tiles:
 	dc.w	$0000,$0000                         	; 2b4d8
 
-dat_2b4dc:
+pitch_map:
 	dc.w	$0000,$0000                         	; 2b4dc
 
-dat_2b4e0:
+panel_picture:
 	dc.w	$0000,$0000                         	; 2b4e0
 
-dat_2b4e4:
+menu_memory:
 	dc.w	$0000,$0000                         	; 2b4e4
 
-dat_2b4e8:
+; 640 words: sprite frame or tile number -> byte offset in its sheet
+frame_offsets:
 	dc.w	$0000,$0000                         	; 2b4e8
 
-dat_2b4ec:
+ball_visible:
 	dc.w	$0000                               	; 2b4ec
 
-dat_2b4ee:
+in_goal_timer:
 	dc.w	$0000                               	; 2b4ee
 
 ball_x:
@@ -279,16 +284,16 @@ ball_vz:
 ball_swerve:
 	dc.w	$0000,$0000                         	; 2b508
 
-dat_2b50c:
+ball_direction:
 	dc.w	$0000,$0000                         	; 2b50c
 
-dat_2b510:
+ball_speed_sq:
 	dc.w	$0000,$0000                         	; 2b510
 
-dat_2b514:
+ball_out_x:
 	dc.w	$0000                               	; 2b514
 
-dat_2b516:
+ball_out_y:
 	dc.w	$0000                               	; 2b516
 
 ball_out_state:
@@ -297,50 +302,52 @@ ball_out_state:
 ball_zone:
 	dc.w	$0000                               	; 2b51a
 
-dat_2b51c:
+; where a ball going diagonally left, straight or diagonally right would cross the nearer goal line: the keeper stands at the middle one
+ball_line_x1:
 	dc.w	$0000                               	; 2b51c
 
-dat_2b51e:
+ball_line_x2:
 	dc.w	$0000                               	; 2b51e
 
-dat_2b520:
+ball_line_x3:
 	dc.w	$0000                               	; 2b520
 
-dat_2b522:
+hit_outer_wall:
 	dc.w	$0000                               	; 2b522
 
-dat_2b524:
+hit_board:
 	dc.w	$0000                               	; 2b524
 
-dat_2b526:
+ball_blit:
 	dcb.b	208,0                               	; 2b526
 
-dat_2b5f6:
+shadow_blit:
 	dcb.b	210,0                               	; 2b5f6
 
-dat_2b6c8:
+radar_planes:
 	dc.w	$0000,$0000                         	; 2b6c8
 
-dat_2b6cc:
+; counts 50..0; the player whose number it equals tires this frame
+tired_player:
 	dc.w	$0000                               	; 2b6cc
 
 dat_2b6ce:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 2b6ce
 	dc.w	$0000,$0000,$0000,$0000,$0000       	; 2b6de
 
-dat_2b6e8:
+nearest_distance:
 	dc.w	$0000,$0000                         	; 2b6e8
 
-dat_2b6ec:
+second_distance:
 	dc.w	$0000,$0000                         	; 2b6ec
 
-dat_2b6f0:
+nearest_player:
 	dc.w	$0000,$0000                         	; 2b6f0
 
-dat_2b6f4:
+second_player:
 	dc.w	$0000,$0000                         	; 2b6f4
 
-dat_2b6f8:
+throw_in_timer:
 	dc.w	$0000                               	; 2b6f8
 
 dat_2b6fa:
@@ -349,192 +356,198 @@ dat_2b6fa:
 dat_2b6fe:
 	dc.w	$0000,$0000                         	; 2b6fe
 
-dat_2b702:
+card_flash_timer:
 	dc.w	$0000                               	; 2b702
 
-dat_2b704:
+aim_active:
 	dc.w	$0000                               	; 2b704
 
-dat_2b706:
+aim_x:
 	dc.w	$0000                               	; 2b706
 
-dat_2b708:
+aim_y:
 	dc.w	$0000                               	; 2b708
 
-dat_2b70a:
+aim_step:
 	dc.w	$0000                               	; 2b70a
 
-dat_2b70c:
+aim_power:
 	dc.w	$0000                               	; 2b70c
 
-dat_2b70e:
+aim_blit:
 	dcb.b	210,0                               	; 2b70e
 
-dat_2b7e0:
+corner_timer:
 	dc.w	$0000                               	; 2b7e0
 
-dat_2b7e2:
+corner_type:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 2b7e2
 	dc.w	$0000,$0000,$0000                   	; 2b7f2
 
-dat_2b7f8:
+; results of scan_neighbours, one longword per direction 0-7: distance squared to the nearest team mate ...
+near_team_distance:
 	dcb.b	32,0                                	; 2b7f8
 
-dat_2b818:
+; ... and which player that is
+near_team_player:
 	dcb.b	32,0                                	; 2b818
 
-dat_2b838:
+; the same for the other side: 8 distances, then 8 players
+near_other_distance:
 	dcb.b	68,0                                	; 2b838
 
-dat_2b87c:
+radar_turn:
 	dc.w	$0000                               	; 2b87c
 
-dat_2b87e:
+radar_ball_x:
 	dc.w	$0000                               	; 2b87e
 
-dat_2b880:
+radar_ball_y:
 	dc.w	$0000                               	; 2b880
 
-dat_2b882:
+radar_state:
 	dc.w	$0000                               	; 2b882
 
-dat_2b884:
+radar_x:
 	dc.w	$0000                               	; 2b884
 
-dat_2b886:
+radar_y:
 	dc.w	$0000                               	; 2b886
 
-dat_2b888:
+radar_scale:
 	dc.w	$0000,$0000                         	; 2b888
 
 dat_2b88c:
 	dc.w	$0000,$0000                         	; 2b88c
 
-dat_2b890:
+; direction 0-7 or -1, then fire: 0 or -1. Mouse port
+joystick2:
 	dc.w	$0000                               	; 2b890
 
 dat_2b892:
 	dc.w	$0000                               	; 2b892
 
-dat_2b894:
+joystick1:
 	dc.w	$0000                               	; 2b894
 
 dat_2b896:
 	dc.w	$0000                               	; 2b896
 
-dat_2b898:
+corner_cursor_blit:
 	dcb.b	200,0                               	; 2b898
 
-dat_2b960:
+corner_picture_left:
 	dc.w	$0000,$0000                         	; 2b960
 
-dat_2b964:
+corner_picture_right:
 	dc.w	$0000,$0000                         	; 2b964
 
-dat_2b968:
+corner_picture_x:
 	dc.w	$0000                               	; 2b968
 
-dat_2b96a:
+corner_picture_y:
 	dc.w	$0000                               	; 2b96a
 
-dat_2b96c:
+match_phase:
 	dc.w	$0000                               	; 2b96c
 
-dat_2b96e:
+phase_timer:
 	dc.w	$0000,$0000,$0000                   	; 2b96e
 
-dat_2b974:
+throw_in_player:
 	dc.w	$0000,$0000                         	; 2b974
 
-dat_2b978:
+; x and y of a place for the camera to look at, when it is not following a player or the ball
+camera_point:
 	dc.w	$0000,$0000                         	; 2b978
 
-dat_2b97c:
+camera_point_y:
 	dc.w	$0000,$0000                         	; 2b97c
 
-dat_2b980:
+stopped_at:
 	dc.w	$0000,$0000                         	; 2b980
 
-dat_2b984:
+second_half:
 	dc.w	$0000                               	; 2b984
 
-dat_2b986:
+time_is_up:
 	dc.w	$0000                               	; 2b986
 
-dat_2b988:
+sent_off_camera:
 	dc.w	$0000,$0000                         	; 2b988
 
-dat_2b98c:
+sent_off_camera_y:
 	dc.w	$0000,$0000                         	; 2b98c
 
-dat_2b990:
+corner_player:
 	dc.w	$0000,$0000                         	; 2b990
 
-dat_2b994:
+practice_round:
 	dc.w	$0000                               	; 2b994
 
-dat_2b996:
+practice_scored:
 	dc.w	$0000                               	; 2b996
 
-dat_2b998:
+referee_limit:
 	dc.w	$0000                               	; 2b998
 
-dat_2b99a:
+referee_after_card:
 	dc.w	$0000                               	; 2b99a
 
-dat_2b99c:
+referee_after_letoff:
 	dc.w	$0000                               	; 2b99c
 
-dat_2b99e:
+referee_foul_chance:
 	dc.w	$0000                               	; 2b99e
 
-dat_2b9a0:
+panel_player:
 	dc.w	$0000,$0000                         	; 2b9a0
 
-dat_2b9a4:
+shown_score_a:
 	dc.w	$0000                               	; 2b9a4
 
-dat_2b9a6:
+shown_score_b:
 	dc.w	$0000                               	; 2b9a6
 
-dat_2b9a8:
+shown_minutes:
 	dc.w	$0000                               	; 2b9a8
 
-dat_2b9aa:
+shown_seconds:
 	dc.w	$0000                               	; 2b9aa
 
-dat_2b9ac:
+new_message:
 	dc.w	$0000,$0000                         	; 2b9ac
 
-dat_2b9b0:
+message_timer:
 	dc.w	$0000                               	; 2b9b0
 
-dat_2b9b2:
+shown_message:
 	dcb.b	50,0                                	; 2b9b2
 
-dat_2b9e4:
+shown_time:
 	dc.w	$0000,$0000                         	; 2b9e4
 
-dat_2b9e8:
+; 0 = team A, 100 = team B: added to every sprite frame number
+kit_frame_offset:
 	dc.w	$0000                               	; 2b9e8
 
-dat_2b9ea:
+keeper_steps:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 2b9ea
 	dc.w	$0000,$0000,$0000                   	; 2b9fa
 
-dat_2ba00:
+strength_a:
 	dcb.b	40,0                                	; 2ba00
 
-dat_2ba28:
+strength_b:
 	dcb.b	40,0                                	; 2ba28
 
-dat_2ba50:
+simulated_score_a:
 	dc.w	$0000                               	; 2ba50
 
-dat_2ba52:
+simulated_score_b:
 	dc.w	$0000                               	; 2ba52
 
-dat_2ba54:
+simulated_red_cards:
 	dc.w	$0000,$0000                         	; 2ba54
 
 dat_2ba58:
@@ -648,22 +661,22 @@ dat_2bac6:
 dat_2bac8:
 	dc.w	$0000,$0000                         	; 2bac8
 
-dat_2bacc:
+sound_data:
 	dc.w	$0000,$0000                         	; 2bacc
 
-dat_2bad0:
+sound_table:
 	dc.w	$0000,$0000                         	; 2bad0
 
-dat_2bad4:
+keeper_timer:
 	dc.w	$0000                               	; 2bad4
 
-dat_2bad6:
+keeper_slide_speed:
 	dc.w	$0000,$0000,$0000                   	; 2bad6
 
 dat_2badc:
 	dc.w	$0000,$0000                         	; 2badc
 
-dat_2bae0:
+last_key:
 	dc.w	$0000,$0000                         	; 2bae0
 
 dat_2bae4:
