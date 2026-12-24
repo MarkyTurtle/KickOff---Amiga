@@ -37,7 +37,7 @@ Extra Time also has the original's limits: 400,000 bytes at `$1B000`, so not an 
 | | Choices | Default |
 |---|---|---|
 | Match length | As before | 2 x 5 |
-| Wind | Off, light, medium, strong, crazy (0, 200, 300, 500, 1200; Kick Off always uses 100) | Off |
+| Wind | Off, light, medium, strong, crazy (0, 200, 300, 500, 1200; Kick Off uses 100). A league always uses 200 | Off |
 | Pitch type | Normal, artificial, hard, wet, soggy, random | Normal |
 | League level | International, National, Reserve: speed of all players in a league match +40, 0, -40 | International |
 | Ball control | Normal, shot power, after touch, both | **Normal** |
@@ -58,9 +58,9 @@ Two numbers for the ball and two for the players:
 
 ### Shot power
 
-The strength of a shot or chip depends on how soon after touching the ball you press FIRE: 600 at once, falling
-through 440 after 0.1 seconds to 50 at the end of the 0.3 seconds. Kick Off always uses 500. The bar under your player
-shows what is left.
+The strength of a shot depends on how soon after touching the ball you press FIRE: 600 at once, falling through 440
+after 0.1 seconds to 50 at the end of the 0.3 seconds. Kick Off always uses 500. Chips work much the same way. The bar
+under your player shows what is left.
 
 ### After touch
 
@@ -84,10 +84,10 @@ The amounts are two small tables. The player is in a new state (44) meanwhile.
 ### Formations and referees
 
 * Four more formations: **Blitz, Lockout, Falcon and Criscros**. Every formation has 20 positions for each player
-  instead of 16. The files (`*.TAC`) end with a line of advice by the author, and Falcon's file is called
-  `WINGPLAY.TAC`.
+  instead of 16. Falcon's file is called `WINGPLAY.TAC`. The four new files and
+  4-3-3 end with a line of advice that the game never shows, such as "To be used with caution" for Blitz.
 * 32 referees instead of 16. A. N. Indi and V. Jones **send off for the first booking**.
-* A sending-off is no longer possible for a side that would fall below seven players.
+* A side that is already five men short gets no more red cards.
 
 ### Computer players and goalkeepers
 
@@ -107,7 +107,7 @@ Spanish replaces Dutch, and Spain replaces Holland in the league.
 
 | | |
 |---|---|
-| Write to address `$1E` when taking a loose ball | **Fixed**: it was the wrong register. It should have written to the player who takes the ball. The enhanced version just leaves the write out |
+| Write to address `$1E` when taking a loose ball | **Fixed**: it was the wrong register. It should have written to the player who takes the ball. The enhanced version skips the write when nobody had the ball |
 | Changing player: the direction test uses left-over values | **Still there** |
 | Simulated league matches: wrong random number | Still there |
 
