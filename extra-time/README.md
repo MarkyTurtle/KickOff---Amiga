@@ -43,7 +43,7 @@ The start-up, file and disk code are not copied: `enhanced/build.sh` takes them 
 ## Tested
 
 With the AROS ROM in FS-UAE: an A1200 (menus, options, a match, a league saved, and loaded after a restart) and an A500
-with 512K chip and 512K slow memory (start-up, menus, league save). In a 68000 simulator: half a match on each of the
+with 512K chip and 512K slow memory (menus, a match, a league save). In a 68000 simulator: half a match on each of the
 five pitches with shot power and after touch on. The game uses 292,310 bytes for graphics and sound, the same as Kick
 Off.
 
