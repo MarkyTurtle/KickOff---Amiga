@@ -2,28 +2,18 @@
 
 What has been done is in [ENHANCEMENTS.md](ENHANCEMENTS.md). When something here is finished it moves there.
 
-## Now: test `enhanced/hardware-loader` in WinUAE
+## Now
 
-With real Kickstart ROMs, on an A500 (1.3) and an A1200 (3.x):
-
-- [ ] Starts, and reaches the language menu
-- [ ] Plays a match through half time to the end, and back to the menu
-- [ ] Keys work in a match: P pause, X radar size, D radar on/off, Q sound, Esc end the half
-- [ ] Saves a league on a separate OFS disk, and loads it back
-- [ ] Saves a league on the game disk (the ADF must not be write protected), and loads it back
-- [ ] After a restart, the saved league is still there
-- [ ] Workbench can read the disk with the saved league
-- [ ] An FFS disk, and no disk at all, give a message and the game goes on
-
-Then:
-
-- [ ] Merge to `main`, and mark 4 and 5 in ENHANCEMENTS.md as done
+Nothing is waiting for a test. Mark tested the hardware loader in WinUAE as an A500 and an A1200 on 24 December 2026, and
+it is merged.
 
 ## Not tested yet
 
 - [ ] A500 with 512K and no expansion. The program needs about 390K. AROS cannot test this: it leaves too little free
 - [ ] A600, A3000 and A4000 with Commodore ROMs (they work with the AROS ROM)
 - [ ] Real hardware
+- [ ] With Commodore ROMs, if not already covered on 24 December: a league saved to a separate disk and to the game disk is
+      still there after a restart, Workbench can read it, and an FFS disk or an empty drive gives a message
 
 ## Known limits
 
