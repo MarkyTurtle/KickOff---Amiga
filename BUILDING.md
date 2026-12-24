@@ -9,7 +9,7 @@ make CPU=m68k SYNTAX=mot
 sudo cp vasmm68k_mot /usr/local/bin/
 ```
 
-`original/build.sh` then assembles the game and `kload`, rebuilds the disk image, and checks:
+`kick-off/original/build.sh` then assembles the game and `kload`, rebuilds the disk image, and checks:
 
 | Check | Meaning |
 |---|---|
@@ -20,19 +20,25 @@ sudo cp vasmm68k_mot /usr/local/bin/
 
 ## Changing names and comments
 
-`original/src/main.s` and `original/src/game/` are generated. Edit `original/tools/annotations.txt`, then:
+`kick-off/original/src/main.s` and `kick-off/original/src/game/` are generated. Edit `kick-off/original/tools/annotations.txt`, then:
 
 ```
 pip install capstone
-original/generate.sh
-original/build.sh
+kick-off/original/generate.sh
+kick-off/original/build.sh
 ```
 
 `src/kload.s` is written by hand.
 
-`python3 original/tools/extract_assets.py original/data/files original/assets` rebuilds the pitch map, tactics
-pictures and sounds; `original/tools/ilbm2png.py original/data/files original/assets/gfx` rebuilds the other pictures (both need Pillow).
+`python3 kick-off/original/tools/extract_assets.py kick-off/original/data/files kick-off/original/assets` rebuilds the pitch map, tactics
+pictures and sounds; `kick-off/original/tools/ilbm2png.py kick-off/original/data/files kick-off/original/assets/gfx` rebuilds the other pictures (both need Pillow).
 
 ## The playable disk
 
-`enhanced/build.sh` also needs amitools (`pip install amitools`). It makes `enhanced/build/KickOff_enhanced.adf`.
+`kick-off/enhanced/build.sh` also needs amitools (`pip install amitools`). It makes `kick-off/enhanced/build/KickOff_enhanced.adf`.
+
+## Extra Time
+
+The same again: `extra-time/original/build.sh` checks the source, `extra-time/original/generate.sh` regenerates it from its own
+`tools/annotations.txt`, and `extra-time/enhanced/build.sh` makes `extra-time/enhanced/build/ExtraTime_enhanced.adf`. They use
+tools and source from `kick-off/`.

@@ -2,7 +2,7 @@
 # Assemble Extra Time and check it against the original. Needs vasmm68k_mot and python3 on the PATH.
 set -e
 cd "$(dirname "$0")"
-T=../../original/tools
+T=../../kick-off/original/tools
 mkdir -p build
 vasmm68k_mot -quiet -Fbin -no-opt -L build/main.lst -o build/main.bin src/main.s
 vasmm68k_mot -quiet -Fbin -no-opt -DLOAD_ADDRESS='$1c000' -o build/main_1c000.bin src/main.s

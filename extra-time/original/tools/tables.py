@@ -1,4 +1,4 @@
-"""Extra Time: which addresses are data, and how the source is split (used by original/tools/gen_main.py)."""
+"""Extra Time: which addresses are data, and how the source is split (used by kick-off/original/tools/gen_main.py)."""
 import os
 POINTERS = {}     # the author's address table says it all
 TITLE = 'KICK OFF: EXTRA TIME (Dino Dini, Anco 1989, version 2.2)'

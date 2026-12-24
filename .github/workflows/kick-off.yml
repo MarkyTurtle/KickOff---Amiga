@@ -1,4 +1,4 @@
-name: original
+name: kick-off
 
 on:
   push:
@@ -35,10 +35,18 @@ jobs:
         with:
           python-version: '3.13'
 
-      - run: pip install capstone
+      - run: pip install capstone amitools
 
       - name: Build and verify against the original
-        run: original/build.sh
+        run: kick-off/original/build.sh
 
       - name: The committed source is what the annotations generate
-        run: original/generate.sh && git diff --exit-code -- original/src
+        run: kick-off/original/generate.sh && git diff --exit-code -- kick-off/original/src
+
+      - name: Build the enhanced version and check every file on it
+        run: kick-off/enhanced/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KickOff-enhanced-adf
+          path: kick-off/enhanced/build/KickOff_enhanced.adf

@@ -9,7 +9,7 @@
 ;   stack        stack, formations       any
 ;
 ; Labels such as sub_1b8a6 keep the address the routine has in the original Extra Time.
-; The start-up, the file code and the disk code are the enhanced Kick Off's: ../../enhanced/src.
+; The start-up, the file code and the disk code are the enhanced Kick Off's: ../../kick-off/enhanced/src.
 
 HEAP_SIZE	equ	292312+1024	; as in Kick Off: the game never checks
 STACK_SIZE	equ	4096

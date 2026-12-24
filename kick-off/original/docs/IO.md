@@ -64,7 +64,7 @@ stop the program (`fatal_exit`).
 `dos_close` also writes to the drive control register to stop the motor, behind the system's back.
 
 **Enhanced:** small files come in packs, formations and league pictures are read once at the start, a file that cannot
-be read is tried again, and the motor is stopped by `dos_motor_off`. See `enhanced/README.md`.
+be read is tried again, and the motor is stopped by `dos_motor_off`. See `kick-off/enhanced/README.md`.
 
 ## The original's floppy driver
 

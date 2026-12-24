@@ -6,7 +6,7 @@ Status: **Waiting** = on a branch, for Mark to test in WinUAE. **Done** = tested
 
 | # | Enhancement | Status | Branch or merge |
 |---|---|---|---|
-| 6 | Extra Time on one disk ([`extra-time/`](../extra-time)) | Waiting | `extra-time` |
+| 6 | Extra Time on one disk ([`extra-time/`](../../extra-time)) | Waiting | `extra-time` |
 | 5 | Leagues saved as AmigaDOS files | Done 24 Dec 2026 | `4b15e22` |
 | 4 | Rob Northen's loader, system switched off | Done 24 Dec 2026 | `4b15e22` |
 | 3 | Black screen while loading | Done 23 Dec 2026 | `92417fc` |

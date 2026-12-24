@@ -1,4 +1,4 @@
-"""Extra Time on one disk: see enhanced/tools/disk_profile.py"""
+"""Extra Time on one disk: see kick-off/enhanced/tools/disk_profile.py"""
 import os
 LABEL='ExtraTime'
 SIGNATURE=b'EXTRA TIME PROGRAM DISK. Do not use this sector. '

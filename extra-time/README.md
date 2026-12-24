@@ -1,7 +1,7 @@
 # Extra Time
 
 The 1989 expansion for Kick Off: a new version of the whole game that borrows files from the Kick Off disk. What it
-adds is in [EXPANSIONS.md](../original/docs/EXPANSIONS.md).
+adds is in [EXPANSIONS.md](../kick-off/original/docs/EXPANSIONS.md).
 
 | | |
 |---|---|
@@ -15,16 +15,16 @@ extra-time/enhanced/build.sh    # -> extra-time/enhanced/build/ExtraTime_enhance
 
 ## The source
 
-`original/src/` is generated from `original/tools/annotations.txt` by Kick Off's tools (`../original/tools`), as Kick
+`original/src/` is generated from `original/tools/annotations.txt` by Kick Off's tools (`../kick-off/original/tools`), as Kick
 Off's is. The names were carried over by comparing the two programs; a routine with the same name does the same job in
 both. Every routine, table and variable has a name, and the 4,240 addresses in it are exactly the author's own list.
 The two disk checks are left as plain bytes and were not examined.
 
-To see what the author changed, compare a file here with the same file in `../original/src/game/`.
+To see what the author changed, compare a file here with the same file in `../kick-off/original/src/game/`.
 
 ## The enhanced version
 
-The changes made to Kick Off (see `../enhanced/ENHANCEMENTS.md`) were merged into Extra Time's source:
+The changes made to Kick Off (see `../kick-off/enhanced/ENHANCEMENTS.md`) were merged into Extra Time's source:
 
 * **One disk.** The six files that came from the Kick Off disk are on it: pitch map and tiles, panel, both player
   sheets, fonts. The prompts to change disks and the disk checks are gone, and so is the text INSERT KICK-OFF in the
@@ -37,8 +37,8 @@ The changes made to Kick Off (see `../enhanced/ENHANCEMENTS.md`) were merged int
 
 Everything else is Extra Time as it was, its bugs included.
 
-The start-up, file and disk code are not copied: `enhanced/build.sh` takes them from `../enhanced/src` and
-`../enhanced/tools`. A change there changes both games.
+The start-up, file and disk code are not copied: `enhanced/build.sh` takes them from `../kick-off/enhanced/src` and
+`../kick-off/enhanced/tools`. A change there changes both games.
 
 ## Tested
 

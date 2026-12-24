@@ -2,6 +2,6 @@
 *.bin binary
 *.png binary
 *.wav binary
-original/data/files/** binary
+kick-off/original/data/files/** binary
 *.ipf binary
 extra-time/original/data/files/** binary

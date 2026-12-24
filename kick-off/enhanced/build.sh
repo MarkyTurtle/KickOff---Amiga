@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build the enhanced game and its disk: enhanced/build/KickOff_enhanced.adf
+# Build the enhanced game and its disk: kick-off/enhanced/build/KickOff_enhanced.adf
 # Needs vasmm68k_mot, python3 and amitools (pip install amitools) on the PATH.
 set -e
 cd "$(dirname "$0")"
