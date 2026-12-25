@@ -7,6 +7,7 @@ Dino Dini / Anco, 1989, version 1.1.
 | [`original/`](original) | The original game as source that assembles byte-identical, the disk's files, and the extracted graphics and sounds |
 | [`original/docs/DISK.md`](original/docs/DISK.md) | The disk and its file formats, and the deleted file still on it |
 | [`original/docs/GAME.md`](original/docs/GAME.md) | How the game was made and how it works |
+| [`original/docs/SOURCE.md`](original/docs/SOURCE.md) | **How to read the source**, and the [index](original/docs/INDEX.md) of every routine and data item |
 | [`original/docs/CONTROLS.md`](original/docs/CONTROLS.md) | **How to play it**: joystick, FIRE, set pieces, keys and menus, and the code behind them |
 | [`original/docs/PLAY.md`](original/docs/PLAY.md) | How a match is played: phases, player and goalkeeper states |
 | [`original/docs/AI.md`](original/docs/AI.md) | How the computer plays: every decision, how often it is taken, and the weak points |

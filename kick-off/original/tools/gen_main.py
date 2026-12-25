@@ -93,6 +93,23 @@ while a<E:
         if (s+k)%2==0 and len(q)%2==0: emit('\tdc.w\t%-36s\t; %05x'%(','.join('$%04x'%x for x in struct.unpack('>%dH'%(len(q)//2),q)),s+k))
         else: emit('\tdc.b\t%-36s\t; %05x'%(','.join('$%02x'%x for x in q),s+k))
         k=n
+# names for record fields, registers and states
+from symbols import Symbols
+at={n:a for a,n in T.names.items()}
+gb=at['game_block']; ET=bool(T.RELOCS)
+block=[(a-gb,n) for a,n in T.names.items() if gb<a<=at['practice_penalties']+(6 if ET else 0)]
+block+=[(at['team_'+t]-gb+(0x2a if ET else 0x26),'team_%s_name'%t) for t in 'ab']+[(4*i,n) for i,n in enumerate(('engine_load','match_run','fatal_exit'))]
+sym=Symbols(ET,block)
+def table(t):
+    r=[];a=at[t]
+    while a in ptr and T.l(a) in T.names and (not r or a not in T.names): r.append(T.names[T.l(a)]); a+=4
+    return r
+states=[table(t) for t in('state_table_other','keeper_state_table','rule_table')]
+for f in files: files[f]=sym.convert(f,'\n'.join(files[f]).split('\n'),states)
+os.makedirs(out,exist_ok=True)
+open(out+'/structs.i','w').write(sym.structs()); open(out+'/hardware.i','w').write(sym.hardware())
+print('named fields and registers',sym.count,'offsets left as numbers in known records',len(sym.left),'states',[len(x) for x in states])
+if '-v' in os.environ.get('SYMBOLS',''): print('\n'.join(map(str,sym.left)))
 for f,L in files.items():
     os.makedirs(os.path.dirname(out+'/game/'+f),exist_ok=True); open(out+'/game/'+f,'w').write('\n'.join(L)+'\n')
 with open(out+'/main.s','w') as h:
@@ -106,6 +123,8 @@ with open(out+'/main.s','w') as h:
 	ifnd	LOAD_ADDRESS
 LOAD_ADDRESS	equ	$1b000
 	endc
+	include	"structs.i"	; records: player, team, league row ...
+	include	"hardware.i"	; registers, library calls
 	org	LOAD_ADDRESS
 program_start:
 ''')

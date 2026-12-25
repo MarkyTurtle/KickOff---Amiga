@@ -6,11 +6,12 @@
 	clr.l	corner_cursor_blit
 	move.w	#$ffff,d4
 
+; Loop until FIRE. Moves the cursor when the stick moves
 corner_selector_loop:
 	jsr	joystick_read(pc)
 	move.w	corner_picture_x,d0
 	move.w	corner_picture_y,d1
-	movea.l	$12(a0),a2
+	movea.l	tm_joystick(a0),a2
 	move.w	(a2),d2
 	addi.w	#$1,d2
 	cmp.w	d2,d4
@@ -26,8 +27,9 @@ corner_selector_loop:
 	move.w	#$27c,d3
 	jsr	ball_draw_xor
 
+; FIRE: removes the pictures and returns D0 = corner type 0-8: 0 for the stick centred, else its direction + 1
 corner_chosen:
-	tst.w	$2(a2)
+	tst.w	js_fire(a2)
 	bpl.s	corner_selector_loop
 	lea.l	corner_cursor_blit,a3
 	jsr	xor_erase
@@ -45,6 +47,7 @@ corner_chosen:
 loc_232aa:
 	jmp	fatal_exit
 
+; Start of a half: no foul, normal play, no injury time
 rules_init:
 	clr.w	foul_flag
 	clr.w	match_phase
@@ -84,52 +87,55 @@ ball_to_centre:
 loc_23358:
 	rts
 
+; D0 = state for team A, D1 = state for team B
 teams_set_states:
 	lea.l	team_a,a0
 	lea.l	team_b,a1
 
 ; D0 = state for team A0, D1 = state for team A1
 teams_set_states_2:
-	movea.l	0(a0),a5
+	movea.l	tm_players(a0),a5
 	move.w	#$a,d6
 
 loc_2336e:
-	tst.w	$c(a5)
+	tst.w	pl_state(a5)
 	beq.w	loc_23380
-	move.w	d0,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d0,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 
 loc_23380:
-	adda.l	#$172,a5
+	adda.l	#pl_sizeof,a5
 	dbra	d6,loc_2336e
-	movea.l	0(a1),a5
+	movea.l	tm_players(a1),a5
 	move.w	#$a,d6
 
 loc_23392:
-	tst.w	$c(a5)
+	tst.w	pl_state(a5)
 	beq.w	loc_233a4
-	move.w	d1,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 
 loc_233a4:
-	adda.l	#$172,a5
+	adda.l	#pl_sizeof,a5
 	dbra	d6,loc_23392
 	rts
 
+; Z set when nobody on the pitch has any speed
 anyone_moving:
 	movea.l	team_a,a2
 	move.w	#$15,d6
 
 loc_233ba:
-	tst.w	$c(a2)
+	tst.w	pl_state(a2)
 	beq.w	loc_233c6
-	tst.w	$a(a2)
+	tst.w	pl_speed(a2)
 
 loc_233c6:
-	adda.l	#$172,a2
+	adda.l	#pl_sizeof,a2
 	dbne	d6,loc_233ba
 	rts
 
+; Both teams for this half: side, joystick, formation. For practice removes the players who are not needed
 halves_setup:
 	move.w	ends_swapped,d1
 	eori.w	#$1,d1
@@ -150,26 +156,27 @@ loc_23418:
 	beq.w	loc_23468
 	movea.l	team_a,a5
 	move.w	#$9,d0
-	adda.l	#$172,a5
+	adda.l	#pl_sizeof,a5
 
 loc_23432:
-	clr.w	$c(a5)
-	adda.l	#$172,a5
+	clr.w	pl_state(a5)
+	adda.l	#pl_sizeof,a5
 	dbra	d0,loc_23432
 	movea.l	team_b,a5
-	clr.w	$c(a5)
-	adda.l	#$172,a5
-	adda.l	#$172,a5
+	clr.w	pl_state(a5)
+	adda.l	#pl_sizeof,a5
+	adda.l	#pl_sizeof,a5
 	move.w	#$8,d0
 
 loc_2345a:
-	clr.w	$c(a5)
-	adda.l	#$172,a5
+	clr.w	pl_state(a5)
+	adda.l	#pl_sizeof,a5
 	dbra	d0,loc_2345a
 
 loc_23468:
 	rts
 
+; Start of a half: the ball, the camera, the walk-on, the clock. Practice penalties go their own way
 match_setup:
 	tst.w	practice_penalties
 	bne.w	loc_23518
@@ -193,15 +200,16 @@ loc_234c8:
 	move.w	#$15,d7
 
 loc_234d8:
-	cmpi.w	#$2,$9e(a4)
+	cmpi.w	#$2,pl_cards(a4)
 	blt.w	loc_234e8
 	jsr	player_remove
 
 loc_234e8:
-	adda.l	#$172,a4
+	adda.l	#pl_sizeof,a4
 	dbra	d7,loc_234d8
 	rts
 
+; Prints (XOR) the number of the penalty
 practice_round_draw:
 	move.w	#$28,print_x
 	move.w	#$be,print_y
@@ -215,6 +223,7 @@ loc_23518:
 	jsr	practice_penalty_next
 	rts
 
+; Next penalty: puts the keeper, the player and the ball in place
 practice_penalty_next:
 	addi.w	#$1,practice_round
 	jsr	practice_round_draw(pc)
@@ -222,18 +231,18 @@ practice_penalty_next:
 	clr.w	second_half
 	clr.w	practice_scored
 	movea.l	team_b,a5
-	adda.l	#$172,a5
-	move.w	#$1c8,0(a5)
-	move.w	#$f0,$4(a5)
-	clr.w	$10(a5)
-	clr.w	$a(a5)
+	adda.l	#pl_sizeof,a5
+	move.w	#$1c8,pl_x(a5)
+	move.w	#$f0,pl_y(a5)
+	clr.w	pl_frame(a5)
+	clr.w	pl_speed(a5)
 	movea.l	team_a,a4
-	move.w	#$1c8,0(a4)
-	move.w	#$20,$4(a4)
-	move.w	#$2b,$c(a4)
-	clr.w	$a4(a4)
-	clr.w	$10(a4)
-	clr.w	$a(a4)
+	move.w	#$1c8,pl_x(a4)
+	move.w	#$20,pl_y(a4)
+	move.w	#$2b,pl_state(a4)
+	clr.w	pl_action(a4)
+	clr.w	pl_frame(a4)
+	clr.w	pl_speed(a4)
 	move.l	a5,fouled_player
 	move.w	#$1c8,ball_x
 	move.w	#$8c,ball_y
@@ -244,19 +253,19 @@ practice_penalty_next:
 	jsr	ball_draw
 	clr.w	ball_out_state
 	lea.l	team_a,a0
-	tst.l	$12(a0)
+	tst.l	tm_joystick(a0)
 	beq.w	loc_235de
-	move.l	team_a,$16(a0)
+	move.l	team_a,tm_controlled(a0)
 
 loc_235de:
-	tst.w	$8(a0)
+	tst.w	tm_end(a0)
 	beq.w	loc_235fa
-	move.w	#$480,$4(a5)
-	move.w	#$550,$4(a4)
+	move.w	#$480,pl_y(a5)
+	move.w	#$550,pl_y(a4)
 	move.w	#$4e4,ball_y
 
 loc_235fa:
-	move.w	#$29,$c(a5)
+	move.w	#$29,pl_state(a5)
 	move.w	#$20,match_phase
 	move.l	#$1c80000,camera_point
 	move.l	#$500000,camera_point_y
@@ -279,6 +288,7 @@ loc_23632:
 	move.w	#$64,phase_timer
 	rts
 
+; The clock has run out: whistle, message, and phase 12
 half_over:
 	tst.w	time_is_up
 	bne.w	loc_236e8
@@ -306,6 +316,7 @@ loc_236da:
 loc_236e8:
 	rts
 
+; Phase 0. Play goes on. Looks for a foul, the ball out, or a goal, and starts the phase for it
 phase_play:
 	tst.w	foul_flag
 	beq.w	loc_23702
@@ -339,6 +350,7 @@ loc_23754:
 loc_23762:
 	rts
 
+; Over the goal line: the side that touched it last decides
 goal_kick_or_corner:
 	movea.l	last_team,a0
 	movea.l	other_team,a1
@@ -348,7 +360,7 @@ goal_kick_or_corner:
 	bne.w	loc_237c2
 	tst.l	last_team
 	beq.w	loc_237b2
-	tst.w	$8(a0)
+	tst.w	tm_end(a0)
 	beq.w	loc_237a4
 	tst.w	ball_out_y
 	ble.w	loc_237b4
@@ -370,7 +382,7 @@ loc_237c2:
 	move.w	#$19,match_phase
 	jmp	loc_23d60
 
-; the offender's running total goes up; if a random number below the referee's limit is less, it is a card, the second one red
+; Phase 20. The offender's running total goes up; if a random number below the referee's limit is less, it is a card, the second one red. A team that has lost five players gets no more red cards
 phase_judge_foul:
 	jsr	random
 	move.w	rnd_seed,d0
@@ -386,58 +398,58 @@ phase_judge_foul:
 	andi.l	#$ffff,d0
 	divu.w	referee_limit,d0
 	swap	d0
-	addi.w	#$1,$9c(a4)
-	cmp.w	$9c(a4),d0
+	addi.w	#$1,pl_fouls(a4)
+	cmp.w	pl_fouls(a4),d0
 	bge.w	loc_238c2
-	addi.w	#$1,$9e(a4)
+	addi.w	#$1,pl_cards(a4)
 	cmpi.w	#$c8,referee_after_card
 	bge.w	loc_2384c
-	cmpi.w	#$1,$9e(a4)
+	cmpi.w	#$1,pl_cards(a4)
 	beq.w	loc_238ac
-	cmpi.w	#$2,$9e(a4)
+	cmpi.w	#$2,pl_cards(a4)
 	bne.w	loc_238c2
 
 loc_2384c:
 	lea.l	team_b,a1
-	move.l	0(a1),d0
+	move.l	tm_players(a1),d0
 	cmp.l	a4,d0
 	blt.w	loc_23862
 	lea.l	team_a,a1
 
 loc_23862:
-	movea.l	0(a1),a3
+	movea.l	tm_players(a1),a3
 	moveq	#0,d0
 	moveq	#10,d1
 
 loc_2386a:
-	tst.w	$c(a3)
+	tst.w	pl_state(a3)
 	bne.w	loc_23874
 	addq.w	#$1,d0
 
 loc_23874:
-	adda.l	#$172,a3
+	adda.l	#pl_sizeof,a3
 	dbra	d1,loc_2386a
 	cmpi.w	#$5,d0
 	blt.w	loc_2389a
-	cmpi.w	#$1,$9e(a4)
+	cmpi.w	#$1,pl_cards(a4)
 	bne.w	loc_238cc
-	move.w	#$3,$9e(a4)
+	move.w	#$3,pl_cards(a4)
 	bra.w	loc_238ac
 
 loc_2389a:
-	move.w	#$2,$9e(a4)
+	move.w	#$2,pl_cards(a4)
 	move.w	#$f,match_phase
 	bra.w	loc_238de
 
 loc_238ac:
 	move.w	referee_after_card,d0
-	add.w	d0,$9c(a4)
+	add.w	d0,pl_fouls(a4)
 	move.w	#$10,match_phase
 	bra.w	loc_238de
 
 loc_238c2:
 	move.w	referee_after_letoff,d0
-	add.w	d0,$9c(a4)
+	add.w	d0,pl_fouls(a4)
 
 loc_238cc:
 	move.l	fouled_player,camera_target
@@ -451,7 +463,7 @@ loc_238de:
 	jsr	get_text
 	jsr	print_string
 	movea.l	fouling_player,a4
-	adda.l	#$36,a4
+	adda.l	#pl_name,a4
 	jsr	print_string
 	move.b	#$0,(a3)
 	lea.l	message_buffer,a3
@@ -467,6 +479,7 @@ loc_238de:
 loc_23952:
 	rts
 
+; Phase 22. Goal for team A: score, message, celebration, kick-off to B
 phase_goal_a:
 	addi.w	#$1,score_a
 	tst.w	practice_mode
@@ -483,7 +496,7 @@ phase_goal_a:
 	jsr	get_text
 	jsr	print_string
 	lea.l	team_a,a0
-	lea.l	$2a(a0),a4
+	lea.l	tm_name(a0),a4
 	jsr	print_string
 	move.b	#$0,(a3)
 	lea.l	message_buffer,a3
@@ -503,6 +516,7 @@ loc_239e2:
 	move.w	#$9,match_phase
 	rts
 
+; Phase 23. Goal for team B
 phase_goal_b:
 	addi.w	#$1,score_b
 	move.w	#$0,kick_off_team
@@ -517,7 +531,7 @@ phase_goal_b:
 	jsr	get_text
 	jsr	print_string
 	lea.l	team_b,a0
-	lea.l	$2a(a0),a4
+	lea.l	tm_name(a0),a4
 	jsr	print_string
 	move.b	#$0,(a3)
 	lea.l	message_buffer,a3
@@ -528,9 +542,10 @@ phase_goal_b:
 	bge.w	celebrate_goal
 	rts
 
+; The scorer A2 celebrates: state 35, whistle and crowd
 celebrate_goal:
-	move.w	#$23,$c(a2)
-	clr.w	$10(a2)
+	move.w	#$23,pl_state(a2)
+	clr.w	pl_frame(a2)
 	lea.l	script_final_whistle,a2
 	jsr	sound_whistle_a2
 	tst.w	crowd_off
@@ -541,6 +556,7 @@ celebrate_goal:
 loc_23ab8:
 	rts
 
+; Phase 21. Whistle, message, and the nearest player of the other side goes to fetch the ball
 phase_give_throw_in:
 	jsr	sound_whistle
 	cmpi.w	#$10,ball_out_y
@@ -561,61 +577,61 @@ loc_23ae8:
 	movea.l	other_team,a0
 	tst.l	other_team
 	beq.w	loc_23bce
-	movea.l	0(a0),a5
+	movea.l	tm_players(a0),a5
 	move.w	#$a,d6
 
 loc_23b1a:
-	tst.w	$c(a5)
+	tst.w	pl_state(a5)
 	beq.w	loc_23b62
-	cmpa.l	$a(a0),a5
+	cmpa.l	tm_nearest(a0),a5
 	bne.w	loc_23b3c
-	move.w	#$9,$c(a5)
+	move.w	#$9,pl_state(a5)
 	move.l	a5,throw_in_player
 	jmp	loc_23b62
 
 loc_23b3c:
-	cmpi.l	#$1fa40,$16(a5)
+	cmpi.l	#$1fa40,pl_ball_distance(a5)
 	blt.w	loc_23b50
-	cmpa.l	$e(a0),a5
+	cmpa.l	tm_second_nearest(a0),a5
 	bne.w	loc_23b5c
 
 loc_23b50:
-	move.w	#$7,$c(a5)
+	move.w	#$7,pl_state(a5)
 	jmp	loc_23b62
 
 loc_23b5c:
-	move.w	#$5,$c(a5)
+	move.w	#$5,pl_state(a5)
 
 loc_23b62:
-	adda.l	#$172,a5
+	adda.l	#pl_sizeof,a5
 	dbra	d6,loc_23b1a
 	tst.w	practice_mode
 	bne.w	loc_23bce
 	movea.l	last_team,a1
 	tst.l	last_team
 	beq.w	loc_23bce
-	movea.l	0(a1),a5
+	movea.l	tm_players(a1),a5
 	move.w	#$a,d6
 
 loc_23b8e:
-	tst.w	$c(a5)
+	tst.w	pl_state(a5)
 	beq.w	loc_23bc4
-	cmpi.l	#$1fa40,$16(a5)
+	cmpi.l	#$1fa40,pl_ball_distance(a5)
 	blt.w	loc_23bb2
-	cmpa.l	$a(a1),a5
+	cmpa.l	tm_nearest(a1),a5
 	beq.w	loc_23bb2
-	cmpa.l	$e(a1),a5
+	cmpa.l	tm_second_nearest(a1),a5
 	bne.w	loc_23bbe
 
 loc_23bb2:
-	move.w	#$8,$c(a5)
+	move.w	#$8,pl_state(a5)
 	jmp	loc_23bc4
 
 loc_23bbe:
-	move.w	#$6,$c(a5)
+	move.w	#$6,pl_state(a5)
 
 loc_23bc4:
-	adda.l	#$172,a5
+	adda.l	#pl_sizeof,a5
 	dbra	d6,loc_23b8e
 
 loc_23bce:
@@ -623,6 +639,7 @@ loc_23bce:
 	move.w	#$190,phase_timer
 	rts
 
+; Phase 24. Whistle, message, everybody to his goal-kick place
 phase_give_goal_kick:
 	jsr	sound_whistle
 	movea.w	#$17,a4
@@ -637,6 +654,7 @@ phase_give_goal_kick:
 	clr.l	last_player
 	rts
 
+; Phase 25. Whistle, message, and the nearest player goes to the corner
 phase_give_corner:
 	jsr	sound_whistle
 	movea.w	#$36,a4
@@ -644,62 +662,62 @@ phase_give_corner:
 	movea.l	a4,a2
 	move.l	a2,new_message
 	move.w	#$15e,message_timer
-	movea.l	0(a1),a5
+	movea.l	tm_players(a1),a5
 	move.w	#$a,d6
 
 loc_23c44:
-	tst.w	$c(a5)
+	tst.w	pl_state(a5)
 	beq.w	loc_23ca6
-	cmpa.l	$a(a1),a5
+	cmpa.l	tm_nearest(a1),a5
 	bne.w	loc_23ca0
-	move.w	#$17,$c(a5)
+	move.w	#$17,pl_state(a5)
 	clr.l	last_player
 	move.l	a5,corner_player
 	cmpi.w	#$1c8,ball_out_x
 	blt.w	loc_23c7c
-	move.w	#$3bc,$88(a5)
+	move.w	#$3bc,pl_target_x(a5)
 	bra.w	loc_23c82
 
 loc_23c7c:
-	move.w	#$ffd4,$88(a5)
+	move.w	#$ffd4,pl_target_x(a5)
 
 loc_23c82:
 	tst.w	ball_out_y
 	bgt.w	loc_23c96
-	move.w	#$ffd4,$98(a5)
+	move.w	#$ffd4,pl_target_y(a5)
 	bra.w	loc_23c9c
 
 loc_23c96:
-	move.w	#$59c,$98(a5)
+	move.w	#$59c,pl_target_y(a5)
 
 loc_23c9c:
 	bra.w	loc_23ca6
 
 loc_23ca0:
-	move.w	#$15,$c(a5)
+	move.w	#$15,pl_state(a5)
 
 loc_23ca6:
-	adda.l	#$172,a5
+	adda.l	#pl_sizeof,a5
 	dbra	d6,loc_23c44
 	tst.w	practice_mode
 	bne.w	loc_23cda
-	movea.l	0(a0),a5
+	movea.l	tm_players(a0),a5
 	move.w	#$a,d6
 
 loc_23cc2:
-	tst.w	$c(a5)
+	tst.w	pl_state(a5)
 	beq.w	loc_23cd0
-	move.w	#$16,$c(a5)
+	move.w	#$16,pl_state(a5)
 
 loc_23cd0:
-	adda.l	#$172,a5
+	adda.l	#pl_sizeof,a5
 	dbra	d6,loc_23cc2
 
 loc_23cda:
 	move.w	#$4,match_phase
 	rts
 
-; match clock, then a jump through rule_table on the current phase
+; Match clock, which stands still after a foul, then a jump through rule_table on the current phase
 rules_update:
 	tst.w	clock_running
 	beq.w	loc_23cf8
@@ -743,7 +761,7 @@ loc_23d60:
 	movea.l	(a2,d0.w),a2
 	jmp	(a2)
 
-; 36 phase handlers, indexed by the current match phase
+; 37 phase handlers, indexed by the current match phase
 rule_table:
 	dc.l	phase_play
 	dc.l	phase_wait_still
@@ -783,9 +801,11 @@ rule_table:
 	dc.l	phase_penalty_result
 	dc.l	phase_wait_kick_off
 
+; Nothing
 phase_unused:
 	rts
 
+; Phase 1. Before a kick-off: until everybody stands still
 phase_wait_still:
 	jsr	anyone_moving(pc)
 	bne.w	loc_23e36
@@ -796,6 +816,7 @@ phase_wait_still:
 loc_23e36:
 	rts
 
+; Phase 2. 15 frames later: the nearest player of the side kicks off
 phase_kick_off:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_23e92
@@ -811,14 +832,15 @@ phase_kick_off:
 	lea.l	team_b,a2
 
 loc_23e7a:
-	movea.l	$a(a2),a5
-	move.w	#$1f,$c(a5)
+	movea.l	tm_nearest(a2),a5
+	move.w	#$1f,pl_state(a5)
 	move.w	#$1,clock_running
 	jsr	sound_whistle
 
 loc_23e92:
 	rts
 
+; Phase 36. New: the side that does not kick off stays back until the ball has been touched
 phase_wait_kick_off:
 	tst.l	last_player
 	beq.w	loc_23eb0
@@ -830,6 +852,7 @@ phase_wait_kick_off:
 loc_23eb0:
 	rts
 
+; Phase 3. Until the ball is in play again or 8 seconds are over, then everybody to state 1
 phase_throw_in:
 	subq.w	#$1,phase_timer
 	blt.w	loc_23ec6
@@ -838,16 +861,17 @@ phase_throw_in:
 
 loc_23ec6:
 	movea.l	throw_in_player,a2
-	move.w	$c(a2),d2
+	move.w	pl_state(a2),d2
 	move.w	#$1,d0
 	move.w	#$1,d1
 	jsr	teams_set_states(pc)
-	move.w	d2,$c(a2)
+	move.w	d2,pl_state(a2)
 	move.w	#$0,match_phase
 
 loc_23ee8:
 	rts
 
+; Phase 4. Until the corner has been taken
 phase_corner:
 	movea.l	corner_player,a2
 	cmpa.l	last_player,a2
@@ -860,6 +884,7 @@ phase_corner:
 loc_23f0e:
 	rts
 
+; Phase 5. Until somebody has touched the ball
 phase_goal_kick:
 	tst.l	last_player
 	beq.w	loc_23f2e
@@ -871,17 +896,18 @@ phase_goal_kick:
 loc_23f2e:
 	rts
 
+; Phase 6. The offender has been shown long enough: puts the ball down and sends everybody to his place
 phase_foul:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_23fac
 	movea.l	fouled_team,a0
 	movea.l	fouling_team,a1
 	movea.l	fouled_player,a2
-	move.w	$c(a2),d2
+	move.w	pl_state(a2),d2
 	move.w	#$1a,d0
 	move.w	#$1b,d1
 	jsr	teams_set_states_2(pc)
-	move.w	d2,$c(a2)
+	move.w	d2,pl_state(a2)
 	move.w	foul_x,ball_x
 	move.w	foul_y,ball_y
 	clr.l	ball_z
@@ -899,13 +925,14 @@ loc_23fa4:
 loc_23fac:
 	rts
 
+; Phase 7. Until the player is there. In the penalty area: a penalty instead
 phase_free_kick_ready:
 	jsr	foul_in_area
 	bne.w	loc_23fd8
 	movea.l	fouled_player,a4
-	cmpi.w	#$1,$c(a4)
+	cmpi.w	#$1,pl_state(a4)
 	bne.w	loc_23fd6
-	move.w	#$1c,$c(a4)
+	move.w	#$1c,pl_state(a4)
 	move.w	#$8,match_phase
 
 loc_23fd6:
@@ -915,15 +942,16 @@ loc_23fd8:
 	move.w	#$21,match_phase
 	rts
 
+; Phase 8. Until the kick is taken. The time lost becomes injury time
 phase_free_kick:
 	movea.l	fouled_player,a2
 	cmpa.l	last_player,a2
 	bne.w	loc_24036
-	move.w	$c(a2),d2
+	move.w	pl_state(a2),d2
 	move.w	#$1,d0
 	move.w	#$1,d1
 	jsr	teams_set_states(pc)
-	move.w	d2,$c(a2)
+	move.w	d2,pl_state(a2)
 	lea.l	ball_x,a2
 	move.l	a2,camera_target
 	clr.w	foul_flag
@@ -936,6 +964,7 @@ phase_free_kick:
 loc_24036:
 	rts
 
+; Phase 9. The celebration, then back to the middle
 phase_goal_scored:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_24050
@@ -945,6 +974,7 @@ phase_goal_scored:
 loc_24050:
 	rts
 
+; Phase 10. Until everybody is at his place in the line-up
 phase_walk_on:
 	jsr	anyone_moving(pc)
 	bne.w	loc_2406a
@@ -954,6 +984,7 @@ phase_walk_on:
 loc_2406a:
 	rts
 
+; Phase 11. 100 frames in line, then off to the kick-off places
 phase_line_up:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_240d4
@@ -973,21 +1004,22 @@ loc_24092:
 	movea.l	team_b,a2
 
 loc_240b4:
-	adda.l	#$d02,a2
+	adda.l	#9*pl_sizeof,a2
 
 loc_240ba:
-	tst.w	$c(a2)
+	tst.w	pl_state(a2)
 	bne.w	loc_240ca
-	suba.l	#$172,a2
+	suba.l	#pl_sizeof,a2
 	bra.s	loc_240ba
 
 loc_240ca:
-	lea.l	0(a2),a2
+	lea.l	pl_x(a2),a2
 	move.l	a2,camera_target
 
 loc_240d4:
 	rts
 
+; Phase 12. Moves the camera to the tunnel
 phase_final_whistle:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_24112
@@ -1001,6 +1033,7 @@ phase_final_whistle:
 loc_24112:
 	rts
 
+; Phase 13. Everybody walks off
 phase_walk_off:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_2413c
@@ -1013,6 +1046,7 @@ phase_walk_off:
 loc_2413c:
 	rts
 
+; Phase 14. 100 frames later: leaves the match loop
 phase_end:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_24152
@@ -1021,17 +1055,18 @@ phase_end:
 loc_24152:
 	rts
 
+; Phase 15. Shows the card, puts the ball down, and sends him off
 phase_red_card:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_24252
 	movea.l	fouled_team,a0
 	movea.l	fouling_team,a1
 	movea.l	fouled_player,a2
-	move.w	$c(a2),d2
+	move.w	pl_state(a2),d2
 	move.w	#$1a,d0
 	move.w	#$1b,d1
 	jsr	teams_set_states_2(pc)
-	move.w	d2,$c(a2)
+	move.w	d2,pl_state(a2)
 	move.w	foul_x,ball_x
 	move.w	foul_y,ball_y
 	clr.w	ball_z
@@ -1051,8 +1086,8 @@ loc_241b0:
 	jsr	get_text
 	jsr	print_string
 	movea.l	fouling_player,a4
-	move.w	#$22,$c(a4)
-	adda.l	#$36,a4
+	move.w	#$22,pl_state(a4)
+	adda.l	#pl_name,a4
 	jsr	print_string
 	move.b	#$0,(a3)
 	lea.l	message_buffer,a3
@@ -1070,17 +1105,18 @@ loc_241b0:
 loc_24252:
 	rts
 
+; Phase 16. Shows the card and puts the ball down
 phase_yellow_card:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_24352
 	movea.l	fouled_team,a0
 	movea.l	fouling_team,a1
 	movea.l	fouled_player,a2
-	move.w	$c(a2),d2
+	move.w	pl_state(a2),d2
 	move.w	#$1a,d0
 	move.w	#$1b,d1
 	jsr	teams_set_states_2(pc)
-	move.w	d2,$c(a2)
+	move.w	d2,pl_state(a2)
 	move.w	foul_x,ball_x
 	move.w	foul_y,ball_y
 	clr.w	ball_z
@@ -1100,8 +1136,8 @@ loc_242b0:
 	jsr	get_text
 	jsr	print_string
 	movea.l	fouling_player,a4
-	move.w	#$22,$c(a4)
-	adda.l	#$36,a4
+	move.w	#$22,pl_state(a4)
+	adda.l	#pl_name,a4
 	jsr	print_string
 	move.b	#$0,(a3)
 	lea.l	message_buffer,a3
@@ -1119,16 +1155,17 @@ loc_242b0:
 loc_24352:
 	rts
 
+; Phase 17. The camera follows him to the side line, where he disappears
 phase_sent_off:
 	movea.l	fouled_player,a3
-	move.w	#$e,$c(a3)
-	move.w	#$a00,$10(a3)
+	move.w	#$e,pl_state(a3)
+	move.w	#$a00,pl_frame(a3)
 	movea.l	fouling_player,a4
-	cmpi.w	#$8c,0(a4)
+	cmpi.w	#$8c,pl_x(a4)
 	bgt.w	loc_243b6
 	lea.l	sent_off_camera,a2
 	move.l	a2,camera_target
-	cmpi.w	#$ffc4,0(a4)
+	cmpi.w	#$ffc4,pl_x(a4)
 	bge.w	loc_243b4
 	jsr	player_remove
 	move.l	fouled_player,camera_target
@@ -1140,10 +1177,11 @@ loc_243b4:
 	rts
 
 loc_243b6:
-	move.l	0(a4),sent_off_camera
-	move.l	$4(a4),sent_off_camera_y
+	move.l	pl_x(a4),sent_off_camera
+	move.l	pl_y(a4),sent_off_camera_y
 	rts
 
+; Phase 18. 50 frames, then on with the free kick
 phase_booked:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_243ee
@@ -1154,16 +1192,18 @@ phase_booked:
 loc_243ee:
 	rts
 
+; Phase 19. He starts to walk off
 phase_sent_off_wait:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_24410
 	move.w	#$11,match_phase
 	movea.l	fouling_player,a4
-	move.w	#$4,$c(a4)
+	move.w	#$4,pl_state(a4)
 
 loc_24410:
 	rts
 
+; Phase 30. SCORER and the name, 150 frames after the goal
 phase_show_scorer:
 	subi.w	#$1,phase_timer
 	bgt.w	loc_2447a
@@ -1174,7 +1214,7 @@ phase_show_scorer:
 	jsr	print_string
 	movea.l	last_kicker,a2
 	move.l	a2,camera_target
-	lea.l	$36(a2),a4
+	lea.l	pl_name(a2),a4
 	jsr	print_string
 	move.b	#$0,(a3)
 	lea.l	message_buffer,a3
@@ -1186,11 +1226,12 @@ phase_show_scorer:
 loc_2447a:
 	rts
 
+; Phase 31. PENALTY! Until the player is behind the ball
 phase_penalty_wait:
 	movea.l	fouled_player,a4
-	cmpi.w	#$1,$c(a4)
+	cmpi.w	#$1,pl_state(a4)
 	bne.w	loc_24530
-	move.w	#$29,$c(a4)
+	move.w	#$29,pl_state(a4)
 	move.w	#$20,match_phase
 	move.l	#$1c80000,camera_point
 	move.l	#$500000,camera_point_y
@@ -1221,33 +1262,35 @@ loc_244c4:
 loc_24530:
 	rts
 
+; Phase 32. Until everybody stands still, then he may shoot
 phase_penalty_ready:
 	jsr	anyone_moving(pc)
 	bne.w	loc_24560
 	subi.w	#$1,phase_timer
 	bge.w	loc_24560
 	movea.l	fouled_player,a2
-	move.w	#$2a,$c(a2)
+	move.w	#$2a,pl_state(a2)
 	clr.w	foul_flag
 	move.w	#$22,match_phase
 
 loc_24560:
 	rts
 
+; Phase 33. Stops the clock, puts the ball on the spot and sends everybody but two out of the area
 phase_give_penalty:
 	clr.w	clock_running
 	movea.l	fouled_team,a0
 	movea.l	fouling_team,a1
 	movea.l	fouled_player,a2
-	move.w	$c(a2),d2
+	move.w	pl_state(a2),d2
 	move.w	#$2b,d0
 	move.w	#$2b,d1
 	jsr	teams_set_states_2(pc)
-	move.w	d2,$c(a2)
+	move.w	d2,pl_state(a2)
 	move.w	#$1c8,ball_x
 	move.w	#$8c,ball_y
 	clr.l	ball_z
-	tst.w	$8(a0)
+	tst.w	tm_end(a0)
 	bne.w	loc_245b4
 	move.w	#$4e4,ball_y
 
@@ -1264,6 +1307,7 @@ loc_245b4:
 loc_245e4:
 	rts
 
+; Phase 34. Until the ball has left the spot
 phase_penalty_kick:
 	move.w	camera_point_y,d0
 	cmpi.w	#$2b8,d0
@@ -1295,6 +1339,7 @@ loc_24612:
 loc_2464c:
 	rts
 
+; Phase 35. Practice only: 4 seconds to see if it goes in, then the next one, five in all
 phase_penalty_result:
 	subi.w	#$1,phase_timer
 	ble.w	loc_24672
@@ -1322,15 +1367,17 @@ loc_2469e:
 loc_246ae:
 	rts
 
+; Takes player A4 off the pitch: far away and state 0
 player_remove:
-	lea.l	$a6(a4),a3
+	lea.l	pl_blit(a4),a3
 	jsr	xor_erase
-	move.w	#$ec78,0(a4)
-	move.w	#$ec78,$4(a4)
-	move.w	#$0,$c(a4)
-	move.w	#$0,$a(a4)
+	move.w	#$ec78,pl_x(a4)
+	move.w	#$ec78,pl_y(a4)
+	move.w	#$0,pl_state(a4)
+	move.w	#$0,pl_speed(a4)
 	rts
 
+; D0 = -1 (NZ) if the foul was in the offender's own penalty area, else 0
 foul_in_area:
 	cmpi.w	#$d8,foul_y
 	blt.w	loc_246ec
@@ -1343,7 +1390,7 @@ loc_246ec:
 	cmpi.w	#$2d0,foul_x
 	bgt.w	loc_24734
 	movea.l	fouled_team,a2
-	tst.w	$8(a2)
+	tst.w	tm_end(a2)
 	bne.w	loc_24722
 	cmpi.w	#$2b8,foul_y
 	bgt.w	loc_2472e
@@ -1361,6 +1408,7 @@ loc_24734:
 	move.w	#$0,d0
 	rts
 
+; Crowd at the kick-off. None of these play in practice mode
 sound_kick_off:
 	tst.w	practice_mode
 	bne.w	loc_2475a
@@ -1372,6 +1420,7 @@ sound_kick_off:
 loc_2475a:
 	rts
 
+; One blow
 sound_whistle:
 	tst.w	practice_mode
 	bne.w	loc_24772
@@ -1381,6 +1430,7 @@ sound_whistle:
 loc_24772:
 	rts
 
+; Two blows
 sound_final_whistle:
 	tst.w	practice_mode
 	bne.w	loc_2478a
@@ -1389,13 +1439,20 @@ sound_final_whistle:
 
 loc_2478a:
 	rts
+
+; Not used. Plays script_penalty
+sound_penalty:
 	lea.l	script_penalty,a2
 	jsr	sfx_ch1
 	rts
+
+; Not used. Plays script_foul
+sound_foul:
 	lea.l	script_foul,a2
 	jsr	sfx_ch1
 	rts
 
+; Script A2 on the whistle's channel
 sound_whistle_a2:
 	tst.w	practice_mode
 	bne.w	loc_247b8
@@ -1404,6 +1461,7 @@ sound_whistle_a2:
 loc_247b8:
 	rts
 
+; Script A2 on the crowd's channel
 sound_crowd_a2:
 	tst.w	practice_mode
 	bne.w	loc_247ca
@@ -1412,6 +1470,7 @@ sound_crowd_a2:
 loc_247ca:
 	rts
 
+; Start of a half: nothing shown yet. PRACTICE SKILLS as standing message when practising
 panel_init:
 	clr.l	panel_player
 	clr.l	new_message

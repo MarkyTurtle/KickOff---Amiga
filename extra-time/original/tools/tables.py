@@ -2,7 +2,7 @@
 import os
 POINTERS = {}     # the author's address table says it all
 TITLE = 'KICK OFF: EXTRA TIME (Dino Dini, Anco 1989, version 2.2)'
-CODE_END = 0x27d54
+CODE_END = 0x27e5a
 RELOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)),'../data/disk/deleted_kick-off_relocs.bin')
 FILES = [
  (0x1b000,'frontend/menus.s','program header, start-up, main menu, single game, options, team stats, wind'),
@@ -24,7 +24,7 @@ FILES = [
  (0x25ffc,'engine/sound.s','sound effects, four channels, audio interrupt'),
  (0x269fc,'engine/keeper.s','goalkeeper states'),
  (0x27a38,'amiga/system.s','DOS calls, screens, IFF unpacking, keyboard, random numbers'),
- (0x27d54,'data/frontend_data.s','menus, team classes, referees, file names, fixtures, countries'),
+ (0x27e5a,'data/frontend_data.s','menus, team classes, referees, file names, fixtures, countries'),
  (0x28d50,'amiga/floppy.s','raw floppy driver for league saves'),
  (0x295c6,'data/engine_vars.s','floppy variables, two disk checks, left-over data, shared game block'),
  (0x2a352,'data/text.s','the five languages'),

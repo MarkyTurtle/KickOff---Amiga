@@ -4,9 +4,11 @@
 	dc.w	$601a,$0001,$0acc,$0000,$0000,$0002,$a800,$0000	; 1b000
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000 	; 1b010
 
+; Entry point, after the 28-byte GEMDOS header left over from the Atari ST
 start:
 	jmp	game_init                           	; 1b01c
 
+; The scoreboard menu. The choice picks a routine from menu_actions. Never returns: loops for ever
 main_menu:
 	jsr	show_scoreboard                     	; 1b022
 	lea.l	menu_main,a2                        	; 1b028
@@ -22,6 +24,7 @@ main_menu:
 	jmp	main_menu(pc)                       	; 1b056
 	dc.w	$4e75                               	; 1b05a
 
+; One team, joystick 1, no opponents and no whistle (practice_mode = 1). Up or down the pitch
 menu_practice_skills:
 	lea.l	menu_practice,a2                    	; 1b05c
 	lea.l	joystick1,a3                        	; 1b062
@@ -30,27 +33,27 @@ menu_practice_skills:
 	move.w	d0,choice_practice_skills           	; 1b074
 	cmpi.w	#$2,d0                              	; 1b07a
 	beq.w	loc_1b10a                           	; 1b07e
-	move.w	d0,$9a(a6)                          	; 1b082
-	move.w	#$0,$9c(a6)                         	; 1b086
-	move.l	a3,$8a(a6)                          	; 1b08c
-	move.l	#$0,$8e(a6)                         	; 1b090
-	move.w	#$1,$14(a6)                         	; 1b098
-	move.w	#$0,$92(a6)                         	; 1b09e
-	move.w	#$0,$94(a6)                         	; 1b0a4
-	move.w	#$0,$fc(a6)                         	; 1b0aa
-	move.l	#$2bf20,$a2(a6)                     	; 1b0b0
-	clr.l	$9e(a6)                             	; 1b0b8
-	clr.w	$86(a6)                             	; 1b0bc
-	clr.w	$88(a6)                             	; 1b0c0
-	clr.l	$f0(a6)                             	; 1b0c4
-	clr.l	$f4(a6)                             	; 1b0c8
-	move.w	#$c00,$96(a6)                       	; 1b0cc
-	move.w	#$f,$98(a6)                         	; 1b0d2
+	move.w	d0,gb_ends_swapped(a6)              	; 1b082
+	move.w	#$0,gb_kick_off_team(a6)            	; 1b086
+	move.l	a3,gb_joystick_a(a6)                	; 1b08c
+	move.l	#$0,gb_joystick_b(a6)               	; 1b090
+	move.w	#$1,gb_practice_mode(a6)            	; 1b098
+	move.w	#$0,gb_formation_a(a6)              	; 1b09e
+	move.w	#$0,gb_formation_b(a6)              	; 1b0a4
+	move.w	#$0,gb_practice_penalties(a6)       	; 1b0aa
+	move.l	#$2bf20,gb_match_end_time(a6)       	; 1b0b0
+	clr.l	gb_match_clock(a6)                  	; 1b0b8
+	clr.w	gb_score_a(a6)                      	; 1b0bc
+	clr.w	gb_score_b(a6)                      	; 1b0c0
+	clr.l	gb_wind_x(a6)                       	; 1b0c4
+	clr.l	gb_wind_y(a6)                       	; 1b0c8
+	move.w	#$c00,gb_colour_a(a6)               	; 1b0cc
+	move.w	#$f,gb_colour_b(a6)                 	; 1b0d2
 	lea.l	text_joystick1,a2                   	; 1b0d8
 	move.l	a2,name_a                           	; 1b0de
 	lea.l	text_computer,a2                    	; 1b0e4
 	move.l	a2,name_b                           	; 1b0ea
-	movea.l	$16(a6),a5                          	; 1b0f0
+	movea.l	gb_team_a(a6),a5                    	; 1b0f0
 	move.w	#$fffa,d0                           	; 1b0f4
 	jsr	team_make_stats                     	; 1b0f8
 	clr.w	league_match_flag                   	; 1b0fe
@@ -59,6 +62,7 @@ menu_practice_skills:
 loc_1b10a:
 	rts	                                    	; 1b10a
 
+; One or two players. Calls play_half twice with the sides changed: joystick 1 shoots first, then keeps goal. A2 = joystick 2, or 0 for the computer
 menu_practice_penalties:
 	lea.l	menu_penalties,a2                   	; 1b10c
 	lea.l	joystick1,a3                        	; 1b112
@@ -73,59 +77,59 @@ menu_practice_penalties:
 	lea.l	joystick2,a2                        	; 1b13e
 
 loc_1b144:
-	clr.w	$86(a6)                             	; 1b144
-	clr.w	$88(a6)                             	; 1b148
-	clr.l	$f0(a6)                             	; 1b14c
-	clr.l	$f4(a6)                             	; 1b150
-	move.w	#$1,$9a(a6)                         	; 1b154
-	move.w	#$0,$9c(a6)                         	; 1b15a
-	move.l	a2,$8a(a6)                          	; 1b160
-	move.l	a3,$8e(a6)                          	; 1b164
-	move.w	#$0,$14(a6)                         	; 1b168
-	move.w	#$0,$92(a6)                         	; 1b16e
-	move.w	#$0,$94(a6)                         	; 1b174
-	move.w	#$1,$fc(a6)                         	; 1b17a
-	move.l	#$2bf20,$a2(a6)                     	; 1b180
-	clr.l	$9e(a6)                             	; 1b188
-	move.w	#$c00,$96(a6)                       	; 1b18c
-	move.w	#$f,$98(a6)                         	; 1b192
+	clr.w	gb_score_a(a6)                      	; 1b144
+	clr.w	gb_score_b(a6)                      	; 1b148
+	clr.l	gb_wind_x(a6)                       	; 1b14c
+	clr.l	gb_wind_y(a6)                       	; 1b150
+	move.w	#$1,gb_ends_swapped(a6)             	; 1b154
+	move.w	#$0,gb_kick_off_team(a6)            	; 1b15a
+	move.l	a2,gb_joystick_a(a6)                	; 1b160
+	move.l	a3,gb_joystick_b(a6)                	; 1b164
+	move.w	#$0,gb_practice_mode(a6)            	; 1b168
+	move.w	#$0,gb_formation_a(a6)              	; 1b16e
+	move.w	#$0,gb_formation_b(a6)              	; 1b174
+	move.w	#$1,gb_practice_penalties(a6)       	; 1b17a
+	move.l	#$2bf20,gb_match_end_time(a6)       	; 1b180
+	clr.l	gb_match_clock(a6)                  	; 1b188
+	move.w	#$c00,gb_colour_a(a6)               	; 1b18c
+	move.w	#$f,gb_colour_b(a6)                 	; 1b192
 	lea.l	text_joystick1,a4                   	; 1b198
 	move.l	a4,name_a                           	; 1b19e
 	lea.l	text_computer,a4                    	; 1b1a4
 	move.l	a4,name_b                           	; 1b1aa
-	movea.l	$16(a6),a5                          	; 1b1b0
+	movea.l	gb_team_a(a6),a5                    	; 1b1b0
 	move.w	#$fffa,d0                           	; 1b1b4
 	movem.l	a2-a3,-(a7)                         	; 1b1b8
 	jsr	team_make_stats                     	; 1b1bc
-	movea.l	$4e(a6),a5                          	; 1b1c2
+	movea.l	gb_team_b(a6),a5                    	; 1b1c2
 	move.w	#$fffa,d0                           	; 1b1c6
 	jsr	team_make_stats                     	; 1b1ca
 	clr.w	league_match_flag                   	; 1b1d0
 	jsr	play_half                           	; 1b1d6
 	movem.l	(a7)+,a2-a3                         	; 1b1dc
-	move.w	#$1,$9a(a6)                         	; 1b1e0
-	move.w	#$0,$9c(a6)                         	; 1b1e6
-	move.l	a3,$8a(a6)                          	; 1b1ec
-	move.l	a2,$8e(a6)                          	; 1b1f0
-	move.w	#$0,$14(a6)                         	; 1b1f4
-	move.w	#$0,$92(a6)                         	; 1b1fa
-	move.w	#$0,$94(a6)                         	; 1b200
-	move.w	#$1,$fc(a6)                         	; 1b206
-	move.l	#$2bf20,$a2(a6)                     	; 1b20c
-	clr.l	$9e(a6)                             	; 1b214
-	move.w	$86(a6),d0                          	; 1b218
-	move.w	$88(a6),$86(a6)                     	; 1b21c
-	move.w	d0,$88(a6)                          	; 1b222
-	move.w	#$f,$96(a6)                         	; 1b226
-	move.w	#$c00,$98(a6)                       	; 1b22c
+	move.w	#$1,gb_ends_swapped(a6)             	; 1b1e0
+	move.w	#$0,gb_kick_off_team(a6)            	; 1b1e6
+	move.l	a3,gb_joystick_a(a6)                	; 1b1ec
+	move.l	a2,gb_joystick_b(a6)                	; 1b1f0
+	move.w	#$0,gb_practice_mode(a6)            	; 1b1f4
+	move.w	#$0,gb_formation_a(a6)              	; 1b1fa
+	move.w	#$0,gb_formation_b(a6)              	; 1b200
+	move.w	#$1,gb_practice_penalties(a6)       	; 1b206
+	move.l	#$2bf20,gb_match_end_time(a6)       	; 1b20c
+	clr.l	gb_match_clock(a6)                  	; 1b214
+	move.w	gb_score_a(a6),d0                   	; 1b218
+	move.w	gb_score_b(a6),gb_score_a(a6)       	; 1b21c
+	move.w	d0,gb_score_b(a6)                   	; 1b222
+	move.w	#$f,gb_colour_a(a6)                 	; 1b226
+	move.w	#$c00,gb_colour_b(a6)               	; 1b22c
 	lea.l	text_joystick1,a2                   	; 1b232
 	move.l	a2,name_b                           	; 1b238
 	lea.l	text_computer,a2                    	; 1b23e
 	move.l	a2,name_a                           	; 1b244
-	movea.l	$16(a6),a5                          	; 1b24a
+	movea.l	gb_team_a(a6),a5                    	; 1b24a
 	move.w	#$fffa,d0                           	; 1b24e
 	jsr	team_make_stats                     	; 1b252
-	movea.l	$4e(a6),a5                          	; 1b258
+	movea.l	gb_team_b(a6),a5                    	; 1b258
 	move.w	#$fffa,d0                           	; 1b25c
 	jsr	team_make_stats                     	; 1b260
 	clr.w	league_match_flag                   	; 1b266
@@ -134,6 +138,7 @@ loc_1b144:
 loc_1b272:
 	rts	                                    	; 1b272
 
+; One or two players: asks for the class of each side, sets names and joysticks, then single_game_run
 menu_single_game:
 	lea.l	menu_single,a2                      	; 1b274
 	lea.l	joystick1,a3                        	; 1b27a
@@ -154,8 +159,8 @@ loc_1b2ae:
 loc_1b2b0:
 	lea.l	menu_class_computer,a2              	; 1b2b0
 	lea.l	joystick1,a3                        	; 1b2b6
-	move.l	a3,$8a(a6)                          	; 1b2bc
-	clr.l	$8e(a6)                             	; 1b2c0
+	move.l	a3,gb_joystick_a(a6)                	; 1b2bc
+	clr.l	gb_joystick_b(a6)                   	; 1b2c0
 	move.w	choice_class_computer,d0            	; 1b2c4
 	jsr	menu_select                         	; 1b2ca
 	move.w	d0,choice_class_computer            	; 1b2d0
@@ -177,14 +182,14 @@ loc_1b2b0:
 loc_1b326:
 	lea.l	menu_class_joystick1,a2             	; 1b326
 	lea.l	joystick1,a3                        	; 1b32c
-	move.l	a3,$8a(a6)                          	; 1b332
+	move.l	a3,gb_joystick_a(a6)                	; 1b332
 	move.w	choice_class_joystick1,d0           	; 1b336
 	jsr	menu_select                         	; 1b33c
 	move.w	d0,choice_class_joystick1           	; 1b342
 	move.w	d0,class_a                          	; 1b348
 	lea.l	menu_class_b,a2                     	; 1b34e
 	lea.l	joystick2,a3                        	; 1b354
-	move.l	a3,$8e(a6)                          	; 1b35a
+	move.l	a3,gb_joystick_b(a6)                	; 1b35a
 	move.w	choice_class_joystick2,d0           	; 1b35e
 	jsr	menu_select                         	; 1b364
 	move.w	d0,choice_class_joystick2           	; 1b36a
@@ -200,6 +205,7 @@ loc_1b326:
 loc_1b39c:
 	rts	                                    	; 1b39c
 
+; Sets match_length, frames in a half, from match_lengths
 menu_match_length:
 	lea.l	menu_length,a2                      	; 1b39e
 	lea.l	joystick1,a3                        	; 1b3a4
@@ -211,24 +217,26 @@ menu_match_length:
 	move.l	(a2,d0.w),match_length              	; 1b3c4
 	rts	                                    	; 1b3cc
 
+; Fills in the skills of both teams from class_a and class_b
 single_game_stats:
-	movea.l	$16(a6),a5                          	; 1b3ce
+	movea.l	gb_team_a(a6),a5                    	; 1b3ce
 	move.w	class_a,d0                          	; 1b3d2
 	neg.w	d0                                  	; 1b3d8
 	subi.w	#$1,d0                              	; 1b3da
 	jsr	team_make_stats                     	; 1b3de
-	movea.l	$4e(a6),a5                          	; 1b3e4
+	movea.l	gb_team_b(a6),a5                    	; 1b3e4
 	move.w	class_b,d0                          	; 1b3e8
 	neg.w	d0                                  	; 1b3ee
 	subi.w	#$1,d0                              	; 1b3f0
 	jsr	team_make_stats                     	; 1b3f4
 	rts	                                    	; 1b3fa
 
+; Colours, wind (only if both classes are National or International), the match, then PLAY AGAIN?
 single_game_run:
-	move.w	#$f,$96(a6)                         	; 1b3fc
-	move.w	#$c00,$98(a6)                       	; 1b402
-	clr.l	$f0(a6)                             	; 1b408
-	clr.l	$f4(a6)                             	; 1b40c
+	move.w	#$f,gb_colour_a(a6)                 	; 1b3fc
+	move.w	#$c00,gb_colour_b(a6)               	; 1b402
+	clr.l	gb_wind_x(a6)                       	; 1b408
+	clr.l	gb_wind_y(a6)                       	; 1b40c
 	cmpi.w	#$2,class_a                         	; 1b410
 	bgt.w	loc_1b42e                           	; 1b418
 	cmpi.w	#$2,class_b                         	; 1b41c
@@ -246,6 +254,7 @@ loc_1b42e:
 	beq.s	single_game_run                     	; 1b450
 	rts	                                    	; 1b452
 
+; Every menu starts on its first choice, and a half lasts 5 minutes (15000 frames)
 menu_vars_reset:
 	clr.w	last_main_choice                    	; 1b454
 	clr.w	choice_practice_skills              	; 1b45a
@@ -262,12 +271,12 @@ menu_vars_reset:
 ; Forbid(), wait for top of frame, sprites off, open DOS, load everything, then loop forever on main_menu
 game_init:
 	movea.l	$4.w,a6                             	; 1b496
-	jsr	-$84(a6)                            	; 1b49a
+	jsr	_LVOForbid(a6)                      	; 1b49a
 
 loc_1b49e:
-	cmpi.b	#$0,$dff006.l                       	; 1b49e
+	cmpi.b	#$0,(custom+vhposr).l               	; 1b49e
 	bne.s	loc_1b49e                           	; 1b4a6
-	move.w	#$20,$dff096.l                      	; 1b4a8
+	move.w	#$20,(custom+dmacon).l              	; 1b4a8
 	jsr	save_exit_sp                        	; 1b4b0
 	jsr	dos_open_library                    	; 1b4b6
 	jsr	frontend_load                       	; 1b4bc
@@ -282,14 +291,14 @@ loc_1b49e:
 	jsr	hook_empty_2                        	; 1b4ee
 	jsr	league_init                         	; 1b4f4
 	jsr	menu_vars_reset(pc)                 	; 1b4fa
-	move.w	#$0,$9a(a6)                         	; 1b4fe
-	move.w	#$0,$9c(a6)                         	; 1b504
-	move.l	#$0,$8a(a6)                         	; 1b50a
-	move.l	#$0,$8e(a6)                         	; 1b512
-	move.w	#$0,$14(a6)                         	; 1b51a
-	move.w	#$0,$92(a6)                         	; 1b520
-	move.w	#$0,$94(a6)                         	; 1b526
-	move.w	#$0,$fc(a6)                         	; 1b52c
+	move.w	#$0,gb_ends_swapped(a6)             	; 1b4fe
+	move.w	#$0,gb_kick_off_team(a6)            	; 1b504
+	move.l	#$0,gb_joystick_a(a6)               	; 1b50a
+	move.l	#$0,gb_joystick_b(a6)               	; 1b512
+	move.w	#$0,gb_practice_mode(a6)            	; 1b51a
+	move.w	#$0,gb_formation_a(a6)              	; 1b520
+	move.w	#$0,gb_formation_b(a6)              	; 1b526
+	move.w	#$0,gb_practice_penalties(a6)       	; 1b52c
 	jsr	credits_screen                      	; 1b532
 
 loc_1b538:
@@ -297,6 +306,7 @@ loc_1b538:
 	bra.s	loc_1b538                           	; 1b53c
 	dc.w	$0000                               	; 1b53e
 
+; D1 = D1 limited to 0-100
 clamp_0_100:
 	tst.w	d1                                  	; 1b540
 	bge.w	loc_1b54e                           	; 1b542
@@ -328,7 +338,7 @@ loc_1b570:
 	swap	d2                                  	; 1b588
 	add.w	d2,d1                               	; 1b58a
 	subi.w	#$a,d1                              	; 1b58c
-	move.w	d1,$24(a5)                          	; 1b590
+	move.w	d1,pl_skill_speed(a5)               	; 1b590
 	move.w	(a3)+,d1                            	; 1b594
 	jsr	random                              	; 1b596
 	move.w	rnd_seed,d2                         	; 1b59c
@@ -338,7 +348,7 @@ loc_1b570:
 	add.w	d2,d1                               	; 1b5ae
 	subi.w	#$a,d1                              	; 1b5b0
 	jsr	clamp_0_100(pc)                     	; 1b5b4
-	move.w	d1,$28(a5)                          	; 1b5b8
+	move.w	d1,pl_skill_accuracy(a5)            	; 1b5b8
 	move.w	(a3)+,d1                            	; 1b5bc
 	jsr	random                              	; 1b5be
 	move.w	rnd_seed,d2                         	; 1b5c4
@@ -348,7 +358,7 @@ loc_1b570:
 	add.w	d2,d1                               	; 1b5d6
 	subi.w	#$a,d1                              	; 1b5d8
 	jsr	clamp_0_100(pc)                     	; 1b5dc
-	move.w	d1,$2a(a5)                          	; 1b5e0
+	move.w	d1,pl_skill_stamina(a5)             	; 1b5e0
 	move.w	(a3)+,d1                            	; 1b5e4
 	move.w	d1,d3                               	; 1b5e6
 	jsr	random                              	; 1b5e8
@@ -361,9 +371,10 @@ loc_1b570:
 	divs.w	#$64,d3                             	; 1b606
 	add.w	d3,d1                               	; 1b60a
 	jsr	clamp_0_100(pc)                     	; 1b60c
-	move.w	d1,$2c(a5)                          	; 1b610
+	move.w	d1,pl_skill_aggression(a5)          	; 1b610
 	movea.l	a5,a2                               	; 1b614
-	adda.l	#$36,a2                             	; 1b616
+	adda.l	#pl_name,a2                         	; 1b616
+		; text 43: PLAYER
 	movea.l	#$2b,a4                             	; 1b61c
 	jsr	get_text                            	; 1b622
 
@@ -377,12 +388,13 @@ loc_1b628:
 	move.b	(a4,d0.w),-(a2)                     	; 1b63a
 	move.b	$1(a4,d0.w),$1(a2)                  	; 1b63e
 	clr.b	$2(a2)                              	; 1b644
-	clr.w	$96(a5)                             	; 1b648
-	clr.w	$94(a5)                             	; 1b64c
+	clr.w	pl_cards(a5)                        	; 1b648
+	clr.w	pl_fouls(a5)                        	; 1b64c
 	adda.l	#$172,a5                            	; 1b650
 	dbra	d7,loc_1b570                        	; 1b656
 	rts	                                    	; 1b65a
 
+; Prints the credits on the scoreboard, fades them in and waits 5 seconds
 credits_screen:
 	jsr	show_scoreboard                     	; 1b65c
 	jsr	board_clear                         	; 1b662
@@ -400,6 +412,7 @@ credits_screen:
 	jsr	print_centred                       	; 1b6a0
 	bra.w	loc_1b6ba                           	; 1b6a6
 
+; Texts of the credits, each in the middle of the code that prints it
 credit_title:
 	dc.b	'K-I-C-K   O-F-F',0                 	; 1b6aa
 
@@ -417,6 +430,7 @@ loc_1b6ba:
 	jsr	print_centred                       	; 1b6ec
 	bra.w	loc_1b702                           	; 1b6f2
 
+; Second line
 credit_written_by:
 	dc.b	'WRITTEN BY',0                      	; 1b6f6
 	dc.b	$00                                 	; 1b701
@@ -435,6 +449,7 @@ loc_1b702:
 	jsr	print_centred                       	; 1b734
 	bra.w	loc_1b748                           	; 1b73a
 
+; Third line
 credit_author:
 	dc.b	'DINO DINI',0                       	; 1b73e
 
@@ -452,6 +467,7 @@ loc_1b748:
 	jsr	print_string                        	; 1b77a
 	bra.w	loc_1b790                           	; 1b780
 
+; As above
 credit_copyright:
 	dc.b	' COPYRIGHT ',0                     	; 1b784
 
@@ -461,6 +477,7 @@ loc_1b790:
 	jsr	print_string                        	; 1b79e
 	bra.w	loc_1b7ae                           	; 1b7a4
 
+; As above
 credit_publisher:
 	dc.b	'ANCO ',0                           	; 1b7a8
 
@@ -470,6 +487,7 @@ loc_1b7ae:
 	jsr	print_string                        	; 1b7bc
 	bra.w	loc_1b7cc                           	; 1b7c2
 
+; As above
 credit_year:
 	dc.b	'1989',0                            	; 1b7c6
 	dc.b	$00                                 	; 1b7cb
@@ -484,15 +502,16 @@ loc_1b7cc:
 	jsr	wait_frames                         	; 1b7f2
 	rts	                                    	; 1b7f8
 
+; Calls engine_load, then loads the scoreboard picture. A6 = game_block from here on. Moves A5, the end of the memory in use
 frontend_load:
 	lea.l	game_block,a6                       	; 1b7fa
 	move.l	a6,game_block_pointer               	; 1b800
-	movea.l	0(a6),a2                            	; 1b806
+	movea.l	gb_engine_load(a6),a2               	; 1b806
 	jsr	(a2)                                	; 1b80a
-	lea.l	loc_1c65e,a2                        	; 1b80c
-	move.l	a2,$c(a6)                           	; 1b812
+	lea.l	frame_hook_empty,a2                 	; 1b80c
+	move.l	a2,gb_frame_hook(a6)                	; 1b812
 	move.w	#$1f,d0                             	; 1b816
-	lea.l	$dff180.l,a0                        	; 1b81a
+	lea.l	(custom+color).l,a0                 	; 1b81a
 
 loc_1b820:
 	clr.w	(a0)+                               	; 1b820
@@ -524,6 +543,7 @@ loc_1b820:
 	movea.l	a3,a5                               	; 1b8a2
 	rts	                                    	; 1b8a4
 
+; Loads and shows the title picture, 32 colours, while the rest loads. Uses the memory at A5 for the file but does not keep it
 loading_picture:
 	lea.l	file_title,a0                       	; 1b8a6
 	move.l	a0,d1                               	; 1b8ac
@@ -536,7 +556,7 @@ loading_picture:
 	jsr	dos_read                            	; 1b8ce
 	move.l	picture_file,d1                     	; 1b8d4
 	jsr	dos_close                           	; 1b8da
-	lea.l	$dff180.l,a3                        	; 1b8e0
+	lea.l	(custom+color).l,a3                 	; 1b8e0
 	movea.l	a5,a4                               	; 1b8e6
 	movea.l	a4,a2                               	; 1b8e8
 	move.w	#$1f,d3                             	; 1b8ea
@@ -547,8 +567,8 @@ loading_picture:
 	jsr	iff_unpack                          	; 1b906
 	movea.l	menu_memory,a2                      	; 1b90c
 	jsr	show_screen_5pl                     	; 1b912
-	move.w	#$4881,$8e(a4)                      	; 1b918
-	move.w	#$10c1,$90(a4)                      	; 1b91e
+	move.w	#$4881,diwstrt(a4)                  	; 1b918
+	move.w	#$10c1,diwstop(a4)                  	; 1b91e
 	rts	                                    	; 1b924
 
 ; empty. Called before every half, disk prompt and team edit: a hook that does nothing here
@@ -560,9 +580,10 @@ hook_empty_2:
 	rts	                                    	; 1b928
 	dc.w	$4e75                               	; 1b92a
 
+; Leaves through fatal_exit
 front_end_stop:
 	lea.l	game_block,a6                       	; 1b92c
-	movea.l	$8(a6),a2                           	; 1b932
+	movea.l	gb_fatal_exit(a6),a2                	; 1b932
 	jmp	(a2)                                	; 1b936
 
 ; sum of five rnd(400) minus 1000: bell-shaped, -1000..+995
@@ -603,12 +624,13 @@ rnd_bell:
 match_random_wind:
 	jsr	rnd_bell(pc)                        	; 1b9be
 	muls.w	#$64,d1                             	; 1b9c2
-	move.l	d1,$f0(a6)                          	; 1b9c6
+	move.l	d1,gb_wind_x(a6)                    	; 1b9c6
 	jsr	rnd_bell(pc)                        	; 1b9ca
 	muls.w	#$64,d1                             	; 1b9ce
-	move.l	d1,$f4(a6)                          	; 1b9d2
+	move.l	d1,gb_wind_y(a6)                    	; 1b9d2
 	rts	                                    	; 1b9d6
 
+; Reads the picture file named by A3 to menu_memory + $A028 and returns A4 there. Tries again until the file opens
 load_league_strip:
 	movem.l	d0-d7/a0-a3/a5-a6,-(a7)             	; 1b9d8
 
@@ -629,6 +651,7 @@ loc_1b9dc:
 	movem.l	(a7)+,d0-d7/a0-a3/a5-a6             	; 1ba1e
 	rts	                                    	; 1ba22
 
+; Unpacks the picture file A3 into the league screen at x D0, y D1. D3 = bytes to unpack
 draw_league_strip:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1ba24
 	jsr	load_league_strip(pc)               	; 1ba28
@@ -645,15 +668,18 @@ draw_league_strip:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1ba50
 	rts	                                    	; 1ba54
 
+; Choose a button on a league screen with joystick 1, starting at the first. A2 = list of buttons. Returns D6
 button_select:
 	move.w	#$0,d6                              	; 1ba56
 
+; The same, starting at button D6
 button_select_from:
 	movea.l	a2,a5                               	; 1ba5a
 	adda.l	#$2,a2                              	; 1ba5c
 	move.w	(a2)+,d5                            	; 1ba62
 	move.w	#$ffff,menu_last_stick              	; 1ba64
 
+; Draws the box round button D6
 button_highlight:
 	movea.l	a2,a3                               	; 1ba6c
 	move.w	d6,d7                               	; 1ba6e
@@ -670,9 +696,10 @@ button_highlight:
 	jsr	box_draw_xor                        	; 1ba84
 	lea.l	joystick1,a4                        	; 1ba8a
 
+; Loop until the stick moves (next button, does not wrap) or FIRE is down
 button_wait:
 	jsr	joystick_read                       	; 1ba90
-	tst.w	$2(a4)                              	; 1ba96
+	tst.w	js_fire(a4)                         	; 1ba96
 	bmi.w	button_chosen                       	; 1ba9a
 	move.w	(a4),d7                             	; 1ba9e
 	cmp.w	menu_last_stick,d7                  	; 1baa0
@@ -705,10 +732,12 @@ loc_1bae2:
 	jsr	box_draw_xor                        	; 1bae2
 	bra.s	button_highlight                    	; 1bae8
 
+; FIRE: takes the box away again
 button_chosen:
 	jsr	box_draw_xor                        	; 1baea
 	rts	                                    	; 1baf0
 
+; Waits D2 + 1 frames
 wait_frames:
 	movem.l	d0-d2/a0-a2,-(a7)                   	; 1baf2
 
@@ -718,6 +747,7 @@ loc_1baf6:
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 1bb00
 	rts	                                    	; 1bb04
 
+; Waits until FIRE is up on both joysticks, then until it is down on either
 wait_fire:
 	movem.l	d0-d2/a0-a3,-(a7)                   	; 1bb06
 
@@ -725,20 +755,20 @@ loc_1bb0a:
 	lea.l	joystick1,a3                        	; 1bb0a
 	jsr	joystick_read                       	; 1bb10
 	jsr	wait_vblank                         	; 1bb16
-	tst.w	$2(a3)                              	; 1bb1c
+	tst.w	js_fire(a3)                         	; 1bb1c
 	bmi.s	loc_1bb0a                           	; 1bb20
 	lea.l	joystick2,a3                        	; 1bb22
-	tst.w	$2(a3)                              	; 1bb28
+	tst.w	js_fire(a3)                         	; 1bb28
 	bmi.s	loc_1bb0a                           	; 1bb2c
 
 loc_1bb2e:
 	lea.l	joystick1,a3                        	; 1bb2e
 	jsr	joystick_read                       	; 1bb34
 	jsr	wait_vblank                         	; 1bb3a
-	tst.w	$2(a3)                              	; 1bb40
+	tst.w	js_fire(a3)                         	; 1bb40
 	bmi.w	loc_1bb54                           	; 1bb44
 	lea.l	joystick2,a3                        	; 1bb48
-	tst.w	$2(a3)                              	; 1bb4e
+	tst.w	js_fire(a3)                         	; 1bb4e
 	bpl.s	loc_1bb2e                           	; 1bb52
 
 loc_1bb54:

@@ -12,6 +12,7 @@ radar_init:
 	move.w	#$0,radar_turn                      	; 2247a
 	rts	                                    	; 22482
 
+; Draws or removes (XOR) the lines of the pitch
 radar_outline:
 	lea.l	radar_lines,a5                      	; 22484
 
@@ -38,6 +39,7 @@ loc_224a2:
 loc_224ba:
 	rts	                                    	; 224ba
 
+; Moves the radar to D0, D1 with scale D2, if it is on
 radar_place:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 224bc
 	tst.w	radar_state                         	; 224c0
@@ -54,6 +56,7 @@ loc_224ec:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 224ec
 	rts	                                    	; 224f0
 
+; Turns the radar on if it is off
 radar_on:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 224f2
 	tst.w	radar_state                         	; 224f6
@@ -64,6 +67,7 @@ loc_22504:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 22504
 	rts	                                    	; 22508
 
+; Turns it off. radar_state goes to -22: each player still has to remove his dot
 radar_off:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 2250a
 	tst.w	radar_state                         	; 2250e
@@ -79,6 +83,7 @@ loc_2253a:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 2253a
 	rts	                                    	; 2253e
 
+; A line across. Pitch coordinates D0, D1 to D3
 radar_hline:
 	ext.l	d0                                  	; 22540
 	ext.l	d1                                  	; 22542
@@ -92,6 +97,7 @@ radar_hline:
 	jsr	radar_pixels_across                 	; 22566
 	rts	                                    	; 2256c
 
+; A line down. Pitch coordinates D0, D1 to D3
 radar_vline:
 	ext.l	d0                                  	; 2256e
 	ext.l	d1                                  	; 22570
@@ -105,6 +111,7 @@ radar_vline:
 	jsr	radar_pixels_down                   	; 22594
 	rts	                                    	; 2259a
 
+; Flips a dot two pixels wide at D0, D1 in the planes set in D2
 radar_dot:
 	tst.w	d0                                  	; 2259c
 	blt.w	loc_225f0                           	; 2259e
@@ -141,6 +148,7 @@ loc_225ea:
 loc_225f0:
 	rts	                                    	; 225f0
 
+; Flips one pixel
 radar_pixel:
 	tst.w	d0                                  	; 225f2
 	blt.w	loc_22646                           	; 225f4
@@ -177,6 +185,7 @@ loc_22640:
 loc_22646:
 	rts	                                    	; 22646
 
+; D3 pixels across
 radar_pixels_across:
 	movem.w	d0-d4,-(a7)                         	; 22648
 	subq.w	#$1,d3                              	; 2264c
@@ -190,6 +199,7 @@ loc_2264e:
 	movem.w	(a7)+,d0-d4                         	; 22662
 	rts	                                    	; 22666
 
+; D3 pixels down
 radar_pixels_down:
 	movem.w	d0-d4,-(a7)                         	; 22668
 	subq.w	#$1,d3                              	; 2266c
@@ -213,27 +223,27 @@ radar_player:
 
 loc_226a0:
 	move.w	#$6,radar_turn                      	; 226a0
-	tst.w	$c(a5)                              	; 226a8
+	tst.w	pl_state(a5)                        	; 226a8
 	beq.w	loc_22710                           	; 226ac
-	move.w	$20(a5),d4                          	; 226b0
-	move.w	$22(a5),d5                          	; 226b4
+	move.w	pl_radar_x(a5),d4                   	; 226b0
+	move.w	pl_radar_y(a5),d5                   	; 226b4
 	tst.w	radar_state                         	; 226b8
 	bpl.w	loc_226d4                           	; 226be
 	addi.w	#$1,radar_state                     	; 226c2
-	move.w	#$ffff,$20(a5)                      	; 226ca
+	move.w	#$ffff,pl_radar_x(a5)               	; 226ca
 	bra.w	loc_22706                           	; 226d0
 
 loc_226d4:
-	move.w	0(a5),d0                            	; 226d4
-	move.w	$4(a5),d1                           	; 226d8
+	move.w	pl_x(a5),d0                         	; 226d4
+	move.w	pl_y(a5),d1                         	; 226d8
 	ext.l	d0                                  	; 226dc
 	ext.l	d1                                  	; 226de
 	divs.w	radar_scale,d0                      	; 226e0
 	divs.w	radar_scale,d1                      	; 226e6
 	add.w	radar_x,d0                          	; 226ec
 	add.w	radar_y,d1                          	; 226f2
-	move.w	d0,$20(a5)                          	; 226f8
-	move.w	d1,$22(a5)                          	; 226fc
+	move.w	d0,pl_radar_x(a5)                   	; 226f8
+	move.w	d1,pl_radar_y(a5)                   	; 226fc
 	move.w	d6,d2                               	; 22700
 	jsr	radar_dot(pc)                       	; 22702
 
@@ -246,6 +256,7 @@ loc_22706:
 loc_22710:
 	rts	                                    	; 22710
 
+; Moves the ball's dot, every frame
 radar_ball:
 	tst.w	radar_state                         	; 22712
 	ble.w	loc_22770                           	; 22718

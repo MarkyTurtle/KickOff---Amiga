@@ -8,7 +8,8 @@
 ;   disk_dma     disk buffer             chip    DOS_WORKSPACE
 ;   stack        stack, formations       any
 ;
-; Labels such as sub_1b8a6 keep the address the routine has in the original game.
+; Labels such as loc_1b8a6 are steps inside a routine, and keep the address they have in the original game.
+; Every routine says above it what it does. How to read the source: kick-off/original/docs/SOURCE.md
 
 HEAP_SIZE	equ	292312+1024	; the game fills 292,310 bytes (map in README.md) and never checks; 1K to spare
 STACK_SIZE	equ	4096
@@ -16,6 +17,9 @@ DOS_WORKSPACE	equ	$4d00		; for dosio, chip memory
 PROGRAM_DISK_1	equ	'KICK'		; build_disk.py signs block 2 with this
 PROGRAM_DISK_2	equ	' OFF'
 	include	"pack_sizes.i"		; made by tools/pack_files.py
+
+	include	"structs.i"		; records: player, team, league row ...
+	include	"hardware.i"		; registers, library calls
 
 	section	program,code
 	include	"game/amiga/startup.s"	; new: take over the machine, whichever it is

@@ -85,6 +85,7 @@ loc_1eeb2:
 	jsr	ball_draw_xor                       	; 1eed6
 	rts	                                    	; 1eedc
 
+; Removes the ball and its shadow, and stops drawing them
 ball_hide:
 	lea.l	ball_blit,a3                        	; 1eede
 	jsr	xor_erase                           	; 1eee4
@@ -161,6 +162,7 @@ loc_1efbc:
 	asr.l	#$5,d3                              	; 1efd0
 	sub.l	d3,d1                               	; 1efd2
 
+; Sideways, and out over a side line
 ball_move_x:
 	add.l	d0,ball_x                           	; 1efd4
 	cmpi.w	#$390,ball_x                        	; 1efda
@@ -177,6 +179,7 @@ loc_1f012:
 	bne.w	ball_move_y                         	; 1f01a
 	clr.w	ball_out_state                      	; 1f01e
 
+; Lengthways, and over a goal line: goal, frame of the goal, net, or out
 ball_move_y:
 	add.l	d1,ball_y                           	; 1f024
 	cmpi.w	#$570,ball_y                        	; 1f02a
@@ -294,6 +297,7 @@ loc_1f1ae:
 	sub.l	d3,d2                               	; 1f1be
 	bra.w	ball_store_speed                    	; 1f1c0
 
+; Between height 28 and 36: off the bar. The angle comes from post_angles by the height
 ball_hit_bar:
 	cmpi.w	#$1c,ball_z                         	; 1f1c4
 	blt.w	ball_goal                           	; 1f1cc
@@ -357,6 +361,7 @@ loc_1f266:
 	eori.w	#$7,ball_out_state                  	; 1f270
 	bra.w	ball_store_speed                    	; 1f278
 
+; Out for a goal kick or a corner. Notes where
 ball_over_goal_line:
 	tst.w	ball_out_state                      	; 1f27c
 	bne.w	ball_store_speed                    	; 1f282
@@ -365,6 +370,7 @@ ball_over_goal_line:
 	move.w	ball_y,ball_out_y                   	; 1f298
 	bra.w	ball_store_speed                    	; 1f2a2
 
+; After a goal: the net slows and stops it
 ball_in_net:
 	cmpi.w	#$ffec,ball_y                       	; 1f2a6
 	bgt.w	loc_1f2ba                           	; 1f2ae
@@ -401,6 +407,7 @@ loc_1f2f8:
 	clr.w	ball_out_state                      	; 1f30c
 	bra.w	ball_store_speed                    	; 1f312
 
+; Out, and behind the goal: may land on the net from outside
 ball_behind_goal:
 	cmpi.w	#$ffe8,ball_y                       	; 1f316
 	blt.w	ball_store_speed                    	; 1f31e
@@ -437,6 +444,7 @@ loc_1f3a0:
 	neg.l	d0                                  	; 1f3a6
 	asr.l	#$2,d0                              	; 1f3a8
 
+; Stores the new speed, draws the ball, then checks the boards
 ball_store_speed:
 	move.l	d0,ball_vx                          	; 1f3aa
 	move.l	d1,ball_vy                          	; 1f3b0
@@ -627,6 +635,7 @@ loc_1f5ba:
 	clr.w	hit_outer_wall                      	; 1f5ca
 	rts	                                    	; 1f5d0
 
+; Advertising boards. The first touch takes half the speed and turns it into height; later ones push it back a little
 board_left:
 	addi.l	#$fa0,ball_vx                       	; 1f5d2
 	tst.w	hit_board                           	; 1f5dc
@@ -645,6 +654,7 @@ loc_1f604:
 loc_1f60a:
 	rts	                                    	; 1f60a
 
+; The same on the right
 board_right:
 	subi.l	#$fa0,ball_vx                       	; 1f60c
 	tst.w	hit_board                           	; 1f616
@@ -663,6 +673,7 @@ loc_1f63e:
 loc_1f644:
 	rts	                                    	; 1f644
 
+; Behind the top goal
 board_top:
 	addi.l	#$fa0,ball_vy                       	; 1f646
 	tst.w	hit_board                           	; 1f650
@@ -680,6 +691,7 @@ loc_1f674:
 loc_1f67a:
 	rts	                                    	; 1f67a
 
+; Behind the bottom goal
 board_bottom:
 	subi.l	#$fa0,ball_vy                       	; 1f67c
 	tst.w	hit_board                           	; 1f686
@@ -697,11 +709,13 @@ loc_1f6aa:
 loc_1f6b0:
 	rts	                                    	; 1f6b0
 
+; Stands still
 ball_stop:
 	clr.l	ball_vx                             	; 1f6b2
 	clr.l	ball_vy                             	; 1f6b8
 	rts	                                    	; 1f6be
 
+; The wall behind the boards: a quarter of the speed, the other way, once
 wall_side:
 	tst.w	hit_outer_wall                      	; 1f6c0
 	bne.w	loc_1f6e0                           	; 1f6c6
@@ -714,6 +728,7 @@ wall_side:
 loc_1f6e0:
 	rts	                                    	; 1f6e0
 
+; The wall behind the goals: stops it
 wall_end:
 	tst.w	hit_outer_wall                      	; 1f6e2
 	bne.w	loc_1f704                           	; 1f6e8

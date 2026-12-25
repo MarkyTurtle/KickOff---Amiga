@@ -27,10 +27,10 @@ player_draw_xor:
 	cmpi.w	#$ef,d1                             	; 1df10
 	bcc.w	loc_1df5c                           	; 1df14
 	movem.l	d0-d2/a0-a1/a3,-(a7)                	; 1df18
-	lea.l	$dff000.l,a1                        	; 1df1c
+	lea.l	custom.l,a1                         	; 1df1c
 
 loc_1df22:
-	movep.w	$4(a1),d2                           	; 1df22
+	movep.w	vposr(a1),d2                        	; 1df22
 	andi.w	#$1ff,d2                            	; 1df26
 	subi.w	#$14,d2                             	; 1df2a
 	sub.w	d1,d2                               	; 1df2e
@@ -52,6 +52,9 @@ loc_1df5c:
 	jsr	xor_erase                           	; 1df5c
 	clr.l	(a3)                                	; 1df62
 	rts	                                    	; 1df64
+
+; Not used. An older xor_blit that checks for the edge of the screen
+blit_xor_clipped:
 	cmpi.w	#$14f,d0                            	; 1df66
 	bcc.w	loc_1dff2                           	; 1df6a
 	cmpi.w	#$ef,d1                             	; 1df6e
@@ -69,26 +72,26 @@ xor_blit:
 	adda.l	d1,a0                               	; 1df8e
 	swap	d0                                  	; 1df90
 	move.l	a0,(a3)                             	; 1df92
-	move.l	a1,$4(a3)                           	; 1df94
-	move.w	d0,$8(a3)                           	; 1df98
-	lea.l	$dff000.l,a3                        	; 1df9c
-	move.l	a0,$54(a3)                          	; 1dfa2
-	move.l	a0,$48(a3)                          	; 1dfa6
-	move.l	a1,$50(a3)                          	; 1dfaa
-	move.w	#$26,$66(a3)                        	; 1dfae
-	move.w	#$26,$60(a3)                        	; 1dfb4
-	move.w	#$24,$64(a3)                        	; 1dfba
-	clr.w	$46(a3)                             	; 1dfc0
-	move.w	#$ffff,$44(a3)                      	; 1dfc4
+	move.l	a1,bl_source(a3)                    	; 1df94
+	move.w	d0,bl_shift(a3)                     	; 1df98
+	lea.l	custom.l,a3                         	; 1df9c
+	move.l	a0,bltdpt(a3)                       	; 1dfa2
+	move.l	a0,bltcpt(a3)                       	; 1dfa6
+	move.l	a1,bltapt(a3)                       	; 1dfaa
+	move.w	#$26,bltdmod(a3)                    	; 1dfae
+	move.w	#$26,bltcmod(a3)                    	; 1dfb4
+	move.w	#$24,bltamod(a3)                    	; 1dfba
+	clr.w	bltalwm(a3)                         	; 1dfc0
+	move.w	#$ffff,bltafwm(a3)                  	; 1dfc4
 	ror.w	#$4,d0                              	; 1dfca
 	ori.w	#$b5a,d0                            	; 1dfcc
-	move.w	d0,$40(a3)                          	; 1dfd0
-	clr.w	$42(a3)                             	; 1dfd4
-	move.w	#$c02,$58(a3)                       	; 1dfd8
-	move.w	#$8400,$96(a3)                      	; 1dfde
+	move.w	d0,bltcon0(a3)                      	; 1dfd0
+	clr.w	bltcon1(a3)                         	; 1dfd4
+	move.w	#$c02,bltsize(a3)                   	; 1dfd8
+	move.w	#$8400,dmacon(a3)                   	; 1dfde
 
 loc_1dfe4:
-	btst	#$e,$2(a3)                          	; 1dfe4
+	btst	#$e,dmaconr(a3)                     	; 1dfe4
 	bne.s	loc_1dfe4                           	; 1dfea
 	movem.l	(a7)+,d0-d2/a0-a1/a3                	; 1dfec
 	rts	                                    	; 1dff0
@@ -103,31 +106,34 @@ xor_erase:
 	beq.w	loc_1e05e                           	; 1dff8
 	movem.l	d0/a0-a1/a3,-(a7)                   	; 1dffc
 	movea.l	(a3),a0                             	; 1e000
-	movea.l	$4(a3),a1                           	; 1e002
-	move.w	$8(a3),d0                           	; 1e006
-	lea.l	$dff000.l,a3                        	; 1e00a
-	move.l	a0,$54(a3)                          	; 1e010
-	move.l	a0,$48(a3)                          	; 1e014
-	move.l	a1,$50(a3)                          	; 1e018
-	move.w	#$26,$66(a3)                        	; 1e01c
-	move.w	#$26,$60(a3)                        	; 1e022
-	move.w	#$24,$64(a3)                        	; 1e028
-	clr.w	$46(a3)                             	; 1e02e
-	move.w	#$ffff,$44(a3)                      	; 1e032
+	movea.l	bl_source(a3),a1                    	; 1e002
+	move.w	bl_shift(a3),d0                     	; 1e006
+	lea.l	custom.l,a3                         	; 1e00a
+	move.l	a0,bltdpt(a3)                       	; 1e010
+	move.l	a0,bltcpt(a3)                       	; 1e014
+	move.l	a1,bltapt(a3)                       	; 1e018
+	move.w	#$26,bltdmod(a3)                    	; 1e01c
+	move.w	#$26,bltcmod(a3)                    	; 1e022
+	move.w	#$24,bltamod(a3)                    	; 1e028
+	clr.w	bltalwm(a3)                         	; 1e02e
+	move.w	#$ffff,bltafwm(a3)                  	; 1e032
 	ror.w	#$4,d0                              	; 1e038
 	ori.w	#$b5a,d0                            	; 1e03a
-	move.w	d0,$40(a3)                          	; 1e03e
-	clr.w	$42(a3)                             	; 1e042
-	move.w	#$c02,$58(a3)                       	; 1e046
-	move.w	#$8400,$96(a3)                      	; 1e04c
+	move.w	d0,bltcon0(a3)                      	; 1e03e
+	clr.w	bltcon1(a3)                         	; 1e042
+	move.w	#$c02,bltsize(a3)                   	; 1e046
+	move.w	#$8400,dmacon(a3)                   	; 1e04c
 
 loc_1e052:
-	btst	#$e,$2(a3)                          	; 1e052
+	btst	#$e,dmaconr(a3)                     	; 1e052
 	bne.s	loc_1e052                           	; 1e058
 	movem.l	(a7)+,d0/a0-a1/a3                   	; 1e05a
 
 loc_1e05e:
 	rts	                                    	; 1e05e
+
+; Not used
+wait_26_frames:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1e060
 	move.w	#$19,d0                             	; 1e064
 
@@ -137,6 +143,7 @@ loc_1e068:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1e072
 	rts	                                    	; 1e076
 
+; Loads both 320 x 256 sheets of players, 3 planes, and the player colours. Stops the program if one is missing
 load_player_sheets:
 	move.l	a5,player_sheets                    	; 1e078
 	move.l	#$3ed,d2                            	; 1e07e

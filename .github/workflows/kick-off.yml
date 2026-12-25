@@ -41,10 +41,13 @@ jobs:
         run: kick-off/original/build.sh
 
       - name: The committed source is what the annotations generate
-        run: kick-off/original/generate.sh && git diff --exit-code -- kick-off/original/src
+        run: kick-off/original/generate.sh && git diff --exit-code -- kick-off/original/src kick-off/original/docs/INDEX.md
 
       - name: Build the enhanced version and check every file on it
         run: kick-off/enhanced/build.sh
+
+      - name: Every routine and data item of the enhanced source has a comment
+        run: python3 kick-off/original/tools/index.py kick-off/enhanced
 
       - uses: actions/upload-artifact@v4
         with:

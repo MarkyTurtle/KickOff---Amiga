@@ -94,7 +94,8 @@ Wind is rolled per match (`$1B9BE`): five random numbers added for a bell curve,
 
 ## Status
 
-* Every address is confirmed (see DISK.md). **Every routine, table and variable has a name**, about 1,360 in all. The
-  labels that are still `loc_` plus an address, about 960, are steps inside a named routine.
+* Every address is confirmed (see DISK.md). **Every routine, table and variable has a name and a comment**, 1,390 in all:
+  [INDEX.md](INDEX.md) lists them, [SOURCE.md](SOURCE.md) says how to read the source. The labels that are still `loc_`
+  plus an address, about 960, are steps inside a named routine.
 * Built at `$1C000`, the game was run in FS-UAE through the menus and into a match.
 * Least explored: the drawing of the league screens, and what samples 5 and 11 sound like.

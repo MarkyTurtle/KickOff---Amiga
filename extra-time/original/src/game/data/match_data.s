@@ -3,116 +3,153 @@
 
 	dc.b	'5 MINUTI',0                        	; 2bf12
 
+; text 65
 txt_it_conditions:
 	dc.b	'CONDIZIONI',0                      	; 2bf1b
 
+; text 66
 txt_it_wind:
 	dc.b	'VENTO',0                           	; 2bf26
 
+; text 67
 txt_it_u:
 	dc.b	'     u',0                          	; 2bf2c
 
+; text 68
 txt_it_d:
 	dc.b	'     d',0                          	; 2bf33
 
+; text 69
 txt_it_l:
 	dc.b	'     l',0                          	; 2bf3a
 
+; text 70
 txt_it_r:
 	dc.b	'     r',0                          	; 2bf41
 
+; text 71
 txt_it_normal:
 	dc.b	'NORMALE',0                         	; 2bf48
 
+; text 72
 txt_it_artificial:
 	dc.b	'SPECIALE',0                        	; 2bf50
 
+; text 73
 txt_it_hard:
 	dc.b	'DURO',0                            	; 2bf59
 
+; text 74
 txt_it_wet:
 	dc.b	'BAGNATO',0                         	; 2bf5e
 
+; text 75
 txt_it_soggy:
 	dc.b	'FANGOSO',0                         	; 2bf66
 
+; text 76
 txt_it_random:
 	dc.b	'CASUALE',0                         	; 2bf6e
 
+; text 77
 txt_it_extra_time_disk:
 	dc.b	'OPZIONI',0                         	; 2bf76
 
+; text 78
 txt_it_wind_control:
 	dc.b	'CONTROLLO VENTO',0                 	; 2bf7e
 
+; text 79
 txt_it_ball_control:
 	dc.b	'CONTROLLO PALLA',0                 	; 2bf8e
 
+; text 80
 txt_it_league_level:
 	dc.b	'LIVELLO CAMPIONATO',0              	; 2bf9e
 
+; text 81
 txt_it_shot_power:
 	dc.b	'POTENZA DI TIRO',0                 	; 2bfb1
 
+; text 82
 txt_it_after_touch:
 	dc.b	'DIREZIONE - ALTEZZA',0             	; 2bfc1
 
+; text 83
 txt_it_both:
 	dc.b	'ENTRAMBI',0                        	; 2bfd5
 
+; text 84
 txt_it_off:
 	dc.b	'SENZA VENTO',0                     	; 2bfde
 
+; text 85
 txt_it_light:
 	dc.b	'VENTO DEBOLE',0                    	; 2bfea
 
+; text 86
 txt_it_medium:
 	dc.b	'VENTO MEDIO',0                     	; 2bff7
 
+; text 87
 txt_it_strong:
 	dc.b	'VENTO FORTE',0                     	; 2c003
 
+; text 88
 txt_it_crazy:
 	dc.b	'VENTO PAZZO',0                     	; 2c00f
 
+; text 89
 txt_it_pitch_type:
 	dc.b	'TIPO DI CAMPO',0                   	; 2c01b
 
+; text 90
 txt_it_unused:
 	dc.b	'NORMALE',0                         	; 2c029
 
+; text 91
 txt_it_wind_m_s:
 	dc.b	'VENTO (M/S)',0                     	; 2c031
 
+; text 92
 txt_it_blitz:
 	dc.b	'BLITZ',0                           	; 2c03d
 
+; text 93
 txt_it_lockout:
 	dc.b	'LOCKOUT',0                         	; 2c043
 
+; text 94
 txt_it_falcon:
 	dc.b	'FALCON',0                          	; 2c04b
 
+; text 95
 txt_it_criscros:
 	dc.b	'CRISCROS',0                        	; 2c052
 
+; text 96
 txt_it_insert:
 	dc.b	'INSERIRE',0                        	; 2c05b
 
+; text 97
 txt_it_extra_time:
 	dc.b	'EXTRA TIME',0                      	; 2c064
 	dc.b	$00                                 	; 2c06f
 
+; 16 x 16 tiles, 3 planes
 file_pitch_tiles:
 	dc.b	'FBGRAPH4.IFF',0                    	; 2c070
 
+; The panel under the pitch, 4 planes
 file_panel:
 	dc.b	'PANEL.IFF',0                       	; 2c07d
 
+; Which tile goes where
 file_pitch_map:
 	dc.b	'PITCH.DAT',0                       	; 2c087
 	dc.b	$00                                 	; 2c091
 
+; Long x, long y, in the form of camera_target
 camera_centre_spot:
 	dc.w	$01c8,$0000,$02b8,$0000,$0090,$0c02,$0567,$09a0	; 2c092
 	dc.w	$05a0,$00b0,$0fff,$0080             	; 2c0a2
@@ -131,6 +168,7 @@ net_sprite0:
 	dc.w	$d555,$0000,$aaaa,$0000,$d555,$0000,$aaaa,$0000	; 2c13a
 	dc.w	$ffff,$0000,$0000,$0000             	; 2c14a
 
+; The second 16 pixels of the net
 net_sprite1:
 	dc.w	$0000,$0000,$ffff,$0000,$ffff,$0000,$1111,$0000	; 2c152
 	dc.w	$aaaa,$0000,$4444,$0000,$aaaa,$0000,$1111,$0000	; 2c162
@@ -144,6 +182,7 @@ net_sprite1:
 	dc.w	$5555,$0000,$aaaa,$0000,$5555,$0000,$aaaa,$0000	; 2c1e2
 	dc.w	$ffff,$0000,$0000,$0000             	; 2c1f2
 
+; The third
 net_sprite2:
 	dc.w	$0000,$0000,$ffff,$0000,$ffff,$0000,$1111,$0000	; 2c1fa
 	dc.w	$aaaa,$0000,$4444,$0000,$aaaa,$0000,$1111,$0000	; 2c20a
@@ -157,6 +196,7 @@ net_sprite2:
 	dc.w	$5555,$0000,$aaaa,$0000,$5555,$0000,$aaaa,$0000	; 2c28a
 	dc.w	$ffff,$0000,$0000,$0000             	; 2c29a
 
+; The fourth
 net_sprite3:
 	dc.w	$0000,$0000,$ffff,$0000,$ffff,$0000,$1111,$0000	; 2c2a2
 	dc.w	$aaaa,$0000,$4444,$0000,$aaaa,$0000,$1111,$0000	; 2c2b2
@@ -170,6 +210,7 @@ net_sprite3:
 	dc.w	$5555,$0000,$aaaa,$0000,$5555,$0000,$aaaa,$0000	; 2c332
 	dc.w	$ffff,$0000,$0000,$0000             	; 2c342
 
+; The fifth
 net_sprite4:
 	dc.w	$0000,$0000,$ffff,$0000,$ffff,$0000,$1111,$0000	; 2c34a
 	dc.w	$aaaa,$0000,$4444,$0000,$aaaa,$0000,$1111,$0000	; 2c35a
@@ -183,6 +224,7 @@ net_sprite4:
 	dc.w	$5555,$0000,$aaaa,$0000,$5555,$0000,$aaaa,$0000	; 2c3da
 	dc.w	$ffff,$0000,$0000,$0000             	; 2c3ea
 
+; The last. Its picture ends with a post
 net_sprite5:
 	dc.w	$0000,$0000,$ffff,$0000,$ffff,$0000,$1111,$0000	; 2c3f2
 	dc.w	$aaab,$0000,$4445,$0000,$aaab,$0000,$1111,$0000	; 2c402
@@ -196,13 +238,16 @@ net_sprite5:
 	dc.w	$5555,$0000,$aaaa,$0000,$5555,$0000,$aaaa,$0000	; 2c482
 	dc.w	$ffff,$0000,$0000,$0000             	; 2c492
 
+; For the sprites not in use
 blank_sprite:
 	dc.w	$0000,$0000                         	; 2c49a
 
+; Copper list of a match: dual playfield above, the panel below
 match_copper:
 	dc.w	$0100,$6600,$0104,$0064,$01a2,$0ccc,$01aa,$0ccc	; 2c49e
 	dc.w	$01b2,$0ccc,$01ba,$0ccc             	; 2c4ae
 
+; Eight sprite pointers. Set by sprite_set_pointer
 copper_sprites:
 	dc.w	$0120,$0000,$0122,$0000,$0124,$0000,$0126,$0000	; 2c4b6
 	dc.w	$0128,$0000,$012a,$0000,$012c,$0000,$012e,$0000	; 2c4c6
@@ -210,55 +255,72 @@ copper_sprites:
 	dc.w	$0138,$0000,$013a,$0000,$013c,$0000,$013e,$0000	; 2c4e6
 	dc.w	$0096                               	; 2c4f6
 
+; DMACON in the copper list: sprites on or off, the net
 copper_dmacon:
 	dc.w	$0000,$2a01,$ff00,$0108,$0054,$010a,$0054,$0102	; 2c4f8
 
+; BPLCON1: fine scroll of the pitch. Set by scroll_fine
 copper_scroll:
 	dc.w	$0000,$00e0                         	; 2c508
 
+; Bitplane pointers of the pitch, set every frame. The label is on the value, between two register numbers
 copper_pitch_p1_high:
 	dc.w	$0000,$00e2                         	; 2c50c
 
+; Plane 1, low word of the address
 copper_pitch_p1_low:
 	dc.w	$0000,$00e8                         	; 2c510
 
+; Plane 2, high word of the address
 copper_pitch_p2_high:
 	dc.w	$0000,$00ea                         	; 2c514
 
+; Plane 2, low word of the address
 copper_pitch_p2_low:
 	dc.w	$0000,$00f0                         	; 2c518
 
+; Plane 3, high word of the address
 copper_pitch_p3_high:
 	dc.w	$0000,$00f2                         	; 2c51c
 
+; Plane 3, low word of the address
 copper_pitch_p3_low:
 	dc.w	$0000,$00e4                         	; 2c520
 
+; Bitplane pointers of the players' layer
 copper_players_p1_high:
 	dc.w	$0000,$00e6                         	; 2c524
 
+; Plane 1, low word of the address
 copper_players_p1_low:
 	dc.w	$0000,$00ec                         	; 2c528
 
+; Plane 2, high word of the address
 copper_players_p2_high:
 	dc.w	$0000,$00ee                         	; 2c52c
 
+; Plane 2, low word of the address
 copper_players_p2_low:
 	dc.w	$0000,$00f4                         	; 2c530
 
+; Plane 3, high word of the address
 copper_players_p3_high:
 	dc.w	$0000,$00f6                         	; 2c534
 
+; Plane 3, low word of the address
 copper_players_p3_low:
 	dc.w	$0000,$0180                         	; 2c538
 
+; Colours of the top part
 copper_pitch_colours:
 	dc.w	$0000,$0182,$0000,$0184,$0000,$0186,$0000,$0188	; 2c53c
 	dc.w	$0000,$018a,$0000,$018c,$0000,$018e,$0000,$0080	; 2c54c
 
+; COP1LC: the rest of the list, so COPJMP1 can skip the wrap
 copper_next_high:
 	dc.w	$0000,$0082                         	; 2c55c
 
+; See copper_next_high
 copper_next_low:
 	dc.w	$0000                               	; 2c560
 
@@ -266,79 +328,107 @@ copper_next_low:
 copper_jump_or_not:
 	dc.w	$0086,$0000                         	; 2c562
 
+; The line where the pitch buffer wraps round: from here on it is shown from its start again
 copper_wrap_line:
 	dc.b	$2c                                 	; 2c566
 
+; The other three bytes of the WAIT
 copper_wrap_column:
 	dc.b	$e1,$ff,$fe                         	; 2c567
 
+; The same WAIT again
 copper_wrap_line_2:
 	dc.w	$0001,$bf00,$00e0                   	; 2c56a
 
+; Bitplane pointers after the wrap
 copper_wrap_p1_high:
 	dc.w	$0000,$00e2                         	; 2c570
 
+; Plane 1, low word of the address
 copper_wrap_p1_low:
 	dc.w	$0000,$00e8                         	; 2c574
 
+; Plane 2, high word of the address
 copper_wrap_p2_high:
 	dc.w	$0000,$00ea                         	; 2c578
 
+; Plane 2, low word of the address
 copper_wrap_p2_low:
 	dc.w	$0000,$00f0                         	; 2c57c
 
+; Plane 3, high word of the address
 copper_wrap_p3_high:
 	dc.w	$0000,$00f2                         	; 2c580
 
+; Plane 3, low word of the address
 copper_wrap_p3_low:
 	dc.w	$0000                               	; 2c584
 
+; The line where the panel starts
 copper_panel_line:
 	dc.b	$0c                                 	; 2c586
 
+; The other three bytes of the WAIT
 copper_panel_column:
 	dc.b	$e1,$ff,$fe                         	; 2c587
 
+; The same WAIT again
 copper_panel_line_2:
 	dc.w	$0001,$bf00,$00e0                   	; 2c58a
 
+; Bitplane pointers of the panel, 4 planes, single playfield
 copper_panel_p1_high:
 	dc.w	$0000,$00e2                         	; 2c590
 
+; Plane 1, low word of the address
 copper_panel_p1_low:
 	dc.w	$0000,$00e4                         	; 2c594
 
+; Plane 2, high word of the address
 copper_panel_p2_high:
 	dc.w	$0000,$00e6                         	; 2c598
 
+; Plane 2, low word of the address
 copper_panel_p2_low:
 	dc.w	$0000,$00e8                         	; 2c59c
 
+; Plane 3, high word of the address
 copper_panel_p3_high:
 	dc.w	$0000,$00ea                         	; 2c5a0
 
+; Plane 3, low word of the address
 copper_panel_p3_low:
 	dc.w	$0000,$00ec                         	; 2c5a4
 
+; Plane 4, high word of the address
 copper_panel_p4_high:
 	dc.w	$0000,$00ee                         	; 2c5a8
 
+; Plane 4, low word of the address
 copper_panel_p4_low:
 	dc.w	$0000,$0100,$4200,$0102,$0000,$0180 	; 2c5ac
 
+; Colours of the panel
 copper_panel_colours:
 	dc.w	$0000,$0182,$0000,$0184,$0000,$0186,$0000,$0188	; 2c5b8
 	dc.w	$0000,$018a,$0000,$018c,$0000,$018e,$0000,$0108	; 2c5c8
 	dc.w	$0076,$010a,$0076,$01a2,$0000,$01aa,$0000,$01b2	; 2c5d8
 	dc.w	$0000,$01ba,$0000,$0104,$0000,$0080 	; 2c5e8
 
+; COP1LC back to the start for the next frame
 copper_restart_high:
 	dc.w	$0000,$0082                         	; 2c5f4
 
+; See copper_restart_high. The end of the list follows
 copper_restart_low:
-	dc.w	$0000,$ffff,$fffe,$0000,$00ff,$ff00,$ff00,$a0a0	; 2c5f8
-	dc.w	$5050,$0a0a,$0505,$0000             	; 2c608
+	dc.w	$0000,$ffff,$fffe                   	; 2c5f8
 
+; Left over, never read: fill patterns
+old_patterns:
+	dc.w	$0000,$00ff,$ff00,$ff00,$a0a0,$5050,$0a0a,$0505	; 2c5fe
+	dc.w	$0000                               	; 2c60e
+
+; sin, cos x 10000 for nine places where the ball can meet a round post
 post_angles:
 	dc.w	$d8f0,$0000,$fb1e,$d93e,$1388,$de2c,$222e,$ed16	; 2c610
 	dc.w	$2710,$0000,$222e,$12ea,$1388,$21d4,$fb1e,$26c2	; 2c620
@@ -349,41 +439,53 @@ surface_ball:
 	dc.w	$0002,$0005,$0006,$0008,$0004,$0007,$0002,$0006	; 2c634
 	dc.w	$0001,$0002                         	; 2c644
 
+; Scripts: words, ended by 0. See docs/AUDIO.md
 sound_bounce:
 	dc.w	$0001,$0000                         	; 2c648
 
+; Off the post or the bar
 sound_post:
 	dc.w	$0009,$0000                         	; 2c64c
 
+; x, y of the 11 places in the tunnel, before the walk-on
 line_up_positions:
 	dc.w	$0050,$02a8,$0060,$02a8,$0070,$02a8,$0080,$02a8	; 2c650
 	dc.w	$0090,$02a8,$00a0,$02a8,$00b0,$02a8,$00c0,$02a8	; 2c660
 	dc.w	$00d0,$02a8,$00e0,$02a8,$00f0,$02a8 	; 2c670
 
+; Formations: 10 players x 20 places
 file_tact424:
 	dc.b	'4-2-4.tac',0                       	; 2c67c
 
+; As above
 file_tact433:
 	dc.b	'4-3-3.tac',0                       	; 2c686
 
+; As above
 file_tact442:
 	dc.b	'4-4-2.tac',0                       	; 2c690
 
+; As above
 file_tac532:
 	dc.b	'5-3-2.tac',0                       	; 2c69a
 
+; As above, new
 file_blitz:
 	dc.b	'BLITZ.tac',0                       	; 2c6a4
 
+; As above, new
 file_lockout:
 	dc.b	'LOCKOUT.tac',0                     	; 2c6ae
 
+; As above, new
 file_wingplay:
 	dc.b	'WINGPLAY.tac',0                    	; 2c6ba
 
+; As above, new
 file_criscros:
 	dc.b	'CRISCROS.tac',0                    	; 2c6c7
 
+; Addresses of the eight file names, in the order of menu_formation
 tactic_files:
 	dc.l	file_tact424                        	; 2c6d4
 	dc.l	file_tact433                        	; 2c6d8
@@ -401,6 +503,7 @@ marker_masks:
 	dc.w	$00ff,$ff00,$007f,$ff80,$003f,$ffc0,$001f,$ffe0	; 2c714
 	dc.w	$000f,$fff0,$0007,$fff8,$0003,$fffc,$0001,$fffe	; 2c724
 
+; A penalty
 sound_penalty_kick:
 	dc.w	$0008,$0000,$0000,$0004,$0404,$0400 	; 2c734
 
@@ -409,10 +512,12 @@ after_touch_table:
 	dc.w	$ffff,$fda8,$0002,$fda8,$0002,$0000,$0002,$03e8	; 2c740
 	dc.w	$ffff,$03e8,$0006,$03e8,$0006,$0000,$0006,$fda8	; 2c750
 
+; x, y for each direction 0-7, length 1000. Speed x this = 16.16 movement
 direction_vectors:
 	dc.w	$0000,$fc18,$02c3,$fd3d,$03e8,$0000,$02c3,$02c3	; 2c760
 	dc.w	$0000,$03e8,$fd3d,$02c3,$fc18,$0000,$fd3d,$fd3d	; 2c770
 
+; Long vz, long swerve for the nine corner types
 corner_table:
 	dc.w	$0001,$86a0,$0000,$0000,$0000,$c350,$0000,$0000	; 2c780
 	dc.w	$0000,$c350,$0000,$1194,$0001,$86a0,$0000,$1194	; 2c790
@@ -420,14 +525,17 @@ corner_table:
 	dc.w	$0002,$49f0,$ffff,$ee6c,$0001,$86a0,$ffff,$ee6c	; 2c7b0
 	dc.w	$0000,$c350,$ffff,$ee6c             	; 2c7c0
 
+; x, y for each direction 0-7, length 1000
 kick_vectors:
 	dc.w	$0000,$fc18,$02c3,$fd3d,$03e8,$0000,$02c3,$02c3	; 2c7c8
 	dc.w	$0000,$03e8,$fd3d,$02c3,$fc18,$0000,$fd3d,$fd3d	; 2c7d8
 
+; The same for a throw from the left side line: up and down are turned into the pitch
 throw_vectors_left:
 	dc.w	$01f4,$fc9e,$02c3,$fd3d,$03e8,$0000,$02c3,$02c3	; 2c7e8
 	dc.w	$01f4,$0362,$fd3d,$02c3,$fc18,$0000,$fd3d,$fd3d	; 2c7f8
 
+; ... and from the right side line
 throw_vectors_right:
 	dc.w	$fe0c,$fc9e,$02c3,$fd3d,$03e8,$0000,$02c3,$02c3	; 2c808
 	dc.w	$fe0c,$0362,$fd3d,$02c3,$fc18,$0000,$fd3d,$fd3d	; 2c818
@@ -437,12 +545,15 @@ shot_power_table:
 	dc.w	$0019,$0032,$0064,$0096,$00c8,$00fa,$012c,$0154	; 2c828
 	dc.w	$017c,$019a,$01b8,$01d6,$01ea,$01f4,$0226,$0258	; 2c838
 
+; Dribbles, passes, lobs and headers
 sound_kick_soft:
 	dc.w	$000a,$0000                         	; 2c848
 
+; Shots, clearances, corners and tackles
 sound_kick_hard:
 	dc.w	$0008,$0000                         	; 2c84c
 
+; Lines across: x, y, x end. Then -1. Lines down: x, y, y end. Then -1
 radar_lines:
 	dc.w	$0000,$0000,$0390,$0000,$02b8,$0390,$0000,$0570	; 2c850
 	dc.w	$0390,$0150,$0048,$0240,$00c0,$00d8,$02d0,$00c0	; 2c860
@@ -452,57 +563,78 @@ radar_lines:
 	dc.w	$02d0,$0498,$0570,$00c0,$0498,$0570,$0150,$0528	; 2c8a0
 	dc.w	$0570,$0240,$0528,$0570,$ffff,$0000 	; 2c8b0
 
+; Corner choice for a corner on the left
 file_cornsel1:
 	dc.b	'CORNSEL1.IFF',0                    	; 2c8bc
 
+; ... and on the right
 file_cornsel2:
 	dc.b	'CORNSEL2.IFF',0                    	; 2c8c9
 
+; Where the cursor goes in the picture: stick centred, then directions 0-7
 corner_cursor_offsets:
 	dc.w	$0028,$0028,$0028,$0018,$0038,$0018,$0038,$0028	; 2c8d6
 	dc.w	$0038,$0038,$0028,$0038,$0018,$0038,$0018,$0028	; 2c8e6
 	dc.w	$0018,$0018,$0000                   	; 2c8f6
 
+; For messages put together from pieces: GOAL! and the team, SCORER and the name
 message_buffer:
 	dcb.b	41,0                                	; 2c8fc
 	dc.b	$92,$00,$06,$00,$00                 	; 2c925
 
+; One blow
 script_whistle:
 	dc.w	$0010,$0010,$0000                   	; 2c92a
 
+; Two blows. Also for a goal
 script_final_whistle:
 	dc.w	$0011,$0011,$0000                   	; 2c930
 
+; Crowd at the kick-off
 script_kick_off:
 	dc.w	$000f,$fffb,$000d,$000e,$0000       	; 2c936
 
+; Whistle and crowd at a penalty
 script_penalty:
 	dc.w	$000c,$0000                         	; 2c940
 
+; Crowd at a penalty
 script_penalty_crowd:
 	dc.w	$0626,$0073,$0072,$0000             	; 2c944
 
+; Crowd after a foul
 script_foul_crowd:
 	dc.w	$045c,$0073,$0071,$0072,$0000       	; 2c94c
 
+; Crowd after a goal
 script_goal_crowd:
 	dc.w	$0292,$0073,$fffc,$0071,$0072,$0000 	; 2c956
 
+; Whistle
 script_red_card:
 	dc.w	$0011,$0011,$0011,$0000             	; 2c962
 
+; Crowd
 script_red_card_crowd:
 	dc.w	$0541,$0071,$0072,$0000             	; 2c96a
 
+; Whistle
 script_yellow_card:
 	dc.w	$0011,$0011,$0000                   	; 2c972
 
+; Crowd
 script_yellow_card_crowd:
-	dc.w	$045c,$0071,$0072,$0000,$000c,$0000 	; 2c978
+	dc.w	$045c,$0071,$0072,$0000             	; 2c978
 
+; Never played
+script_unused:
+	dc.w	$000c,$0000                         	; 2c980
+
+; Whistle
 script_foul:
 	dc.w	$0011,$0011,$0007,$0000,$00d0       	; 2c984
 
+; 1 = no crowd noise
 crowd_off:
 	dc.w	$0000                               	; 2c98e
 
@@ -514,16 +646,19 @@ run_frames:
 	dc.w	$0007,$0007,$0007,$0006,$0006,$0006,$0006,$0005	; 2c9c0
 	dc.w	$0005,$0005,$0006,$0006,$0007,$0007 	; 2c9d0
 
+; 22 steps: which of 4 pictures
 header_frames:
 	dc.w	$0000,$0000,$0001,$0001,$0001,$0001,$0002,$0002	; 2c9dc
 	dc.w	$0002,$0002,$0002,$0003,$0003,$0003,$0003,$0002	; 2c9ec
 	dc.w	$0002,$0001,$0001,$0000,$0000,$0001 	; 2c9fc
 
+; ... and how high: negative = up
 header_heights:
 	dc.w	$0004,$0004,$0002,$0000,$fffe,$fffe,$fffc,$fffc	; 2ca08
 	dc.w	$fffa,$fffa,$fffa,$fffa,$fffc,$fffc,$fffe,$fffe	; 2ca18
 	dc.w	$0000,$0002,$0004,$0004,$0004,$0002 	; 2ca28
 
+; Like run_frames, for the keeper's seven pictures
 keeper_run_frames:
 	dc.w	$0000,$0000,$0003,$0003,$0003,$0003,$0003,$0003	; 2ca34
 	dc.w	$0002,$0002,$0002,$0002,$0001,$0001,$0001,$0002	; 2ca44
@@ -531,40 +666,49 @@ keeper_run_frames:
 	dc.w	$0006,$0006,$0006,$0005,$0005,$0005,$0005,$0004	; 2ca64
 	dc.w	$0004,$0004,$0005,$0005,$0006,$0006 	; 2ca74
 
+; 15 steps
 keeper_jump_frames:
 	dc.w	$0000,$0000,$0000,$0001,$0001,$0001,$0001,$0001	; 2ca80
 	dc.w	$0002,$0002,$0002,$0002,$0002,$0002,$0002	; 2ca90
 
+; ... and how high
 keeper_jump_heights:
 	dc.w	$0000,$fffe,$fffc,$fffc,$fffa,$fffa,$fff8,$fff8	; 2ca9e
 	dc.w	$fff8,$fff6,$fff6,$fff6,$fff4,$fff4,$fff4	; 2caae
 
+; 15 steps
 keeper_land_frames:
 	dc.w	$0002,$0002,$0002,$0002,$0002,$0002,$0002,$0001	; 2cabc
 	dc.w	$0001,$0001,$0001,$0001,$0000,$0000,$0000	; 2cacc
 
+; ... and how high
 keeper_land_heights:
 	dc.w	$fff4,$fff4,$fff4,$fff6,$fff6,$fff6,$fff8,$fff8	; 2cada
 	dc.w	$fff8,$fffa,$fffa,$fffc,$fffc,$fffe,$0000	; 2caea
 
+; 15 steps
 keeper_land_ball_frames:
 	dc.w	$0002,$0002,$0002,$0002,$0002,$0002,$0002,$0001	; 2caf8
 	dc.w	$0001,$0001,$0001,$0001,$0000,$0000,$0000	; 2cb08
 
+; ... and how high
 keeper_land_ball_heights:
 	dc.w	$fff4,$fff4,$fff4,$fff6,$fff6,$fff6,$fff8,$fff8	; 2cb16
 	dc.w	$fff8,$fffa,$fffa,$fffc,$fffc,$fffe,$0000	; 2cb26
 
+; 20 steps, for all four dives
 keeper_dive_frames:
 	dc.w	$0000,$0000,$0000,$0000,$0001,$0001,$0001,$0001	; 2cb34
 	dc.w	$0001,$0001,$0002,$0002,$0002,$0002,$0002,$0002	; 2cb44
 	dc.w	$0002,$0002,$0002,$0003             	; 2cb54
 
+; How high, high dive
 keeper_dive_high_heights:
 	dc.w	$0000,$ffff,$fffd,$fffb,$fff9,$fff8,$fff7,$fff6	; 2cb5c
 	dc.w	$fff5,$fff4,$fff5,$fff6,$fff7,$fff8,$fff9,$fffb	; 2cb6c
 	dc.w	$fffd,$ffff,$0002,$0004             	; 2cb7c
 
+; How high, low dive
 keeper_dive_low_heights:
 	dc.w	$0000,$0000,$ffff,$fffe,$fffe,$fffd,$fffd,$fffd	; 2cb84
 	dc.w	$fffc,$fffc,$fffc,$fffd,$fffd,$fffd,$fffe,$fffe	; 2cb94
@@ -577,6 +721,7 @@ contest_table:
 	dc.w	$0101,$0102,$0202,$0101,$0101,$0101,$0202,$0201	; 2cbcc
 	dc.w	$0000,$0000,$0004,$0305,$0300,$0000,$0000,$0303	; 2cbdc
 
+; The six outcomes of contest_table
 animation_actions:
 	dc.l	contest_nothing                     	; 2cbec
 	dc.l	contest_win                         	; 2cbf0
@@ -585,10 +730,12 @@ animation_actions:
 	dc.l	contest_turn_left                   	; 2cbfc
 	dc.l	contest_turn_right                  	; 2cc00
 
+; Largest loss, ten equal chances
 injury_table:
 	dc.w	$0001,$000a,$0014,$001e,$0028,$0028,$0028,$0032	; 2cc04
 	dc.w	$003c,$00c8                         	; 2cc14
 
+; All samples in one file
 file_sounds:
 	dc.b	'SOUNDS',0                          	; 2cc18
 	dcb.b	201,0                               	; 2cc1f
@@ -597,38 +744,48 @@ file_sounds:
 script_intro:
 	dc.w	$0005,$000d,$0011,$fff8,$000b,$0000 	; 2cce8
 
+; The same, quieter
 script_intro_echo1:
 	dc.w	$009a,$0005,$000d,$0011,$0000       	; 2ccf4
 
+; Quieter still
 script_intro_echo2:
 	dc.w	$008e,$0005,$000d,$0011,$0000       	; 2ccfe
 
+; Hardly to be heard
 script_intro_echo3:
 	dc.w	$0088,$0005,$000d,$0011,$0000       	; 2cd08
 
+; 1 = silent. Key Q
 sound_off:
 	dc.w	$0000                               	; 2cd12
 
+; The keeper pushes it away
 sound_parry:
 	dc.w	$0008,$0000                         	; 2cd14
 
+; ... or it goes past him
 sound_beaten:
 	dc.w	$000a,$0000                         	; 2cd18
 
+; Added to the ball's x and y speed for each stick position, centred first
 keeper_kick_steer_up:
 	dc.w	$0000,$0000,$0000,$fffe,$0002,$fffe,$0002,$0000	; 2cd1c
 	dc.w	$0002,$0001,$0000,$0001,$fffe,$0001,$fffe,$0000	; 2cd2c
 	dc.w	$fffe,$fffe                         	; 2cd3c
 
+; The same when he kicks down the pitch
 keeper_kick_steer_down:
 	dc.w	$0000,$0000,$0000,$ffff,$0002,$ffff,$0002,$0000	; 2cd40
 	dc.w	$0002,$0002,$0000,$0002,$fffe,$0002,$fffe,$0000	; 2cd50
 	dc.w	$fffe,$ffff                         	; 2cd60
 
+; For OpenLibrary
 dos_library_name:
 	dc.b	'dos.library',0                     	; 2cd64
 	dc.b	$00                                 	; 2cd70
 
+; Character for each raw key
 key_table:
 	dc.b	$00                                 	; 2cd71
 	dc.b	'1234567890-=\',0                   	; 2cd72

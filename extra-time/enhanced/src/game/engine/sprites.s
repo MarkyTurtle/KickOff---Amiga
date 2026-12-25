@@ -25,10 +25,10 @@ player_draw_xor:
 	cmpi.w	#$ef,d1
 	bcc.w	loc_1df5c
 	movem.l	d0-d2/a0-a1/a3,-(a7)
-	lea.l	$dff000.l,a1
+	lea.l	custom.l,a1
 
 loc_1df22:
-	movep.w	$4(a1),d2
+	movep.w	vposr(a1),d2
 	andi.w	#$1ff,d2
 	subi.w	#$14,d2
 	sub.w	d1,d2
@@ -50,6 +50,9 @@ loc_1df5c:
 	jsr	xor_erase
 	clr.l	(a3)
 	rts
+
+; Not used. An older xor_blit that checks for the edge of the screen
+blit_xor_clipped:
 	cmpi.w	#$14f,d0
 	bcc.w	loc_1dff2
 	cmpi.w	#$ef,d1
@@ -67,27 +70,27 @@ xor_blit:
 	adda.l	d1,a0
 	swap	d0
 	move.l	a0,(a3)
-	move.l	a1,$4(a3)
-	move.w	d0,$8(a3)
-	lea.l	$dff000.l,a3
-	move.l	a0,$54(a3)
-	move.l	a0,$48(a3)
-	move.l	a1,$50(a3)
-	move.w	#$26,$66(a3)
-	move.w	#$26,$60(a3)
-	move.w	#$24,$64(a3)
-	clr.w	$46(a3)
-	move.w	#$ffff,$44(a3)
+	move.l	a1,bl_source(a3)
+	move.w	d0,bl_shift(a3)
+	lea.l	custom.l,a3
+	move.l	a0,bltdpt(a3)
+	move.l	a0,bltcpt(a3)
+	move.l	a1,bltapt(a3)
+	move.w	#$26,bltdmod(a3)
+	move.w	#$26,bltcmod(a3)
+	move.w	#$24,bltamod(a3)
+	clr.w	bltalwm(a3)
+	move.w	#$ffff,bltafwm(a3)
 	ror.w	#$4,d0
 	ori.w	#$b5a,d0
-	move.w	d0,$40(a3)
-	clr.w	$42(a3)
-	move.w	#$c02,$58(a3)
-	move.w	#$8400,$96(a3)
+	move.w	d0,bltcon0(a3)
+	clr.w	bltcon1(a3)
+	move.w	#$c02,bltsize(a3)
+	move.w	#$8400,dmacon(a3)
 
-	tst.b	$2(a3)					; the busy flag can lag BLTSIZE: read once and ignore
+	tst.b	dmaconr(a3)                         	; the busy flag can lag BLTSIZE: read once and ignore
 loc_1dfe4:
-	btst	#$e,$2(a3)
+	btst	#$e,dmaconr(a3)
 	bne.s	loc_1dfe4
 	movem.l	(a7)+,d0-d2/a0-a1/a3
 	rts
@@ -102,32 +105,35 @@ xor_erase:
 	beq.w	loc_1e05e
 	movem.l	d0/a0-a1/a3,-(a7)
 	movea.l	(a3),a0
-	movea.l	$4(a3),a1
-	move.w	$8(a3),d0
-	lea.l	$dff000.l,a3
-	move.l	a0,$54(a3)
-	move.l	a0,$48(a3)
-	move.l	a1,$50(a3)
-	move.w	#$26,$66(a3)
-	move.w	#$26,$60(a3)
-	move.w	#$24,$64(a3)
-	clr.w	$46(a3)
-	move.w	#$ffff,$44(a3)
+	movea.l	bl_source(a3),a1
+	move.w	bl_shift(a3),d0
+	lea.l	custom.l,a3
+	move.l	a0,bltdpt(a3)
+	move.l	a0,bltcpt(a3)
+	move.l	a1,bltapt(a3)
+	move.w	#$26,bltdmod(a3)
+	move.w	#$26,bltcmod(a3)
+	move.w	#$24,bltamod(a3)
+	clr.w	bltalwm(a3)
+	move.w	#$ffff,bltafwm(a3)
 	ror.w	#$4,d0
 	ori.w	#$b5a,d0
-	move.w	d0,$40(a3)
-	clr.w	$42(a3)
-	move.w	#$c02,$58(a3)
-	move.w	#$8400,$96(a3)
+	move.w	d0,bltcon0(a3)
+	clr.w	bltcon1(a3)
+	move.w	#$c02,bltsize(a3)
+	move.w	#$8400,dmacon(a3)
 
-	tst.b	$2(a3)					; the busy flag can lag BLTSIZE: read once and ignore
+	tst.b	dmaconr(a3)                         	; the busy flag can lag BLTSIZE: read once and ignore
 loc_1e052:
-	btst	#$e,$2(a3)
+	btst	#$e,dmaconr(a3)
 	bne.s	loc_1e052
 	movem.l	(a7)+,d0/a0-a1/a3
 
 loc_1e05e:
 	rts
+
+; Not used
+wait_26_frames:
 	movem.l	d0-d7/a0-a6,-(a7)
 	move.w	#$19,d0
 
@@ -137,6 +143,7 @@ loc_1e068:
 	movem.l	(a7)+,d0-d7/a0-a6
 	rts
 
+; Loads both 320 x 256 sheets of players, 3 planes, and the player colours
 load_player_sheets:
 	move.l	a5,player_sheets
 	lea.l	file_player_sheet1,a2

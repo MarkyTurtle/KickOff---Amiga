@@ -1,8 +1,8 @@
 # Data structures
 
 The records and tables the game keeps in memory. File formats are in [DISK.md](DISK.md); what the players and the
-referee do with the data is in [PLAY.md](PLAY.md). Names are the labels in `src/`; to find an address, look the name up
-in `tools/annotations.txt`.
+referee do with the data is in [PLAY.md](PLAY.md). Names are the labels in `src/`, listed in [INDEX.md](INDEX.md).
+The fields have names too, in `src/structs.i`: `pl_` for a player, `tm_` for a team, `gb_` for the shared block.
 
 How far to trust this: the layouts come from reading every instruction that uses them. The match-time fields were then
 checked by running real matches in a 68000 simulator and logging each access to the player and team records.
@@ -33,45 +33,45 @@ checked by running real matches in a 68000 simulator and logging each access to 
 
 22 in a row at `team_a.players`: team A's goalkeeper and ten outfield players, then team B's.
 
-| Offset | Size | Contents |
-|---|---|---|
-| `$00` | long | x, 16.16 |
-| `$04` | long | y, 16.16 |
-| `$08` | word | Direction he faces |
-| `$0A` | word | Speed now. 0 = standing. Pixels a frame = speed / 65.5 |
-| `$0C` | word | State, see PLAY.md. 0 = not on the pitch |
-| `$0E` | word | Cleared at the start, never read |
-| `$10` | word | Animation counter, 8.8. -1 = the animation has finished |
-| `$12` | word | Direction to his target in 16 steps, kept to stop him flickering between two. -1 = none |
-| `$14` | word | Number, 0-10. 0 = goalkeeper. The panel shows this plus 1 |
-| `$16` | long | Distance to the ball, squared. Updated every frame |
-| `$1C` | word | Frames before he may touch the ball again |
-| `$1E` | word | Frames he stays the owner without touching the ball |
-| `$20` | 2 words | His dot on the radar, x and y |
-| `$24` | long | **Speed** skill, 16.16. Falls as he tires or is hurt |
-| `$28` | word | **Accuracy** skill |
-| `$2A` | word | **Stamina** skill |
-| `$2C` | word | **Aggression** skill |
-| `$30` | word | Speed lost to a knock, given back 1 at a time |
-| `$32` | word | Counts the times he has tired. Never read |
-| `$34` | word | Cleared, never read |
-| `$36` | 16 bytes | Name, always `PLAYER n` |
-| `$46` | 12 x 2 words | Formation: where to stand for each ball zone |
-| `$76` | 2 words | Formation: our kick-off |
-| `$7A` | 2 words | Formation: their kick-off |
-| `$7E` | 2 words | Formation: our goal kick |
-| `$82` | 2 words | Formation: their goal kick |
-| `$86` | 2 words | Place in the line-up |
-| `$8A` | word | Depends on the state: x of a place to go to, a countdown, or 1 = this tackle has touched the ball |
-| `$90` | word | y of that place |
-| `$94` | word | Running total with the referee |
-| `$96` | word | Cards: 1 = booked, 2 = sent off |
-| `$98` | long or word | Depends on the state: how long he lies on the ground, or how far to keep from a free kick |
-| `$9C` | word | Goalkeeper's action. While it is not 0 it replaces the state |
-| `$9E` | long | Last blit: where in the players layer. 0 = not drawn |
-| `$A2` | long | Last blit: which image |
-| `$A6` | word | Last blit: shift |
-| `$A8` | 202 bytes | **Never used** |
+| Offset | Name | Size | Contents |
+|---|---|---|---|
+| `$00` | `pl_x` | long | x, 16.16 |
+| `$04` | `pl_y` | long | y, 16.16 |
+| `$08` | `pl_heading` | word | Direction he faces |
+| `$0A` | `pl_speed` | word | Speed now. 0 = standing. Pixels a frame = speed / 65.5 |
+| `$0C` | `pl_state` | word | State, see PLAY.md. 0 = not on the pitch |
+| `$0E` | `pl_unused_0e` | word | Cleared at the start, never read |
+| `$10` | `pl_frame` | word | Animation counter, 8.8. -1 = the animation has finished |
+| `$12` | `pl_half_heading` | word | Direction to his target in 16 steps, kept to stop him flickering between two. -1 = none |
+| `$14` | `pl_number` | word | Number, 0-10. 0 = goalkeeper. The panel shows this plus 1 |
+| `$16` | `pl_ball_distance` | long | Distance to the ball, squared. Updated every frame |
+| `$1C` | `pl_no_touch` | word | Frames before he may touch the ball again |
+| `$1E` | `pl_hold` | word | Frames he stays the owner without touching the ball |
+| `$20` | `pl_radar_x` | 2 words | His dot on the radar, x and y |
+| `$24` | `pl_skill_speed` | long | **Speed** skill, 16.16. Falls as he tires or is hurt |
+| `$28` | `pl_skill_accuracy` | word | **Accuracy** skill |
+| `$2A` | `pl_skill_stamina` | word | **Stamina** skill |
+| `$2C` | `pl_skill_aggression` | word | **Aggression** skill |
+| `$30` | `pl_speed_lost` | word | Speed lost to a knock, given back 1 at a time |
+| `$32` | `pl_times_tired` | word | Counts the times he has tired. Never read |
+| `$34` | `pl_unused_34` | word | Cleared, never read |
+| `$36` | `pl_name` | 16 bytes | Name, always `PLAYER n` |
+| `$46` | `pl_place_x` | 12 x 2 words | Formation: where to stand for each ball zone |
+| `$76` | `pl_our_kick_off_x` | 2 words | Formation: our kick-off |
+| `$7A` | `pl_their_kick_off_x` | 2 words | Formation: their kick-off |
+| `$7E` | `pl_our_goal_kick_x` | 2 words | Formation: our goal kick |
+| `$82` | `pl_their_goal_kick_x` | 2 words | Formation: their goal kick |
+| `$86` | `pl_line_up_x` | 2 words | Place in the line-up |
+| `$8A` | `pl_target_x` | word | Depends on the state: x of a place to go to, a countdown, or 1 = this tackle has touched the ball |
+| `$90` | `pl_target_y` | word | y of that place |
+| `$94` | `pl_fouls` | word | Running total with the referee |
+| `$96` | `pl_cards` | word | Cards: 1 = booked, 2 = sent off |
+| `$98` | `pl_timer` | long or word | Depends on the state: how long he lies on the ground, or how far to keep from a free kick |
+| `$9C` | `pl_action` | word | Goalkeeper's action. While it is not 0 it replaces the state |
+| `$9E` | `pl_blit` | long | Last blit: where in the players layer. 0 = not drawn |
+| `$A2` | `pl_blit_source` | long | Last blit: which image |
+| `$A6` | `pl_blit_shift` | word | Last blit: shift |
+| `$A8` |  | 202 bytes | **Never used** |
 
 Offsets not listed are not used. The unused tail adds up to 4,444 bytes over 22 players. The ball, its shadow and the
 two cursors have the same oversized blit records (200-210 bytes). A likely reason is that they once held the background
@@ -81,21 +81,21 @@ behind each sprite, on the Atari ST; the Amiga version draws with XOR and does n
 
 `team_a` and `team_b`.
 
-| Offset | Size | Contents |
-|---|---|---|
-| `$00` | long | First player |
-| `$04` | long | Player who has the ball, or 0 |
-| `$08` | word | 0 = defends the top goal, 1 = defends the bottom one |
-| `$0A` | long | Outfield player nearest the ball |
-| `$0E` | long | Second nearest |
-| `$12` | long | Joystick, or 0 = the computer plays |
-| `$16` | long | Player under the joystick |
-| `$1A` | long | Bar under that player: where it is drawn, or 0 |
-| `$1E` | long | Bar: its 32 pixels |
-| `$22` | word | Not used |
-| `$24` | word | Formation that is loaded, -1 = none |
-| `$26` | 16 bytes | Name |
-| `$36` | word | Cleared every frame, never read |
+| Offset | Name | Size | Contents |
+|---|---|---|---|
+| `$00` | `tm_players` | long | First player |
+| `$04` | `tm_owner` | long | Player who has the ball, or 0 |
+| `$08` | `tm_end` | word | 0 = defends the top goal, 1 = defends the bottom one |
+| `$0A` | `tm_nearest` | long | Outfield player nearest the ball |
+| `$0E` | `tm_second_nearest` | long | Second nearest |
+| `$12` | `tm_joystick` | long | Joystick, or 0 = the computer plays |
+| `$16` | `tm_controlled` | long | Player under the joystick |
+| `$1A` | `tm_bar` | long | Bar under that player: where it is drawn, or 0 |
+| `$1E` | `tm_bar_left` | long | Bar: its 32 pixels |
+| `$22` |  | word | Not used |
+| `$24` | `tm_formation` | word | Formation that is loaded, -1 = none |
+| `$26` | `tm_name` | 16 bytes | Name |
+| `$36` | `tm_unused_36` | word | Cleared every frame, never read |
 
 A joystick is two words: direction (-1 = centred), then fire (0, or -1 while pressed).
 

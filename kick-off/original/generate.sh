@@ -4,3 +4,4 @@
 set -e
 cd "$(dirname "$0")"
 python3 -I tools/gen_main.py data/kick-off_unpacked.bin tools/annotations.txt src
+python3 -I tools/index.py . docs/INDEX.md "Kick Off: index of the source"

@@ -5,132 +5,175 @@
 	dc.w	$8182,$8384,$8586,$8788,$8900,$0000,$0000,$0000	; 2cdc2
 	dc.w	$0000,$0000,$0000                   	; 2cdd2
 
+; 0 International, 1 National League, 2 Reserve, 3 Youth, 4 Sunday League
 class_a:
 	dc.w	$0000                               	; 2cdd8
 
+; Class of team B
 class_b:
 	dc.w	$0000                               	; 2cdda
 
+; The main menu starts on the choice made last
 last_main_choice:
 	dc.w	$0000                               	; 2cddc
 
+; Each menu starts on the choice made last
 choice_practice_skills:
 	dc.w	$0000                               	; 2cdde
 
+; As above
 choice_practice_penalties:
 	dc.w	$0000                               	; 2cde0
 
+; As above
 choice_single_game:
 	dc.w	$0000                               	; 2cde2
 
+; As above
 choice_class_computer:
 	dc.w	$0000                               	; 2cde4
 
+; As above
 choice_class_joystick1:
 	dc.w	$0000                               	; 2cde6
 
+; As above
 choice_class_joystick2:
 	dc.w	$0000                               	; 2cde8
 
+; Place in the OPTIONS menu. Kick Off has the variable but does not use it
 choice_unused:
 	dc.w	$0000                               	; 2cdea
 
+; Each menu starts on the choice made last
 choice_match_length:
 	dc.w	$0000                               	; 2cdec
 
+; Index in wind_strengths
 choice_wind:
 	dc.w	$0000                               	; 2cdee
 
+; 0-4 = surface, 5 = random
 choice_pitch_type:
 	dc.w	$0000                               	; 2cdf0
 
+; 0-2
 choice_league_level:
 	dc.w	$0000                               	; 2cdf2
 
+; 0-3, copied to ball_control
 choice_ball_control:
 	dc.w	$0000,$0000                         	; 2cdf4
 
+; Address of game_block
 game_block_pointer:
 	dc.w	$0000,$0000                         	; 2cdf8
 
+; Frames per step of fade_to, minus 1. The 4 bytes after the word are never used
 fade_speed:
 	dc.w	$0000,$0000,$0000                   	; 2cdfc
 
+; File handle, load_menu_picture
 picture_file:
 	dc.w	$0000,$0000                         	; 2ce02
 
+; Stick direction at the last look, so that one push moves one choice
 menu_last_stick:
 	dc.w	$0000                               	; 2ce06
 
+; Address of the scoreboard, unpacked, 4 planes
 scoreboard_picture:
 	dc.w	$0000,$0000                         	; 2ce08
 
+; The menu starts on the formation chosen last
 choice_formation_a:
 	dc.w	$0000                               	; 2ce0c
 
+; As above
 choice_formation_b:
 	dc.w	$0000                               	; 2ce0e
 
+; Address of team A's name
 name_a:
 	dc.w	$0000,$0000                         	; 2ce10
 
+; Address of team B's name
 name_b:
 	dc.w	$0000,$0000                         	; 2ce14
 
+; Frames in each half
 match_length:
 	dc.w	$0000,$0000                         	; 2ce18
 
+; kick_off_team of the first half. The other side starts the second
 first_kick_off:
 	dc.w	$0000,$0000                         	; 2ce1c
 
+; 16 colours that fade_to_palette goes to
 target_palette:
 	dc.w	$0000                               	; 2ce20
 
+; One label for each colour the code changes by itself
 target_colour1:
 	dc.w	$0000                               	; 2ce22
 
+; Headings
 target_colour2:
 	dc.w	$0000                               	; 2ce24
 
+; Choices
 target_colour3:
 	dc.w	$0000                               	; 2ce26
 
+; The board
 target_colour4:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000 	; 2ce28
 
+; The choice under the cursor
 target_colour10:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000 	; 2ce34
 
+; 16 colours on the screen now
 current_palette:
 	dc.w	$0000                               	; 2ce40
 
+; The rest of current_palette. Only 30 bytes are used
 current_colour1:
 	dcb.b	234,0                               	; 2ce42
 
+; 1 = the asterisk is showing
 name_cursor_shown:
 	dc.w	$0000                               	; 2cf2c
 
+; FIRE or stick still held from before
 input_held:
 	dc.w	$0000                               	; 2cf2e
 
+; Leagues found on the disk
 league_file_count:
 	dc.w	$0000                               	; 2cf30
 
+; Row in league_table of the home team
 home_row:
 	dc.w	$0000                               	; 2cf32
 
+; ... and of the away team
 away_row:
 	dc.w	$0000                               	; 2cf34
 
+; Address of 512 bytes
 sector_buffer:
 	dc.w	$0000,$0000                         	; 2cf36
 
+; Address of the raw track for the floppy driver
 track_buffer:
 	dc.w	$0000,$0000                         	; 2cf3a
 
+; Of the program disk's boot sector, to know it again
 program_disk_checksum:
 	dc.w	$0000,$0000                         	; 2cf3e
 
+; League number picked with the stick, -1 = none
 file_chosen:
 	dc.w	$0000                               	; 2cf42
 
@@ -138,27 +181,35 @@ file_chosen:
 league_table:
 	dcb.b	128,0                               	; 2cf44
 
+; 8 x 16 bytes, by row
 league_names:
 	dcb.b	128,0                               	; 2cfc4
 
+; Matches played, 0-56
 league_match:
 	dc.w	$0000                               	; 2d044
 
+; 0-2, saved with the league
 league_level:
 	dc.w	$0000                               	; 2d046
 
+; As ball_control, for the league. Saved with it
 league_ball_control:
 	dcb.b	46,0                                	; 2d048
 
+; 20 x 16 bytes, for the list on the screen
 league_file_names:
 	dcb.b	334,0                               	; 2d076
 
+; Saved by save_exit_sp, used by fatal_exit
 exit_stack_pointer:
 	dc.w	$0000,$0000                         	; 2d1c4
 
+; Long: free memory after the program. The rest is never used
 engine_memory:
 	dcb.b	78,0                                	; 2d1c8
 
+; 1 = switched off with key D
 radar_hidden:
 	dc.w	$0000                               	; 2d216
 
@@ -166,24 +217,31 @@ radar_hidden:
 league_match_flag:
 	dc.w	$0000                               	; 2d218
 
+; Interrupts that were on before the match
 saved_intena:
 	dc.w	$0000                               	; 2d21a
 
+; File handle
 player_sheet_file:
 	dc.w	$0000,$0000                         	; 2d21c
 
+; Address of the player pictures, 3 planes
 player_sheets:
 	dc.w	$0000,$0000                         	; 2d220
 
+; File handle
 font_file:
 	dc.w	$0000,$0000                         	; 2d224
 
+; Address of the font picture
 font_sheet:
 	dc.w	$0000,$0000                         	; 2d228
 
+; Next character goes here
 print_x:
 	dc.w	$0000                               	; 2d22c
 
+; See print_x
 print_y:
 	dc.w	$0000                               	; 2d22e
 
@@ -191,15 +249,19 @@ print_y:
 print_style:
 	dc.w	$0000                               	; 2d230
 
+; Next address for style 4
 print_memory_pos:
 	dc.w	$0000,$0000                         	; 2d232
 
+; Address of the bitmap for the wide and tall fonts
 print_screen:
 	dc.w	$0000,$0000                         	; 2d236
 
+; 0 English, 1 Dutch, 2 French, 3 German, 4 Italian
 language:
 	dc.w	$0000,$0000,$0000                   	; 2d23a
 
+; File handle
 pitch_file:
 	dc.w	$0000,$0000                         	; 2d240
 
@@ -207,66 +269,87 @@ pitch_file:
 draw_offset_x:
 	dc.w	$0000,$0000                         	; 2d244
 
+; See draw_offset_x
 draw_offset_y:
 	dc.w	$0000,$0000                         	; 2d248
 
+; Top left corner of the view, 16.16
 view_x:
 	dc.w	$0000,$0000                         	; 2d24c
 
+; See view_x
 view_y:
 	dc.w	$0000,$0000                         	; 2d250
 
+; Address of a long x, long y: a player, the ball, or camera_point
 camera_target:
 	dc.w	$0000,$0000                         	; 2d254
 
+; Set by display_init, never read
 unused_stagger_1160:
 	dc.w	$0000                               	; 2d258
 
+; As above
 unused_stagger_760:
 	dc.w	$0000                               	; 2d25a
 
+; As above
 unused_stagger_12a:
 	dc.w	$0000                               	; 2d25c
 
+; As above
 unused_stagger_12b:
 	dc.w	$0000                               	; 2d25e
 
+; In tiles, from the map file
 pitch_width:
 	dc.w	$0000                               	; 2d260
 
+; In tiles. Only the word is used
 pitch_height:
 	dcb.b	202,0                               	; 2d262
 
+; 8 colours, room for 16
 pitch_palette:
 	dcb.b	32,0                                	; 2d32c
 
+; 8 of the panel's colours
 panel_palette:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 2d34c
 
+; Address in the pitch buffer of the top left corner of the view
 pitch_buffer_view:
 	dc.w	$0000,$0000                         	; 2d35c
 
+; Address in the first row of the left edge of the view
 pitch_buffer_left:
 	dc.w	$0000,$0000                         	; 2d360
 
+; Start of the pitch buffer
 pitch_buffer:
 	dc.w	$0000,$0000                         	; 2d364
 
+; Start of the memory for a match
 match_memory:
 	dc.w	$0000,$0000                         	; 2d368
 
+; Bitmap of the players' layer
 players_buffer:
 	dc.w	$0000,$0000                         	; 2d36c
 
+; Address of the tile pictures
 pitch_tiles:
 	dc.w	$0000,$0000                         	; 2d370
 
+; Address of the tile numbers
 pitch_map:
 	dc.w	$0000,$0000                         	; 2d374
 
+; Address of the panel picture
 panel_picture:
 	dc.w	$0000,$0000                         	; 2d378
 
+; Memory shared by the menu screens and the pitch buffers
 menu_memory:
 	dc.w	$0000,$0000                         	; 2d37c
 
@@ -274,54 +357,71 @@ menu_memory:
 frame_offsets:
 	dc.w	$0000,$0000                         	; 2d380
 
+; 1 = drawn. 0 while a keeper or a thrower holds it
 ball_visible:
 	dc.w	$0000                               	; 2d384
 
+; Frames before the ball can go out again after hitting the goal
 in_goal_timer:
 	dc.w	$0000                               	; 2d386
 
+; 16.16, see docs/DATA.md
 ball_x:
 	dc.w	$0000,$0000                         	; 2d388
 
+; Runs along the pitch: 0 = top goal line, 1392 = bottom one
 ball_y:
 	dc.w	$0000,$0000                         	; 2d38c
 
+; Height
 ball_z:
 	dc.w	$0000,$0000                         	; 2d390
 
+; Pixels a frame, 16.16
 ball_vx:
 	dc.w	$0000,$0000                         	; 2d394
 
+; As above
 ball_vy:
 	dc.w	$0000,$0000                         	; 2d398
 
+; As above, upwards
 ball_vz:
 	dc.w	$0000,$0000                         	; 2d39c
 
+; Added to ball_vy every frame, dying away
 ball_swerve:
 	dc.w	$0000,$0000                         	; 2d3a0
 
+; Direction 0-7 it moves in
 ball_direction:
 	dc.w	$0000,$0000                         	; 2d3a4
 
+; Speed squared
 ball_speed_sq:
 	dc.w	$0000,$0000                         	; 2d3a8
 
+; Where it went out
 ball_out_x:
 	dc.w	$0000                               	; 2d3ac
 
+; See ball_out_x
 ball_out_y:
 	dc.w	$0000                               	; 2d3ae
 
+; 0 in play, 1 over a side line, 2 over a goal line, 3 goal for A, 4 goal for B
 ball_out_state:
 	dc.w	$0000                               	; 2d3b0
 
+; 0-11: column x 4 + row
 ball_zone:
 	dc.w	$0000                               	; 2d3b2
 
+; Shift: a bounce takes 1 / 2^n of the height speed
 surface_bounce:
 	dc.w	$0000                               	; 2d3b4
 
+; Shift: rolling takes 1 / 2^n of the speed each frame
 surface_roll:
 	dc.w	$0000                               	; 2d3b6
 
@@ -329,85 +429,111 @@ surface_roll:
 ball_line_x1:
 	dc.w	$0000                               	; 2d3b8
 
+; ... straight
 ball_line_x2:
 	dc.w	$0000                               	; 2d3ba
 
+; ... and the other diagonal
 ball_line_x3:
 	dc.w	$0000                               	; 2d3bc
 
+; The ball has bounced off the wall behind the boards
 hit_outer_wall:
 	dc.w	$0000                               	; 2d3be
 
+; The ball has touched the boards
 hit_board:
 	dc.w	$0000                               	; 2d3c0
 
+; Blit record: long destination, long source, word shift. The other 198 bytes are never used
 ball_blit:
 	dcb.b	208,0                               	; 2d3c2
 
+; The same for the shadow
 shadow_blit:
 	dcb.b	210,0                               	; 2d492
 
+; Colour of the dots of the team being updated
 radar_planes:
 	dc.w	$0000,$0000                         	; 2d564
 
-; counts 50..0; the player whose number it equals tires this frame
+; Still counts, but nothing looks at it any more: see tiring_mask
 tired_player:
 	dc.w	$0000                               	; 2d568
 
+; File handle. The rest is never used
 tactic_file:
 	dc.w	$0000,$0000,$0000                   	; 2d56a
 
+; While team_update runs: distance of the nearest outfield player to the ball
 nearest_distance:
 	dc.w	$0000,$0000                         	; 2d570
 
+; ... and of the second
 second_distance:
 	dc.w	$0000,$0000                         	; 2d574
 
+; ... and who that is
 nearest_player:
 	dc.w	$0000,$0000                         	; 2d578
 
+; ... and the second
 second_player:
 	dc.w	$0000,$0000                         	; 2d57c
 
+; Frames until he looks for a team mate again, or throws
 throw_in_timer:
 	dc.w	$0000                               	; 2d580
 
+; computer_pass_or_dribble: how good the pass was, 0-7
 pass_rank_found:
 	dc.w	$0000,$0000                         	; 2d582
 
+; ... and its direction
 pass_direction_found:
 	dc.w	$0000,$0000                         	; 2d586
 
+; 0-23: a booked player is not drawn for the last 6
 card_flash_timer:
 	dc.w	$0000                               	; 2d58a
 
+; 1 = the penalty cross is on the screen
 aim_active:
 	dc.w	$0000                               	; 2d58c
 
+; Where the cross is
 aim_x:
 	dc.w	$0000                               	; 2d58e
 
+; See aim_x
 aim_y:
 	dc.w	$0000                               	; 2d590
 
+; 2 or -2 pixels a frame
 aim_step:
 	dc.w	$0000                               	; 2d592
 
+; Counts while FIRE is held: height of the penalty
 aim_power:
 	dc.w	$0000                               	; 2d594
 
+; Blit record of the cross, 10 bytes used
 aim_blit:
 	dcb.b	210,0                               	; 2d596
 
+; Frames until the corner is taken
 corner_timer:
 	dc.w	$0000                               	; 2d668
 
+; 0-8, index in corner_table. The bytes after the word are never used
 corner_type:
 	dc.w	$0000                               	; 2d66a
 
+; Direction of the shot that can be bent
 shot_direction:
 	dc.w	$0000                               	; 2d66c
 
+; Who shot, 0 = nobody
 shot_player:
 	dc.w	$0000,$0000,$0000                   	; 2d66e
 
@@ -423,27 +549,35 @@ near_team_player:
 near_other_distance:
 	dcb.b	68,0                                	; 2d6b4
 
+; Counts 6 to 0: one player in seven moves his dot
 radar_turn:
 	dc.w	$0000                               	; 2d6f8
 
+; Where the ball's dot is drawn
 radar_ball_x:
 	dc.w	$0000                               	; 2d6fa
 
+; See radar_ball_x
 radar_ball_y:
 	dc.w	$0000                               	; 2d6fc
 
+; 1 or more = on, 0 = off, negative = players still have to remove or draw their dots
 radar_state:
 	dc.w	$0000                               	; 2d6fe
 
+; Top left corner on the screen
 radar_x:
 	dc.w	$0000                               	; 2d700
 
+; See radar_x
 radar_y:
 	dc.w	$0000                               	; 2d702
 
+; Pitch pixels per radar pixel
 radar_scale:
 	dc.w	$0000,$0000                         	; 2d704
 
+; File handle
 corner_picture_file:
 	dc.w	$0000,$0000                         	; 2d708
 
@@ -451,6 +585,7 @@ corner_picture_file:
 joystick2:
 	dc.w	$0000                               	; 2d70c
 
+; -1 = down
 joystick2_fire:
 	dc.w	$0000,$0000                         	; 2d70e
 
@@ -458,36 +593,47 @@ joystick2_fire:
 joystick2_fire_used:
 	dc.w	$0000                               	; 2d712
 
+; Game port
 joystick1:
 	dc.w	$0000                               	; 2d714
 
+; -1 = down
 joystick1_fire:
 	dc.w	$0000,$0000                         	; 2d716
 
+; The same for joystick 1
 joystick1_fire_used:
 	dc.w	$0000                               	; 2d71a
 
+; Blit record of the cursor, 10 bytes used
 corner_cursor_blit:
 	dcb.b	200,0                               	; 2d71c
 
+; Address of the picture, 96 x 96, 3 planes
 corner_picture_left:
 	dc.w	$0000,$0000                         	; 2d7e4
 
+; As above
 corner_picture_right:
 	dc.w	$0000,$0000                         	; 2d7e8
 
+; Where it is on the screen
 corner_picture_x:
 	dc.w	$0000                               	; 2d7ec
 
+; See corner_picture_x
 corner_picture_y:
 	dc.w	$0000                               	; 2d7ee
 
+; Index in rule_table. 0 = play goes on
 match_phase:
 	dc.w	$0000                               	; 2d7f0
 
+; Frames left in this phase
 phase_timer:
 	dc.w	$0000,$0000,$0000                   	; 2d7f2
 
+; Who fetches the ball
 throw_in_player:
 	dc.w	$0000,$0000                         	; 2d7f8
 
@@ -495,72 +641,95 @@ throw_in_player:
 camera_point:
 	dc.w	$0000,$0000                         	; 2d7fc
 
+; See camera_point
 camera_point_y:
 	dc.w	$0000,$0000                         	; 2d800
 
+; match_clock when play was stopped by a foul
 stopped_at:
 	dc.w	$0000,$0000                         	; 2d804
 
+; 1 = second half
 second_half:
 	dc.w	$0000                               	; 2d808
 
+; 1 = the whistle has gone
 time_is_up:
 	dc.w	$0000                               	; 2d80a
 
+; x where the camera looks while a player walks off
 sent_off_camera:
 	dc.w	$0000,$0000                         	; 2d80c
 
+; See sent_off_camera
 sent_off_camera_y:
 	dc.w	$0000,$0000                         	; 2d810
 
+; Who takes the corner
 corner_player:
 	dc.w	$0000,$0000                         	; 2d814
 
+; Penalty number, 1-5
 practice_round:
 	dc.w	$0000                               	; 2d818
 
+; 1 = this one went in
 practice_scored:
 	dc.w	$0000                               	; 2d81a
 
+; From the referee's record, see referee_table
 referee_limit:
 	dc.w	$0000                               	; 2d81c
 
+; As above
 referee_after_card:
 	dc.w	$0000                               	; 2d81e
 
+; As above
 referee_after_letoff:
 	dc.w	$0000                               	; 2d820
 
+; As above
 referee_foul_chance:
 	dc.w	$0000                               	; 2d822
 
+; Whose number is on the panel, 0 = none
 panel_player:
 	dc.w	$0000,$0000                         	; 2d824
 
+; What the panel shows now. Compared with the real value, so only changes are drawn
 shown_score_a:
 	dc.w	$0000                               	; 2d828
 
+; As above
 shown_score_b:
 	dc.w	$0000                               	; 2d82a
 
+; As above
 shown_minutes:
 	dc.w	$0000                               	; 2d82c
 
+; As above
 shown_seconds:
 	dc.w	$0000                               	; 2d82e
 
+; Address of a message that takes the place of the clock, 0 = none
 standing_message:
 	dc.w	$0000,$0000                         	; 2d830
 
+; Address of a message to show, 0 = none
 new_message:
 	dc.w	$0000,$0000                         	; 2d834
 
+; Frames until the clock comes back
 message_timer:
 	dc.w	$0000                               	; 2d838
 
+; Copy of the message on the panel, needed to remove it again
 shown_message:
 	dcb.b	50,0                                	; 2d83a
 
+; Seconds left in this half, the last time the clock was drawn
 shown_time:
 	dc.w	$0000,$0000                         	; 2d86c
 
@@ -568,155 +737,206 @@ shown_time:
 kit_frame_offset:
 	dc.w	$0000                               	; 2d870
 
+; Strides since he picked the ball up
 keeper_steps:
 	dc.w	$0000                               	; 2d872
 
+; Result of team_strength for team A: words speed, accuracy, stamina, -, aggression, keeper
 strength_a:
 	dcb.b	40,0                                	; 2d874
 
+; ... and for team B
 strength_b:
 	dcb.b	40,0                                	; 2d89c
 
+; Goals in match_simulate
 simulated_score_a:
 	dc.w	$0000                               	; 2d8c4
 
+; As above
 simulated_score_b:
 	dc.w	$0000                               	; 2d8c6
 
+; Counted in match_simulate, printed only by draw_card_totals
 simulated_red_cards:
 	dc.w	$0000,$0000                         	; 2d8c8
 
+; Cleared, never read. The four channels have the same variables
 ch0_unused:
 	dc.w	$0000,$0000,$0000,$0000             	; 2d8cc
 
+; Pitch set by a script word of 200 or more
 ch0_set_period:
 	dc.w	$0000                               	; 2d8d4
 
+; For repeats (-1): back to here
 ch0_script_start:
 	dc.w	$0000,$0000                         	; 2d8d6
 
+; Next word
 ch0_script_pos:
 	dc.w	$0000,$0000                         	; 2d8da
 
+; Negative while a word is being repeated
 ch0_repeat:
 	dc.w	$0000                               	; 2d8de
 
+; 1 = playing
 ch0_busy:
 	dc.w	$0000                               	; 2d8e0
 
+; Pitch of the sample that comes next
 ch0_next_period:
 	dc.w	$0000                               	; 2d8e2
 
+; 1 = the script is done, silence at the next interrupt
 ch0_ended:
 	dc.w	$0000                               	; 2d8e4
 
+; 0-63
 ch0_volume:
 	dc.w	$0000                               	; 2d8e6
 
+; Channel 1, see ch0_unused
 ch1_unused:
 	dc.w	$0000,$0000,$0000,$0000             	; 2d8e8
 
+; Channel 1, see ch0_set_period
 ch1_set_period:
 	dc.w	$0000                               	; 2d8f0
 
+; Channel 1, see ch0_script_start
 ch1_script_start:
 	dc.w	$0000,$0000                         	; 2d8f2
 
+; Channel 1, see ch0_script_pos
 ch1_script_pos:
 	dc.w	$0000,$0000                         	; 2d8f6
 
+; Channel 1, see ch0_repeat
 ch1_repeat:
 	dc.w	$0000                               	; 2d8fa
 
+; Channel 1, see ch0_busy
 ch1_busy:
 	dc.w	$0000                               	; 2d8fc
 
+; Channel 1, see ch0_next_period
 ch1_next_period:
 	dc.w	$0000                               	; 2d8fe
 
+; Channel 1, see ch0_ended
 ch1_ended:
 	dc.w	$0000                               	; 2d900
 
+; Channel 1, see ch0_volume
 ch1_volume:
 	dc.w	$0000                               	; 2d902
 
+; Channel 2, see ch0_unused
 ch2_unused:
 	dc.w	$0000,$0000,$0000,$0000             	; 2d904
 
+; Channel 2, see ch0_set_period
 ch2_set_period:
 	dc.w	$0000                               	; 2d90c
 
+; Channel 2, see ch0_script_start
 ch2_script_start:
 	dc.w	$0000,$0000                         	; 2d90e
 
+; Channel 2, see ch0_script_pos
 ch2_script_pos:
 	dc.w	$0000,$0000                         	; 2d912
 
+; Channel 2, see ch0_repeat
 ch2_repeat:
 	dc.w	$0000                               	; 2d916
 
+; Channel 2, see ch0_busy
 ch2_busy:
 	dc.w	$0000                               	; 2d918
 
+; Channel 2, see ch0_next_period
 ch2_next_period:
 	dc.w	$0000                               	; 2d91a
 
+; Channel 2, see ch0_ended
 ch2_ended:
 	dc.w	$0000                               	; 2d91c
 
+; Channel 2, see ch0_volume
 ch2_volume:
 	dc.w	$0000                               	; 2d91e
 
+; Channel 3, see ch0_unused
 ch3_unused:
 	dc.w	$0000,$0000,$0000,$0000             	; 2d920
 
+; Channel 3, see ch0_set_period
 ch3_set_period:
 	dc.w	$0000                               	; 2d928
 
+; Channel 3, see ch0_script_start
 ch3_script_start:
 	dc.w	$0000,$0000                         	; 2d92a
 
+; Channel 3, see ch0_script_pos
 ch3_script_pos:
 	dc.w	$0000,$0000                         	; 2d92e
 
+; Channel 3, see ch0_repeat
 ch3_repeat:
 	dc.w	$0000                               	; 2d932
 
+; Channel 3, see ch0_busy
 ch3_busy:
 	dc.w	$0000                               	; 2d934
 
+; Channel 3, see ch0_next_period
 ch3_next_period:
 	dc.w	$0000                               	; 2d936
 
+; Channel 3, see ch0_ended
 ch3_ended:
 	dc.w	$0000                               	; 2d938
 
+; Channel 3, see ch0_volume
 ch3_volume:
 	dc.w	$0000                               	; 2d93a
 
+; File handle
 sound_file:
 	dc.w	$0000,$0000                         	; 2d93c
 
+; Address of the sound file in memory
 sound_data:
 	dc.w	$0000,$0000                         	; 2d940
 
+; Address of its table: one offset per sample
 sound_table:
 	dc.w	$0000,$0000                         	; 2d944
 
+; Frames, for whatever the keeper is waiting for
 keeper_timer:
 	dc.w	$0000                               	; 2d948
 
+; 16.16 pixels a frame sideways
 keeper_slide_speed:
 	dc.w	$0000,$0000                         	; 2d94a
 
+; How often the keeper has picked up his own ball in a row: from the third time he only kicks it
 keeper_collects:
 	dc.w	$0000                               	; 2d94e
 
+; dos.library
 dos_base:
 	dc.w	$0000,$0000                         	; 2d950
 
+; Last value of the keyboard register
 last_key:
 	dc.w	$0000,$0000                         	; 2d954
 
+; Memory from here on is free
 program_file_end:
 	dc.w	$0000,$0000                         	; 2d958

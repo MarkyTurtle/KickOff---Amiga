@@ -10,6 +10,7 @@ text_tables:
 	dc.l	texts_german                        	; 2a35e
 	dc.l	texts_italian                       	; 2a362
 
+; 98 texts, numbered from 0
 texts_english:
 	dc.l	txt_en_kick_off                     	; 2a366
 	dc.l	txt_en_practice_skills              	; 2a36a
@@ -76,6 +77,7 @@ texts_english:
 	dc.l	txt_en_2_x_20_minutes               	; 2a45e
 	dc.l	txt_en_2_x_30_minutes               	; 2a462
 	dc.l	txt_en_2_x_45_minutes               	; 2a466
+		; 36-40, the names of the languages, point at text 41: the language menu only ever appears in English
 	dc.l	txt_en_conditions                   	; 2a46a
 	dc.l	txt_en_wind                         	; 2a46e
 	dc.l	txt_en_u                            	; 2a472
@@ -110,6 +112,7 @@ texts_english:
 	dc.l	txt_en_insert                       	; 2a4e6
 	dc.l	txt_en_extra_time                   	; 2a4ea
 
+; 36-40, the names of the languages, point at text 41: the language menu only ever appears in English
 texts_spanish:
 	dc.l	txt_es_kick_off                     	; 2a4ee
 	dc.l	txt_es_practice_skills              	; 2a4f2
@@ -210,6 +213,7 @@ texts_spanish:
 	dc.l	txt_es_insert                       	; 2a66e
 	dc.l	txt_es_extra_time                   	; 2a672
 
+; As texts_spanish
 texts_french:
 	dc.l	txt_fr_kick_off                     	; 2a676
 	dc.l	txt_fr_practice_skills              	; 2a67a
@@ -310,6 +314,7 @@ texts_french:
 	dc.l	txt_fr_insert                       	; 2a7f6
 	dc.l	txt_fr_extra_time                   	; 2a7fa
 
+; As texts_spanish
 texts_german:
 	dc.l	txt_de_kick_off                     	; 2a7fe
 	dc.l	txt_de_practice_skills              	; 2a802
@@ -410,6 +415,7 @@ texts_german:
 	dc.l	txt_de_insert                       	; 2a97e
 	dc.l	txt_de_extra_time                   	; 2a982
 
+; As texts_spanish
 texts_italian:
 	dc.l	txt_it_kick_off                     	; 2a986
 	dc.l	txt_it_practice_skills              	; 2a98a
@@ -510,1140 +516,1519 @@ texts_italian:
 	dc.l	txt_it_insert                       	; 2ab06
 	dc.l	txt_it_extra_time                   	; 2ab0a
 
+; text 0
 txt_en_kick_off:
 	dc.b	'KICK-OFF',0                        	; 2ab0e
 
+; text 1
 txt_en_practice_skills:
 	dc.b	'PRACTICE SKILLS',0                 	; 2ab17
 
+; text 2
 txt_en_practice_penalties:
 	dc.b	'PRACTICE PENALTIES',0              	; 2ab27
 
+; text 3
 txt_en_single_game:
 	dc.b	'SINGLE GAME',0                     	; 2ab3a
 
+; text 4
 txt_en_league_competition:
 	dc.b	'LEAGUE COMPETITION',0              	; 2ab46
 
+; text 5
 txt_en_match_length:
 	dc.b	'MATCH LENGTH',0                    	; 2ab59
 
+; text 6
 txt_en_minutes:
 	dc.b	'MINUTES',0                         	; 2ab66
 
+; text 7
 txt_en_options:
 	dc.b	'OPTIONS',0                         	; 2ab6e
 
+; text 8
 txt_en_up_pitch:
 	dc.b	'UP PITCH',0                        	; 2ab76
 
+; text 9
 txt_en_down_pitch:
 	dc.b	'DOWN PITCH',0                      	; 2ab7f
 
+; text 10
 txt_en_exit:
 	dc.b	'EXIT',0                            	; 2ab8a
 
+; text 11
 txt_en_one_player:
 	dc.b	'ONE PLAYER',0                      	; 2ab8f
 
+; text 12
 txt_en_two_players:
 	dc.b	'TWO PLAYERS',0                     	; 2ab9a
 
+; text 13
 txt_en_team_class:
 	dc.b	'TEAM CLASS:',0                     	; 2aba6
 
+; text 14
 txt_en_international:
 	dc.b	'INTERNATIONAL',0                   	; 2abb2
 
+; text 15
 txt_en_national_league:
 	dc.b	'NATIONAL LEAGUE',0                 	; 2abc0
 
+; text 16
 txt_en_reserve_league:
 	dc.b	'RESERVE LEAGUE',0                  	; 2abd0
 
+; text 17
 txt_en_youth_league:
 	dc.b	'YOUTH LEAGUE',0                    	; 2abdf
 
+; text 18
 txt_en_sunday_league:
 	dc.b	'SUNDAY LEAGUE',0                   	; 2abec
 
+; text 19
 txt_en_wins_the_toss:
 	dc.b	'WINS THE TOSS',0                   	; 2abfa
 
+; text 20
 txt_en_4_2_4:
 	dc.b	'4-2-4',0                           	; 2ac08
 
+; text 21
 txt_en_select_formation:
 	dc.b	'SELECT FORMATION',0                	; 2ac0e
 
+; text 22
 txt_en_foul_by:
 	dc.b	'FOUL BY ',0                        	; 2ac1f
 
+; text 23
 txt_en_goal_kick:
 	dc.b	'GOAL KICK',0                       	; 2ac28
 
+; text 24
 txt_en_injury_time:
 	dc.b	'INJURY TIME',0                     	; 2ac32
 
+; text 25
 txt_en_full_time:
 	dc.b	'FULL TIME',0                       	; 2ac3e
 
+; text 26
 txt_en_half_time:
 	dc.b	'HALF TIME',0                       	; 2ac48
 
+; text 27
 txt_en_continue:
 	dc.b	'CONTINUE',0                        	; 2ac52
 
+; text 28
 txt_en_yellow_card:
 	dc.b	'YELLOW CARD! ',0                   	; 2ac5b
 
+; text 29
 txt_en_red_card:
 	dc.b	'RED CARD! ',0                      	; 2ac69
 
+; text 30
 txt_en_4_3_3:
 	dc.b	'4-3-3',0                           	; 2ac74
 
+; text 31
 txt_en_penalty:
 	dc.b	'PENALTY!',0                        	; 2ac7a
 
+; text 32
 txt_en_the_winners:
 	dc.b	'THE WINNERS',0                     	; 2ac83
 
+; text 33
 txt_en_a_draw:
 	dc.b	'A DRAW',0                          	; 2ac8f
 
+; text 34
 txt_en_select:
 	dc.b	'SELECT:',0                         	; 2ac96
 
+; text 35
 txt_en_play_again:
 	dc.b	'PLAY AGAIN',0                      	; 2ac9e
 
+; text 36
 txt_en_english:
 	dc.b	'ENGLISH',0                         	; 2aca9
 
+; text 37
 txt_en_espana:
 	dc.b	'ESPANA',0                          	; 2acb1
 
+; text 38
 txt_en_francais:
 	dc.b	'FRANCAIS',0                        	; 2acb8
 
+; text 39
 txt_en_deutsch:
 	dc.b	'DEUTSCH',0                         	; 2acc1
 
+; text 40
 txt_en_italiano:
 	dc.b	'ITALIANO',0                        	; 2acc9
 
+; text 41
 txt_en_4_4_2:
 	dc.b	'4-4-2',0                           	; 2acd2
 
+; text 42
 txt_en_5_3_2:
 	dc.b	'5-3-2',0                           	; 2acd8
 
+; text 43
 txt_en_player:
 	dc.b	'PLAYER ',0                         	; 2acde
 
+; text 44
 txt_en_load_league:
 	dc.b	'LOAD LEAGUE',0                     	; 2ace6
 
+; text 45
 txt_en_save_league:
 	dc.b	'SAVE LEAGUE',0                     	; 2acf2
 
+; text 46
 txt_en_insert_data_disk:
 	dc.b	'INSERT DATA DISK',0                	; 2acfe
 
+; text 47
 txt_en_insert_program_disk:
 	dc.b	'INSERT PROGRAM DISK',0             	; 2ad0f
 
+; text 48
 txt_en_press_f_b_when_ready:
 	dc.b	'PRESS F.B. WHEN READY',0           	; 2ad23
 
+; text 49
 txt_en_enter_filename:
 	dc.b	'ENTER FILENAME:',0                 	; 2ad39
 
+; text 50
 txt_en_referee:
 	dc.b	'REFEREE:',0                        	; 2ad49
 
+; text 51
 txt_en_quit:
 	dc.b	'QUIT',0                            	; 2ad52
 
+; text 52
 txt_en_done:
 	dc.b	'DONE',0                            	; 2ad57
 
+; text 53
 txt_en_goal:
 	dc.b	'GOAL! - ',0                        	; 2ad5c
 
+; text 54
 txt_en_corner_kick:
 	dc.b	'CORNER KICK',0                     	; 2ad65
 
+; text 55
 txt_en_throw_in:
 	dc.b	'THROW IN',0                        	; 2ad71
 
+; text 56
 txt_en_scorer:
 	dc.b	'SCORER - ',0                       	; 2ad7a
 
+; text 57
 txt_en_joystick_2:
 	dc.b	'JOYSTICK 2',0                      	; 2ad84
 
+; text 58
 txt_en_joystick_1:
 	dc.b	'JOYSTICK 1',0                      	; 2ad8f
 
+; text 59
 txt_en_computer:
 	dc.b	'COMPUTER',0                        	; 2ad9a
 
+; text 60
 txt_en_2_x_5_minutes:
 	dc.b	'2 X 5 MINUTES',0                   	; 2ada3
 
+; text 61
 txt_en_2_x_10_minutes:
 	dc.b	'2 X 10 MINUTES',0                  	; 2adb1
 
+; text 62
 txt_en_2_x_20_minutes:
 	dc.b	'2 X 20 MINUTES',0                  	; 2adc0
 
+; text 63
 txt_en_2_x_30_minutes:
 	dc.b	'2 X 30 MINUTES',0                  	; 2adcf
 
+; text 64
 txt_en_2_x_45_minutes:
 	dc.b	'2 X 45 MINUTES',0                  	; 2adde
 
+; text 65
 txt_en_conditions:
 	dc.b	'CONDITIONS',0                      	; 2aded
 
+; text 66
 txt_en_wind:
 	dc.b	'WIND',0                            	; 2adf8
 
+; text 67
 txt_en_u:
 	dc.b	'     u',0                          	; 2adfd
 
+; text 68
 txt_en_d:
 	dc.b	'     d',0                          	; 2ae04
 
+; text 69
 txt_en_l:
 	dc.b	'     l',0                          	; 2ae0b
 
+; text 70
 txt_en_r:
 	dc.b	'     r',0                          	; 2ae12
 
+; text 71
 txt_en_normal:
 	dc.b	'NORMAL',0                          	; 2ae19
 
+; text 72
 txt_en_artificial:
 	dc.b	'ARTIFICIAL',0                      	; 2ae20
 
+; text 73
 txt_en_hard:
 	dc.b	'HARD',0                            	; 2ae2b
 
+; text 74
 txt_en_wet:
 	dc.w	$5745,$5400                         	; 2ae30
 
+; text 75
 txt_en_soggy:
 	dc.b	'SOGGY',0                           	; 2ae34
 
+; text 76
 txt_en_random:
 	dc.b	'RANDOM',0                          	; 2ae3a
 
+; text 77
 txt_en_options_2:
 	dc.b	'OPTIONS',0                         	; 2ae41
 
+; text 78
 txt_en_wind_control:
 	dc.b	'WIND CONTROL',0                    	; 2ae49
 
+; text 79
 txt_en_ball_control:
 	dc.b	'BALL CONTROL',0                    	; 2ae56
 
+; text 80
 txt_en_league_level:
 	dc.b	'LEAGUE LEVEL',0                    	; 2ae63
 
+; text 81
 txt_en_shot_power:
 	dc.b	'SHOT POWER',0                      	; 2ae70
 
+; text 82
 txt_en_after_touch:
 	dc.b	'AFTER TOUCH',0                     	; 2ae7b
 
+; text 83
 txt_en_both:
 	dc.b	'BOTH',0                            	; 2ae87
 
+; text 84
 txt_en_off:
 	dc.w	$4f46,$4600                         	; 2ae8c
 
+; text 85
 txt_en_light:
 	dc.b	'LIGHT',0                           	; 2ae90
 
+; text 86
 txt_en_medium:
 	dc.b	'MEDIUM',0                          	; 2ae96
 
+; text 87
 txt_en_strong:
 	dc.b	'STRONG',0                          	; 2ae9d
 
+; text 88
 txt_en_crazy:
 	dc.b	'CRAZY',0                           	; 2aea4
 
+; text 89
 txt_en_pitch_type:
 	dc.b	'PITCH TYPE',0                      	; 2aeaa
 
+; text 90
 txt_en_normal_2:
 	dc.b	'NORMAL',0                          	; 2aeb5
 
+; text 91
 txt_en_wind_m_s:
 	dc.b	'WIND (M/S)',0                      	; 2aebc
 
+; text 92
 txt_en_blitz:
 	dc.b	'BLITZ',0                           	; 2aec7
 
+; text 93
 txt_en_lockout:
 	dc.b	'LOCKOUT',0                         	; 2aecd
 
+; text 94
 txt_en_falcon:
 	dc.b	'FALCON',0                          	; 2aed5
 
+; text 95
 txt_en_criscros:
 	dc.b	'CRISCROS',0                        	; 2aedc
 
+; text 96
 txt_en_insert:
 	dc.b	'INSERT',0                          	; 2aee5
 
+; text 97
 txt_en_extra_time:
 	dc.b	'EXTRA TIME',0                      	; 2aeec
 
+; text 0
 txt_es_kick_off:
 	dc.b	'KICK-OFF',0                        	; 2aef7
 
+; text 1
 txt_es_practice_skills:
 	dc.b	'PRACTICAR HABILIDADES',0           	; 2af00
 
+; text 2
 txt_es_practice_penalties:
 	dc.b	'PRACTICAR PENALTIS',0              	; 2af16
 
+; text 3
 txt_es_single_game:
 	dc.b	'JUEGO SIMPLE',0                    	; 2af29
 
+; text 4
 txt_es_league_competition:
 	dc.b	'COMPETICION DE LIGA',0             	; 2af36
 
+; text 5
 txt_es_match_length:
 	dc.b	'DURACION DEL PARTIDO',0            	; 2af4a
 
+; text 6
 txt_es_minutes:
 	dc.b	'MINUTOS',0                         	; 2af5f
 
+; text 7
 txt_es_options:
 	dc.b	'OPCIONES',0                        	; 2af67
 
+; text 8
 txt_es_up_pitch:
 	dc.b	'ARRISA DEL CAMPO',0                	; 2af70
 
+; text 9
 txt_es_down_pitch:
 	dc.b	'ABAJO DEL CAMPO',0                 	; 2af81
 
+; text 10
 txt_es_exit:
 	dc.b	'SALIDA',0                          	; 2af91
 
+; text 11
 txt_es_one_player:
 	dc.b	'UN JUGADOR',0                      	; 2af98
 
+; text 12
 txt_es_two_players:
 	dc.b	'DOS JUGADORES',0                   	; 2afa3
 
+; text 13
 txt_es_team_class:
 	dc.b	'CATEGORIA DEL CAMPO',0             	; 2afb1
 
+; text 14
 txt_es_international:
 	dc.b	'INTERNACIONAL',0                   	; 2afc5
 
+; text 15
 txt_es_national_league:
 	dc.b	'LIGA NACIONAL',0                   	; 2afd3
 
+; text 16
 txt_es_reserve_league:
 	dc.b	'LIGA DE RESERVA',0                 	; 2afe1
 
+; text 17
 txt_es_youth_league:
 	dc.b	'LIGA JUVENIL',0                    	; 2aff1
 
+; text 18
 txt_es_sunday_league:
 	dc.b	'LIGA DE DOMINGO',0                 	; 2affe
 
+; text 19
 txt_es_wins_the_toss:
 	dc.b	'GANA EL SORTEO',0                  	; 2b00e
 
+; text 20
 txt_es_4_2_4:
 	dc.b	'4-2-4',0                           	; 2b01d
 
+; text 21
 txt_es_select_formation:
 	dc.b	'SELECCIONAR FORMACION',0           	; 2b023
 
+; text 22
 txt_es_foul_by:
 	dc.b	'FALTA DEL ',0                      	; 2b039
 
+; text 23
 txt_es_goal_kick:
 	dc.b	'SAQUE DE PUERTA',0                 	; 2b044
 
+; text 24
 txt_es_injury_time:
 	dc.b	'TIEMPO DE LESION',0                	; 2b054
 
+; text 25
 txt_es_full_time:
 	dc.b	'TIEMPO TOTAL',0                    	; 2b065
 
+; text 26
 txt_es_half_time:
 	dc.b	'MEDIO TIEMPO',0                    	; 2b072
 
+; text 27
 txt_es_continue:
 	dc.b	'CONTINUAR',0                       	; 2b07f
 
+; text 28
 txt_es_yellow_card:
 	dc.b	'TARJETA AMARILLA! ',0              	; 2b089
 
+; text 29
 txt_es_red_card:
 	dc.b	'TARJETA ROJA! ',0                  	; 2b09c
 
+; text 30
 txt_es_4_3_3:
 	dc.b	'4-3-3',0                           	; 2b0ab
 
+; text 31
 txt_es_penalty:
 	dc.b	'PENALTY!',0                        	; 2b0b1
 
+; text 32
 txt_es_the_winners:
 	dc.b	'LOS GANADORES',0                   	; 2b0ba
 
+; text 33
 txt_es_a_draw:
 	dc.b	'UN EMPATE',0                       	; 2b0c8
 
+; text 34
 txt_es_select:
 	dc.b	'SELECCIONAR:',0                    	; 2b0d2
 
+; text 35
 txt_es_play_again:
 	dc.b	'JUGAR DE NUEVO',0                  	; 2b0df
 
+; text 36-41
 txt_es_english:
 	dc.b	'4-4-2',0                           	; 2b0ee
 
+; text 42
 txt_es_5_3_2:
 	dc.b	'5-3-2',0                           	; 2b0f4
 
+; text 43
 txt_es_player:
 	dc.b	'JUGADOR ',0                        	; 2b0fa
 
+; text 44
 txt_es_load_league:
 	dc.b	'CARGAR LIGA',0                     	; 2b103
 
+; text 45
 txt_es_save_league:
 	dc.b	'SALVAR LIGA',0                     	; 2b10f
 
+; text 46
 txt_es_insert_data_disk:
 	dc.b	'INSERTAR DATA DISC',0              	; 2b11b
 
+; text 47
 txt_es_insert_program_disk:
 	dc.b	'INSERTAR PROGRAM DISC',0           	; 2b12e
 
+; text 48
 txt_es_press_f_b_when_ready:
 	dc.b	'PRESIONA TECLA / B.F.',0           	; 2b144
 
+; text 49
 txt_es_enter_filename:
 	dc.b	'INTRODUCIR NOMBRE DE ARCHIVO',0    	; 2b15a
 
+; text 50
 txt_es_referee:
 	dc.b	'SU ARBITRO',0                      	; 2b177
 
+; text 51
 txt_es_quit:
 	dc.b	'ABANDONAR',0                       	; 2b182
 
+; text 52
 txt_es_done:
 	dc.b	'CONCLUIDO',0                       	; 2b18c
 
+; text 53
 txt_es_goal:
 	dc.b	'GOL! ',0                           	; 2b196
 
+; text 54
 txt_es_corner_kick:
 	dc.b	'SAQUE DE CORNER',0                 	; 2b19c
 
+; text 55
 txt_es_throw_in:
 	dc.b	'SAQUE DE BANDA',0                  	; 2b1ac
 
+; text 56
 txt_es_scorer:
 	dc.b	'MARCADOR - ',0                     	; 2b1bb
 
+; text 57
 txt_es_joystick_2:
 	dc.b	'JOYSTICK 2',0                      	; 2b1c7
 
+; text 58
 txt_es_joystick_1:
 	dc.b	'JOYSTICK 1',0                      	; 2b1d2
 
+; text 59
 txt_es_computer:
 	dc.b	'COMPUTER',0                        	; 2b1dd
 
+; text 60
 txt_es_2_x_5_minutes:
 	dc.b	'2 X 5 MINUTOS',0                   	; 2b1e6
 
+; text 61
 txt_es_2_x_10_minutes:
 	dc.b	'2 X 10 MINUTOS',0                  	; 2b1f4
 
+; text 62
 txt_es_2_x_20_minutes:
 	dc.b	'2 X 20 MINUTOS',0                  	; 2b203
 
+; text 63
 txt_es_2_x_30_minutes:
 	dc.b	'2 X 30 MINUTOS',0                  	; 2b212
 
+; text 64
 txt_es_2_x_45_minutes:
 	dc.b	'2 X 45 MINUTOS',0                  	; 2b221
 
+; text 65
 txt_es_conditions:
 	dc.b	'CONDICIONES',0                     	; 2b230
 
+; text 66
 txt_es_wind:
 	dc.b	'VIENTO',0                          	; 2b23c
 
+; text 67
 txt_es_u:
 	dc.b	'     u',0                          	; 2b243
 
+; text 68
 txt_es_d:
 	dc.b	'     d',0                          	; 2b24a
 
+; text 69
 txt_es_l:
 	dc.b	'     l',0                          	; 2b251
 
+; text 70
 txt_es_r:
 	dc.b	'     r',0                          	; 2b258
 
+; text 71
 txt_es_normal:
 	dc.b	'PISO NORMAL',0                     	; 2b25f
 
+; text 72
 txt_es_artificial:
 	dc.b	'PISO ARTIFICIAL',0                 	; 2b26b
 
+; text 73
 txt_es_hard:
 	dc.b	'PISO DURO',0                       	; 2b27b
 
+; text 74
 txt_es_wet:
 	dc.b	'PISO MOJADO',0                     	; 2b285
 
+; text 75
 txt_es_soggy:
 	dc.b	'PISO EMBARRADO',0                  	; 2b291
 
+; text 76
 txt_es_random:
 	dc.b	'SORTEO',0                          	; 2b2a0
 
+; text 77
 txt_es_options_2:
 	dc.b	'OPCIONES',0                        	; 2b2a7
 
+; text 78
 txt_es_wind_control:
 	dc.b	'CONTROL DEL VIENTO',0              	; 2b2b0
 
+; text 79
 txt_es_ball_control:
 	dc.b	'CONTROL DEL BALON',0               	; 2b2c3
 
+; text 80
 txt_es_league_level:
 	dc.b	'NIVEL DE LIGA',0                   	; 2b2d5
 
+; text 81
 txt_es_shot_power:
 	dc.b	'FUERZA DE TIRO',0                  	; 2b2e3
 
+; text 82
 txt_es_after_touch:
 	dc.b	'DIRECCION - ALTURA',0              	; 2b2f2
 
+; text 83
 txt_es_both:
 	dc.b	'AMBOS',0                           	; 2b305
 
+; text 84
 txt_es_off:
 	dc.b	'SIN VIENTO',0                      	; 2b30b
 
+; text 85
 txt_es_light:
 	dc.b	'VIENTO SUAVE',0                    	; 2b316
 
+; text 86
 txt_es_medium:
 	dc.b	'VIENTO NORMAL',0                   	; 2b323
 
+; text 87
 txt_es_strong:
 	dc.b	'VIENTO FUERTE',0                   	; 2b331
 
+; text 88
 txt_es_crazy:
 	dc.b	'VIENTO LOCO',0                     	; 2b33f
 
+; text 89
 txt_es_pitch_type:
 	dc.b	'TIPO DE CAMPO',0                   	; 2b34b
 
+; text 90
 txt_es_normal_2:
 	dc.b	'NORMAL',0                          	; 2b359
 
+; text 91
 txt_es_wind_m_s:
 	dc.b	'VIENTO (M/S)',0                    	; 2b360
 
+; text 92
 txt_es_blitz:
 	dc.b	'BLITZ',0                           	; 2b36d
 
+; text 93
 txt_es_lockout:
 	dc.b	'LOCKOUT',0                         	; 2b373
 
+; text 94
 txt_es_falcon:
 	dc.b	'FALCON',0                          	; 2b37b
 
+; text 95
 txt_es_criscros:
 	dc.b	'CRISCROS',0                        	; 2b382
 
+; text 96
 txt_es_insert:
 	dc.b	'INSERTAR',0                        	; 2b38b
 
+; text 97
 txt_es_extra_time:
 	dc.b	'EXTRA TIME',0                      	; 2b394
 
+; text 0
 txt_fr_kick_off:
 	dc.b	'KICK-OFF',0                        	; 2b39f
 
+; text 1
 txt_fr_practice_skills:
 	dc.b	'ENTRAINEMENT',0                    	; 2b3a8
 
+; text 2
 txt_fr_practice_penalties:
 	dc.b	'ENT. AUX PENALTIS',0               	; 2b3b5
 
+; text 3
 txt_fr_single_game:
 	dc.b	'JEU SIMPLE',0                      	; 2b3c7
 
+; text 4
 txt_fr_league_competition:
 	dc.b	'SAISON COMPLETE',0                 	; 2b3d2
 
+; text 5
 txt_fr_match_length:
 	dc.b	'DUREE DU MATCH',0                  	; 2b3e2
 
+; text 6
 txt_fr_minutes:
 	dc.b	'MINUTES',0                         	; 2b3f1
 
+; text 7
 txt_fr_options:
 	dc.b	'OPTIONS',0                         	; 2b3f9
 
+; text 8
 txt_fr_up_pitch:
 	dc.b	'HAUT DU TERRAIN',0                 	; 2b401
 
+; text 9
 txt_fr_down_pitch:
 	dc.b	'BAS DU TERRAIN',0                  	; 2b411
 
+; text 10
 txt_fr_exit:
 	dc.b	'SORTIE',0                          	; 2b420
 
+; text 11
 txt_fr_one_player:
 	dc.b	'UN JOUEUR',0                       	; 2b427
 
+; text 12
 txt_fr_two_players:
 	dc.b	'DEUX JOUEURS',0                    	; 2b431
 
+; text 13
 txt_fr_team_class:
 	dc.b	'NIVEAU DES EQUIPES',0              	; 2b43e
 
+; text 14
 txt_fr_international:
 	dc.b	'INTERNATIONAL',0                   	; 2b451
 
+; text 15
 txt_fr_national_league:
 	dc.b	'PREMIERE DIVISION',0               	; 2b45f
 
+; text 16
 txt_fr_reserve_league:
 	dc.b	'SECONDE DIVISION',0                	; 2b471
 
+; text 17
 txt_fr_youth_league:
 	dc.b	'EQUIPES JUNIORS',0                 	; 2b482
 
+; text 18
 txt_fr_sunday_league:
 	dc.b	'JOUEURS DU DIMANCHE',0             	; 2b492
 
+; text 19
 txt_fr_wins_the_toss:
 	dc.b	'GANGE LE TIRAGE',0                 	; 2b4a6
 
+; text 20
 txt_fr_4_2_4:
 	dc.b	'4-2-4',0                           	; 2b4b6
 
+; text 21
 txt_fr_select_formation:
 	dc.b	'CHOISIR SA FORMATION',0            	; 2b4bc
 
+; text 22
 txt_fr_foul_by:
 	dc.b	'FAUTE DU ',0                       	; 2b4d1
 
+; text 23
 txt_fr_goal_kick:
 	dc.b	'DEGAGEMENT DU GARDIEN DE BUT',0    	; 2b4db
 
+; text 24
 txt_fr_injury_time:
 	dc.b	'ARRETS DE JEU',0                   	; 2b4f8
 
+; text 25
 txt_fr_full_time:
 	dc.b	'FIN DE PARTIE',0                   	; 2b506
 
+; text 26
 txt_fr_half_time:
 	dc.b	'MI-TEMPS',0                        	; 2b514
 
+; text 27
 txt_fr_continue:
 	dc.b	'SUITE',0                           	; 2b51d
 
+; text 28
 txt_fr_yellow_card:
 	dc.b	'CARTON JAUNE! ',0                  	; 2b523
 
+; text 29
 txt_fr_red_card:
 	dc.b	'CARTON ROUGE! ',0                  	; 2b532
 
+; text 30
 txt_fr_4_3_3:
 	dc.b	'4-3-3',0                           	; 2b541
 
+; text 31
 txt_fr_penalty:
 	dc.b	'PENALTY!',0                        	; 2b547
 
+; text 32
 txt_fr_the_winners:
 	dc.b	'LES GAGNANTS',0                    	; 2b550
 
+; text 33
 txt_fr_a_draw:
 	dc.b	'MATCH NUL',0                       	; 2b55d
 
+; text 34
 txt_fr_select:
 	dc.b	'CHOISIR',0                         	; 2b567
 
+; text 35
 txt_fr_play_again:
 	dc.b	'REJOUER',0                         	; 2b56f
 
+; text 36-41
 txt_fr_english:
 	dc.b	'4-4-2',0                           	; 2b577
 
+; text 42
 txt_fr_5_3_2:
 	dc.b	'5-3-2',0                           	; 2b57d
 
+; text 43
 txt_fr_player:
 	dc.b	'JOUEUR ',0                         	; 2b583
 
+; text 44
 txt_fr_load_league:
 	dc.b	'CHARGE CHAMPIONNAT',0              	; 2b58b
 
+; text 45
 txt_fr_save_league:
 	dc.b	'SAUVE CHAMPIONNAT',0               	; 2b59e
 
+; text 46
 txt_fr_insert_data_disk:
 	dc.b	'INSERER LE DISQUE DATA',0          	; 2b5b0
 
+; text 47
 txt_fr_insert_program_disk:
 	dc.b	'INSERER LE DISQUE DU PROGRAMME',0  	; 2b5c7
 
+; text 48
 txt_fr_press_f_b_when_ready:
 	dc.b	'APPUYER BOUTON QUAND PRET',0       	; 2b5e6
 
+; text 49
 txt_fr_enter_filename:
 	dc.b	'ENTRER LE NOM DU FICHIER',0        	; 2b600
 
+; text 50
 txt_fr_referee:
 	dc.b	'VOTRE ARBITRE',0                   	; 2b619
 
+; text 51
 txt_fr_quit:
 	dc.b	'SORTIE',0                          	; 2b627
 
+; text 52
 txt_fr_done:
 	dc.b	'TERMINE',0                         	; 2b62e
 
+; text 53
 txt_fr_goal:
 	dc.b	'BUT! ',0                           	; 2b636
 
+; text 54
 txt_fr_corner_kick:
 	dc.b	'CORNER',0                          	; 2b63c
 
+; text 55
 txt_fr_throw_in:
 	dc.b	'TOUCHE',0                          	; 2b643
 
+; text 56
 txt_fr_scorer:
 	dc.b	'BUTTEUR - ',0                      	; 2b64a
 
+; text 57
 txt_fr_joystick_2:
 	dc.b	'JOYSTICK 2',0                      	; 2b655
 
+; text 58
 txt_fr_joystick_1:
 	dc.b	'JOYSTICK 1',0                      	; 2b660
 
+; text 59
 txt_fr_computer:
 	dc.b	'COMPUTER',0                        	; 2b66b
 
+; text 60
 txt_fr_2_x_5_minutes:
 	dc.b	'2 X 5 MINUTES',0                   	; 2b674
 
+; text 61
 txt_fr_2_x_10_minutes:
 	dc.b	'2 X 10 MINUTES',0                  	; 2b682
 
+; text 62
 txt_fr_2_x_20_minutes:
 	dc.b	'2 X 20 MINUTES',0                  	; 2b691
 
+; text 63
 txt_fr_2_x_30_minutes:
 	dc.b	'2 X 30 MINUTES',0                  	; 2b6a0
 
+; text 64
 txt_fr_2_x_45_minutes:
 	dc.b	'2 X 45 MINUTES',0                  	; 2b6af
 
+; text 65
 txt_fr_conditions:
 	dc.b	'CONDITIONS',0                      	; 2b6be
 
+; text 66
 txt_fr_wind:
 	dc.b	'VENT',0                            	; 2b6c9
 
+; text 67
 txt_fr_u:
 	dc.b	'     u',0                          	; 2b6ce
 
+; text 68
 txt_fr_d:
 	dc.b	'     d',0                          	; 2b6d5
 
+; text 69
 txt_fr_l:
 	dc.b	'     l',0                          	; 2b6dc
 
+; text 70
 txt_fr_r:
 	dc.b	'     r',0                          	; 2b6e3
 
+; text 71
 txt_fr_normal:
 	dc.b	'TERRAIN NORMAL',0                  	; 2b6ea
 
+; text 72
 txt_fr_artificial:
 	dc.b	'GAZON ARTIFICIEL',0                	; 2b6f9
 
+; text 73
 txt_fr_hard:
 	dc.b	'SOL SEC',0                         	; 2b70a
 
+; text 74
 txt_fr_wet:
 	dc.b	'SOL HUMIDE',0                      	; 2b712
 
+; text 75
 txt_fr_soggy:
 	dc.b	'SOL DETREMPE',0                    	; 2b71d
 
+; text 76
 txt_fr_random:
 	dc.b	'HASARD',0                          	; 2b72a
 
+; text 77
 txt_fr_options_2:
 	dc.b	'OPTIONS',0                         	; 2b731
 
+; text 78
 txt_fr_wind_control:
 	dc.b	'CONTROLE DU VENT',0                	; 2b739
 
+; text 79
 txt_fr_ball_control:
 	dc.b	'CONTROLE DE LA BALLE',0            	; 2b74a
 
+; text 80
 txt_fr_league_level:
 	dc.b	'NIVEAU DU CHAMPIONNAT',0           	; 2b75f
 
+; text 81
 txt_fr_shot_power:
 	dc.b	'PUISSANCE DE TIR',0                	; 2b775
 
+; text 82
 txt_fr_after_touch:
 	dc.b	'DIRECTION - HAUTEUR',0             	; 2b786
 
+; text 83
 txt_fr_both:
 	dc.w	$4c45,$5320,$4455,$4558             	; 2b79a
 
+; text 84
 txt_fr_off:
 	dc.b	'VENT ARRETE',0                     	; 2b7a2
 
+; text 85
 txt_fr_light:
 	dc.b	'VENT LEGER',0                      	; 2b7ae
 
+; text 86
 txt_fr_medium:
 	dc.b	'VENT MOYEN',0                      	; 2b7b9
 
+; text 87
 txt_fr_strong:
 	dc.b	'VENT FORT',0                       	; 2b7c4
 
+; text 88
 txt_fr_crazy:
 	dc.b	'VENT VIOLENT',0                    	; 2b7ce
 
+; text 89
 txt_fr_pitch_type:
 	dc.b	'TYPE DU TERRAIN',0                 	; 2b7db
 
+; text 90
 txt_fr_normal_2:
 	dc.b	'NORMAL',0                          	; 2b7eb
 
+; text 91
 txt_fr_wind_m_s:
 	dc.b	'VENT (M/S)',0                      	; 2b7f2
 
+; text 92
 txt_fr_blitz:
 	dc.b	'BLITZ',0                           	; 2b7fd
 
+; text 93
 txt_fr_lockout:
 	dc.b	'LOCKOUT',0                         	; 2b803
 
+; text 94
 txt_fr_falcon:
 	dc.b	'FALCON',0                          	; 2b80b
 
+; text 95
 txt_fr_criscros:
 	dc.b	'CRISCROS',0                        	; 2b812
 
+; text 96
 txt_fr_insert:
 	dc.b	'INSERER',0                         	; 2b81b
 
+; text 97
 txt_fr_extra_time:
 	dc.b	'EXTRA TIME',0                      	; 2b823
 
+; text 0
 txt_de_kick_off:
 	dc.b	'KICK-OFF',0                        	; 2b82e
 
+; text 1
 txt_de_practice_skills:
 	dc.b	'SPIEL TRAINING',0                  	; 2b837
 
+; text 2
 txt_de_practice_penalties:
 	dc.b	'ELFMETER TRAINING',0               	; 2b846
 
+; text 3
 txt_de_single_game:
 	dc.b	'EINZELSPIEL',0                     	; 2b858
 
+; text 4
 txt_de_league_competition:
 	dc.b	'LIGA MODUS',0                      	; 2b864
 
+; text 5
 txt_de_match_length:
 	dc.b	'SPIELLANGE',0                      	; 2b86f
 
+; text 6
 txt_de_minutes:
 	dc.b	'OPTIONEN',0                        	; 2b87a
 
+; text 7
 txt_de_options:
 	dc.b	'MINUTEN',0                         	; 2b883
 
+; text 8
 txt_de_up_pitch:
 	dc.b	'NACH OBEN',0                       	; 2b88b
 
+; text 9
 txt_de_down_pitch:
 	dc.b	'NACH UNTEN',0                      	; 2b895
 
+; text 10
 txt_de_exit:
 	dc.b	'ENDE',0                            	; 2b8a0
 
+; text 11
 txt_de_one_player:
 	dc.b	'EIN SPIELER',0                     	; 2b8a5
 
+; text 12
 txt_de_two_players:
 	dc.b	'ZWEI SPIELER',0                    	; 2b8b1
 
+; text 13
 txt_de_team_class:
 	dc.b	'EINSTUFUNG',0                      	; 2b8be
 
+; text 14
 txt_de_international:
 	dc.b	'INTERNATIONAL',0                   	; 2b8c9
 
+; text 15
 txt_de_national_league:
 	dc.b	'BUNDESLIGA',0                      	; 2b8d7
 
+; text 16
 txt_de_reserve_league:
 	dc.b	'AMATEUR',0                         	; 2b8e2
 
+; text 17
 txt_de_youth_league:
 	dc.b	'JUGEND',0                          	; 2b8ea
 
+; text 18
 txt_de_sunday_league:
 	dc.b	'KREISLIGA',0                       	; 2b8f1
 
+; text 19
 txt_de_wins_the_toss:
 	dc.b	'GEWINNT WAHL',0                    	; 2b8fb
 
+; text 20
 txt_de_4_2_4:
 	dc.b	'4-2-4',0                           	; 2b908
 
+; text 21
 txt_de_select_formation:
 	dc.b	'WAHLE FORMATION',0                 	; 2b90e
 
+; text 22
 txt_de_foul_by:
 	dc.b	'FOUL VON ',0                       	; 2b91e
 
+; text 23
 txt_de_goal_kick:
 	dc.b	'TORABSTOSS',0                      	; 2b928
 
+; text 24
 txt_de_injury_time:
 	dc.b	'NACHSPIELZEIT',0                   	; 2b933
 
+; text 25
 txt_de_full_time:
 	dc.b	'SPIELENDE',0                       	; 2b941
 
+; text 26
 txt_de_half_time:
 	dc.b	'HALBZEIT',0                        	; 2b94b
 
+; text 27
 txt_de_continue:
 	dc.b	'WEITER',0                          	; 2b954
 
+; text 28
 txt_de_yellow_card:
 	dc.b	'GELBE KARTE! ',0                   	; 2b95b
 
+; text 29
 txt_de_red_card:
 	dc.b	'ROTE KARTE! ',0                    	; 2b969
 
+; text 30
 txt_de_4_3_3:
 	dc.b	'4-3-3',0                           	; 2b976
 
+; text 31
 txt_de_penalty:
 	dc.b	'ELFMETER!',0                       	; 2b97c
 
+; text 32
 txt_de_the_winners:
 	dc.b	'GEWINNER',0                        	; 2b986
 
+; text 33
 txt_de_a_draw:
 	dc.b	'UNENTSCHIEDEN',0                   	; 2b98f
 
+; text 34
 txt_de_select:
 	dc.b	'WAHLE',0                           	; 2b99d
 
+; text 35
 txt_de_play_again:
 	dc.b	'NEUS SPIEL',0                      	; 2b9a3
 
+; text 36-41
 txt_de_english:
 	dc.b	'4-4-2',0                           	; 2b9ae
 
+; text 42
 txt_de_5_3_2:
 	dc.b	'5-3-2',0                           	; 2b9b4
 
+; text 43
 txt_de_player:
 	dc.b	'SPIELER ',0                        	; 2b9ba
 
+; text 44
 txt_de_load_league:
 	dc.b	'LADA LIGA',0                       	; 2b9c3
 
+; text 45
 txt_de_save_league:
 	dc.b	'LIGASPIEL SPEICHERN',0             	; 2b9cd
 
+; text 46
 txt_de_insert_data_disk:
 	dc.b	'DATEI DISKETTE EILEGEN',0          	; 2b9e1
 
+; text 47
 txt_de_insert_program_disk:
 	dc.b	'PROGRAM DISKETTE EINLEGEN',0       	; 2b9f8
 
+; text 48
 txt_de_press_f_b_when_ready:
 	dc.b	'WENN SPIELBEREIT TASTE/FEUERKNOP DRUKEN',0	; 2ba12
 
+; text 49
 txt_de_enter_filename:
 	dc.b	'NAME DER DATEI',0                  	; 2ba3a
 
+; text 50
 txt_de_referee:
 	dc.b	'SCHIEDSRICHTER',0                  	; 2ba49
 
+; text 51
 txt_de_quit:
 	dc.b	'ENDE',0                            	; 2ba58
 
+; text 52
 txt_de_done:
 	dc.b	'ENDE',0                            	; 2ba5d
 
+; text 53
 txt_de_goal:
 	dc.b	'TOR! - ',0                         	; 2ba62
 
+; text 54
 txt_de_corner_kick:
 	dc.b	'ECKBALL',0                         	; 2ba6a
 
+; text 55
 txt_de_throw_in:
 	dc.b	'EINWURF',0                         	; 2ba72
 
+; text 56
 txt_de_scorer:
 	dc.b	'TORSCHUTZE- ',0                    	; 2ba7a
 
+; text 57
 txt_de_joystick_2:
 	dc.b	'JOYSTICK 2',0                      	; 2ba87
 
+; text 58
 txt_de_joystick_1:
 	dc.b	'JOYSTICK 1',0                      	; 2ba92
 
+; text 59
 txt_de_computer:
 	dc.b	'COMPUTER',0                        	; 2ba9d
 
+; text 60
 txt_de_2_x_5_minutes:
 	dc.b	'2 X 5 MINUTEN',0                   	; 2baa6
 
+; text 61
 txt_de_2_x_10_minutes:
 	dc.b	'2 X 10 MINUTEN',0                  	; 2bab4
 
+; text 62
 txt_de_2_x_20_minutes:
 	dc.b	'2 X 20 MINUTEN',0                  	; 2bac3
 
+; text 63
 txt_de_2_x_30_minutes:
 	dc.b	'2 X 30 MINUTEN',0                  	; 2bad2
 
+; text 64
 txt_de_2_x_45_minutes:
 	dc.b	'2 X 45 MINUTEN',0                  	; 2bae1
 
+; text 65
 txt_de_conditions:
 	dc.b	'BEDINGUNGEN',0                     	; 2baf0
 
+; text 66
 txt_de_wind:
 	dc.b	'WIND',0                            	; 2bafc
 
+; text 67
 txt_de_u:
 	dc.b	'     u',0                          	; 2bb01
 
+; text 68
 txt_de_d:
 	dc.b	'     d',0                          	; 2bb08
 
+; text 69
 txt_de_l:
 	dc.b	'     l',0                          	; 2bb0f
 
+; text 70
 txt_de_r:
 	dc.b	'     r',0                          	; 2bb16
 
+; text 71
 txt_de_normal:
 	dc.b	'NORMAL',0                          	; 2bb1d
 
+; text 72
 txt_de_artificial:
 	dc.b	'KUNSTRASEN',0                      	; 2bb24
 
+; text 73
 txt_de_hard:
 	dc.b	'HART',0                            	; 2bb2f
 
+; text 74
 txt_de_wet:
 	dc.b	'NASS',0                            	; 2bb34
 
+; text 75
 txt_de_soggy:
 	dc.b	'KLITSCHIG',0                       	; 2bb39
 
+; text 76
 txt_de_random:
 	dc.b	'ZUFALLSWHAL',0                     	; 2bb43
 
+; text 77
 txt_de_options_2:
 	dc.b	'OPTIONEN',0                        	; 2bb4f
 
+; text 78
 txt_de_wind_control:
 	dc.b	'WIND',0                            	; 2bb58
 
+; text 79
 txt_de_ball_control:
 	dc.b	'SPIEL AM BALL',0                   	; 2bb5d
 
+; text 80
 txt_de_league_level:
 	dc.b	'LIGA LEVEL',0                      	; 2bb6b
 
+; text 81
 txt_de_shot_power:
 	dc.b	'SCHUSSKRAFT',0                     	; 2bb76
 
+; text 82
 txt_de_after_touch:
 	dc.b	'RICHTUNG UNT HOHE',0               	; 2bb82
 
+; text 83
 txt_de_both:
 	dc.b	'BEIDES',0                          	; 2bb94
 
+; text 84
 txt_de_off:
 	dc.b	$41,$55,$53,$00                     	; 2bb9b
 
+; text 85
 txt_de_light:
 	dc.b	'LEICHT',0                          	; 2bb9f
 
+; text 86
 txt_de_medium:
 	dc.b	'MITTELSTARK',0                     	; 2bba6
 
+; text 87
 txt_de_strong:
 	dc.b	'STARK',0                           	; 2bbb2
 
+; text 88
 txt_de_crazy:
 	dc.b	'IRRSINNIG',0                       	; 2bbb8
 
+; text 89
 txt_de_pitch_type:
 	dc.b	'PLATZTYPE',0                       	; 2bbc2
 
+; text 90
 txt_de_normal_2:
 	dc.b	'NORMAL',0                          	; 2bbcc
 
+; text 91
 txt_de_wind_m_s:
 	dc.b	'WIND (M/S)',0                      	; 2bbd3
 
+; text 92
 txt_de_blitz:
 	dc.b	'BLITZ',0                           	; 2bbde
 
+; text 93
 txt_de_lockout:
 	dc.b	'LOCKOUT',0                         	; 2bbe4
 
+; text 94
 txt_de_falcon:
 	dc.b	'FALCON',0                          	; 2bbec
 
+; text 95
 txt_de_criscros:
 	dc.b	'CRISCROS',0                        	; 2bbf3
 
+; text 96
 txt_de_insert:
 	dc.b	'EILEGEN',0                         	; 2bbfc
 
+; text 97
 txt_de_extra_time:
 	dc.b	'EXTRA TIME',0                      	; 2bc04
 
+; text 0
 txt_it_kick_off:
 	dc.b	'KICK-OFF',0                        	; 2bc0f
 
+; text 1
 txt_it_practice_skills:
 	dc.b	$50                                 	; 2bc18
 	dc.b	$52                                 	; 2bc19
@@ -1657,24 +2042,31 @@ txt_it_practice_skills:
 	dc.b	$4c                                 	; 2bc21
 	dc.b	$49,$54,$41,$27,$00                 	; 2bc22
 
+; text 2
 txt_it_practice_penalties:
 	dc.b	'PROVA RIGORI',0                    	; 2bc27
 
+; text 3
 txt_it_single_game:
 	dc.b	'GIOCO SINGOLO',0                   	; 2bc34
 
+; text 4
 txt_it_league_competition:
 	dc.b	'TORNEO COMPETIZIONE',0             	; 2bc42
 
+; text 5
 txt_it_match_length:
 	dc.b	'DURATA PARTITA',0                  	; 2bc56
 
+; text 6
 txt_it_minutes:
 	dc.b	'MINUTI',0                          	; 2bc65
 
+; text 7
 txt_it_options:
 	dc.b	'OPZIONI',0                         	; 2bc6c
 
+; text 8
 txt_it_up_pitch:
 	dc.b	$56                                 	; 2bc74
 	dc.b	$45                                 	; 2bc75
@@ -1686,126 +2078,167 @@ txt_it_up_pitch:
 	dc.b	$27                                 	; 2bc7b
 	dc.b	'ALTO',0                            	; 2bc7c
 
+; text 9
 txt_it_down_pitch:
 	dc.b	'VERSO IL BASSO',0                  	; 2bc81
 
+; text 10
 txt_it_exit:
 	dc.b	'ESCI',0                            	; 2bc90
 
+; text 11
 txt_it_one_player:
 	dc.b	'UN GIOCATORE',0                    	; 2bc95
 
+; text 12
 txt_it_two_players:
 	dc.b	'DUE GIOCATORI',0                   	; 2bca2
 
+; text 13
 txt_it_team_class:
 	dc.b	'CLASSE SQUADRA',0                  	; 2bcb0
 
+; text 14
 txt_it_international:
 	dc.b	'NAZIONALE',0                       	; 2bcbf
 
+; text 15
 txt_it_national_league:
 	dc.b	'SERIE A',0                         	; 2bcc9
 
+; text 16
 txt_it_reserve_league:
 	dc.b	'SERIE B',0                         	; 2bcd1
 
+; text 17
 txt_it_youth_league:
 	dc.b	'SERIE C',0                         	; 2bcd9
 
+; text 18
 txt_it_sunday_league:
 	dc.b	'INTERREGIONALE',0                  	; 2bce1
 
+; text 19
 txt_it_wins_the_toss:
 	dc.b	'VINCE LA SCELTA',0                 	; 2bcf0
 
+; text 20
 txt_it_4_2_4:
 	dc.b	'4-2-4',0                           	; 2bd00
 
+; text 21
 txt_it_select_formation:
 	dc.b	'SCELTA FORMATIONE',0               	; 2bd06
 
+; text 22
 txt_it_foul_by:
 	dc.b	'FALLO DEL ',0                      	; 2bd18
 
+; text 23
 txt_it_goal_kick:
 	dc.b	'RIMESSA DAL FONDO',0               	; 2bd23
 
+; text 24
 txt_it_injury_time:
 	dc.b	'TEMPO DI RECUPERO',0               	; 2bd35
 
+; text 25
 txt_it_full_time:
 	dc.b	'FINE DE LA PARTITA',0              	; 2bd47
 
+; text 26
 txt_it_half_time:
 	dc.b	'FINE DEL PRIMO TEMPO',0            	; 2bd5a
 
+; text 27
 txt_it_continue:
 	dc.b	'CONTINUA',0                        	; 2bd6f
 
+; text 28
 txt_it_yellow_card:
 	dc.b	'CARTELLINO GAILLO!',0              	; 2bd78
 
+; text 29
 txt_it_red_card:
 	dc.b	'CARTELLINO ROSSO!',0               	; 2bd8b
 
+; text 30
 txt_it_4_3_3:
 	dc.b	'4-3-3',0                           	; 2bd9d
 
+; text 31
 txt_it_penalty:
 	dc.b	'RIGORE',0                          	; 2bda3
 
+; text 32
 txt_it_the_winners:
 	dc.b	'VINCITORE',0                       	; 2bdaa
 
+; text 33
 txt_it_a_draw:
 	dc.b	'UN PAREGGIO',0                     	; 2bdb4
 
+; text 34
 txt_it_select:
 	dc.b	'SCEGLI',0                          	; 2bdc0
 
+; text 35
 txt_it_play_again:
 	dc.b	'GIOCA ANCORA',0                    	; 2bdc7
 
+; text 36-41
 txt_it_english:
 	dc.b	'4-4-2',0                           	; 2bdd4
 
+; text 42
 txt_it_5_3_2:
 	dc.b	'5-3-2',0                           	; 2bdda
 
+; text 43
 txt_it_player:
 	dc.b	'GIOCATORE ',0                      	; 2bde0
 
+; text 44
 txt_it_load_league:
 	dc.b	'LEGGI TORNEO',0                    	; 2bdeb
 
+; text 45
 txt_it_save_league:
 	dc.b	'SALVA TORNEO',0                    	; 2bdf8
 
+; text 46
 txt_it_insert_data_disk:
 	dc.b	'PREGO INSERIRE DISCO DATI',0       	; 2be05
 
+; text 47
 txt_it_insert_program_disk:
 	dc.b	'PREGO INSERIRE DSICO PROGRAMMA',0  	; 2be1f
 
+; text 48
 txt_it_press_f_b_when_ready:
 	dc.b	'PREMERE TASTO FOUCO QUANDO PRONTO',0	; 2be3e
 
+; text 49
 txt_it_enter_filename:
 	dc.b	'INSERIRE NOME',0                   	; 2be60
 
+; text 50
 txt_it_referee:
 	dc.b	'ARBITRO',0                         	; 2be6e
 
+; text 51
 txt_it_quit:
 	dc.b	'FINE',0                            	; 2be76
 
+; text 52
 txt_it_done:
 	dc.b	'FINITO',0                          	; 2be7b
 
+; text 53
 txt_it_goal:
 	dc.b	'GOAL! ',0                          	; 2be82
 
+; text 54
 txt_it_corner_kick:
 	dc.b	$43                                 	; 2be89
 	dc.b	$41                                 	; 2be8a
@@ -1818,32 +2251,42 @@ txt_it_corner_kick:
 	dc.b	$27                                 	; 2be91
 	dc.b	'ANGALO',0                          	; 2be92
 
+; text 55
 txt_it_throw_in:
 	dc.b	'RIMESSA LATERALE',0                	; 2be99
 
+; text 56
 txt_it_scorer:
 	dc.b	'MARCATORE - ',0                    	; 2beaa
 
+; text 57
 txt_it_joystick_2:
 	dc.b	'JOYSTICK 2',0                      	; 2beb7
 
+; text 58
 txt_it_joystick_1:
 	dc.b	'JOYSTICK 1',0                      	; 2bec2
 
+; text 59
 txt_it_computer:
 	dc.b	'COMPUTER',0                        	; 2becd
 
+; text 60
 txt_it_2_x_5_minutes:
 	dc.b	'2 X 5 MINUTI',0                    	; 2bed6
 
+; text 61
 txt_it_2_x_10_minutes:
 	dc.b	'2 X 10 MINUTI',0                   	; 2bee3
 
+; text 62
 txt_it_2_x_20_minutes:
 	dc.b	'2 X 20 MINUTI',0                   	; 2bef1
 
+; text 63
 txt_it_2_x_30_minutes:
 	dc.b	'2 X 30 MINUTI',0                   	; 2beff
 
+; text 64
 txt_it_2_x_45_minutes:
 	dc.b	$32,$20,$58,$20,$34                 	; 2bf0d

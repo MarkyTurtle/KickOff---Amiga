@@ -1,30 +1,41 @@
 ; engine_vars.s - floppy variables, left-over data, shared game block
 
 
+; Not used here: belonged to the original's loader
 disk_unit:
 	dc.w	$0000                               	; 2871a
 
+; Not used here: belonged to the original's loader
 disk_sectors_left:
 	dc.w	$0000                               	; 2871c
 
+; Not used here: belonged to the original's loader
 disk_write_flag:
 	dc.w	$0000                               	; 2871e
 
+; Not used here: belonged to the original's loader
 disk_sector_data:
 	dc.w	$0000,$0000                         	; 28720
 
+; Not used here: belonged to the original's loader
 disk_raw_track:
 	dc.w	$0000,$0000                         	; 28724
 
+; Not used here: belonged to the original's loader
 disk_track:
 	dc.w	$0000                               	; 28728
 
+; Not used here: belonged to the original's loader
 disk_first_sector:
 	dc.w	$0000                               	; 2872a
 
-; where each drive's head is, -1 = unknown
+; Not used here: belonged to the original's loader
 disk_unit_track:
-	dc.w	$ffff,$ffff,$ffff,$ffff,$6000,$00ba,$0000,$0000	; 2872c
+	dc.w	$ffff,$ffff,$ffff,$ffff             	; 2872c
+
+; Copy-protection code, left as plain bytes. Nothing in this program refers to it
+disk_check_leftover:
+	dc.w	$6000,$00ba,$0000,$0000             	; 28734
 	dcb.b	162,0                               	; 2873c
 	dc.w	$ffff,$ffff,$0000,$0001,$0000,$0000,$0000,$0000	; 287de
 	dc.w	$0000,$2f0e,$4dfa,$ff8a,$48d6,$ffff,$4dee,$0040	; 287ee
@@ -111,6 +122,7 @@ disk_unit_track:
 	dc.w	$0000,$0008,$4cfa,$7fff,$fa78,$4e73,$4e75,$6466	; 28cfe
 	dc.w	$303a                               	; 28d0e
 
+; Name typed at LOAD and SAVE LEAGUE, up to 15 letters and a 0
 league_file_name:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 28d10
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 28d20
@@ -127,21 +139,27 @@ game_block:
 frame_hook:
 	dc.w	$0000,$0000                         	; 28d44
 
+; Address of the bitmap that is drawn into now
 players_layer:
 	dc.w	$0000,$0000                         	; 28d48
 
+; 1 = PRACTICE SKILLS: one team, no whistle, no crowd
 practice_mode:
 	dc.w	$0000                               	; 28d4c
 
+; Team record, 56 bytes: see docs/DATA.md
 team_a:
 	dcb.b	56,0                                	; 28d4e
 
+; The same for the other team
 team_b:
 	dcb.b	56,0                                	; 28d86
 
+; Goals of team A
 score_a:
 	dc.w	$0000                               	; 28dbe
 
+; Goals of team B
 score_b:
 	dc.w	$0000                               	; 28dc0
 
@@ -149,18 +167,23 @@ score_b:
 joystick_a:
 	dc.w	$0000,$0000                         	; 28dc2
 
+; The same for team B
 joystick_b:
 	dc.w	$0000,$0000                         	; 28dc6
 
+; 0 = 4-2-4, 1 = 4-3-3, 2 = 4-4-2, 3 = 5-3-2
 formation_a:
 	dc.w	$0000                               	; 28dca
 
+; The same for team B
 formation_b:
 	dc.w	$0000                               	; 28dcc
 
+; Shirt colour, $RGB
 colour_a:
 	dc.w	$0000                               	; 28dce
 
+; Shirt colour of team B
 colour_b:
 	dc.w	$0000                               	; 28dd0
 
@@ -172,57 +195,75 @@ ends_swapped:
 kick_off_team:
 	dc.w	$0000                               	; 28dd4
 
+; Frames played, counting on through the second half
 match_clock:
 	dc.w	$0000,$0000                         	; 28dd6
 
+; match_clock at which this half ends
 match_end_time:
 	dc.w	$0000,$0000                         	; 28dda
 
+; Frames lost to free kicks, added at the end of the half
 injury_time:
 	dc.w	$0000,$0000                         	; 28dde
 
+; 0 = the clock stands still
 clock_running:
 	dc.w	$0000                               	; 28de2
 
+; 1 = leave the match loop
 match_over:
 	dc.w	$0000                               	; 28de4
 
+; Team that touched the ball last
 last_team:
 	dc.w	$0000,$0000                         	; 28de6
 
+; The other one: gets the throw-in or corner
 other_team:
 	dc.w	$0000,$0000                         	; 28dea
 
+; Player who touched the ball last
 last_player:
 	dc.w	$0000,$0000                         	; 28dee
 
+; 1 = a foul has been given and not yet dealt with
 foul_flag:
 	dc.w	$0000                               	; 28df2
 
+; Where the foul was
 foul_x:
 	dc.w	$0000                               	; 28df4
 
+; See foul_x
 foul_y:
 	dc.w	$0000                               	; 28df6
 
+; Gets the free kick
 fouled_team:
 	dc.w	$0000,$0000                         	; 28df8
 
+; The other one
 fouling_team:
 	dc.w	$0000,$0000                         	; 28dfc
 
+; Takes the free kick
 fouled_player:
 	dc.w	$0000,$0000                         	; 28e00
 
+; Gets the card
 fouling_player:
 	dc.w	$0000,$0000                         	; 28e04
 
+; 8 colours for the players' layer. Room for 16
 player_palette:
 	dcb.b	32,0                                	; 28e08
 
+; Speed of the air, 16.16. A ball in the air is dragged towards it
 wind_x:
 	dc.w	$0000,$0000                         	; 28e28
 
+; See wind_x
 wind_y:
 	dc.w	$0000,$0000                         	; 28e2c
 
@@ -230,18 +271,29 @@ wind_y:
 last_kicker:
 	dc.w	$0000,$0000                         	; 28e30
 
+; 1 = PRACTICE PENALTIES
 practice_penalties:
-	dc.w	$0000,$0040,$0700,$0500,$0770,$0750,$0007,$0005	; 28e34
+	dc.w	$0000                               	; 28e34
+
+; Left over, never read: three palettes
+old_palettes:
+	dc.w	$0040,$0700,$0500,$0770,$0750,$0007,$0005	; 28e36
 	dc.w	$0000,$0777,$0700,$0500,$0770,$0750,$0007,$0005	; 28e44
 	dc.w	$0000,$0000,$0777,$0006,$0750,$0777,$0777,$0777	; 28e54
 	dc.w	$0777,$0777,$0777,$0777,$0777,$0777,$0777,$0777	; 28e64
-	dc.w	$0777,$0000,$0000,$0000,$0001,$ffff,$0000,$ffff	; 28e74
+	dc.w	$0777,$0000,$0000,$0000             	; 28e74
+
+; Left over, never read: (x, y) steps of one pixel, a 3 x 3 table for a joystick
+old_direction_steps:
+	dc.w	$0001,$ffff,$0000,$ffff             	; 28e7c
 	dc.w	$ffff,$ffff,$0001,$0000,$0000,$0000,$ffff,$0000	; 28e84
 	dc.w	$0001,$0001,$0000,$0001,$ffff,$0001 	; 28e94
 
+; The first 256 lines of the player pictures
 file_player_sheet1:
 	dc.b	'FBGRAPH.NEW',0                     	; 28ea0
 
+; The rest
 file_player_sheet2:
 	dc.b	'FBGRAPH2.NEW',0                    	; 28eac
 	dc.b	$00,$00,$00                         	; 28eb9
@@ -262,5 +314,6 @@ font_symbols:
 	dc.b	$27                                 	; 28ec7
 	dc.b	'/\=?_.*!: #',0                     	; 28ec8
 
+; All three fonts in one picture
 file_fonts:
 	dc.b	'FONTS.BL3',0                       	; 28ed4

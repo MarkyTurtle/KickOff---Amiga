@@ -3,19 +3,20 @@
 
 
 team_set_state:
-	movea.l	0(a2),a2                            	; 21c10
+	movea.l	tm_players(a2),a2                   	; 21c10
 	move.w	#$a,d1                              	; 21c14
 
 loc_21c18:
-	tst.w	$c(a2)                              	; 21c18
+	tst.w	pl_state(a2)                        	; 21c18
 	beq.w	loc_21c24                           	; 21c1c
-	move.w	d0,$c(a2)                           	; 21c20
+	move.w	d0,pl_state(a2)                     	; 21c20
 
 loc_21c24:
-	adda.l	#$172,a2                            	; 21c24
+	adda.l	#pl_sizeof,a2                       	; 21c24
 	dbra	d1,loc_21c18                        	; 21c2a
 	rts	                                    	; 21c2e
 
+; Turns A5 towards the ball
 face_ball:
 	move.w	ball_x,d0                           	; 21c30
 	move.w	ball_y,d1                           	; 21c36
@@ -24,8 +25,8 @@ face_ball:
 goal_direction_zone:
 	moveq	#0,d4                               	; 21c3c
 	moveq	#0,d5                               	; 21c3e
-	sub.w	0(a5),d0                            	; 21c40
-	sub.w	$4(a5),d1                           	; 21c44
+	sub.w	pl_x(a5),d0                         	; 21c40
+	sub.w	pl_y(a5),d1                         	; 21c44
 	move.w	d0,d2                               	; 21c48
 	move.w	d1,d3                               	; 21c4a
 	tst.w	d2                                  	; 21c4c
@@ -91,9 +92,9 @@ loc_21cbc:
 	lsl.w	#$1,d3                              	; 21cc6
 	add.w	d2,d3                               	; 21cc8
 	move.w	d3,d2                               	; 21cca
-	tst.w	$12(a5)                             	; 21ccc
+	tst.w	pl_half_heading(a5)                 	; 21ccc
 	bmi.w	loc_21cee                           	; 21cd0
-	sub.w	$12(a5),d2                          	; 21cd4
+	sub.w	pl_half_heading(a5),d2              	; 21cd4
 	cmpi.w	#$8,d2                              	; 21cd8
 	blt.w	loc_21ce2                           	; 21cdc
 	neg.w	d2                                  	; 21ce0
@@ -104,8 +105,8 @@ loc_21ce2:
 	blt.w	loc_21cf6                           	; 21cea
 
 loc_21cee:
-	move.w	d4,$8(a5)                           	; 21cee
-	move.w	d3,$12(a5)                          	; 21cf2
+	move.w	d4,pl_heading(a5)                   	; 21cee
+	move.w	d3,pl_half_heading(a5)              	; 21cf2
 
 loc_21cf6:
 	rts	                                    	; 21cf6
@@ -114,8 +115,8 @@ loc_21cf6:
 direction_to:
 	movem.w	d2-d3,-(a7)                         	; 21cf8
 	moveq	#0,d4                               	; 21cfc
-	sub.w	0(a5),d0                            	; 21cfe
-	sub.w	$4(a5),d1                           	; 21d02
+	sub.w	pl_x(a5),d0                         	; 21cfe
+	sub.w	pl_y(a5),d1                         	; 21d02
 	move.w	d0,d2                               	; 21d06
 	move.w	d1,d3                               	; 21d08
 	tst.w	d2                                  	; 21d0a
@@ -162,10 +163,11 @@ loc_21d5e:
 	movem.w	(a7)+,d2-d3                         	; 21d5e
 	rts	                                    	; 21d62
 
+; D4 = direction from A5 to the ball
 direction_to_ball:
 	movem.w	d2-d3,-(a7)                         	; 21d64
-	move.w	0(a5),d0                            	; 21d68
-	move.w	$4(a5),d1                           	; 21d6c
+	move.w	pl_x(a5),d0                         	; 21d68
+	move.w	pl_y(a5),d1                         	; 21d6c
 	moveq	#0,d4                               	; 21d70
 	sub.w	ball_x,d0                           	; 21d72
 	sub.w	ball_y,d1                           	; 21d78
@@ -231,7 +233,7 @@ run_at_ball:
 	move.w	ball_direction,d0                   	; 21e10
 	move.b	(a6,d0.w),d0                        	; 21e16
 	ext.w	d0                                  	; 21e1a
-	move.w	d0,$8(a5)                           	; 21e1c
+	move.w	d0,pl_heading(a5)                   	; 21e1c
 
 loc_21e20:
 	rts	                                    	; 21e20
@@ -247,8 +249,9 @@ intercept_table:
 	dc.w	$0707,$0606,$0506,$0606,$0700,$0707,$0606,$0707	; 21e82
 	dc.w	$0700,$0007,$0706,$0707,$0000,$0100,$0007,$0700	; 21e92
 
+; rank_directions for the goal he attacks. A6 = directions, best first
 face_goal:
-	tst.w	$8(a0)                              	; 21ea2
+	tst.w	tm_end(a0)                          	; 21ea2
 	beq.w	loc_21eb6                           	; 21ea6
 	move.w	#$1c8,d0                            	; 21eaa
 	move.w	#$0,d1                              	; 21eae
@@ -265,6 +268,7 @@ rank_directions:
 	lea.l	direction_ranking(pc,d3.w),a6       	; 21ec4
 	rts	                                    	; 21ec8
 
+; For each of 16 half-directions to the target, the eight directions from best to worst, 8 bytes
 direction_ranking:
 	dc.w	$0001,$0702,$0603,$0504,$0100,$0207,$0306,$0405	; 21eca
 	dc.w	$0102,$0003,$0704,$0605,$0201,$0300,$0407,$0506	; 21eda
@@ -278,8 +282,8 @@ direction_ranking:
 ; D6 = directions that would take the ball off the pitch
 blocked_directions:
 	moveq	#0,d6                               	; 21f4a
-	move.w	0(a5),d0                            	; 21f4c
-	move.w	$4(a5),d1                           	; 21f50
+	move.w	pl_x(a5),d0                         	; 21f4c
+	move.w	pl_y(a5),d1                         	; 21f50
 	cmpi.w	#$64,d0                             	; 21f54
 	bgt.w	loc_21f66                           	; 21f58
 	ori.b	#$e0,d6                             	; 21f5c
@@ -306,13 +310,14 @@ loc_21f90:
 
 ; nearest player of each team in each of the 8 directions round the ball carrier
 scan_neighbours:
-	movea.l	0(a0),a4                            	; 21f92
+	movea.l	tm_players(a0),a4                   	; 21f92
 	lea.l	near_team_distance,a2               	; 21f96
 	jsr	scan_team                           	; 21f9c
 	move.w	d3,d2                               	; 21fa2
-	movea.l	0(a1),a4                            	; 21fa4
+	movea.l	tm_players(a1),a4                   	; 21fa4
 	lea.l	near_other_distance,a2              	; 21fa8
 
+; One team for scan_neighbours. A4 = first player, A2 = table. D3 = one bit for each direction that has somebody nearer than 400 pixels
 scan_team:
 	movea.l	a2,a3                               	; 21fae
 	move.w	#$7,d5                              	; 21fb0
@@ -324,37 +329,38 @@ loc_21fb4:
 	move.w	#$a,d5                              	; 21fc0
 
 loc_21fc4:
-	tst.w	$c(a4)                              	; 21fc4
+	tst.w	pl_state(a4)                        	; 21fc4
 	beq.w	loc_22002                           	; 21fc8
-	cmpi.l	#$27100,$16(a4)                     	; 21fcc
+	cmpi.l	#$27100,pl_ball_distance(a4)        	; 21fcc
 	bgt.w	loc_22002                           	; 21fd4
 	cmpa.l	a4,a5                               	; 21fd8
 	beq.w	loc_22002                           	; 21fda
-	move.w	0(a4),d0                            	; 21fde
-	move.w	$4(a4),d1                           	; 21fe2
+	move.w	pl_x(a4),d0                         	; 21fde
+	move.w	pl_y(a4),d1                         	; 21fe2
 	jsr	direction_to(pc)                    	; 21fe6
 	bset	d4,d3                               	; 21fea
 	lsl.w	#$2,d4                              	; 21fec
-	move.l	$16(a4),d0                          	; 21fee
+	move.l	pl_ball_distance(a4),d0             	; 21fee
 	cmp.l	(a2,d4.w),d0                        	; 21ff2
 	bgt.w	loc_22002                           	; 21ff6
 	move.l	d0,(a2,d4.w)                        	; 21ffa
 	move.l	a4,$20(a2,d4.w)                     	; 21ffe
 
 loc_22002:
-	adda.l	#$172,a4                            	; 22002
+	adda.l	#pl_sizeof,a4                       	; 22002
 	dbra	d5,loc_21fc4                        	; 22008
 	rts	                                    	; 2200c
 
 ; like scan_neighbours, but only players 50 to 900 pixels away
 scan_for_pass:
-	movea.l	0(a0),a4                            	; 2200e
+	movea.l	tm_players(a0),a4                   	; 2200e
 	lea.l	near_team_distance,a2               	; 22012
 	jsr	scan_team_for_pass                  	; 22018
 	move.w	d3,d2                               	; 2201e
-	movea.l	0(a1),a4                            	; 22020
+	movea.l	tm_players(a1),a4                   	; 22020
 	lea.l	near_other_distance,a2              	; 22024
 
+; The same for scan_for_pass
 scan_team_for_pass:
 	movea.l	a2,a3                               	; 2202a
 	move.w	#$7,d5                              	; 2202c
@@ -366,32 +372,33 @@ loc_22030:
 	move.w	#$a,d5                              	; 2203c
 
 loc_22040:
-	tst.w	$c(a4)                              	; 22040
+	tst.w	pl_state(a4)                        	; 22040
 	beq.w	loc_2208a                           	; 22044
-	cmpi.l	#$9c4,$16(a4)                       	; 22048
+	cmpi.l	#$9c4,pl_ball_distance(a4)          	; 22048
 	blt.w	loc_2208a                           	; 22050
-	cmpi.l	#$c5c10,$16(a4)                     	; 22054
+	cmpi.l	#$c5c10,pl_ball_distance(a4)        	; 22054
 	bgt.w	loc_2208a                           	; 2205c
 	cmpa.l	a4,a5                               	; 22060
 	beq.w	loc_2208a                           	; 22062
-	move.w	0(a4),d0                            	; 22066
-	move.w	$4(a4),d1                           	; 2206a
+	move.w	pl_x(a4),d0                         	; 22066
+	move.w	pl_y(a4),d1                         	; 2206a
 	jsr	direction_to(pc)                    	; 2206e
 	bset	d4,d3                               	; 22072
 	lsl.w	#$2,d4                              	; 22074
-	move.l	$16(a4),d0                          	; 22076
+	move.l	pl_ball_distance(a4),d0             	; 22076
 	cmp.l	(a2,d4.w),d0                        	; 2207a
 	bgt.w	loc_2208a                           	; 2207e
 	move.l	d0,(a2,d4.w)                        	; 22082
 	move.l	a4,$20(a2,d4.w)                     	; 22086
 
 loc_2208a:
-	adda.l	#$172,a4                            	; 2208a
+	adda.l	#pl_sizeof,a4                       	; 2208a
 	dbra	d5,loc_22040                        	; 22090
 	rts	                                    	; 22094
 
+; The same for team A0, but seen from the ball
 scan_from_ball:
-	movea.l	0(a0),a5                            	; 22096
+	movea.l	tm_players(a0),a5                   	; 22096
 	lea.l	near_team_distance,a2               	; 2209a
 	movea.l	a2,a3                               	; 220a0
 	move.w	#$7,d5                              	; 220a2
@@ -403,32 +410,34 @@ loc_220a6:
 	move.w	#$a,d5                              	; 220b2
 
 loc_220b6:
-	tst.w	$c(a5)                              	; 220b6
+	tst.w	pl_state(a5)                        	; 220b6
 	beq.w	loc_220e6                           	; 220ba
 	move.w	ball_x,d0                           	; 220be
 	move.w	ball_y,d1                           	; 220c4
 	jsr	direction_to(pc)                    	; 220ca
 	bset	d4,d3                               	; 220ce
 	lsl.w	#$2,d4                              	; 220d0
-	move.l	$16(a5),d0                          	; 220d2
+	move.l	pl_ball_distance(a5),d0             	; 220d2
 	cmp.l	(a2,d4.w),d0                        	; 220d6
 	bgt.w	loc_220e6                           	; 220da
 	move.l	d0,(a2,d4.w)                        	; 220de
 	move.l	a5,$20(a2,d4.w)                     	; 220e2
 
 loc_220e6:
-	adda.l	#$172,a5                            	; 220e6
+	adda.l	#pl_sizeof,a5                       	; 220e6
 	dbra	d5,loc_220b6                        	; 220ec
 	move.w	d3,d2                               	; 220f0
 	rts	                                    	; 220f2
 
+; D0 = distance from A5 to the ball, squared
 ball_distance_sq:
 	move.w	ball_x,d0                           	; 220f4
 	move.w	ball_y,d1                           	; 220fa
 
+; D0 = distance from A5 to the point D0, D1, squared
 distance_sq:
-	sub.w	0(a5),d0                            	; 22100
-	sub.w	$4(a5),d1                           	; 22104
+	sub.w	pl_x(a5),d0                         	; 22100
+	sub.w	pl_y(a5),d1                         	; 22104
 	muls.w	d0,d0                               	; 22108
 	muls.w	d1,d1                               	; 2210a
 	add.l	d1,d0                               	; 2210c
@@ -454,9 +463,12 @@ loc_22118:
 	move.l	d2,d0                               	; 22132
 	move.l	a3,d2                               	; 22134
 	rts	                                    	; 22136
-	cmpa.l	$a(a0),a5                           	; 22138
+
+; Not used. Z set if A5 is one of his team's two players nearest the ball
+is_one_of_nearest:
+	cmpa.l	tm_nearest(a0),a5                   	; 22138
 	beq.w	loc_22144                           	; 2213c
-	cmpa.l	$e(a0),a5                           	; 22140
+	cmpa.l	tm_second_nearest(a0),a5            	; 22140
 
 loc_22144:
 	rts	                                    	; 22144
@@ -492,7 +504,7 @@ loc_22180:
 	cmpi.l	#$1324,(a2,d1.w)                    	; 22184
 	blt.s	loc_22176                           	; 2218c
 	movea.l	$20(a2,d1.w),a4                     	; 2218e
-	move.w	d0,$8(a5)                           	; 22192
+	move.w	d0,pl_heading(a5)                   	; 22192
 	rts	                                    	; 22196
 
 ; the same, 20 to 200 away
@@ -528,9 +540,10 @@ loc_221d2:
 	cmpi.l	#$9c40,(a2,d1.w)                    	; 221e0
 	bgt.s	loc_221c8                           	; 221e8
 	movea.l	$20(a2,d1.w),a4                     	; 221ea
-	move.w	d0,$8(a5)                           	; 221ee
+	move.w	d0,pl_heading(a5)                   	; 221ee
 	rts	                                    	; 221f2
 
+; The first direction in A6 order with no opponent (D3) and not off the pitch (D6). D5 = its rank, 8 = none
 choose_dribble:
 	moveq	#0,d5                               	; 221f4
 
@@ -549,14 +562,14 @@ loc_22206:
 
 loc_22210:
 	ext.w	d0                                  	; 22210
-	move.w	d0,$8(a5)                           	; 22212
+	move.w	d0,pl_heading(a5)                   	; 22212
 	rts	                                    	; 22216
 
 ; new: D0 = component of a pass, D4 = error by ball control skill $2E
 pass_error:
 	movem.l	d1-d2,-(a7)                         	; 22218
 	move.w	#$64,d3                             	; 2221c
-	sub.w	$2e(a5),d3                          	; 22220
+	sub.w	pl_skill_control(a5),d3             	; 22220
 	lsl.w	#$6,d3                              	; 22224
 	addq.w	#$1,d3                              	; 22226
 	jsr	random                              	; 22228
@@ -590,18 +603,18 @@ pass_error:
 	movem.l	(a7)+,d1-d2                         	; 22290
 	rts	                                    	; 22294
 
-; speed comes from the distance (Newton square root); the receiver becomes the owner
+; Speed comes from the distance (Newton square root), with an error by ball control skill. The receiver becomes the owner
 pass_to_player:
-	move.l	$16(a4),d0                          	; 22296
+	move.l	pl_ball_distance(a4),d0             	; 22296
 	jsr	isqrt(pc)                           	; 2229a
-	move.l	0(a4),d1                            	; 2229e
+	move.l	pl_x(a4),d1                         	; 2229e
 	jsr	pass_error(pc)                      	; 222a2
 	add.l	d4,d1                               	; 222a6
-	move.l	$4(a4),d2                           	; 222a8
+	move.l	pl_y(a4),d2                         	; 222a8
 	jsr	pass_error(pc)                      	; 222ac
 	add.l	d4,d2                               	; 222b0
-	sub.l	0(a5),d1                            	; 222b2
-	sub.l	$4(a5),d2                           	; 222b6
+	sub.l	pl_x(a5),d1                         	; 222b2
+	sub.l	pl_y(a5),d2                         	; 222b6
 	move.l	d1,d3                               	; 222ba
 	move.l	d2,d4                               	; 222bc
 	asr.l	#$4,d1                              	; 222be
@@ -628,16 +641,17 @@ pass_to_player:
 	addi.w	#$c8,d0                             	; 22302
 	muls.w	#$c8,d0                             	; 22306
 	move.l	d0,ball_vz                          	; 2230a
-	move.l	a4,$4(a0)                           	; 22310
-	clr.w	$a(a5)                              	; 22314
-	move.w	#$f,$1c(a5)                         	; 22318
-	move.w	#$1e,$c(a5)                         	; 2231e
-	clr.w	$1c(a4)                             	; 22324
-	move.w	#$64,$1e(a4)                        	; 22328
+	move.l	a4,tm_owner(a0)                     	; 22310
+	clr.w	pl_speed(a5)                        	; 22314
+	move.w	#$f,pl_no_touch(a5)                 	; 22318
+	move.w	#$1e,pl_state(a5)                   	; 2231e  state 30: player_kicked
+	clr.w	pl_no_touch(a4)                     	; 22324
+	move.w	#$64,pl_hold(a4)                    	; 22328
 	lea.l	sound_kick_soft,a2                  	; 2232e
 	jsr	sfx_ch0_if_free                     	; 22334
 	rts	                                    	; 2233a
 
+; Passes to the player scan_neighbours found in direction D0
 pass_in_direction:
 	lea.l	near_team_player,a3                 	; 2233c
 	lsl.w	#$2,d0                              	; 22342
@@ -677,10 +691,10 @@ loc_22386:
 	cmpi.l	#$15f90,(a2,d1.w)                   	; 22394
 	bgt.s	loc_2237c                           	; 2239c
 	movea.l	$20(a2,d1.w),a4                     	; 2239e
-	move.w	d0,$8(a5)                           	; 223a2
+	move.w	d0,pl_heading(a5)                   	; 223a2
 	rts	                                    	; 223a6
 
-; choose_pass, but none if any opponent is within 200
+; The first direction in A6 order with a team mate 40 to 300 away, nearer than any opponent there, and nobody marking him. D5 = its rank, 8 = none
 keeper_choose_throw:
 	lea.l	near_team_distance,a2               	; 223a8
 	moveq	#0,d5                               	; 223ae
@@ -715,7 +729,7 @@ loc_223e2:
 	movea.l	$20(a2,d1.w),a4                     	; 223fa
 	jsr	receiver_marked                     	; 223fe
 	bne.s	loc_223d8                           	; 22404
-	move.w	d0,$8(a5)                           	; 22406
+	move.w	d0,pl_heading(a5)                   	; 22406
 	rts	                                    	; 2240a
 
 ; new: is an opponent within 120 of the receiver A4?
@@ -723,20 +737,20 @@ receiver_marked:
 	movem.l	d0-d2/a3,-(a7)                      	; 2240c
 	tst.w	practice_mode                       	; 22410
 	bne.w	loc_2244c                           	; 22416
-	movea.l	0(a1),a3                            	; 2241a
+	movea.l	tm_players(a1),a3                   	; 2241a
 	move.w	#$a,d2                              	; 2241e
 
 loc_22422:
-	move.w	0(a4),d0                            	; 22422
-	move.w	$4(a4),d1                           	; 22426
-	sub.w	0(a3),d0                            	; 2242a
-	sub.w	$4(a3),d1                           	; 2242e
+	move.w	pl_x(a4),d0                         	; 22422
+	move.w	pl_y(a4),d1                         	; 22426
+	sub.w	pl_x(a3),d0                         	; 2242a
+	sub.w	pl_y(a3),d1                         	; 2242e
 	muls.w	d0,d0                               	; 22432
 	muls.w	d1,d1                               	; 22434
 	add.l	d1,d0                               	; 22436
 	cmpi.l	#$3840,d0                           	; 22438
 	blt.w	loc_22454                           	; 2243e
-	adda.l	#$172,a3                            	; 22442
+	adda.l	#pl_sizeof,a3                       	; 22442
 	dbra	d2,loc_22422                        	; 22448
 
 loc_2244c:
@@ -750,15 +764,16 @@ loc_22458:
 	movem.l	(a7)+,d0-d2/a3                      	; 22458
 	rts	                                    	; 2245c
 
+; Throws to player A4, harder if he is further away. A4 becomes the owner
 throw_in:
-	move.l	$16(a4),d0                          	; 2245e
+	move.l	pl_ball_distance(a4),d0             	; 2245e
 	jsr	isqrt(pc)                           	; 22462
 	addi.w	#$3c,d0                             	; 22466
-	move.w	$8(a5),d1                           	; 2246a
+	move.w	pl_heading(a5),d1                   	; 2246a
 	lsl.w	#$2,d1                              	; 2246e
 	ext.l	d1                                  	; 22470
 	lea.l	throw_vectors_left,a2               	; 22472
-	tst.w	0(a5)                               	; 22478
+	tst.w	pl_x(a5)                            	; 22478
 	ble.w	loc_22486                           	; 2247c
 	lea.l	throw_vectors_right,a2              	; 22480
 
@@ -773,22 +788,23 @@ loc_22486:
 	move.l	#$7530,ball_vz                      	; 224a0
 	move.w	#$f,ball_z                          	; 224aa
 	asr.w	#$1,d0                              	; 224b2
-	move.w	d0,$a(a5)                           	; 224b4
-	move.l	a4,$4(a0)                           	; 224b8
-	move.w	#$f,$1c(a5)                         	; 224bc
-	clr.w	$1c(a4)                             	; 224c2
-	move.w	#$64,$1e(a4)                        	; 224c6
+	move.w	d0,pl_speed(a5)                     	; 224b4
+	move.l	a4,tm_owner(a0)                     	; 224b8
+	move.w	#$f,pl_no_touch(a5)                 	; 224bc
+	clr.w	pl_no_touch(a4)                     	; 224c2
+	move.w	#$64,pl_hold(a4)                    	; 224c6
 	lea.l	sound_kick_soft,a2                  	; 224cc
 	jsr	sfx_ch0_if_free                     	; 224d2
 	rts	                                    	; 224d8
 
+; The keeper throws to A4, with a little chance in the direction
 keeper_throw:
-	move.l	$16(a4),d0                          	; 224da
+	move.l	pl_ball_distance(a4),d0             	; 224da
 	jsr	isqrt(pc)                           	; 224de
-	move.l	0(a4),d1                            	; 224e2
-	move.l	$4(a4),d2                           	; 224e6
-	sub.l	0(a5),d1                            	; 224ea
-	sub.l	$4(a5),d2                           	; 224ee
+	move.l	pl_x(a4),d1                         	; 224e2
+	move.l	pl_y(a4),d2                         	; 224e6
+	sub.l	pl_x(a5),d1                         	; 224ea
+	sub.l	pl_y(a5),d2                         	; 224ee
 	move.l	d1,d3                               	; 224f2
 	move.l	d2,d4                               	; 224f4
 	asr.l	#$4,d1                              	; 224f6
@@ -815,14 +831,15 @@ keeper_throw:
 	addi.w	#$c8,d0                             	; 2253a
 	muls.w	#$64,d0                             	; 2253e
 	move.l	d0,ball_vz                          	; 22542
-	move.l	a4,$4(a0)                           	; 22548
-	move.w	#$f,$1c(a5)                         	; 2254c
-	clr.w	$1c(a4)                             	; 22552
-	move.w	#$64,$1e(a4)                        	; 22556
+	move.l	a4,tm_owner(a0)                     	; 22548
+	move.w	#$f,pl_no_touch(a5)                 	; 2254c
+	clr.w	pl_no_touch(a4)                     	; 22552
+	move.w	#$64,pl_hold(a4)                    	; 22556
 	rts	                                    	; 2255c
 
+; The keeper kicks far up the pitch, with chance in the power and swerve
 keeper_kick:
-	tst.w	$8(a0)                              	; 2255e
+	tst.w	tm_end(a0)                          	; 2255e
 	beq.w	loc_22574                           	; 22562
 	move.w	#$1c8,d0                            	; 22566
 	move.w	#$28,d1                             	; 2256a
@@ -835,7 +852,7 @@ loc_22574:
 loc_2257c:
 	movem.w	d0-d1,-(a7)                         	; 2257c
 	jsr	direction_to(pc)                    	; 22580
-	move.w	d4,$8(a5)                           	; 22584
+	move.w	d4,pl_heading(a5)                   	; 22584
 	movem.w	(a7)+,d0-d1                         	; 22588
 	jsr	distance_sq(pc)                     	; 2258c
 	jsr	isqrt(pc)                           	; 22590
@@ -859,14 +876,15 @@ loc_2257c:
 	move.l	d1,ball_vy                          	; 225d2
 	muls.w	#$2bc,d0                            	; 225d8
 	move.l	d0,ball_vz                          	; 225dc
-	clr.l	$4(a0)                              	; 225e2
-	move.w	#$f,$1c(a5)                         	; 225e6
+	clr.l	tm_owner(a0)                        	; 225e2
+	move.w	#$f,pl_no_touch(a5)                 	; 225e6
 	lea.l	sound_kick_hard,a2                  	; 225ec
 	jsr	sfx_ch0_if_free                     	; 225f2
 	rts	                                    	; 225f8
 
+; Kicks it high towards the other goal
 clear_ball:
-	tst.w	$8(a0)                              	; 225fa
+	tst.w	tm_end(a0)                          	; 225fa
 	beq.w	loc_22610                           	; 225fe
 	move.w	#$1c8,d0                            	; 22602
 	move.w	#$28,d1                             	; 22606
@@ -879,10 +897,11 @@ loc_22610:
 loc_22618:
 	jsr	direction_to(pc)                    	; 22618
 
+; The stick pulled right back just after a touch: a lob, with shot power on the harder the sooner
 chip:
 	btst	#$0,ball_control_bits               	; 2261c
 	beq.w	loc_22630                           	; 22624
-	move.w	$1c(a5),d3                          	; 22628
+	move.w	pl_no_touch(a5),d3                  	; 22628
 	bgt.w	loc_22638                           	; 2262c
 
 loc_22630:
@@ -892,8 +911,9 @@ loc_22630:
 loc_22638:
 	mulu.w	#$23,d3                             	; 22638
 
+; The high kick itself: D4 = direction, D3 = power. Nobody owns the ball
 lob:
-	move.w	d4,$8(a5)                           	; 2263c
+	move.w	d4,pl_heading(a5)                   	; 2263c
 	lsl.w	#$2,d4                              	; 22640
 	ext.l	d4                                  	; 22642
 	lea.l	kick_vectors,a2                     	; 22644
@@ -905,19 +925,20 @@ lob:
 	muls.w	d3,d1                               	; 2265c
 	move.l	d1,ball_vy                          	; 2265e
 	move.l	#$2bf20,ball_vz                     	; 22664
-	clr.l	$4(a0)                              	; 2266e
-	move.w	#$f,$1c(a5)                         	; 22672
+	clr.l	tm_owner(a0)                        	; 2266e
+	move.w	#$f,pl_no_touch(a5)                 	; 22672
 	lea.l	sound_kick_soft,a2                  	; 22678
 	jsr	sfx_ch0_if_free                     	; 2267e
 	rts	                                    	; 22684
 
+; Pushes the ball ahead, a little faster than he runs
 dribble:
-	move.w	$8(a5),d0                           	; 22686
+	move.w	pl_heading(a5),d0                   	; 22686
 	lsl.w	#$2,d0                              	; 2268a
 	lea.l	kick_vectors,a2                     	; 2268c
-	move.w	$a(a5),d3                           	; 22692
+	move.w	pl_speed(a5),d3                     	; 22692
 	asr.w	#$3,d3                              	; 22696
-	add.w	$a(a5),d3                           	; 22698
+	add.w	pl_speed(a5),d3                     	; 22698
 	addi.w	#$1e,d3                             	; 2269c
 	move.w	(a2,d0.w),d1                        	; 226a0
 	muls.w	d3,d1                               	; 226a4
@@ -926,16 +947,17 @@ dribble:
 	move.l	d1,ball_vx                          	; 226ac
 	move.l	d2,ball_vy                          	; 226b2
 	move.l	#$9c40,ball_vz                      	; 226b8
-	move.w	#$f,$1c(a5)                         	; 226c2
+	move.w	#$f,pl_no_touch(a5)                 	; 226c2
 	lea.l	sound_kick_soft,a2                  	; 226c8
 	jsr	sfx_ch0_if_free                     	; 226ce
 	rts	                                    	; 226d4
 
+; A sliding tackle has reached the ball: knocks it on with his own speed. Nobody owns it
 tackle_kick:
-	move.w	$8(a5),d0                           	; 226d6
+	move.w	pl_heading(a5),d0                   	; 226d6
 	lsl.w	#$2,d0                              	; 226da
 	lea.l	kick_vectors,a2                     	; 226dc
-	move.w	$a(a5),d3                           	; 226e2
+	move.w	pl_speed(a5),d3                     	; 226e2
 	move.w	(a2,d0.w),d1                        	; 226e6
 	muls.w	d3,d1                               	; 226ea
 	move.w	$2(a2,d0.w),d2                      	; 226ec
@@ -943,15 +965,16 @@ tackle_kick:
 	move.l	d1,ball_vx                          	; 226f2
 	move.l	d2,ball_vy                          	; 226f8
 	move.l	#$13880,ball_vz                     	; 226fe
-	move.w	#$f,$1c(a5)                         	; 22708
-	clr.l	$4(a1)                              	; 2270e
-	clr.l	$4(a0)                              	; 22712
+	move.w	#$f,pl_no_touch(a5)                 	; 22708
+	clr.l	tm_owner(a1)                        	; 2270e
+	clr.l	tm_owner(a0)                        	; 22712
 	lea.l	sound_kick_hard,a2                  	; 22716
 	jsr	sfx_ch0_if_free                     	; 2271c
 	rts	                                    	; 22722
 
+; Heads towards the other goal
 head_at_goal:
-	tst.w	$8(a0)                              	; 22724
+	tst.w	tm_end(a0)                          	; 22724
 	beq.w	loc_2273a                           	; 22728
 	move.w	#$1c8,d0                            	; 2272c
 	move.w	#$28,d1                             	; 22730
@@ -966,13 +989,14 @@ loc_22742:
 	move.w	d4,d0                               	; 22746
 	bra.w	loc_22750                           	; 22748
 
+; Heads the way he faces
 head_ball:
-	move.w	$8(a5),d0                           	; 2274c
+	move.w	pl_heading(a5),d0                   	; 2274c
 
 loc_22750:
 	lsl.w	#$2,d0                              	; 22750
 	lea.l	kick_vectors,a2                     	; 22752
-	move.w	$a(a5),d3                           	; 22758
+	move.w	pl_speed(a5),d3                     	; 22758
 	move.w	(a2,d0.w),d1                        	; 2275c
 	muls.w	d3,d1                               	; 22760
 	move.w	$2(a2,d0.w),d2                      	; 22762
@@ -980,7 +1004,7 @@ loc_22750:
 	move.l	d1,ball_vx                          	; 22768
 	move.l	d2,ball_vy                          	; 2276e
 	move.w	#$64,d3                             	; 22774
-	move.w	$8(a5),d0                           	; 22778
+	move.w	pl_heading(a5),d0                   	; 22778
 	lsl.w	#$2,d0                              	; 2277c
 	move.w	(a2,d0.w),d1                        	; 2277e
 	muls.w	d3,d1                               	; 22782
@@ -989,23 +1013,24 @@ loc_22750:
 	add.l	d1,ball_vx                          	; 2278a
 	add.l	d2,ball_vy                          	; 22790
 	move.l	#$ea60,ball_vz                      	; 22796
-	move.w	#$f,$1c(a5)                         	; 227a0
-	clr.l	$4(a1)                              	; 227a6
-	clr.l	$4(a0)                              	; 227aa
+	move.w	#$f,pl_no_touch(a5)                 	; 227a0
+	clr.l	tm_owner(a1)                        	; 227a6
+	clr.l	tm_owner(a0)                        	; 227aa
 	lea.l	sound_kick_soft,a2                  	; 227ae
 	jsr	sfx_ch0_if_free                     	; 227b4
 	rts	                                    	; 227ba
 
+; Shoots in the best of the eight directions for the target D0, D1
 shoot_at_goal:
 	jsr	rank_directions(pc)                 	; 227bc
 	move.b	(a6),d0                             	; 227c0
 	ext.w	d0                                  	; 227c2
 
-; sideways error = 4 random terms, range (110 - accuracy)
+; Sideways error = 4 random terms, range (110 - accuracy). With shot power on, the strength comes from shot_power_table
 shoot:
 	btst	#$0,ball_control_bits               	; 227c4
 	beq.w	loc_227d8                           	; 227cc
-	move.w	$1c(a5),d3                          	; 227d0
+	move.w	pl_no_touch(a5),d3                  	; 227d0
 	bgt.w	loc_227e0                           	; 227d4
 
 loc_227d8:
@@ -1027,7 +1052,7 @@ loc_227ec:
 	addi.w	#$8,d0                              	; 22800
 	andi.w	#$1c,d0                             	; 22804
 	move.w	#$6e,d5                             	; 22808
-	sub.w	$28(a5),d5                          	; 2280c
+	sub.w	pl_skill_accuracy(a5),d5            	; 2280c
 	move.w	#$0,d4                              	; 22810
 	jsr	random                              	; 22814
 	move.w	rnd_seed,d3                         	; 2281a
@@ -1062,7 +1087,7 @@ loc_227ec:
 	move.l	d1,ball_vx                          	; 22884
 	move.l	d2,ball_vy                          	; 2288a
 	move.w	#$65,d1                             	; 22890
-	sub.w	$28(a5),d1                          	; 22894
+	sub.w	pl_skill_accuracy(a5),d1            	; 22894
 	move.w	#$6c,d0                             	; 22898
 	jsr	random                              	; 2289c
 	move.w	rnd_seed,d4                         	; 228a2
@@ -1102,9 +1127,9 @@ loc_227ec:
 	sub.w	d4,d0                               	; 2292a
 	muls.w	#$3e8,d0                            	; 2292c
 	move.l	d0,ball_vz                          	; 22930
-	clr.l	$4(a0)                              	; 22936
-	move.w	#$f,$1c(a5)                         	; 2293a
-	move.w	#$1e,$c(a5)                         	; 22940
+	clr.l	tm_owner(a0)                        	; 22936
+	move.w	#$f,pl_no_touch(a5)                 	; 2293a
+	move.w	#$1e,pl_state(a5)                   	; 22940  state 30: player_kicked
 	lea.l	sound_kick_hard,a2                  	; 22946
 	jsr	sfx_ch0_if_free                     	; 2294c
 	rts	                                    	; 22952
@@ -1112,13 +1137,13 @@ loc_227ec:
 ; sideways error: one random number, range 400 - accuracy
 shoot_penalty:
 	move.l	#$7a120,ball_vy                     	; 22954
-	tst.w	$8(a0)                              	; 2295e
+	tst.w	tm_end(a0)                          	; 2295e
 	beq.w	loc_2296c                           	; 22962
 	neg.l	ball_vy                             	; 22966
 
 loc_2296c:
 	move.w	#$190,d0                            	; 2296c
-	sub.w	$28(a5),d0                          	; 22970
+	sub.w	pl_skill_accuracy(a5),d0            	; 22970
 	jsr	random                              	; 22974
 	move.w	rnd_seed,d1                         	; 2297a
 	andi.l	#$ffff,d1                           	; 22980
@@ -1129,7 +1154,7 @@ loc_2296c:
 	muls.w	#$578,d1                            	; 2298e
 	move.l	d1,ball_vx                          	; 22992
 	move.w	#$65,d1                             	; 22998
-	sub.w	$28(a5),d1                          	; 2299c
+	sub.w	pl_skill_accuracy(a5),d1            	; 2299c
 	move.w	#$6c,d0                             	; 229a0
 	jsr	random                              	; 229a4
 	move.w	rnd_seed,d4                         	; 229aa
@@ -1169,9 +1194,9 @@ loc_2296c:
 	sub.w	d4,d0                               	; 22a32
 	muls.w	#$3e8,d0                            	; 22a34
 	move.l	d0,ball_vz                          	; 22a38
-	clr.l	$4(a0)                              	; 22a3e
-	move.w	#$f,$1c(a5)                         	; 22a42
-	move.w	#$1e,$c(a5)                         	; 22a48
+	clr.l	tm_owner(a0)                        	; 22a3e
+	move.w	#$f,pl_no_touch(a5)                 	; 22a42
+	move.w	#$1e,pl_state(a5)                   	; 22a48  state 30: player_kicked
 	lea.l	sound_kick_hard,a2                  	; 22a4e
 	jsr	sfx_ch0_if_free                     	; 22a54
 	rts	                                    	; 22a5a
@@ -1207,9 +1232,9 @@ loc_22ac4:
 	neg.l	ball_vy                             	; 22ad0
 
 loc_22ad6:
-	clr.l	$4(a0)                              	; 22ad6
-	clr.l	$4(a1)                              	; 22ada
-	move.w	#$f,$1c(a5)                         	; 22ade
+	clr.l	tm_owner(a0)                        	; 22ad6
+	clr.l	tm_owner(a1)                        	; 22ada
+	move.w	#$f,pl_no_touch(a5)                 	; 22ade
 	lea.l	sound_kick_hard,a2                  	; 22ae4
 	jsr	sfx_ch0_if_free                     	; 22aea
 	rts	                                    	; 22af0
@@ -1217,28 +1242,30 @@ loc_22ad6:
 ; target number = ball zone, or 11 - zone when the team plays the other way
 run_to_formation_place:
 	move.w	ball_zone,d2                        	; 22af2
-	tst.w	$8(a0)                              	; 22af8
+	tst.w	tm_end(a0)                          	; 22af8
 	beq.w	loc_22b0a                           	; 22afc
 	move.w	#$b,d2                              	; 22b00
 	sub.w	ball_zone,d2                        	; 22b04
 
 loc_22b0a:
 	lsl.w	#$2,d2                              	; 22b0a
-	move.w	$46(a5,d2.w),d0                     	; 22b0c
-	move.w	$48(a5,d2.w),d1                     	; 22b10
+	move.w	pl_place_x(a5,d2.w),d0              	; 22b0c
+	move.w	pl_place_y(a5,d2.w),d1              	; 22b10
 	jmp	run_to                              	; 22b14
 
+; run_to pl_target_x, pl_target_y
 run_to_own_target:
-	move.w	$88(a5),d0                          	; 22b1a
-	move.w	$98(a5),d1                          	; 22b1e
+	move.w	pl_target_x(a5),d0                  	; 22b1a
+	move.w	pl_target_y(a5),d1                  	; 22b1e
 
+; Runs A5 towards D0, D1. When there (4 pixels) he stops and faces the ball. Z set = there
 run_to:
 	move.w	d0,d2                               	; 22b22
 	move.w	d1,d3                               	; 22b24
 	jsr	distance_sq(pc)                     	; 22b26
 	cmpi.l	#$10,d0                             	; 22b2a
 	ble.w	loc_22b46                           	; 22b30
-	move.w	$24(a5),$a(a5)                      	; 22b34
+	move.w	pl_skill_speed(a5),pl_speed(a5)     	; 22b34
 	move.w	d2,d0                               	; 22b3a
 	move.w	d3,d1                               	; 22b3c
 	jsr	goal_direction_zone(pc)             	; 22b3e
@@ -1246,39 +1273,42 @@ run_to:
 	rts	                                    	; 22b44
 
 loc_22b46:
-	clr.w	$a(a5)                              	; 22b46
+	clr.w	pl_speed(a5)                        	; 22b46
 	jsr	direction_to_ball(pc)               	; 22b4a
-	move.w	d4,$8(a5)                           	; 22b4e
-	move.w	#$ffff,$12(a5)                      	; 22b52
+	move.w	d4,pl_heading(a5)                   	; 22b4e
+	move.w	#$ffff,pl_half_heading(a5)          	; 22b52
 	moveq	#0,d0                               	; 22b58
 	rts	                                    	; 22b5a
 
+; To the routine in animate.s
 chase_ball_jump:
 	jmp	chase_ball                          	; 22b5c
 
+; Which player the joystick controls: decides each frame whether to change
 choose_controlled_player:
-	tst.l	$12(a0)                             	; 22b62
+	tst.l	tm_joystick(a0)                     	; 22b62
 	beq.w	control_done                        	; 22b66
-	movea.l	$16(a0),a5                          	; 22b6a
-	tst.l	$a6(a5)                             	; 22b6e
+	movea.l	tm_controlled(a0),a5                	; 22b6a
+	tst.l	pl_blit(a5)                         	; 22b6e
 	bne.w	control_shown                       	; 22b72
-	movea.l	$a(a0),a4                           	; 22b76
-	tst.w	$a6(a4)                             	; 22b7a
+	movea.l	tm_nearest(a0),a4                   	; 22b76
+	tst.w	pl_blit(a4)                         	; 22b7a
 	bne.w	control_nearest                     	; 22b7e
 	bra.w	control_by_stick                    	; 22b82
 
+; The present player is on the screen. Changes to the one nearest the ball if FIRE is down or the present one is within 24 pixels of the ball; by the stick if he faces away
 control_shown:
-	cmpa.l	$a(a0),a5                           	; 22b86
+	cmpa.l	tm_nearest(a0),a5                   	; 22b86
 	beq.w	control_done                        	; 22b8a
-	movea.l	$a(a0),a4                           	; 22b8e
-	cmpi.l	#$240,$16(a5)                       	; 22b92
+	movea.l	tm_nearest(a0),a4                   	; 22b8e
+	cmpi.l	#$240,pl_ball_distance(a5)          	; 22b92
 	blt.w	control_nearest                     	; 22b9a
-	movea.l	$12(a0),a2                          	; 22b9e
-	tst.w	$2(a2)                              	; 22ba2
+	movea.l	tm_joystick(a0),a2                  	; 22b9e
+	tst.w	js_fire(a2)                         	; 22ba2
 	bmi.w	control_nearest                     	; 22ba6
 		; bug: nothing loads D0,D1 (the ball was surely meant). They still hold the pattern of the bar under the player
 	jsr	direction_to(pc)                    	; 22baa
-	sub.w	$8(a5),d4                           	; 22bae
+	sub.w	pl_heading(a5),d4                   	; 22bae
 	bpl.w	loc_22bba                           	; 22bb2
 	addi.w	#$8,d4                              	; 22bb6
 
@@ -1287,9 +1317,10 @@ loc_22bba:
 	cmpi.w	#$3,d4                              	; 22bbe
 	bcc.w	control_done                        	; 22bc2
 
+; The player nearest the ball in the direction of the stick, or one step to the side
 control_by_stick:
 	jsr	scan_from_ball(pc)                  	; 22bc6
-	movea.l	$12(a0),a2                          	; 22bca
+	movea.l	tm_joystick(a0),a2                  	; 22bca
 	move.w	(a2),d6                             	; 22bce
 	bmi.w	control_nearest                     	; 22bd0
 	btst	d6,d2                               	; 22bd4
@@ -1309,32 +1340,35 @@ loc_22bf6:
 	move.l	(a3,d6.w),d0                        	; 22bfe
 	bra.w	control_change                      	; 22c02
 
+; The player nearest the ball
 control_nearest:
-	move.l	$a(a0),d0                           	; 22c06
+	move.l	tm_nearest(a0),d0                   	; 22c06
 
+; D0 = the new player. Never the goalkeeper or the one with the ball
 control_change:
 	movea.l	d0,a3                               	; 22c0a
 	beq.w	control_done                        	; 22c0c
 	cmpa.l	a3,a5                               	; 22c10
 	beq.w	control_done                        	; 22c12
-	tst.w	$14(a3)                             	; 22c16
+	tst.w	pl_number(a3)                       	; 22c16
 	beq.w	control_done                        	; 22c1a
-	cmpa.l	$4(a0),a3                           	; 22c1e
+	cmpa.l	tm_owner(a0),a3                     	; 22c1e
 	beq.w	control_done                        	; 22c22
-	move.l	d0,$16(a0)                          	; 22c26
+	move.l	d0,tm_controlled(a0)                	; 22c26
 
+; No change
 control_done:
 	rts	                                    	; 22c2a
 
 ; the keeper walks slower the further his side is ahead, and runs in the last minute if behind
 keeper_time_wasting:
-	tst.w	$a(a5)                              	; 22c2c
+	tst.w	pl_speed(a5)                        	; 22c2c
 	beq.w	loc_22c8c                           	; 22c30
-	move.w	$24(a5),$a(a5)                      	; 22c34
+	move.w	pl_skill_speed(a5),pl_speed(a5)     	; 22c34
 	move.w	score_a,d0                          	; 22c3a
 	sub.w	score_b,d0                          	; 22c40
 	bne.w	loc_22c52                           	; 22c46
-	subi.w	#$3c,$a(a5)                         	; 22c4a
+	subi.w	#$3c,pl_speed(a5)                   	; 22c4a
 	rts	                                    	; 22c50
 
 loc_22c52:
@@ -1346,7 +1380,7 @@ loc_22c5e:
 	asl.w	#$3,d0                              	; 22c5e
 	bmi.w	loc_22c6e                           	; 22c60
 	addi.w	#$3c,d0                             	; 22c64
-	sub.w	d0,$a(a5)                           	; 22c68
+	sub.w	d0,pl_speed(a5)                     	; 22c68
 	rts	                                    	; 22c6c
 
 loc_22c6e:
@@ -1355,7 +1389,7 @@ loc_22c6e:
 	cmpi.l	#$bb8,d1                            	; 22c7a
 	blt.w	loc_22c8c                           	; 22c80
 	addi.w	#$1e,d0                             	; 22c84
-	sub.w	d0,$a(a5)                           	; 22c88
+	sub.w	d0,pl_speed(a5)                     	; 22c88
 
 loc_22c8c:
 	rts	                                    	; 22c8c

@@ -1,4 +1,4 @@
-# Names and notes for Extra Time. Most were carried over from Kick Off by comparing the two programs (original/tools/annotations.txt).
+# Names and notes for Extra Time. Most were carried over from Kick Off by comparing the two programs (kick-off/original/tools/annotations.txt).
 name 1b01c start
 name 1b022 main_menu
 name 1b05c menu_practice_skills
@@ -76,6 +76,7 @@ name 1ca88 full_time_screen
 name 1cbc8 play_half
 name 1cc0c surface_change_skills
 name 1cc40 copy_team_names
+name 1cc5e frame_hook_empty
 name 1cc60 load_failed
 name 1cc78 print_middle
 name 1cca6 league_init
@@ -109,6 +110,7 @@ name 1d57a leave_supervisor
 name 1d592 saved_supervisor_stack
 name 1d596 slot_read
 name 1d5da slot_write
+name 1d61e print_and_stop
 name 1d640 slot_copy_name
 name 1d658 league_list_files
 name 1d6ac names_equal
@@ -143,8 +145,10 @@ name 1dea8 key_esc_end_half
 name 1deba match_leave
 name 1ded4 ball_draw_xor
 name 1df08 player_draw_xor
+name 1df66 blit_xor_clipped
 name 1df7a xor_blit
 name 1dff6 xor_erase
+name 1e060 wait_26_frames
 name 1e078 load_player_sheets
 name 1e164 load_font
 name 1e1d6 font_index
@@ -162,10 +166,13 @@ name 1e5e8 print_to_memory
 name 1e5fc print_string
 name 1e610 print_number
 name 1e666 get_text
+name 1e68a pixel_pair_xor
 name 1e6dc pixel_xor
 name 1e72e hline_xor
 name 1e74e vline_xor
 name 1e76e box_draw_xor
+name 1e792 debug_stop
+name 1e7a6 wait_26_frames_2
 name 1e7be scroll_sync
 name 1e8de scroll_new_left
 name 1e948 scroll_rows
@@ -211,6 +218,7 @@ name 1fd86 teams_alloc
 name 1fd8c teams_build
 name 1fdce teams_reset
 name 1fe16 team_prepare_half
+name 1fea8 team_halfway_line_up
 name 1fee0 tactic_mirror
 name 1ff20 tactic_load
 name 1ffbc teams_update
@@ -314,6 +322,7 @@ name 22096 scan_from_ball
 name 220f4 ball_distance_sq
 name 22100 distance_sq
 name 22110 isqrt
+name 22138 is_one_of_nearest
 name 22146 choose_pass_open_play
 name 22198 choose_pass_kick_off
 name 221f4 choose_dribble
@@ -421,6 +430,8 @@ name 246d4 foul_in_area
 name 2473a sound_kick_off
 name 2475c sound_whistle
 name 24774 sound_final_whistle
+name 2478c sound_penalty
+name 2479a sound_foul
 name 247a8 sound_whistle_a2
 name 247ba sound_crowd_a2
 name 247cc panel_init
@@ -511,20 +522,29 @@ name 260e4 audio_irq
 name 26116 audio_reset_ch0
 name 26142 sfx_ch0_if_free
 name 2614e sfx_ch0
+name 261c0 stop_ch0
 name 261dc audio_irq_ch0
 name 26224 script_step_ch0
 name 2634c audio_reset_ch1
+name 26378 sfx_ch1_if_free
 name 26384 sfx_ch1
+name 263f6 stop_ch1
 name 26412 audio_irq_ch1
 name 2645a script_step_ch1
 name 26582 audio_reset_ch2
+name 265ae sfx_ch2_if_free
 name 265ba sfx_ch2
+name 2662c stop_ch2
 name 26648 audio_irq_ch2
 name 26690 script_step_ch2
 name 267b8 audio_reset_ch3
+name 267e4 sfx_ch3_if_free
 name 267f0 sfx_ch3
+name 26862 stop_ch3
 name 2687e audio_irq_ch3
 name 268c6 script_step_ch3
+name 269ee sound_error
+name 269f4 sound_error_2
 name 269fc keeper_update
 name 26a30 keeper_state_table
 name 26b08 keeper_bad_state
@@ -597,6 +617,8 @@ name 27d2c rnd_seed
 name 27d2f rnd_seed_byte3
 name 27d31 rnd_seed_byte5
 name 27d32 random
+name 27d54 text_to_number
+name 27d86 text_to_date
 name 27e5c text_joystick1
 name 27e67 text_joystick2
 name 27e72 text_computer
@@ -1312,6 +1334,7 @@ name 2c5ac copper_panel_p4_low
 name 2c5b8 copper_panel_colours
 name 2c5f4 copper_restart_high
 name 2c5f8 copper_restart_low
+name 2c5fe old_patterns
 name 2c610 post_angles
 name 2c634 surface_ball
 name 2c648 sound_bounce
@@ -1353,6 +1376,7 @@ name 2c962 script_red_card
 name 2c96a script_red_card_crowd
 name 2c972 script_yellow_card
 name 2c978 script_yellow_card_crowd
+name 2c980 script_unused
 name 2c984 script_foul
 name 2c98e crowd_off
 name 2c990 run_frames
@@ -1617,9 +1641,6 @@ name 2d94e keeper_collects
 name 2d950 dos_base
 name 2d954 last_key
 name 2d958 program_file_end
-note 1b6e0 D0 = row of team_class_table minus 6: -6..-1 the classes, 0..7 the league countries. Copies speed/accuracy/stamina/aggression per player, each +/- 10 at random
-note 1bca4 sum of five rnd(400) minus 1000: bell-shaped, -1000..+995
-note 1bcc8 rolls the match wind: wind_x/y = rnd_bell * 100 (16.16), i.e. up to about +/-1.5 px per frame
 note 1dd4a one whole match (or practice). Sets up display, then runs the 50 Hz loop below until match_over is set
 note 1ddda per-frame order: scroll, ball, radar ball, joysticks, players, rules, name panel, keyboard
 note 1df08 D0,D1 = screen x,y  D3 = frame  A3 = blit record. Waits while the beam is within 24 lines above the object, erases the old image, draws the new
@@ -1630,25 +1651,17 @@ note 1ebfe PITCH.DAT = width.w, height.w, then width*height tile numbers (1-base
 note 1ee88 BPLCON0 $6600 = dual playfield, 3+3 planes. Front: players+ball. Back: pitch
 note 1f2ee camera moves 1/8 of the distance to its target per frame, limited to 16 px
 note 1f41e ball drawn at y - z/2, shadow offset right by z/2; larger frames when high
-note 1f530 swerve added to vy and decays 1/16 per frame; gravity $D84; drag 1/128 towards wind (airborne) or 0 (on ground)
 note 1f5b6 bounce: vz = -vz * 3/4, vx and vy lose 1/32
 note 1f74a post and bar: reflect using the angle table at $2A858 (sin,cos * 10000), then halve all speeds
 note 1f880 ball over the line between posts and under the bar = goal
-note 1ff20 TACTxxx.DAT: 10 outfield players, 64 bytes each = 16 (x,y) targets. Slots 0-11 = pitch zone of the ball, 12-15 = set pieces. Last 60 bytes of each file are never read
-note 20276 44 states for players not under joystick control
-note 2039c the same 44 states for the joystick-controlled player
 note 21cf8 D0,D1 = target -> D4 = compass direction 0-7
 note 22110 Newton square root, about 1 DIVU per step
 note 21f92 nearest player of each team in each of the 8 directions round the ball carrier
-note 227c4 sideways error = 4 random terms, range (110 - accuracy)
 note 22a5c five corner types from the table at $2226E: lift (vz) and swerve
 note 2309a both ports to direction 0-7 or -1, and fire flag
-note 23ce4 match clock, then a jump through rule_table on the current phase
-note 23d82 36 phase handlers, indexed by the current match phase
 note 260e4 level 4 handler for all four channels, installed directly at $70
 note 27a92 also writes $FF then $F7 to CIA-B PRB: drive motor off behind trackdisk.device's back
 note 27d32 shift-register generator, result in rnd_seed
-note 2871e 16 pointers. Each referee: booking.w, added after a yellow, added after a let-off, chance % of giving the foul, name. Card if rnd(booking) <= the offender's running total, so a bigger first number means a softer referee
 note 2a1a0 A6 base shared by front end and match engine
 note 28d50 the game's own floppy driver. League saves are raw sectors on a data disk, not AmigaDOS files
 note 26a30 54 goalkeeper states
@@ -1663,20 +1676,17 @@ note 2a330 characters after A-Z and 0-9, in the order of the font sheet
 note 1fe16 D1 = end, D2 = team, D3 = joystick, D4 = formation. Loads the formation, lines the players up in the tunnel, state 33
 note 1fea8 never called: would line a team up on the halfway line in state 4
 note 2c6f4 16-pixel bar under the controlled player, for each of 16 shifts
-note 2d568 counts 50..0; the player whose number it equals tires this frame
 note 2d870 0 = team A, 100 = team B: added to every sprite frame number
 note 2d674 results of scan_neighbours, one longword per direction 0-7: distance squared to the nearest team mate ...
 note 2d694 ... and which player that is
 note 2d6b4 the same for the other side: 8 distances, then 8 players
 note 2045e state 1, computer: 2% chance of heading a high ball, chase it if nearest, tackle, or go to the formation place for this zone. On the ball: shoot, pass, dribble or clear
-note 21442 stays outside the penalty area and 120-125 pixels from the spot
 note 2152c state 1 under the joystick: run, dribble by touching the ball ahead, FIRE = tackle, header, trap or shot depending on where the ball is
 note 21882 state 11: ball held still while FIRE is down. Released with a direction = pass that way, or shoot if nobody is there; released without = play on
 note 21bf6 never reached
 note 2c990 38 steps per stride, indexed by the whole part of the animation counter
 note 25958 two players meet: the angle between them picks one of six outcomes from contest_table
 note 2cbac [direction to the opponent][A5's heading], both relative to the opponent's heading: 0 nothing, 1 the opponent loses the ball, 2 the one nearer the ball wins, 3 A5 is checked, 4 A5 turns left, 5 A5 turns right
-note 25ab8 records place, teams and players; the victim falls and may be hurt: 21% chance of losing 0-9 speed for good, and up to a quarter of the speed lost and won back slowly
 note 25b30 a tackle that touched the ball first is never a foul; otherwise the referee gives it with his own percentage
 note 25cc4 a number of steps, each won in midfield (speed + stamina) or by aggression. Meant to be rnd(50) + rnd(50) steps, but the ADD.W uses D1, whatever it held, instead of D0
 note 21c3c like direction_to, and also works out one of 16 half-directions. Keeps the old direction until the new one is 2 half-steps away, so players do not flicker between two
@@ -1688,23 +1698,17 @@ note 2200e like scan_neighbours, but only players 50 to 900 pixels away
 note 22146 first direction in A6 order with a team mate at least 70 away and nearer than any opponent. D5 = its rank, 8 = none
 note 22198 the same, 20 to 200 away
 note 2234c the same, 40 to 300 away
-note 223a8 choose_pass, but none if any opponent is within 200
-note 22296 speed comes from the distance (Newton square root); the receiver becomes the owner
 note 22954 sideways error: one random number, range 400 - accuracy
 note 22af2 target number = ball zone, or 11 - zone when the team plays the other way
 note 22c2c the keeper walks slower the further his side is ahead, and runs in the last minute if behind
 note 2d3b8 where a ball going diagonally left, straight or diagonally right would cross the nearer goal line: the keeper stands at the middle one
 note 1fa08 direction and speed, then the pitch zone: x/304 * 4 + y/348, 3 columns by 4 rows
 note 1fb10 advertising boards and stand behind the pitch
-note 237d0 the offender's running total goes up; if a random number below the referee's limit is less, it is a card, the second one red
 note 232ca with a tiny random push, so the first bounce differs
 note 23366 D0 = state for team A0, D1 = state for team A1
 note 2d7fc x and y of a place for the camera to look at, when it is not following a player or the ball
 note 22ecc moves only one player in 7, so each dot moves every 7 frames
 note 2d70c direction 0-7 or -1, then fire: 0 or -1. Mouse port
-note 26cae if the ball is within 120 and coming, works out where it will cross and dives, jumps or crouches; otherwise stands on the line between ball and goal, or comes out for a ball within 80 in his area
-note 2789c the computer picks one of six at random; a joystick keeper picks with stick and fire
-note 26b16 returns 0 if he holds the ball. Two rolls against his accuracy: miss the first and it goes past or loops off him, miss the second and he parries it
 note 26f8e never reached
 note 2c0aa six sprites side by side, 25 or 40 lines: the goal net, in front of players and ball
 note 2d244 subtract from pitch coordinates for a position in the players layer
@@ -1715,7 +1719,6 @@ note 1c22c A2 = menu (docs/DATA.md), A3 = joystick, D0 = first choice. Returns t
 note 1c966 both halves, or match_simulate when no joystick is playing
 note 28006 frames per half: 5, 10, 20, 30 and 45 minutes at 50 per second
 note 1d03a clears the table and shuffles the starting order; the order decides the fixtures and settles ties
-note 27d54 never called: a text date and time to the packed form the Atari ST's GEMDOS uses for its clock
 note 28af4 56 matches: home, away. 14 rounds of 4, everyone plays everyone twice
 note 2cf44 8 rows of 16 bytes, then 8 names of 16, then the number of matches played: these 258 bytes are what a save holds
 note 2d218 while set, Esc does not end the half
@@ -1737,6 +1740,831 @@ note 295d8 where each drive's head is, -1 = unknown
 note 2c562 $88 = COPJMP1, skips the wrap; $86 = harmless write to COP2LCL
 note 2cce8 played on all four channels, each 19 frames later and quieter: an echo
 note 1ebb8 left over: scrolls the pitch with joystick 1, no match
+note 1b022 The scoreboard menu. The choice picks a routine from menu_actions. Never returns: loops for ever
+note 1b05c One team, joystick 1, no opponents and no whistle (practice_mode = 1). Up or down the pitch
+note 1b160 One or two players. Calls play_half twice with the sides changed: joystick 1 shoots first, then keeps goal. A2 = joystick 2, or 0 for the computer
+note 1b2d2 One or two players: asks for the class of each side, sets names and joysticks, then single_game_run
+note 1b510 Fills in the skills of both teams from class_a and class_b
+note 1b6c4 D1 = D1 limited to 0-100
+note 1b7a4 Prints the credits on the scoreboard, fades them in and waits 5 seconds
+note 1b7f2 Texts of the credits, each in the middle of the code that prints it
+note 1bc92 Leaves through fatal_exit
+note 1bcde Reads the picture file named by A3 to menu_memory + $A028 and returns A4 there. Tries again until the file opens
+note 1bd2a Unpacks the picture file A3 into the league screen at x D0, y D1. D3 = bytes to unpack
+note 1bd5c Choose a button on a league screen with joystick 1, starting at the first. A2 = list of buttons. Returns D6
+note 1bd60 The same, starting at button D6
+note 1bd72 Draws the box round button D6
+note 1bd96 Loop until the stick moves (next button, does not wrap) or FIRE is down
+note 1bdf0 FIRE: takes the box away again
+note 1bdf8 Waits D2 + 1 frames
+note 1be0c Waits until FIRE is up on both joysticks, then until it is down on either
+note 1bea2 23 blanks (the font has no picture for #), printed over a row to clear it
+note 1bec4 Clears D1 rows of the scoreboard from row D0 (counting from 0, so D1 + 1 rows)
+note 1bf2a D0 = colour, D5 = target: moves red, green and blue of D0 one step nearer
+note 1bf8e Fades to target_palette
+note 1bfa4 Fades the 16 colours to the palette at A2, one step at a time, fade_speed + 1 frames each. Returns when all are there
+note 1bff2 Copies 16 colours from A2 to target_palette. Does not show them
+note 1c004 Fades to black, loads the IFF picture named by A2 into the second half of menu_memory, unpacks it to the first half and shows it black. Follow with fade_to_palette
+note 1c0a2 Fades out, shows the empty scoreboard and fades it in. Text now goes to it
+note 1c0dc Fades the text colours (2, 3 and 10) to the board's own colour 4, so text can be printed unseen
+note 1c100 Prints the text at A4 in the middle of the scoreboard's 23 columns
+note 1c128 Prints choice D0 of the list at A2 in print_style
+note 1c1b6 Prints the headings and all choices of menu A2, and fades in the headings. Returns A2 at the list of choices
+note 1c23c Shows menu A2 on the board as it is and waits for a choice. A3 = joystick, D0 = choice to start on. Returns D0
+note 1c2ce FIRE chooses at once, even if it was already down
+note 1c2e4 Prints both names and the score at the top of an empty board
+note 1c6e0 Shows the referee, then a random side wins the toss
+note 1c7c2 The winner chooses the end (his own joystick, or the computer at random). The other side kicks off. Sets ends_swapped, kick_off_team
+note 1c8d4 Team B has a joystick: he chooses
+note 1ca88 Shows the score and the winner, or DRAW, and waits for FIRE
+note 1cbc8 Copies the names, runs match_run, then puts the black scoreboard back. In all matches and in practice
+note 1cc40 name_a and name_b into the team records, for the panel
+note 1cc5e What frame_hook points to: called every frame, does nothing
+note 1cc60 A file at the start could not be opened: error number in D0, then stops
+note 1cc78 Prints the text at A4 (small font) in the middle of the screen
+note 1cca6 Start-up: names in the chosen language, all played by the computer, and league_disk_init
+note 1cccc Copies the 8 country names of the chosen language to league_names
+note 1cd02 Prints the name of row D7 at its place in the table. XOR: a second call removes it
+note 1cd48 Draws row D7 of the table: who plays, name, played, won, drawn, lost, points, and its colour
+note 1cdde Toggles the cursor if it is showing: call before and after changing the name
+note 1cdfe Takes the last letter off the name of row D7 and redraws it
+note 1ce32 Adds letter D2 to the name of row D7, up to 15, and redraws it
+note 1ce68 Edits the team at position D7: type a name, F1 changes computer/person. Return or FIRE ends
+note 1ceb0 Once a frame: blinks the cursor every 26 frames, reads FIRE and the keyboard
+note 1cfb6 Removes the cursor
+note 1d0ca Loads and draws the league screen, before the first match
+note 1d10a Modify, load, or done
+note 1d164 Returns in D2 the row whose starting order is D1
+note 1d17e Draws or removes a box round team D1 in the table
+note 1d1ae Works out the positions: points, then played, won, lost, starting order
+note 1d23e Gives the joysticks for this match: one person uses joystick 1; two people, 1 at home and 2 away
+note 1d2e8 Shows the table with the two teams of the next match marked, and three buttons: play, save, leave
+note 1d4c6 Sorts the table and goes to the next match, or shows the final table after 56
+note 1d508 Back to the main menu
+note 1d50a Reads the boot sector of the disk in the drive and keeps its checksum, to know the program disk again
+note 1d548 D0 = checksum of the 512 bytes in sector_buffer
+note 1d562 exec SuperState(): the floppy driver runs with interrupts off
+note 1d57a exec UserState()
+note 1d592 Long, from SuperState
+note 1d596 Reads league number D1 (sector D1 + 2) into sector_buffer. D0 = 0 if it worked
+note 1d5da Writes sector_buffer to league number D1
+note 1d61e Not used. Prints the text at A4, waits for a key and leaves the program
+note 1d640 Copies the 16-byte name out of sector_buffer to A3
+note 1d658 Reads and shows the names of all leagues on the disk, up to 20: stops at the first sector without the mark $FADEBADE. Sets league_file_count
+note 1d6ac Compares the names at A3 and A4. Z set = the same
+note 1d6d0 D0 = number of the league with the name at A4, or -1
+note 1d6f8 Prints (XOR) league name D6 in the list
+note 1d72e Prints (XOR) the name typed so far
+note 1d752 Type a name, or choose one with the stick and FIRE. Returns A4 = name; an empty one means stop
+note 1d782 The line to type on
+note 1d7d8 Loop: stick, FIRE, then keyboard
+note 1d954 Returns A4 = league_file_name
+note 1d95c Prints INSERT DATA DISK, or removes it (XOR)
+note 1d9ae Prints INSERT PROGRAM DISK, or removes it (XOR)
+note 1da00 Asks until a disk that is not the program disk is in the drive
+note 1da30 Asks until the program disk is back
+note 1da60 Clears 40 KB of menu_memory: a black screen
+note 1da74 The LOAD LEAGUE screen. D0 = 0 if a league was loaded, else -1
+note 1db0a The SAVE LEAGUE screen. Overwrites a league with the same name, else adds one. D0 = 0 or -1
+note 1dc52 The MODIFY buttons: choose a team to edit, or leave
+note 1de2a Q: sound off, on
+note 1de3c P: stops until the next key
+note 1de4c X: next radar size: 16, 20, 24, 8, 12
+note 1de80 D: radar off, on
+note 1dea8 Esc: leaves the match loop, unless it is a league match
+note 1deba End of a half: clears the panel and gives the interrupts back
+note 1df66 Not used. An older xor_blit that checks for the edge of the screen
+note 1e060 Not used
+note 1e078 Loads both 320 x 256 sheets of players, 3 planes, and the player colours. Stops the program if one is missing
+note 1e1d6 D2 = character, returns its number in the font: A-Z 0-25, 0-9 26-35, then font_symbols. Unknown ones give 54
+note 1e436 Prints character D0 at print_x, print_y in print_style and moves print_x on. The high byte of the style picks the font
+note 1e46e Font 0: 6 pixels, XOR
+note 1e4cc Font 1: 12 pixels
+note 1e526 Font 2: 12 x 32, from two pictures
+note 1e5c8 Font 3: to the Atari ST's printer. The code is still here but skipped
+note 1e5e8 Font 4: stores the character at A3 and moves A3 on
+note 1e5fc Prints the text at A4 up to the 0. Returns A4 after it
+note 1e610 Prints D0, up to 5 digits. The high half of the style's low byte is the least number of digits
+note 1e68a Not used. Like pixel_xor, but two pixels wide
+note 1e6dc Flips the pixel at D0, D1 in the planes set in D2. Outside 320 x 256 does nothing
+note 1e72e Horizontal line of D3 pixels from D0, D1, planes D2. One pixel at a time
+note 1e74e Vertical line of D3 pixels
+note 1e76e Box at D0, D1, width D3, height D4, planes D2. A second call removes it
+note 1e792 The font file is missing: stops with $FF88EE8F in D0, a number to look for in a debugger
+note 1e7a6 Not used. The same as wait_26_frames
+note 1e8de The view moved left into a new column: moves the buffer back 2 bytes and draws the column
+note 1e948 Has the view moved into a new row? Down: draws the new row at the bottom
+note 1e9a0 Up: draws the new row at the top
+note 1e9da Puts the address, the fine scroll and the place of the wrap into the copper list
+note 1eb64 Z set while FIRE on joystick 1 is down
+note 1ed78 Points sprite D0 in the copper list at A0
+note 1ed96 Points sprites 0-5 at the goal net
+note 1ede0 Puts the six net sprites at D0, D1, 16 pixels apart. D2 = height, D3 = the picture's last word
+note 1f144 Draws 21 tiles of map row D4 from column D2 into the pitch buffer
+note 1f1c8 Registers are saved here instead of on the stack
+note 1f208 Draws 15 tiles of map column D2 from row D4. D6 = where in the row: 0 left, $28 right
+note 1f2ae The same for draw_tile_column
+note 1f504 Removes the ball and its shadow, and stops drawing them
+note 1f60c Sideways, and out over a side line
+note 1f65c Lengthways, and over a goal line: goal, frame of the goal, net, or out
+note 1f7fc Between height 28 and 36: off the bar. The angle comes from post_angles by the height
+note 1f8b4 Out for a goal kick or a corner. Notes where
+note 1f8de After a goal: the net slows and stops it
+note 1f94e Out, and behind the goal: may land on the net from outside
+note 1f9e2 Stores the new speed, draws the ball, then checks the boards
+note 1fc0a Advertising boards. The first touch takes half the speed and turns it into height; later ones push it back a little
+note 1fc44 The same on the right
+note 1fc7e Behind the top goal
+note 1fcb4 Behind the bottom goal
+note 1fcea Stands still
+note 1fcf8 The wall behind the boards: a quarter of the speed, the other way, once
+note 1fd1a The wall behind the goals: stops it
+note 1fd86 Start-up: A5 = free memory for the 22 players; moves it on behind them
+note 1fd8c Clears all 22 players and gives them numbers, then teams_reset
+note 1fdce Nobody owns the ball, no nearest player, no formation loaded
+note 1fee0 Turns all 16 places of the 11 players of team A1 round, for the team that defends the other goal
+note 1ffbc Every frame: both teams, and which player tires this time
+note 201b4 No aiming cross on the screen
+note 20450 A state that only the other table has: stops the program
+note 20456 The same for the computer's table
+note 2045c State 0. Not on the pitch
+note 204b6 May he go for the ball? In front of a goal, within 100 pixels; elsewhere within 50, or if he is one of the nearest two
+note 2051a An opponent has it within 60: tackles, more often the more aggressive he is
+note 2058c Slides at twice his speed
+note 205ae Runs for the ball
+note 205ba Runs to his place in the formation
+note 205c6 He has the ball
+note 205f0 ... but it is not at his feet: after it. Loses it when pl_hold has run out
+note 2060e At his feet: stops it, then shoots, clears, passes or dribbles, by the distance to the goal
+note 20698 Always within 270 pixels of the goal, 31% of the time up to 456
+note 206ae Close to a goal line: clears it
+note 206d8 Passes if one of the three best directions is free, else dribbles, else a worse pass
+note 2075a Pushes the ball on
+note 2076c The pass found before, although in a poor direction
+note 20786 State 2. To his kick-off place, we kick off
+note 2079a State 3. To his kick-off place, they kick off
+note 207ae State 4. Walks to the tunnel
+note 209b4 State 9. Runs to where it went out and picks the ball up
+note 20a56 State 10. Looks for a free team mate, then throws
+note 20ab4 State 11. Back to state 1
+note 20aca State 12. Slides and slows down. Foul if he reaches the man first, a kick if he reaches the ball
+note 20b6a State 13. In the air: heads at goal if the ball is there
+note 20bca State 14. Falls and slides on
+note 20c06 State 15. Gets up, then state 1
+note 20c2e State 16. To his place for our goal kick
+note 20c42 State 17. To his place for theirs
+note 20faa State 28. Runs to the ball
+note 20fd2 State 29. Has thrown: stands until somebody else touches it
+note 20ffc State 30. Stands until he may touch the ball again
+note 21024 State 31. Runs to the ball and passes it
+note 2108c State 32. Has taken a kick: stands until somebody else touches it
+note 2112e State 35. Jumps, then runs for a second or two
+note 211a8 State 40. Off the pitch, or too near the free kick: walks back in
+note 211f8 State 41. Stands behind the ball
+note 21224 State 42. Takes the penalty. Joystick: aims with the moving cross, FIRE shoots, longer is harder
+note 21382 Draws and moves the aiming cross
+note 21566 An opponent has the ball
+note 215de Takes it from him
+note 2165a Nobody has the ball
+note 216c8 ... and it is out of reach. FIRE and high: header
+note 21776 The stick pulled right back just after a touch: a lob
+note 217ca The ball is at his feet. FIRE: traps it
+note 21822 Pushes it on in the direction of the stick
+note 2184a Stick centred: stops
+note 21856 The ball is out of reach. Loses it when pl_hold has run out
+note 21870 State 10. Takes control of the second nearest player while the thrower throws
+note 21982 State 12. As player_tackle. Stays down while FIRE is held
+note 21a2a State 13. As player_header, but the stick gives the direction
+note 21aa4 State 25. Shows the choice of nine corners, then kicks
+note 21bbc A5 becomes the owner
+note 21bd2 Runs the way of the stick, a little faster than his skill: + 20. A2 = joystick
+note 21bf0 Speed 0
+note 21c30 Turns A5 towards the ball
+note 21d64 D4 = direction from A5 to the ball
+note 21ea2 rank_directions for the goal he attacks. A6 = directions, best first
+note 21eca For each of 16 half-directions to the target, the eight directions from best to worst, 8 bytes
+note 21fae One team for scan_neighbours. A4 = first player, A2 = table. D3 = one bit for each direction that has somebody nearer than 400 pixels
+note 2202a The same for scan_for_pass
+note 22096 The same for team A0, but seen from the ball
+note 220f4 D0 = distance from A5 to the ball, squared
+note 22100 D0 = distance from A5 to the point D0, D1, squared
+note 22138 Not used. Z set if A5 is one of his team's two players nearest the ball
+note 221f4 The first direction in A6 order with no opponent (D3) and not off the pitch (D6). D5 = its rank, 8 = none
+note 2233c Passes to the player scan_neighbours found in direction D0
+note 2245e Throws to player A4, harder if he is further away. A4 becomes the owner
+note 224da The keeper throws to A4, with a little chance in the direction
+note 2255e The keeper kicks far up the pitch, with chance in the power and swerve
+note 225fa Kicks it high towards the other goal
+note 22686 Pushes the ball ahead, a little faster than he runs
+note 226d6 A sliding tackle has reached the ball: knocks it on with his own speed. Nobody owns it
+note 22724 Heads towards the other goal
+note 2274c Heads the way he faces
+note 227bc Shoots in the best of the eight directions for the target D0, D1
+note 2c780 Long vz, long swerve for the nine corner types
+note 22b1a run_to pl_target_x, pl_target_y
+note 22b22 Runs A5 towards D0, D1. When there (4 pixels) he stops and faces the ball. Z set = there
+note 22b5c To the routine in animate.s
+note 22b62 Which player the joystick controls: decides each frame whether to change
+note 22b86 The present player is on the screen. Changes to the one nearest the ball if FIRE is down or the present one is within 24 pixels of the ball; by the stick if he faces away
+note 22bc6 The player nearest the ball in the direction of the stick, or one step to the side
+note 22c06 The player nearest the ball
+note 22c0a D0 = the new player. Never the goalkeeper or the one with the ball
+note 22c2a No change
+note 22cc8 Draws or removes (XOR) the lines of the pitch
+note 22d00 Moves the radar to D0, D1 with scale D2, if it is on
+note 22d36 Turns the radar on if it is off
+note 22d4e Turns it off. radar_state goes to -22: each player still has to remove his dot
+note 22d84 A line across. Pitch coordinates D0, D1 to D3
+note 22db2 A line down. Pitch coordinates D0, D1 to D3
+note 22de0 Flips a dot two pixels wide at D0, D1 in the planes set in D2
+note 22e36 Flips one pixel
+note 22e8c D3 pixels across
+note 22eac D3 pixels down
+note 22f56 Moves the ball's dot, every frame
+note 23116 Port bits (right, left, down, up differences) to direction 0-7. -1 = none, or impossible
+note 23126 Draws or removes (XOR) picture A5, 96 x 96, at D0, D1 in the players layer
+note 23162 Shows the nine corner types and lets the joystick at A2 choose. The game waits meanwhile
+note 23272 FIRE: removes the pictures and returns D0 = corner type 0-8: 0 for the stick centred, else its direction + 1
+note 232b0 Start of a half: no foul, normal play, no injury time
+note 2335a D0 = state for team A, D1 = state for team B
+note 233b0 Z set when nobody on the pitch has any speed
+note 233d2 Both teams for this half: side, joystick, formation. For practice removes the players who are not needed
+note 2346a Start of a half: the ball, the camera, the walk-on, the clock. Practice penalties go their own way
+note 234f4 Prints (XOR) the number of the penalty
+note 2352c Next penalty: puts the keeper, the player and the ball in place
+note 2367e The clock has run out: whistle, message, and phase 12
+note 236ea Phase 0. Play goes on. Looks for a foul, the ball out, or a goal, and starts the phase for it
+note 23764 Over the goal line: the side that touched it last decides
+note 23954 Phase 22. Goal for team A: score, message, celebration, kick-off to B
+note 23a08 Phase 23. Goal for team B
+note 23a8c The scorer A2 celebrates: state 35, whistle and crowd
+note 23aba Phase 21. Whistle, message, and the nearest player of the other side goes to fetch the ball
+note 23be0 Phase 24. Whistle, message, everybody to his goal-kick place
+note 23c1c Phase 25. Whistle, message, and the nearest player goes to the corner
+note 23e16 Nothing
+note 23e18 Phase 1. Before a kick-off: until everybody stands still
+note 23eea Phase 4. Until the corner has been taken
+note 23f30 Phase 6. The offender has been shown long enough: puts the ball down and sends everybody to his place
+note 23fae Phase 7. Until the player is there. In the penalty area: a penalty instead
+note 23fe2 Phase 8. Until the kick is taken. The time lost becomes injury time
+note 24038 Phase 9. The celebration, then back to the middle
+note 2406c Phase 11. 100 frames in line, then off to the kick-off places
+note 240d6 Phase 12. Moves the camera to the tunnel
+note 24114 Phase 13. Everybody walks off
+note 2413e Phase 14. 100 frames later: leaves the match loop
+note 24154 Phase 15. Shows the card, puts the ball down, and sends him off
+note 24254 Phase 16. Shows the card and puts the ball down
+note 24354 Phase 17. The camera follows him to the side line, where he disappears
+note 243c8 Phase 18. 50 frames, then on with the free kick
+note 243f0 Phase 19. He starts to walk off
+note 24412 Phase 30. SCORER and the name, 150 frames after the goal
+note 24532 Phase 32. Until everybody stands still, then he may shoot
+note 245e6 Phase 34. Until the ball has left the spot
+note 2464e Phase 35. Practice only: 4 seconds to see if it goes in, then the next one, five in all
+note 246b0 Takes player A4 off the pitch: far away and state 0
+note 246d4 D0 = -1 (NZ) if the foul was in the offender's own penalty area, else 0
+note 2473a Crowd at the kick-off. None of these play in practice mode
+note 2475c One blow
+note 24774 Two blows
+note 2478c Not used. Plays script_penalty
+note 2479a Not used. Plays script_foul
+note 247a8 Script A2 on the whistle's channel
+note 247ba Script A2 on the crowd's channel
+note 24864 Prints (XOR) shown_minutes
+note 24888 Prints (XOR) shown_seconds, always two digits
+note 248ac Prints (XOR) message A4 in the middle of the panel
+note 24930 End of the half: removes all that is on the panel
+note 24960 Every frame: a new message, the clock and the score, each only if it has changed. When message_timer runs out the clock comes back
+note 24a8e Prints D0 with a space in front if below 10
+note 24aba Prints D0 without the space
+note 24ade Prints (XOR) shown_score_a
+note 24b00 Prints (XOR) shown_score_b
+note 24b22 Prints (XOR) the number of panel_player, in the colour and on the side of his team
+note 24b7a Every frame: shows the number of the player who touched the ball last
+note 24d14 Throw-in, 3 pictures. All *_draw routines move A5 by his speed and heading, choose his picture and draw him
+note 24d9c Sliding: one picture for each heading
+note 24e10 Header or jump: 22 steps from header_frames and header_heights
+note 24ebe Falling. pl_timer = how long he stays down
+note 24f72 Getting up
+note 25026 The goalkeeper running. Counts his strides in keeper_steps
+note 250e2 The same with the ball in his hands
+note 2519e Jump
+note 2524a Coming down
+note 252f6 Coming down with the ball
+note 253a2 Low dive, 20 steps
+note 2544c Low dive with the ball
+note 254f6 High dive
+note 255a0 High dive with the ball
+note 2566c Throwing out
+note 256ec The scorer jumps
+note 2579c Counts the running steps like player_run_draw but only erases him: makes a booked player flash
+note 25942 Nobody's ball is at his feet: he is the owner
+note 259bc The six outcomes, called through animation_actions
+note 259be The one nearer the ball
+note 259ce The opponent loses the ball and is held for 10 frames
+note 259e0 A5 is held for 10 frames
+note 259ee A5 has to turn
+note 259fc A5 has to turn
+note 25a0a Takes the ball from A4
+note 25a98 A4 keeps the ball or gets it, A5 is held
+note 25c38 Adds up the skills of the ten outfield players of a team at A2, for match_simulate. A3 = result
+note 25eae A number from speed + stamina of one side minus one of the other: positive = A0's side wins
+note 25eee The same with aggression
+note 25f26 One step: D0 = 1 or -1 if a side wins both midfield rolls, 2 or -2 if it wins both on aggression, else 0
+note 25f7c Prints the result to the Atari ST's printer: does nothing on the Amiga
+note 25fd6 Text for draw_card_totals
+note 260a8 Waits. Used for the echoes of the start-up sound
+note 260c0 Installs audio_irq and silences all channels
+note 26116 Clears the script, volume 63. Also stops the interrupts and DMA of all four channels
+note 26142 Plays script A2, unless the channel is still busy
+note 2614e Starts script A2 on channel 0, cutting off what is playing. Nothing if sound is off
+note 261c0 Not used. Ends the script of channel 0
+note 261dc The sample has started: sets up what comes next, or ends the sound
+note 2634c Clears the script, volume 63. Also stops the interrupts and DMA of all four channels
+note 26378 Not used. Plays script A2, unless the channel is still busy
+note 26384 Starts script A2 on channel 1, cutting off what is playing. Nothing if sound is off
+note 263f6 Not used. Ends the script of channel 1
+note 26412 The sample has started: sets up what comes next, or ends the sound
+note 2645a script_step_ch0 for channel 1
+note 26582 Clears the script, volume 63. Also stops the interrupts and DMA of all four channels
+note 265ae Not used. Plays script A2, unless the channel is still busy
+note 265ba Starts script A2 on channel 2, cutting off what is playing. Nothing if sound is off
+note 2662c Not used. Ends the script of channel 2
+note 26648 The sample has started: sets up what comes next, or ends the sound
+note 26690 script_step_ch0 for channel 2
+note 267b8 Clears the script, volume 63. Also stops the interrupts and DMA of all four channels
+note 267e4 Not used. Plays script A2, unless the channel is still busy
+note 267f0 Starts script A2 on channel 3, cutting off what is playing. Nothing if sound is off
+note 26862 Not used. Ends the script of channel 3
+note 2687e The sample has started: sets up what comes next, or ends the sound
+note 268c6 script_step_ch0 for channel 3
+note 269ee Not used. Stops the program
+note 269f4 Not used
+note 26b14 State 0. Not on the pitch
+note 26c10 He has it: everybody else goes to states 16 and 17, and he picks a place to carry it to
+note 27082 State 2. To his kick-off place
+note 27096 State 3. The same
+note 270aa State 4. Walks to the tunnel
+note 270d0 State 5. Formation place during a throw-in
+note 270dc State 6. The same
+note 270e8 State 16. Our goal kick: waits first
+note 270fc State 53. Walks to the ball and puts it on the corner of the goal area
+note 271ec State 17. Stands
+note 272b4 State 19. The throw is over: back to state 1
+note 2742c State 21. Formation place
+note 27438 State 22. Formation place
+note 27444 State 26. Formation place
+note 27450 State 27. Formation place
+note 27492 State 37. Jumping: catches the ball between heights 10 and 32
+note 27506 State 38. Coming down: may still catch it
+note 27574 State 39. Coming down with the ball
+note 275ba State 43. To the middle of his line
+note 275f6 State 44. Holds it a moment, then state 20 to get rid of it
+note 27644 State 45. Diving low: catches the ball below height 18
+note 276a0 State 46. On the ground after a dive
+note 2770a State 47. Diving low with the ball
+note 27746 State 48. Diving high: catches it between heights 10 and 32
+note 277b2 State 49. Diving high with the ball
+note 277f2 State 50. On the ground with the ball, then gets up
+note 27888 Moves sideways by keeper_slide_speed, which loses 1/16 a frame
+note 278be The computer: one of six, all equally likely
+note 278ea D0 = direction 0-7 or -1: starts the dive, jump or crouch for it
+note 27972 Stays in the middle, low
+note 27998 Dives high
+note 27a12 Stays in the middle, high
+note 27a56 D1 = file name, D2 = mode. Returns D0 = file, 0 = failed. Keeps the other registers, like all four
+note 27a6a D1 = file, D2 = address, D3 = bytes. Returns D0 = bytes read
+note 27a7e The same for writing. Nothing calls it
+note 27ab6 Waits for the beam to pass line 244: once a frame
+note 27acc Waits for line 0 (or 256)
+note 27ad8 Shows the 4-plane picture at A2, 320 x 256, through menu_copper. Returns A4 = $DFF000
+note 27b88 The same with 5 planes: the title picture
+note 27c48 Copper list of the menu screens: only the bitplane pointers
+note 27c4a The value half of each MOVE is patched by show_screen_4pl and _5pl
+note 27c74 Reads D3 + 1 colours from the CMAP of the IFF file at A2 to A3. Counts on the CMAP being at +48
+note 27c9c Unpacks ByteRun1 data from A4 to A3 until D3 bytes are written
+note 27cc4 Called after dos.library is opened: does nothing
+note 27cc6 Waits for the next key to go down. D0 = raw key, in the bits as they come from the keyboard
+note 27ce6 The same without waiting: D0 = -1 if there is no new key
+note 27d10 D0 = raw key from key_poll -> character, through key_table. $80 = no character
+note 27d2c Six bytes of state. The first word is the random number
+note 27d2f Read by random
+note 27d31 Read by random
+note 27d54 Not used. D0 = decimal number at A0. Meant to report an error in the carry flag when there are no digits, but both branches go to the same place
+note 27d86 Not used. Text "h:m:s d/m/y" at A0 to D1, the packed date and time of the Atari ST
+note 27e5c Not translated
+note 27e67 Not translated
+note 27e72 Not translated
+note 27e86 Choices are texts 36-40. Format of all menus: docs/DATA.md
+note 27ea0 Six choices, see menu_actions
+note 27ece Up pitch, down pitch, exit
+note 27ee2 One player, two players, exit
+note 27ef6 One player, two players, exit
+note 27f0a Class of the player on joystick 2
+note 27f2c Class of the player on joystick 1
+note 27f4e Class of the computer
+note 2801a Continue or exit
+note 28668 Two characters for each number, 0-11
+note 28680 Scoreboard picture, 4 planes
+note 2868d Title picture, 5 planes
+note 28694 16 x black, to fade out
+note 286b4 Which end: up pitch, down pitch
+note 28996 11 bytes each, one per language. Button strip with MODIFY, LOAD, DONE
+note 289cd Button strip while modifying
+note 28a04 Button strip between matches
+note 28a3b League screen
+note 28a46 Format of button lists: docs/DATA.md
+note 28a68 Eight teams and the way out
+note 28ac6 Three buttons
+note 28ae8 x of played, won, drawn, lost, points and the player's name for the six columns
+note 28bd4 Shirt colours of the eight countries
+note 28be4 One list per language
+note 28bf8 Eight names, each ending with a 0
+note 28d06 The same in Italian
+note 28dec Before writing: fills the gap in front of the first sector with $AA
+note 28e06 Reads and checks a whole track, up to 11 tries. D1 = 0 if all 11 sectors are good
+note 28e38 Puts D1 - D0 sectors from disk_sector_data into the raw track, with new checksums
+note 28ea6 The blitter turns D0 bytes at A0 into MFM at A1: odd bits, even bits, clock bits
+note 28f62 Takes D1 - D0 sectors out of the raw track into disk_sector_data
+note 28fb8 The blitter turns MFM at A0 back into D0 bytes at A1
+note 29176 Corrects the clock bit where two pieces of MFM meet, at A0
+note 29194 Reads and checks a sector header at A0, which may be D2 bits out of step
+note 2922c D0 = longword from its odd and even halves at A0
+note 29242 D0 = checksum of D1 bytes at A0, data bits only
+note 2925c D0 = longword at A0, D2 bits further on
+note 2926c Writes D0 at A0 as MFM, odd bits first
+note 29288 One half of it: data bits plus clock bits
+note 292b4 Looks for the sync mark in D0 bytes from A0, at any bit position
+note 2930a $4489 $4489 as it looks 16 ways out of step: even shifts
+note 2932a ... and odd shifts
+note 2934a track_shift, but puts the word before the track back afterwards
+note 2935c The blitter copies D0 bytes from A0 to A1, D1 bits to the right
+note 29394 Waits for the blitter. A2 = $DFF000
+note 2939e Blitter registers that are the same for all of these
+note 293ba Goes to track D2 and reads it raw. D0 = 0 if it worked
+note 29402 Writes the raw track where the head is. D0 = 28 if the disk is write-protected
+note 29450 Waits for the disk DMA to end. D0 = -1 after 400000 tries
+note 2947e Motor off (a drive takes over the motor bit when it is selected)
+note 29480 Selects the drive with the other control bits in D1
+note 29496 Motor on, waits for it to run at speed. D0 = 34 if the drive never says it is ready
+note 294c8 Moves the head to track D2, by way of track 0 if its place is not known
+note 2951e Steps out until the drive says track 0. D0 = 30 after 86 steps
+note 29552 One step: D1 negative = outwards
+note 2957c Selects the side from the lowest bit of the track, and waits
+note 29592 D0 = CIA-B port B with this drive and side selected
+note 295c8 How many still to do
+note 295ca 0 = read
+note 295cc Address of the sectors in memory
+note 295d0 Address of the buffer for the raw track
+note 295d4 Track wanted: cylinder x 2 + side
+note 295d6 First sector wanted on this track
+note 2a178 Name typed at LOAD and SAVE LEAGUE, up to 15 letters and a 0
+note 2a1b0 Address of the bitmap that is drawn into now
+note 2a1b4 1 = PRACTICE SKILLS: one team, no whistle, no crowd
+note 2a1f2 The same for the other team
+note 2a22e Goals of team A
+note 2a230 Goals of team B
+note 2a236 The same for team B
+note 2a23a 0 = 4-2-4, 1 = 4-3-3, 2 = 4-4-2, 3 = 5-3-2
+note 2a23c The same for team B
+note 2a23e Shirt colour, $RGB
+note 2a240 Shirt colour of team B
+note 2a246 Frames played, counting on through the second half
+note 2a24a match_clock at which this half ends
+note 2a24e Frames lost to free kicks, added at the end of the half
+note 2a252 0 = the clock stands still
+note 2a254 1 = leave the match loop
+note 2a256 Team that touched the ball last
+note 2a25a The other one: gets the throw-in or corner
+note 2a25e Player who touched the ball last
+note 2a262 1 = a foul has been given and not yet dealt with
+note 2a264 Where the foul was
+note 2a266 See foul_x
+note 2a268 Gets the free kick
+note 2a26c The other one
+note 2a270 Takes the free kick
+note 2a274 Gets the card
+note 2a278 8 colours for the players' layer. Room for 16
+note 2a298 Speed of the air, 16.16. A ball in the air is dragged towards it
+note 2a29c See wind_x
+note 2a2a4 1 = PRACTICE PENALTIES
+note 2a314 The first 256 lines of the player pictures
+note 2a320 The rest
+note 2a348 All three fonts in one picture
+note 2c07d The panel under the pitch, 4 planes
+note 2c087 Which tile goes where
+note 2c092 Long x, long y, in the form of camera_target
+note 2c152 The second 16 pixels of the net
+note 2c1fa The third
+note 2c2a2 The fourth
+note 2c34a The fifth
+note 2c3f2 The last. Its picture ends with a post
+note 2c49a For the sprites not in use
+note 2c49e Copper list of a match: dual playfield above, the panel below
+note 2c4b6 Eight sprite pointers. Set by sprite_set_pointer
+note 2c508 BPLCON1: fine scroll of the pitch. Set by scroll_fine
+note 2c50c Bitplane pointers of the pitch, set every frame. The label is on the value, between two register numbers
+note 2c524 Bitplane pointers of the players' layer
+note 2c53c Colours of the top part
+note 2c55c COP1LC: the rest of the list, so COPJMP1 can skip the wrap
+note 2c566 The line where the pitch buffer wraps round: from here on it is shown from its start again
+note 2c567 The other three bytes of the WAIT
+note 2c56a The same WAIT again
+note 2c570 Bitplane pointers after the wrap
+note 2c586 The line where the panel starts
+note 2c587 The other three bytes of the WAIT
+note 2c58a The same WAIT again
+note 2c590 Bitplane pointers of the panel, 4 planes, single playfield
+note 2c5b8 Colours of the panel
+note 2c5f4 COP1LC back to the start for the next frame
+note 2c5f8 See copper_restart_high. The end of the list follows
+note 2c5fe Left over, never read: fill patterns
+note 2c610 sin, cos x 10000 for nine places where the ball can meet a round post
+note 2c648 Scripts: words, ended by 0. See docs/AUDIO.md
+note 2c64c Off the post or the bar
+note 2c650 x, y of the 11 places in the tunnel, before the walk-on
+note 2c7c8 x, y for each direction 0-7, length 1000
+note 2c7e8 The same for a throw from the left side line: up and down are turned into the pitch
+note 2c808 ... and from the right side line
+note 2c848 Dribbles, passes, lobs and headers
+note 2c84c Shots, clearances, corners and tackles
+note 2c850 Lines across: x, y, x end. Then -1. Lines down: x, y, y end. Then -1
+note 2c8bc Corner choice for a corner on the left
+note 2c8c9 ... and on the right
+note 2c8d6 Where the cursor goes in the picture: stick centred, then directions 0-7
+note 2c8fc For messages put together from pieces: GOAL! and the team, SCORER and the name
+note 2c92a One blow
+note 2c930 Two blows. Also for a goal
+note 2c936 Crowd at the kick-off
+note 2c940 Whistle and crowd at a penalty
+note 2c944 Crowd at a penalty
+note 2c94c Crowd after a foul
+note 2c956 Crowd after a goal
+note 2c962 Whistle
+note 2c96a Crowd
+note 2c972 Whistle
+note 2c978 Crowd
+note 2c980 Never played
+note 2c984 Whistle
+note 2c98e 1 = no crowd noise
+note 2c9dc 22 steps: which of 4 pictures
+note 2ca08 ... and how high: negative = up
+note 2ca34 Like run_frames, for the keeper's seven pictures
+note 2ca80 15 steps
+note 2ca9e ... and how high
+note 2cabc 15 steps
+note 2cada ... and how high
+note 2caf8 15 steps
+note 2cb16 ... and how high
+note 2cb34 20 steps, for all four dives
+note 2cb5c How high, high dive
+note 2cb84 How high, low dive
+note 2cbec The six outcomes of contest_table
+note 2cc18 All samples in one file
+note 2ccf4 The same, quieter
+note 2ccfe Quieter still
+note 2cd08 Hardly to be heard
+note 2cd12 1 = silent. Key Q
+note 2cd14 The keeper pushes it away
+note 2cd18 ... or it goes past him
+note 2cd64 For OpenLibrary
+note 2cd71 Character for each raw key
+note 2cdda Class of team B
+note 2cddc The main menu starts on the choice made last
+note 2cdde Each menu starts on the choice made last
+note 2cde0 As above
+note 2cde2 As above
+note 2cde4 As above
+note 2cde6 As above
+note 2cde8 As above
+note 2cdf8 Address of game_block
+note 2cdfc Frames per step of fade_to, minus 1. The 4 bytes after the word are never used
+note 2ce02 File handle, load_menu_picture
+note 2ce06 Stick direction at the last look, so that one push moves one choice
+note 2ce08 Address of the scoreboard, unpacked, 4 planes
+note 2ce0c The menu starts on the formation chosen last
+note 2ce0e As above
+note 2ce10 Address of team A's name
+note 2ce14 Address of team B's name
+note 2ce18 Frames in each half
+note 2ce20 16 colours that fade_to_palette goes to
+note 2ce22 One label for each colour the code changes by itself
+note 2ce24 Headings
+note 2ce26 Choices
+note 2ce28 The board
+note 2ce34 The choice under the cursor
+note 2ce40 16 colours on the screen now
+note 2ce42 The rest of current_palette. Only 30 bytes are used
+note 2cf2c 1 = the asterisk is showing
+note 2cf2e FIRE or stick still held from before
+note 2cf30 Leagues found on the disk
+note 2cf32 Row in league_table of the home team
+note 2cf34 ... and of the away team
+note 2cf36 Address of 512 bytes
+note 2cf3a Address of the raw track for the floppy driver
+note 2cf3e Of the program disk's boot sector, to know it again
+note 2cf42 League number picked with the stick, -1 = none
+note 2cfc4 8 x 16 bytes, by row
+note 2d076 20 x 16 bytes, for the list on the screen
+note 2d1c4 Saved by save_exit_sp, used by fatal_exit
+note 2d1c8 Long: free memory after the program. The rest is never used
+note 2d216 1 = switched off with key D
+note 2d21a Interrupts that were on before the match
+note 2d21c File handle
+note 2d220 Address of the player pictures, 3 planes
+note 2d224 File handle
+note 2d228 Address of the font picture
+note 2d22c Next character goes here
+note 2d22e See print_x
+note 2d232 Next address for style 4
+note 2d236 Address of the bitmap for the wide and tall fonts
+note 2d23a 0 English, 1 Dutch, 2 French, 3 German, 4 Italian
+note 2d240 File handle
+note 2d248 See draw_offset_x
+note 2d24c Top left corner of the view, 16.16
+note 2d250 See view_x
+note 2d254 Address of a long x, long y: a player, the ball, or camera_point
+note 2d258 Set by display_init, never read
+note 2d25a As above
+note 2d25c As above
+note 2d25e As above
+note 2d260 In tiles, from the map file
+note 2d262 In tiles. Only the word is used
+note 2d32c 8 colours, room for 16
+note 2d34c 8 of the panel's colours
+note 2d35c Address in the pitch buffer of the top left corner of the view
+note 2d360 Address in the first row of the left edge of the view
+note 2d364 Start of the pitch buffer
+note 2d368 Start of the memory for a match
+note 2d36c Bitmap of the players' layer
+note 2d370 Address of the tile pictures
+note 2d374 Address of the tile numbers
+note 2d378 Address of the panel picture
+note 2d37c Memory shared by the menu screens and the pitch buffers
+note 2d384 1 = drawn. 0 while a keeper or a thrower holds it
+note 2d386 Frames before the ball can go out again after hitting the goal
+note 2d388 16.16, see docs/DATA.md
+note 2d38c Runs along the pitch: 0 = top goal line, 1392 = bottom one
+note 2d390 Height
+note 2d394 Pixels a frame, 16.16
+note 2d398 As above
+note 2d39c As above, upwards
+note 2d3a0 Added to ball_vy every frame, dying away
+note 2d3a4 Direction 0-7 it moves in
+note 2d3a8 Speed squared
+note 2d3ac Where it went out
+note 2d3ae See ball_out_x
+note 2d3b0 0 in play, 1 over a side line, 2 over a goal line, 3 goal for A, 4 goal for B
+note 2d3b2 0-11: column x 4 + row
+note 2d3ba ... straight
+note 2d3bc ... and the other diagonal
+note 2d3be The ball has bounced off the wall behind the boards
+note 2d3c0 The ball has touched the boards
+note 2d3c2 Blit record: long destination, long source, word shift. The other 198 bytes are never used
+note 2d492 The same for the shadow
+note 2d564 Colour of the dots of the team being updated
+note 2d56a File handle. The rest is never used
+note 2d570 While team_update runs: distance of the nearest outfield player to the ball
+note 2d574 ... and of the second
+note 2d578 ... and who that is
+note 2d57c ... and the second
+note 2d580 Frames until he looks for a team mate again, or throws
+note 2d582 computer_pass_or_dribble: how good the pass was, 0-7
+note 2d586 ... and its direction
+note 2d58a 0-23: a booked player is not drawn for the last 6
+note 2d58c 1 = the penalty cross is on the screen
+note 2d58e Where the cross is
+note 2d590 See aim_x
+note 2d592 2 or -2 pixels a frame
+note 2d594 Counts while FIRE is held: height of the penalty
+note 2d596 Blit record of the cross, 10 bytes used
+note 2d668 Frames until the corner is taken
+note 2d66a 0-8, index in corner_table. The bytes after the word are never used
+note 2d6f8 Counts 6 to 0: one player in seven moves his dot
+note 2d6fa Where the ball's dot is drawn
+note 2d6fc See radar_ball_x
+note 2d6fe 1 or more = on, 0 = off, negative = players still have to remove or draw their dots
+note 2d700 Top left corner on the screen
+note 2d702 See radar_x
+note 2d704 Pitch pixels per radar pixel
+note 2d708 File handle
+note 2d70e -1 = down
+note 2d714 Game port
+note 2d716 -1 = down
+note 2d71c Blit record of the cursor, 10 bytes used
+note 2d7e4 Address of the picture, 96 x 96, 3 planes
+note 2d7e8 As above
+note 2d7ec Where it is on the screen
+note 2d7ee See corner_picture_x
+note 2d7f0 Index in rule_table. 0 = play goes on
+note 2d7f2 Frames left in this phase
+note 2d7f8 Who fetches the ball
+note 2d800 See camera_point
+note 2d804 match_clock when play was stopped by a foul
+note 2d808 1 = second half
+note 2d80a 1 = the whistle has gone
+note 2d80c x where the camera looks while a player walks off
+note 2d810 See sent_off_camera
+note 2d814 Who takes the corner
+note 2d818 Penalty number, 1-5
+note 2d81a 1 = this one went in
+note 2d81c From the referee's record, see referee_table
+note 2d81e As above
+note 2d820 As above
+note 2d822 As above
+note 2d824 Whose number is on the panel, 0 = none
+note 2d828 What the panel shows now. Compared with the real value, so only changes are drawn
+note 2d82a As above
+note 2d82c As above
+note 2d82e As above
+note 2d834 Address of a message to show, 0 = none
+note 2d838 Frames until the clock comes back
+note 2d83a Copy of the message on the panel, needed to remove it again
+note 2d86c Seconds left in this half, the last time the clock was drawn
+note 2d872 Strides since he picked the ball up
+note 2d874 Result of team_strength for team A: words speed, accuracy, stamina, -, aggression, keeper
+note 2d89c ... and for team B
+note 2d8c4 Goals in match_simulate
+note 2d8c6 As above
+note 2d8c8 Counted in match_simulate, printed only by draw_card_totals
+note 2d8cc Cleared, never read. The four channels have the same variables
+note 2d8d4 Pitch set by a script word of 200 or more
+note 2d8d6 For repeats (-1): back to here
+note 2d8da Next word
+note 2d8de Negative while a word is being repeated
+note 2d8e0 1 = playing
+note 2d8e2 Pitch of the sample that comes next
+note 2d8e4 1 = the script is done, silence at the next interrupt
+note 2d8e6 0-63
+note 2d93c File handle
+note 2d940 Address of the sound file in memory
+note 2d944 Address of its table: one offset per sample
+note 2d948 Frames, for whatever the keeper is waiting for
+note 2d94a 16.16 pixels a frame sideways
+note 2d950 dos.library
+note 2d954 Last value of the keyboard register
+note 2d958 Memory from here on is free
+note 2a366 98 texts, numbered from 0
+note 2a46a 36-40, the names of the languages, point at text 41: the language menu only ever appears in English
+note 27c4e Plane 1, low word of the address
+note 27c52 Plane 2, high word of the address
+note 27c56 Plane 2, low word of the address
+note 27c5a Plane 3, high word of the address
+note 27c5e Plane 3, low word of the address
+note 27c62 Plane 4, high word of the address
+note 27c66 Plane 4, low word of the address
+note 27c6a Plane 5, high word of the address
+note 27c6e Plane 5, low word of the address
+note 2c510 Plane 1, low word of the address
+note 2c514 Plane 2, high word of the address
+note 2c518 Plane 2, low word of the address
+note 2c51c Plane 3, high word of the address
+note 2c520 Plane 3, low word of the address
+note 2c528 Plane 1, low word of the address
+note 2c52c Plane 2, high word of the address
+note 2c530 Plane 2, low word of the address
+note 2c534 Plane 3, high word of the address
+note 2c538 Plane 3, low word of the address
+note 2c574 Plane 1, low word of the address
+note 2c578 Plane 2, high word of the address
+note 2c57c Plane 2, low word of the address
+note 2c580 Plane 3, high word of the address
+note 2c584 Plane 3, low word of the address
+note 2c594 Plane 1, low word of the address
+note 2c598 Plane 2, high word of the address
+note 2c59c Plane 2, low word of the address
+note 2c5a0 Plane 3, high word of the address
+note 2c5a4 Plane 3, low word of the address
+note 2c5a8 Plane 4, high word of the address
+note 2c5ac Plane 4, low word of the address
+note 2d8e8 Channel 1, see ch0_unused
+note 2d8f0 Channel 1, see ch0_set_period
+note 2d8f2 Channel 1, see ch0_script_start
+note 2d8f6 Channel 1, see ch0_script_pos
+note 2d8fa Channel 1, see ch0_repeat
+note 2d8fc Channel 1, see ch0_busy
+note 2d8fe Channel 1, see ch0_next_period
+note 2d900 Channel 1, see ch0_ended
+note 2d902 Channel 1, see ch0_volume
+note 2d904 Channel 2, see ch0_unused
+note 2d90c Channel 2, see ch0_set_period
+note 2d90e Channel 2, see ch0_script_start
+note 2d912 Channel 2, see ch0_script_pos
+note 2d916 Channel 2, see ch0_repeat
+note 2d918 Channel 2, see ch0_busy
+note 2d91a Channel 2, see ch0_next_period
+note 2d91c Channel 2, see ch0_ended
+note 2d91e Channel 2, see ch0_volume
+note 2d920 Channel 3, see ch0_unused
+note 2d928 Channel 3, see ch0_set_period
+note 2d92a Channel 3, see ch0_script_start
+note 2d92e Channel 3, see ch0_script_pos
+note 2d932 Channel 3, see ch0_repeat
+note 2d934 Channel 3, see ch0_busy
+note 2d936 Channel 3, see ch0_next_period
+note 2d938 Channel 3, see ch0_ended
+note 2d93a Channel 3, see ch0_volume
+note 2c560 See copper_next_high
 note 1b9a0 new: the Kick Off disk has given its files; asks for this disk back
 note 1baee new: both disk checks, then the files of both disks
 note 1bbfa new: the title picture, which says INSERT KICK-OFF AND PRESS ANY KEY
@@ -1748,7 +2576,6 @@ note 21b22 new, state 44: after a shot, for as long as $1C runs, the stick bends
 note 22218 new: D0 = component of a pass, D4 = error by ball control skill $2E
 note 2240c new: is an opponent within 120 of the receiver A4?
 note 24c86 new: each drawing routine has its own copy of direction_vectors, reached relative to PC
-note 25b9c new: 26% chance of an injury, size from injury_table
 note 27e7c off, light, medium, strong, crazy
 note 2870a per surface: change of speed and stamina
 note 295e0 disk check, not examined. The one-disk version does not have it
@@ -1757,6 +2584,740 @@ note 2c634 per surface: shifts for the speed lost at a bounce and while rolling 
 note 2c740 per stick direction from the shot: direction to push the ball in (-1 none), change of vz. Both x 10
 note 2c828 kick strength by what is left of the 15 frames in $1C
 note 2d712 -1 = this press of FIRE has been used. Cleared when it is let go
+code 27d86
+note 25ffc SOUNDS: long offset to table; table = count.w, offsets.l; sample = period.w, length.l, 8-bit signed data
+note 26b08 Not a state for the keeper: stops the program
+note 2879e Limit, + after a card, + after a let-off, % of fouls given, name
+note 287bf Limit 5, + 3 after a card, + 0 after a let-off, gives 30% of fouls
+note 287ce Limit 1, + 0 after a card, + 0 after a let-off, gives 40% of fouls
+note 287f8 Limit 10, + 5 after a card, + 2 after a let-off, gives 70% of fouls
+note 28806 Limit 20, + 2 after a card, + 2 after a let-off, gives 30% of fouls
+note 28814 Limit 15, + 4 after a card, + 4 after a let-off, gives 60% of fouls
+note 2882e Limit 30, + 10 after a card, + 5 after a let-off, gives 100% of fouls
+note 2883c Limit 17, + 2 after a card, + 1 after a let-off, gives 75% of fouls
+note 2884a Limit 20, + 20 after a card, + 7 after a let-off, gives 60% of fouls
+note 28872 Limit 25, + 7 after a card, + 7 after a let-off, gives 90% of fouls
+note 1b01c Entry point, after the 28-byte GEMDOS header left over from the Atari ST
+note 1b3fc OPTIONS: match length, ball control, wind, pitch type and league level, each with a menu of its own. Comes back here until the last choice, exit
+note 1b4fe Third choice of the main menu: menu_league with the league level and ball control chosen under OPTIONS
+note 1b53e Colours, wind, ball control and pitch from the options, the match, then PLAY AGAIN?
+note 1b5ca Every menu starts on its first choice, and a half lasts 5 minutes (15000 frames)
+note 1b624 Start-up: stops multitasking, loads everything, asks for the language, shows the credits, then main_menu for ever
+note 1b6e0 D0 = row of team_class_table minus 6. Copies speed (+/- 5 at random), accuracy, ball control, stamina and aggression (+/- 15%) per player, and writes his name
+note 1b844 As above
+note 1b88e As above
+note 1b8e0 As above
+note 1b92a As above
+note 1b94e As above
+note 1b96c As above
+note 1ba10 For ask_extra_time_disk
+note 1ba62 As above
+note 1baa8 As above
+note 1bb2e Asks for the Extra Time disk back, then loads the scoreboard picture. Moves A5, the end of the memory in use
+note 1bc12 Shows the title picture from memory at A2, 32 colours
+note 1bc9e Sum of 20 random numbers 0-99, minus 1000: bell-shaped, -1000 to +980
+note 1bcc8 Rolls the match wind: wind_x, wind_y = rnd_bell * D3 (16.16)
+note 1bf06 The same again, for board_clear_rows
+note 1c26c Loop until the stick moves up or down, or FIRE is down. Calls random once a frame
+note 1c3ce Picks one of the 32 referees, prints his name and copies his four numbers
+note 1c4a4 D0 = wind_x or wind_y to the whole number shown on the conditions screen
+note 1c7f4 Formation for practice, joystick 1
+note 1c814 Both formations, before each half. The computer picks one of the eight at random, but keeps its own if it is winning
+note 1c84c Team A has a joystick: he chooses
+note 1cfc0 Draws all 8 rows and the league level: L1 to L3
+note 1d390 Colours, wind, surface at random, skills, level and names, then play_match; two computer teams go to match_simulate. Adds the result to the table
+note 1dbe6 Not translated
+note 1dc30 Not translated
+note 1dcc0 Keeps the stack pointer for fatal_exit
+note 1dcdc A5 of team A0 has touched the ball: sets last_team, other_team and last_player, which decide throw-ins, corners and goals. In practice there is no last team
+note 1dd06 Gives up from anywhere: stops for good
+note 1dd14 Loads the pitch, sounds, players, fonts and corner pictures, after disk check 1. A5 moves on past each thing loaded
+note 1f390 To the centre spot, with a tiny random push. Sets how the ball bounces and rolls on this surface
+note 1f530 Swerve added to vy and decays 1/16 per frame; gravity $D84; drag 1/128 towards wind (airborne), or by surface_roll (on the ground)
+note 1ff20 TACTxxx.DAT and the new ones, from tactic_files: 10 outfield players, 80 bytes each = 20 (x, y) places
+note 2000c One team: tires the player whose turn it is, gives him his distance to the ball, runs his state, and finds the two nearest to the ball
+note 201c8 Within 12 pixels of a side line: turns him to face the pitch
+note 20276 45 states for players not under joystick control
+note 2039c The same 45 states for the joystick-controlled player
+note 207d4 State 5. Our throw-in: in his formation place, but not nearer than 60 pixels
+note 20846 State 6. Their throw-in: in his formation place, but not nearer than 120 pixels
+note 208b8 State 7. Our throw-in: runs up to stand 84 to 96 pixels away
+note 20936 State 8. Their throw-in: runs up to stand 120 to 144 pixels away
+note 20c56 State 21. Our corner: in his formation place, but not nearer than 60 pixels
+note 20cc4 State 22. Their corner: in his formation place, but not nearer than 120 pixels
+note 20d32 State 23. Runs to the corner flag and puts the ball down
+note 20df0 State 24. Computer: waits 3 seconds, then one of the nine corners at random
+note 20e3a State 26. Our free kick: the two nearest run up, the others go to their places, none nearer than 60 pixels
+note 20ef2 State 27. Their free kick: the two nearest run up, the others go to their places, none nearer than 120 pixels
+note 210b0 State 33. Walks to his place in the line-up, then faces the other goal
+note 210e6 State 34. Flashes while the card is shown
+note 2117a State 36. Runs towards his own half, then jumps again
+note 21442 State 43. Stays outside the penalty area and 120 to 125 pixels from the spot
+note 21524 No shot to bend
+note 21626 FIRE, ball low: sliding tackle. This press of FIRE is then used up
+note 2171c He has the ball. FIRE just after a touch: shoots, then state 44 so the stick can bend it
+note 22296 Speed comes from the distance (Newton square root), with an error by ball control skill. The receiver becomes the owner
+note 223a8 The first direction in A6 order with a team mate 40 to 300 away, nearer than any opponent there, and nobody marking him. D5 = its rank, 8 = none
+note 2261c The stick pulled right back just after a touch: a lob, with shot power on the harder the sooner
+note 2263c The high kick itself: D4 = direction, D3 = power. Nobody owns the ball
+note 227c4 Sideways error = 4 random terms, range (110 - accuracy). With shot power on, the strength comes from shot_power_table
+note 23224 Loop until FIRE. Moves the cursor when the stick moves
+note 237d0 Phase 20. The offender's running total goes up; if a random number below the referee's limit is less, it is a card, the second one red. A team that has lost five players gets no more red cards
+note 23ce4 Match clock, which stands still after a foul, then a jump through rule_table on the current phase
+note 23d82 37 phase handlers, indexed by the current match phase
+note 23e38 Phase 2. 15 frames later: the nearest player of the side kicks off
+note 23e94 Phase 36. New: the side that does not kick off stays back until the ball has been touched
+note 23eb2 Phase 3. Until the ball is in play again or 8 seconds are over, then everybody to state 1
+note 23f10 Phase 5. Until somebody has touched the ball
+note 24052 Phase 10. Until everybody is at his place in the line-up
+note 2447c Phase 31. PENALTY! Until the player is behind the ball
+note 24562 Phase 33. Stops the clock, puts the ball on the spot and sends everybody but two out of the area
+note 247cc Start of a half: nothing shown yet. PRACTICE SKILLS as standing message when practising
+note 248e2 The clock, which counts down, or standing_message
+note 2490c A2 = message to show in place of the clock, such as INJURY TIME
+note 25838 Runs A5 for the ball, wherever and with whomever it is, and takes it if he can
+note 25a1a Takes the ball from A4, who falls and may lose some speed for a while, but never below 60
+note 25ab8 Records place, teams and players; the victim falls and may be hurt, see player_injure
+note 25b9c New: 26% chance that A4 loses speed for good, size from injury_table, and up to 59 more that he wins back. Never below 60
+note 26b16 Returns 0 if he holds the ball. Two rolls: against his accuracy to reach it, then against his ball control: if that is higher he parries it, else it goes past or loops off him
+note 26cae State 1. If the ball is within 120 and coming, works out where it will cross and dives, jumps or crouches; otherwise stands on the line between ball and goal, or comes out for a ball within 160 in his area
+note 271f6 State 18. Runs up and kicks it far. With a joystick: FIRE kicks at once, the stick steers it a little
+note 272e2 State 20. Two strides, or as far as his place, then throws to a free man, else kicks. With a joystick: FIRE does it at once, the stick steers the kick a little
+note 2745c State 33. Walks to his place in the line-up
+note 2782c State 51. Crouches for a ball straight at him, at most a second
+note 2789c State 52. The computer picks one of six at random; a joystick keeper picks with stick and fire
+note 27eba What the choices of menu_main do. The last one, OPTIONS, is menu_match_length
+note 27f70 Match length, ball control, wind, pitch type, league level, exit
+note 27f8e Normal, shot power, after touch, both: bit 0 of ball_control = shot power, bit 1 = after touch
+note 27fa6 Off, light, medium, strong, crazy: see wind_strengths
+note 27fc0 Normal, artificial, hard, wet, soggy, random
+note 27fde Three levels, see league_level_speeds
+note 27ff2 Match length, see match_lengths
+note 2802c 11 players x 5 words each. Row = class + 6
+note 28064 Speed, accuracy, ball control, stamina, aggression for each of 11 players, the goalkeeper first
+note 280d2 As above
+note 28140 As above
+note 281ae As above
+note 2821c As above
+note 2828a As above
+note 282f8 As above
+note 28366 As above
+note 283d4 As above
+note 28442 As above
+note 284b0 As above
+note 2851e As above
+note 2858c As above
+note 285fa As above
+note 286c6 The eight formations, see tactic_files
+note 2871e 32 pointers. Each referee, four bytes and a name: limit, added after a yellow card, added after a let-off, chance % of giving the foul. 200 or more in the second: he shows red at once
+note 28958 14 bytes each. The heading strip of the league screen: English is in MAINLEAGUE itself, so this starts with the second language
+note 28990 Added to the speed of all 22 players: + 40, 0, - 40
+note 28c36 The same in Spanish
+note 28c80 The same in French
+note 28cbb The same in German
+note 2969c Not examined
+note 2a1b6 Team record, 60 bytes: see structs.i
+note 2a248 Low word, for team_update
+note 2a2a6 0 normal, 1 artificial, 2 hard, 3 wet, 4 soggy
+note 2a2a8 Not 0: something from menu_ball_control is on, shown by a second bar under the player
+note 2a2a9 Bit 0 = shot power, bit 1 = after touch
+note 2a2aa Each player tires once in this many frames + 1: 63, 127 or 255
+note 2a4ee 36-40, the names of the languages, point at text 41: the language menu only ever appears in English
+note 2a676 As texts_spanish
+note 2a7fe As texts_spanish
+note 2a986 As texts_spanish
+note 2ab66 text 6
+note 2c070 16 x 16 tiles, 3 planes
+note 2c4f8 DMACON in the copper list: sprites on or off, the net
+note 2c67c Formations: 10 players x 20 places
+note 2c686 As above
+note 2c690 As above
+note 2c69a As above
+note 2c6a4 As above, new
+note 2c6ae As above, new
+note 2c6ba As above, new
+note 2c6c7 As above, new
+note 2c6d4 Addresses of the eight file names, in the order of menu_formation
+note 2c734 A penalty
+note 2c760 x, y for each direction 0-7, length 1000. Speed x this = 16.16 movement
+note 2cc04 Largest loss, ten equal chances
+note 2cd1c Added to the ball's x and y speed for each stick position, centred first
+note 2cd40 The same when he kicks down the pitch
+note 2cdd8 0 International, 1 National League, 2 Reserve, 3 Youth, 4 Sunday League
+note 2cdea Place in the OPTIONS menu. Kick Off has the variable but does not use it
+note 2cdec Each menu starts on the choice made last
+note 2cdee Index in wind_strengths
+note 2cdf0 0-4 = surface, 5 = random
+note 2cdf2 0-2
+note 2cdf4 0-3, copied to ball_control
+note 2ce1c kick_off_team of the first half. The other side starts the second
+note 2d044 Matches played, 0-56
+note 2d046 0-2, saved with the league
+note 2d048 As ball_control, for the league. Saved with it
+note 2d3b4 Shift: a bounce takes 1 / 2^n of the height speed
+note 2d3b6 Shift: rolling takes 1 / 2^n of the speed each frame
+note 2d568 Still counts, but nothing looks at it any more: see tiring_mask
+note 2d66c Direction of the shot that can be bent
+note 2d66e Who shot, 0 = nobody
+note 2d71a The same for joystick 1
+note 2d830 Address of a message that takes the place of the clock, 0 = none
+note 2d94e How often the keeper has picked up his own ball in a row: from the third time he only kicks it
+note 287b1 Limit 20, + 20 after a card, + 10 after a let-off, gives 85% of fouls
+note 287dd Limit 20, + 10 after a card, + 0 after a let-off, gives 90% of fouls
+note 287ea Limit 10, + 200 after a card, + 10 after a let-off, gives 10% of fouls
+note 28821 Limit 10, + 3 after a card, + 2 after a let-off, gives 80% of fouls
+note 28858 Limit 1, + 0 after a card, + 0 after a let-off, gives 100% of fouls
+note 28865 Limit 5, + 0 after a card, + 0 after a let-off, gives 100% of fouls
+note 2887e Limit 16, + 1 after a card, + 1 after a let-off, gives 100% of fouls
+note 2888a Limit 4, + 200 after a card, + 0 after a let-off, gives 80% of fouls
+note 28897 Limit 20, + 6 after a card, + 6 after a let-off, gives 30% of fouls
+note 288a5 Limit 16, + 15 after a card, + 2 after a let-off, gives 50% of fouls
+note 288b2 Limit 25, + 6 after a card, + 1 after a let-off, gives 75% of fouls
+note 288bf Limit 8, + 2 after a card, + 1 after a let-off, gives 80% of fouls
+note 288cb Limit 20, + 10 after a card, + 5 after a let-off, gives 90% of fouls
+note 288da Limit 30, + 20 after a card, + 1 after a let-off, gives 100% of fouls
+note 288e6 Limit 50, + 10 after a card, + 5 after a let-off, gives 90% of fouls
+note 288f4 Limit 10, + 1 after a card, + 1 after a let-off, gives 50% of fouls
+note 28904 Limit 50, + 50 after a card, + 5 after a let-off, gives 90% of fouls
+note 28912 Limit 5, + 5 after a card, + 2 after a let-off, gives 80% of fouls
+note 2891e Limit 10, + 0 after a card, + 5 after a let-off, gives 70% of fouls
+note 2892b Limit 10, + 0 after a card, + 0 after a let-off, gives 100% of fouls
+note 28938 Limit 1, + 0 after a card, + 0 after a let-off, gives 100% of fouls
+note 28948 Limit 20, + 10 after a card, + 5 after a let-off, gives 90% of fouls
+note 2ab0e text 0
+note 2ab17 text 1
+note 2ab27 text 2
+note 2ab3a text 3
+note 2ab46 text 4
+note 2ab59 text 5
+note 2ab6e text 7
+note 2ab76 text 8
+note 2ab7f text 9
+note 2ab8a text 10
+note 2ab8f text 11
+note 2ab9a text 12
+note 2aba6 text 13
+note 2abb2 text 14
+note 2abc0 text 15
+note 2abd0 text 16
+note 2abdf text 17
+note 2abec text 18
+note 2abfa text 19
+note 2ac08 text 20
+note 2ac0e text 21
+note 2ac1f text 22
+note 2ac28 text 23
+note 2ac32 text 24
+note 2ac3e text 25
+note 2ac48 text 26
+note 2ac52 text 27
+note 2ac5b text 28
+note 2ac69 text 29
+note 2ac74 text 30
+note 2ac7a text 31
+note 2ac83 text 32
+note 2ac8f text 33
+note 2ac96 text 34
+note 2ac9e text 35
+note 2aca9 text 36
+note 2acb1 text 37
+note 2acb8 text 38
+note 2acc1 text 39
+note 2acc9 text 40
+note 2acd2 text 41
+note 2acd8 text 42
+note 2acde text 43
+note 2ace6 text 44
+note 2acf2 text 45
+note 2acfe text 46
+note 2ad0f text 47
+note 2ad23 text 48
+note 2ad39 text 49
+note 2ad49 text 50
+note 2ad52 text 51
+note 2ad57 text 52
+note 2ad5c text 53
+note 2ad65 text 54
+note 2ad71 text 55
+note 2ad7a text 56
+note 2ad84 text 57
+note 2ad8f text 58
+note 2ad9a text 59
+note 2ada3 text 60
+note 2adb1 text 61
+note 2adc0 text 62
+note 2adcf text 63
+note 2adde text 64
+note 2aded text 65
+note 2adf8 text 66
+note 2adfd text 67
+note 2ae04 text 68
+note 2ae0b text 69
+note 2ae12 text 70
+note 2ae19 text 71
+note 2ae20 text 72
+note 2ae2b text 73
+note 2ae30 text 74
+note 2ae34 text 75
+note 2ae3a text 76
+note 2ae41 text 77
+note 2ae49 text 78
+note 2ae56 text 79
+note 2ae63 text 80
+note 2ae70 text 81
+note 2ae7b text 82
+note 2ae87 text 83
+note 2ae8c text 84
+note 2ae90 text 85
+note 2ae96 text 86
+note 2ae9d text 87
+note 2aea4 text 88
+note 2aeaa text 89
+note 2aeb5 text 90
+note 2aebc text 91
+note 2aec7 text 92
+note 2aecd text 93
+note 2aed5 text 94
+note 2aedc text 95
+note 2aee5 text 96
+note 2aeec text 97
+note 2aef7 text 0
+note 2af00 text 1
+note 2af16 text 2
+note 2af29 text 3
+note 2af36 text 4
+note 2af4a text 5
+note 2af5f text 6
+note 2af67 text 7
+note 2af70 text 8
+note 2af81 text 9
+note 2af91 text 10
+note 2af98 text 11
+note 2afa3 text 12
+note 2afb1 text 13
+note 2afc5 text 14
+note 2afd3 text 15
+note 2afe1 text 16
+note 2aff1 text 17
+note 2affe text 18
+note 2b00e text 19
+note 2b01d text 20
+note 2b023 text 21
+note 2b039 text 22
+note 2b044 text 23
+note 2b054 text 24
+note 2b065 text 25
+note 2b072 text 26
+note 2b07f text 27
+note 2b089 text 28
+note 2b09c text 29
+note 2b0ab text 30
+note 2b0b1 text 31
+note 2b0ba text 32
+note 2b0c8 text 33
+note 2b0d2 text 34
+note 2b0df text 35
+note 2b0ee text 36-41
+note 2b0f4 text 42
+note 2b0fa text 43
+note 2b103 text 44
+note 2b10f text 45
+note 2b11b text 46
+note 2b12e text 47
+note 2b144 text 48
+note 2b15a text 49
+note 2b177 text 50
+note 2b182 text 51
+note 2b18c text 52
+note 2b196 text 53
+note 2b19c text 54
+note 2b1ac text 55
+note 2b1bb text 56
+note 2b1c7 text 57
+note 2b1d2 text 58
+note 2b1dd text 59
+note 2b1e6 text 60
+note 2b1f4 text 61
+note 2b203 text 62
+note 2b212 text 63
+note 2b221 text 64
+note 2b230 text 65
+note 2b23c text 66
+note 2b243 text 67
+note 2b24a text 68
+note 2b251 text 69
+note 2b258 text 70
+note 2b25f text 71
+note 2b26b text 72
+note 2b27b text 73
+note 2b285 text 74
+note 2b291 text 75
+note 2b2a0 text 76
+note 2b2a7 text 77
+note 2b2b0 text 78
+note 2b2c3 text 79
+note 2b2d5 text 80
+note 2b2e3 text 81
+note 2b2f2 text 82
+note 2b305 text 83
+note 2b30b text 84
+note 2b316 text 85
+note 2b323 text 86
+note 2b331 text 87
+note 2b33f text 88
+note 2b34b text 89
+note 2b359 text 90
+note 2b360 text 91
+note 2b36d text 92
+note 2b373 text 93
+note 2b37b text 94
+note 2b382 text 95
+note 2b38b text 96
+note 2b394 text 97
+note 2b39f text 0
+note 2b3a8 text 1
+note 2b3b5 text 2
+note 2b3c7 text 3
+note 2b3d2 text 4
+note 2b3e2 text 5
+note 2b3f1 text 6
+note 2b3f9 text 7
+note 2b401 text 8
+note 2b411 text 9
+note 2b420 text 10
+note 2b427 text 11
+note 2b431 text 12
+note 2b43e text 13
+note 2b451 text 14
+note 2b45f text 15
+note 2b471 text 16
+note 2b482 text 17
+note 2b492 text 18
+note 2b4a6 text 19
+note 2b4b6 text 20
+note 2b4bc text 21
+note 2b4d1 text 22
+note 2b4db text 23
+note 2b4f8 text 24
+note 2b506 text 25
+note 2b514 text 26
+note 2b51d text 27
+note 2b523 text 28
+note 2b532 text 29
+note 2b541 text 30
+note 2b547 text 31
+note 2b550 text 32
+note 2b55d text 33
+note 2b567 text 34
+note 2b56f text 35
+note 2b577 text 36-41
+note 2b57d text 42
+note 2b583 text 43
+note 2b58b text 44
+note 2b59e text 45
+note 2b5b0 text 46
+note 2b5c7 text 47
+note 2b5e6 text 48
+note 2b600 text 49
+note 2b619 text 50
+note 2b627 text 51
+note 2b62e text 52
+note 2b636 text 53
+note 2b63c text 54
+note 2b643 text 55
+note 2b64a text 56
+note 2b655 text 57
+note 2b660 text 58
+note 2b66b text 59
+note 2b674 text 60
+note 2b682 text 61
+note 2b691 text 62
+note 2b6a0 text 63
+note 2b6af text 64
+note 2b6be text 65
+note 2b6c9 text 66
+note 2b6ce text 67
+note 2b6d5 text 68
+note 2b6dc text 69
+note 2b6e3 text 70
+note 2b6ea text 71
+note 2b6f9 text 72
+note 2b70a text 73
+note 2b712 text 74
+note 2b71d text 75
+note 2b72a text 76
+note 2b731 text 77
+note 2b739 text 78
+note 2b74a text 79
+note 2b75f text 80
+note 2b775 text 81
+note 2b786 text 82
+note 2b79a text 83
+note 2b7a2 text 84
+note 2b7ae text 85
+note 2b7b9 text 86
+note 2b7c4 text 87
+note 2b7ce text 88
+note 2b7db text 89
+note 2b7eb text 90
+note 2b7f2 text 91
+note 2b7fd text 92
+note 2b803 text 93
+note 2b80b text 94
+note 2b812 text 95
+note 2b81b text 96
+note 2b823 text 97
+note 2b82e text 0
+note 2b837 text 1
+note 2b846 text 2
+note 2b858 text 3
+note 2b864 text 4
+note 2b86f text 5
+note 2b87a text 6
+note 2b883 text 7
+note 2b88b text 8
+note 2b895 text 9
+note 2b8a0 text 10
+note 2b8a5 text 11
+note 2b8b1 text 12
+note 2b8be text 13
+note 2b8c9 text 14
+note 2b8d7 text 15
+note 2b8e2 text 16
+note 2b8ea text 17
+note 2b8f1 text 18
+note 2b8fb text 19
+note 2b908 text 20
+note 2b90e text 21
+note 2b91e text 22
+note 2b928 text 23
+note 2b933 text 24
+note 2b941 text 25
+note 2b94b text 26
+note 2b954 text 27
+note 2b95b text 28
+note 2b969 text 29
+note 2b976 text 30
+note 2b97c text 31
+note 2b986 text 32
+note 2b98f text 33
+note 2b99d text 34
+note 2b9a3 text 35
+note 2b9ae text 36-41
+note 2b9b4 text 42
+note 2b9ba text 43
+note 2b9c3 text 44
+note 2b9cd text 45
+note 2b9e1 text 46
+note 2b9f8 text 47
+note 2ba12 text 48
+note 2ba3a text 49
+note 2ba49 text 50
+note 2ba58 text 51
+note 2ba5d text 52
+note 2ba62 text 53
+note 2ba6a text 54
+note 2ba72 text 55
+note 2ba7a text 56
+note 2ba87 text 57
+note 2ba92 text 58
+note 2ba9d text 59
+note 2baa6 text 60
+note 2bab4 text 61
+note 2bac3 text 62
+note 2bad2 text 63
+note 2bae1 text 64
+note 2baf0 text 65
+note 2bafc text 66
+note 2bb01 text 67
+note 2bb08 text 68
+note 2bb0f text 69
+note 2bb16 text 70
+note 2bb1d text 71
+note 2bb24 text 72
+note 2bb2f text 73
+note 2bb34 text 74
+note 2bb39 text 75
+note 2bb43 text 76
+note 2bb4f text 77
+note 2bb58 text 78
+note 2bb5d text 79
+note 2bb6b text 80
+note 2bb76 text 81
+note 2bb82 text 82
+note 2bb94 text 83
+note 2bb9b text 84
+note 2bb9f text 85
+note 2bba6 text 86
+note 2bbb2 text 87
+note 2bbb8 text 88
+note 2bbc2 text 89
+note 2bbcc text 90
+note 2bbd3 text 91
+note 2bbde text 92
+note 2bbe4 text 93
+note 2bbec text 94
+note 2bbf3 text 95
+note 2bbfc text 96
+note 2bc04 text 97
+note 2bc0f text 0
+note 2bc18 text 1
+note 2bc27 text 2
+note 2bc34 text 3
+note 2bc42 text 4
+note 2bc56 text 5
+note 2bc65 text 6
+note 2bc6c text 7
+note 2bc74 text 8
+note 2bc81 text 9
+note 2bc90 text 10
+note 2bc95 text 11
+note 2bca2 text 12
+note 2bcb0 text 13
+note 2bcbf text 14
+note 2bcc9 text 15
+note 2bcd1 text 16
+note 2bcd9 text 17
+note 2bce1 text 18
+note 2bcf0 text 19
+note 2bd00 text 20
+note 2bd06 text 21
+note 2bd18 text 22
+note 2bd23 text 23
+note 2bd35 text 24
+note 2bd47 text 25
+note 2bd5a text 26
+note 2bd6f text 27
+note 2bd78 text 28
+note 2bd8b text 29
+note 2bd9d text 30
+note 2bda3 text 31
+note 2bdaa text 32
+note 2bdb4 text 33
+note 2bdc0 text 34
+note 2bdc7 text 35
+note 2bdd4 text 36-41
+note 2bdda text 42
+note 2bde0 text 43
+note 2bdeb text 44
+note 2bdf8 text 45
+note 2be05 text 46
+note 2be1f text 47
+note 2be3e text 48
+note 2be60 text 49
+note 2be6e text 50
+note 2be76 text 51
+note 2be7b text 52
+note 2be82 text 53
+note 2be89 text 54
+note 2be99 text 55
+note 2beaa text 56
+note 2beb7 text 57
+note 2bec2 text 58
+note 2becd text 59
+note 2bed6 text 60
+note 2bee3 text 61
+note 2bef1 text 62
+note 2beff text 63
+note 2bf0d text 64
+note 2bf1b text 65
+note 2bf26 text 66
+note 2bf2c text 67
+note 2bf33 text 68
+note 2bf3a text 69
+note 2bf41 text 70
+note 2bf48 text 71
+note 2bf50 text 72
+note 2bf59 text 73
+note 2bf5e text 74
+note 2bf66 text 75
+note 2bf6e text 76
+note 2bf76 text 77
+note 2bf7e text 78
+note 2bf8e text 79
+note 2bf9e text 80
+note 2bfb1 text 81
+note 2bfc1 text 82
+note 2bfd5 text 83
+note 2bfde text 84
+note 2bfea text 85
+note 2bff7 text 86
+note 2c003 text 87
+note 2c00f text 88
+note 2c01b text 89
+note 2c029 text 90
+note 2c031 text 91
+note 2c03d text 92
+note 2c043 text 93
+note 2c04b text 94
+note 2c052 text 95
+note 2c05b text 96
+note 2c064 text 97
+note 1c402 text 50: REFEREE:
+note 1c4e4 text 65: CONDITIONS
+note 1c51e text 91: WIND (M/S)
+note 1c560 text 68: d
+note 1c574 text 67: u
+note 1c5e8 text 69: l
+note 1c5fc text 70: r
+note 1c670 text 89: PITCH TYPE
+note 1c776 text 19: WINS THE TOSS
+note 1ca0a text 26: HALF TIME
+note 1ca44 text 27: CONTINUE
+note 1cac4 text 25: FULL TIME
+note 1cb2e text 32: THE WINNERS
+note 1cbb4 text 33: A DRAW
+note 1b764 text 43: PLAYER
+note 1d7a2 text 49: ENTER FILENAME:
+note 1d974 text 46: INSERT DATA DISK
+note 1d99c text 48: PRESS F.B. WHEN READY
+note 1d9c6 text 47: INSERT PROGRAM DISK
+note 1d9ee text 48: PRESS F.B. WHEN READY
+note 1da90 text 44: LOAD LEAGUE
+note 1db26 text 45: SAVE LEAGUE
+note 2364c text 2: PRACTICE PENALTIES
+note 236b8 text 26: HALF TIME
+note 236ce text 25: FULL TIME
+note 238f6 text 22: FOUL BY
+note 23998 text 53: GOAL! -
+note 23a42 text 53: GOAL! -
+note 23ae8 text 55: THROW IN
+note 23be6 text 23: GOAL KICK
+note 23c22 text 54: CORNER KICK
+note 23d46 text 24: INJURY TIME
+note 241e0 text 29: RED CARD!
+note 242e0 text 28: YELLOW CARD!
+note 2442c text 56: SCORER -
+note 244de text 31: PENALTY!
+note 247f4 text 1: PRACTICE SKILLS
+note 24c88 The y half
+note 24cf4 Copy of direction_vectors for player_run_draw
+note 24cf6 The y half
+note 24df0 Copy of direction_vectors for player_tackle_draw
+note 24df2 The y half
+note 24e9e Copy of direction_vectors for player_header_draw
+note 24ea0 The y half
+note 24f52 Copy of direction_vectors for player_fall_draw
+note 24f54 The y half
+note 25006 Copy of direction_vectors for player_get_up_draw
+note 25008 The y half
+note 250c2 Copy of direction_vectors for keeper_run_draw
+note 250c4 The y half
+note 2517e Copy of direction_vectors for keeper_carry_draw
+note 25180 The y half
+note 2522a Copy of direction_vectors for keeper_jump_draw
+note 2522c The y half
+note 252d6 Copy of direction_vectors for keeper_land_draw
+note 252d8 The y half
+note 25382 Copy of direction_vectors for keeper_land_ball_draw
+note 25384 The y half
+note 2577c Copy of direction_vectors for player_celebrate_draw
+note 2577e The y half
+note 25816 Copy of direction_vectors for player_flash_off
+note 25818 The y half
+code 1e7a0
+name 1e7a0 start_scroll_test
+note 1e7a0 Not used. Jumps to scroll_test
 code 1b022
 code 1b05c
 code 1b15e

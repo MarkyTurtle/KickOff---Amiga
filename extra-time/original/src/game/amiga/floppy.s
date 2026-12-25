@@ -72,6 +72,7 @@ loc_28de4:
 	movem.l	(a7)+,d1-d3/a0-a2                   	; 28de6
 	rts	                                    	; 28dea
 
+; Before writing: fills the gap in front of the first sector with $AA
 disk_fill_gap:
 	movea.l	disk_raw_track(pc),a0               	; 28dec
 	move.w	#$1a0,d0                            	; 28df0
@@ -86,6 +87,7 @@ loc_28dfe:
 loc_28e04:
 	rts	                                    	; 28e04
 
+; Reads and checks a whole track, up to 11 tries. D1 = 0 if all 11 sectors are good
 disk_read_track:
 	moveq	#10,d3                              	; 28e06
 
@@ -110,6 +112,7 @@ loc_28e34:
 	moveq	#0,d1                               	; 28e34
 	rts	                                    	; 28e36
 
+; Puts D1 - D0 sectors from disk_sector_data into the raw track, with new checksums
 disk_encode_sectors:
 	movem.l	d2-d4/a2-a3,-(a7)                   	; 28e38
 	movea.l	disk_sector_data(pc),a3             	; 28e3c
@@ -154,25 +157,26 @@ loc_28e9e:
 	movem.l	(a7)+,d2-d4/a2-a3                   	; 28ea0
 	rts	                                    	; 28ea4
 
+; The blitter turns D0 bytes at A0 into MFM at A1: odd bits, even bits, clock bits
 disk_mfm_encode_blit:
 	movem.l	d0-d3/a0-a2,-(a7)                   	; 28ea6
-	lea.l	$dff000.l,a2                        	; 28eaa
+	lea.l	custom.l,a2                         	; 28eaa
 	bsr.w	disk_blit_setup                     	; 28eb0
 	move.w	d0,d1                               	; 28eb4
 	lsl.w	#$2,d1                              	; 28eb6
 	ori.w	#$8,d1                              	; 28eb8
-	move.l	a0,$50(a2)                          	; 28ebc
-	move.l	a0,$4c(a2)                          	; 28ec0
-	move.l	a1,$54(a2)                          	; 28ec4
-	move.w	#$1db1,$40(a2)                      	; 28ec8
-	move.w	#$0,$42(a2)                         	; 28ece
-	move.w	d1,$58(a2)                          	; 28ed4
+	move.l	a0,bltapt(a2)                       	; 28ebc
+	move.l	a0,bltbpt(a2)                       	; 28ec0
+	move.l	a1,bltdpt(a2)                       	; 28ec4
+	move.w	#$1db1,bltcon0(a2)                  	; 28ec8
+	move.w	#$0,bltcon1(a2)                     	; 28ece
+	move.w	d1,bltsize(a2)                      	; 28ed4
 	bsr.w	disk_wait_blit                      	; 28ed8
-	move.l	a0,$50(a2)                          	; 28edc
-	move.l	a1,$4c(a2)                          	; 28ee0
-	move.l	a1,$54(a2)                          	; 28ee4
-	move.w	#$2d8c,$40(a2)                      	; 28ee8
-	move.w	d1,$58(a2)                          	; 28eee
+	move.l	a0,bltapt(a2)                       	; 28edc
+	move.l	a1,bltbpt(a2)                       	; 28ee0
+	move.l	a1,bltdpt(a2)                       	; 28ee4
+	move.w	#$2d8c,bltcon0(a2)                  	; 28ee8
+	move.w	d1,bltsize(a2)                      	; 28eee
 	bsr.w	disk_wait_blit                      	; 28ef2
 	move.l	a0,d2                               	; 28ef6
 	add.l	d0,d2                               	; 28ef8
@@ -181,21 +185,21 @@ disk_mfm_encode_blit:
 	add.l	d0,d3                               	; 28efe
 	add.l	d0,d3                               	; 28f00
 	subq.l	#$2,d3                              	; 28f02
-	move.l	d2,$50(a2)                          	; 28f04
-	move.l	d2,$4c(a2)                          	; 28f08
-	move.l	d3,$54(a2)                          	; 28f0c
-	move.w	#$db1,$40(a2)                       	; 28f10
-	move.w	#$1002,$42(a2)                      	; 28f16
-	move.w	d1,$58(a2)                          	; 28f1c
+	move.l	d2,bltapt(a2)                       	; 28f04
+	move.l	d2,bltbpt(a2)                       	; 28f08
+	move.l	d3,bltdpt(a2)                       	; 28f0c
+	move.w	#$db1,bltcon0(a2)                   	; 28f10
+	move.w	#$1002,bltcon1(a2)                  	; 28f16
+	move.w	d1,bltsize(a2)                      	; 28f1c
 	bsr.w	disk_wait_blit                      	; 28f20
 	move.l	a1,d3                               	; 28f24
 	add.l	d0,d3                               	; 28f26
-	move.l	a0,$50(a2)                          	; 28f28
-	move.l	d3,$4c(a2)                          	; 28f2c
-	move.l	d3,$54(a2)                          	; 28f30
-	move.w	#$1d8c,$40(a2)                      	; 28f34
-	move.w	#$0,$42(a2)                         	; 28f3a
-	move.w	d1,$58(a2)                          	; 28f40
+	move.l	a0,bltapt(a2)                       	; 28f28
+	move.l	d3,bltbpt(a2)                       	; 28f2c
+	move.l	d3,bltdpt(a2)                       	; 28f30
+	move.w	#$1d8c,bltcon0(a2)                  	; 28f34
+	move.w	#$0,bltcon1(a2)                     	; 28f3a
+	move.w	d1,bltsize(a2)                      	; 28f40
 	bsr.w	disk_wait_blit                      	; 28f44
 	move.l	d0,d1                               	; 28f48
 	movea.l	a1,a0                               	; 28f4a
@@ -207,6 +211,7 @@ disk_mfm_encode_blit:
 	movem.l	(a7)+,d0-d3/a0-a2                   	; 28f5c
 	rts	                                    	; 28f60
 
+; Takes D1 - D0 sectors out of the raw track into disk_sector_data
 disk_decode_sectors:
 	movem.l	d2-d3/a2-a3,-(a7)                   	; 28f62
 	movea.l	disk_raw_track(pc),a2               	; 28f66
@@ -242,23 +247,24 @@ loc_28fae:
 	movem.l	(a7)+,d2-d3/a2-a3                   	; 28fb2
 	rts	                                    	; 28fb6
 
+; The blitter turns MFM at A0 back into D0 bytes at A1
 disk_mfm_decode_blit:
 	move.l	a2,-(a7)                            	; 28fb8
-	lea.l	$dff000.l,a2                        	; 28fba
+	lea.l	custom.l,a2                         	; 28fba
 	bsr.w	disk_blit_setup                     	; 28fc0
 	adda.l	d0,a0                               	; 28fc4
 	subq.l	#$1,a0                              	; 28fc6
-	move.l	a0,$50(a2)                          	; 28fc8
+	move.l	a0,bltapt(a2)                       	; 28fc8
 	adda.l	d0,a0                               	; 28fcc
-	move.l	a0,$4c(a2)                          	; 28fce
+	move.l	a0,bltbpt(a2)                       	; 28fce
 	adda.l	d0,a1                               	; 28fd2
 	subq.l	#$1,a1                              	; 28fd4
-	move.l	a1,$54(a2)                          	; 28fd6
-	move.w	#$1dd8,$40(a2)                      	; 28fda
-	move.w	#$2,$42(a2)                         	; 28fe0
+	move.l	a1,bltdpt(a2)                       	; 28fd6
+	move.w	#$1dd8,bltcon0(a2)                  	; 28fda
+	move.w	#$2,bltcon1(a2)                     	; 28fe0
 	lsl.w	#$2,d0                              	; 28fe6
 	ori.w	#$8,d0                              	; 28fe8
-	move.w	d0,$58(a2)                          	; 28fec
+	move.w	d0,bltsize(a2)                      	; 28fec
 	bsr.w	disk_wait_blit                      	; 28ff0
 	movea.l	(a7)+,a2                            	; 28ff4
 	rts	                                    	; 28ff6
@@ -414,6 +420,7 @@ loc_29172:
 	moveq	#25,d0                              	; 29172
 	bra.s	loc_29158                           	; 29174
 
+; Corrects the clock bit where two pieces of MFM meet, at A0
 mfm_fix_clock:
 	move.b	(a0),d0                             	; 29176
 	btst	#$0,-$1(a0)                         	; 29178
@@ -432,6 +439,7 @@ loc_29190:
 loc_29192:
 	rts	                                    	; 29192
 
+; Reads and checks a sector header at A0, which may be D2 bits out of step
 mfm_read_header:
 	link.w	a4,#$fff0                           	; 29194
 	moveq	#9,d4                               	; 29198
@@ -494,6 +502,7 @@ loc_29228:
 	moveq	#27,d0                              	; 29228
 	bra.s	loc_29224                           	; 2922a
 
+; D0 = longword from its odd and even halves at A0
 mfm_decode_long:
 	move.l	(a0)+,d0                            	; 2922c
 	move.l	(a0)+,d1                            	; 2922e
@@ -503,6 +512,7 @@ mfm_decode_long:
 	or.l	d1,d0                               	; 2923e
 	rts	                                    	; 29240
 
+; D0 = checksum of D1 bytes at A0, data bits only
 mfm_checksum:
 	move.l	d2,-(a7)                            	; 29242
 	lsr.w	#$2,d1                              	; 29244
@@ -517,6 +527,7 @@ loc_2924a:
 	move.l	(a7)+,d2                            	; 29258
 	rts	                                    	; 2925a
 
+; D0 = longword at A0, D2 bits further on
 mfm_unshift_long:
 	move.l	(a0)+,d0                            	; 2925c
 	move.w	(a0),d1                             	; 2925e
@@ -527,6 +538,7 @@ mfm_unshift_long:
 	or.w	d1,d0                               	; 29268
 	rts	                                    	; 2926a
 
+; Writes D0 at A0 as MFM, odd bits first
 mfm_write_long:
 	movem.l	d2-d3,-(a7)                         	; 2926c
 	move.l	d0,d3                               	; 29270
@@ -538,6 +550,7 @@ mfm_write_long:
 	movem.l	(a7)+,d2-d3                         	; 29282
 	rts	                                    	; 29286
 
+; One half of it: data bits plus clock bits
 mfm_write_half:
 	andi.l	#$55555555,d0                       	; 29288
 	move.l	d0,d2                               	; 2928e
@@ -556,6 +569,7 @@ loc_292b0:
 	move.l	d0,(a0)+                            	; 292b0
 	rts	                                    	; 292b2
 
+; Looks for the sync mark in D0 bytes from A0, at any bit position
 mfm_find_sync:
 	movem.l	d2-d4/a2,-(a7)                      	; 292b4
 	move.w	#$aaaa,d3                           	; 292b8
@@ -611,14 +625,17 @@ loc_29302:
 	bra.s	loc_292fc                           	; 29306
 	dc.w	$4e75                               	; 29308
 
+; $4489 $4489 as it looks 16 ways out of step: even shifts
 sync_shifted_even:
 	dc.w	$2244,$a244,$4891,$2891,$5224,$4a24,$5489,$1289	; 2930a
 	dc.w	$5522,$44a2,$5548,$9128,$5552,$244a,$5554,$8912	; 2931a
 
+; ... and odd shifts
 sync_shifted_odd:
 	dc.w	$9122,$5122,$a448,$9448,$a912,$2512,$aa44,$8944	; 2932a
 	dc.w	$aa91,$2251,$aaa4,$4894,$aaa9,$1225,$4489,$4489	; 2933a
 
+; track_shift, but puts the word before the track back afterwards
 track_shift_keep_word:
 	tst.l	d1                                  	; 2934a
 	beq.s	track_shift                         	; 2934c
@@ -629,108 +646,117 @@ track_shift_keep_word:
 	move.w	(a7)+,(a1)                          	; 29358
 	rts	                                    	; 2935a
 
+; The blitter copies D0 bytes from A0 to A1, D1 bits to the right
 track_shift:
 	move.l	a2,-(a7)                            	; 2935c
-	lea.l	$dff000.l,a2                        	; 2935e
+	lea.l	custom.l,a2                         	; 2935e
 	bsr.w	disk_blit_setup                     	; 29364
-	move.l	a0,$4c(a2)                          	; 29368
-	move.l	a1,$54(a2)                          	; 2936c
-	move.w	#$5cc,$40(a2)                       	; 29370
+	move.l	a0,bltbpt(a2)                       	; 29368
+	move.l	a1,bltdpt(a2)                       	; 2936c
+	move.w	#$5cc,bltcon0(a2)                   	; 29370
 	ror.w	#$4,d1                              	; 29376
-	move.w	d1,$42(a2)                          	; 29378
+	move.w	d1,bltcon1(a2)                      	; 29378
 	addi.w	#$3f,d0                             	; 2937c
 	andi.w	#$ffc0,d0                           	; 29380
 	ori.w	#$20,d0                             	; 29384
-	move.w	d0,$58(a2)                          	; 29388
+	move.w	d0,bltsize(a2)                      	; 29388
 	bsr.w	disk_wait_blit                      	; 2938c
 	movea.l	(a7)+,a2                            	; 29390
 	rts	                                    	; 29392
 
+; Waits for the blitter. A2 = $DFF000
 disk_wait_blit:
-	btst	#$6,$2(a2)                          	; 29394
+	btst	#$6,dmaconr(a2)                     	; 29394
 	bne.s	disk_wait_blit                      	; 2939a
 	rts	                                    	; 2939c
 
+; Blitter registers that are the same for all of these
 disk_blit_setup:
-	move.l	#$ffffffff,$44(a2)                  	; 2939e
-	move.w	#$5555,$70(a2)                      	; 293a6
-	clr.w	$64(a2)                             	; 293ac
-	clr.w	$62(a2)                             	; 293b0
-	clr.w	$66(a2)                             	; 293b4
+	move.l	#$ffffffff,bltafwm(a2)              	; 2939e
+	move.w	#$5555,bltcdat(a2)                  	; 293a6
+	clr.w	bltamod(a2)                         	; 293ac
+	clr.w	bltbmod(a2)                         	; 293b0
+	clr.w	bltdmod(a2)                         	; 293b4
 	rts	                                    	; 293b8
 
+; Goes to track D2 and reads it raw. D0 = 0 if it worked
 disk_dma_read:
 	bsr.w	disk_seek                           	; 293ba
 	bne.s	loc_29400                           	; 293be
-	lea.l	$dff000.l,a0                        	; 293c0
-	move.w	#$4000,$24(a0)                      	; 293c6
+	lea.l	custom.l,a0                         	; 293c0
+	move.w	#$4000,dsklen(a0)                   	; 293c6
 	movea.l	disk_raw_track(pc),a1               	; 293cc
 	lea.l	$684(a1),a1                         	; 293d0
-	move.l	a1,$20(a0)                          	; 293d4
-	move.w	#$6600,$9e(a0)                      	; 293d8
-	move.w	#$9100,$9e(a0)                      	; 293de
-	move.w	#$8010,$96(a0)                      	; 293e4
-	move.w	#$2,$9c(a0)                         	; 293ea
-	move.w	#$9cbe,$24(a0)                      	; 293f0
-	move.w	#$9cbe,$24(a0)                      	; 293f6
+	move.l	a1,dskpt(a0)                        	; 293d4
+	move.w	#$6600,adkcon(a0)                   	; 293d8
+	move.w	#$9100,adkcon(a0)                   	; 293de
+	move.w	#$8010,dmacon(a0)                   	; 293e4
+	move.w	#$2,intreq(a0)                      	; 293ea
+	move.w	#$9cbe,dsklen(a0)                   	; 293f0
+	move.w	#$9cbe,dsklen(a0)                   	; 293f6
 	bsr.w	disk_wait_dma                       	; 293fc
 
 loc_29400:
 	rts	                                    	; 29400
 
+; Writes the raw track where the head is. D0 = 28 if the disk is write-protected
 disk_dma_write:
 	bsr.w	disk_set_side                       	; 29402
 	moveq	#28,d0                              	; 29406
-	btst	#$3,$bfe001.l                       	; 29408
+	btst	#$3,(ciaa_pra).l                    	; 29408
 	beq.s	loc_2944c                           	; 29410
-	lea.l	$dff000.l,a0                        	; 29412
-	move.w	#$4000,$24(a0)                      	; 29418
-	move.l	disk_raw_track(pc),$20(a0)          	; 2941e
-	move.w	#$6600,$9e(a0)                      	; 29424
-	move.w	#$8100,$9e(a0)                      	; 2942a
-	move.w	#$8010,$96(a0)                      	; 29430
-	move.w	#$2,$9c(a0)                         	; 29436
-	move.w	#$daa8,$24(a0)                      	; 2943c
-	move.w	#$daa8,$24(a0)                      	; 29442
+	lea.l	custom.l,a0                         	; 29412
+	move.w	#$4000,dsklen(a0)                   	; 29418
+	move.l	disk_raw_track(pc),dskpt(a0)        	; 2941e
+	move.w	#$6600,adkcon(a0)                   	; 29424
+	move.w	#$8100,adkcon(a0)                   	; 2942a
+	move.w	#$8010,dmacon(a0)                   	; 29430
+	move.w	#$2,intreq(a0)                      	; 29436
+	move.w	#$daa8,dsklen(a0)                   	; 2943c
+	move.w	#$daa8,dsklen(a0)                   	; 29442
 	bsr.w	disk_wait_dma                       	; 29448
 
 loc_2944c:
 	tst.l	d0                                  	; 2944c
 	rts	                                    	; 2944e
 
+; Waits for the disk DMA to end. D0 = -1 after 400000 tries
 disk_wait_dma:
 	move.l	#$61a80,d0                          	; 29450
 
 loc_29456:
-	move.w	$1e(a0),d1                          	; 29456
+	move.w	intreqr(a0),d1                      	; 29456
 	btst	#$1,d1                              	; 2945a
 	bne.s	loc_2946e                           	; 2945e
 	subq.l	#$1,d0                              	; 29460
 	bne.s	loc_29456                           	; 29462
-	move.w	#$4000,$24(a0)                      	; 29464
+	move.w	#$4000,dsklen(a0)                   	; 29464
 	moveq	#-1,d0                              	; 2946a
 	rts	                                    	; 2946c
 
 loc_2946e:
-	move.w	#$2,$9c(a0)                         	; 2946e
-	move.w	#$4000,$24(a0)                      	; 29474
+	move.w	#$2,intreq(a0)                      	; 2946e
+	move.w	#$4000,dsklen(a0)                   	; 29474
 	moveq	#0,d0                               	; 2947a
 	rts	                                    	; 2947c
 
+; Motor off (a drive takes over the motor bit when it is selected)
 disk_motor_off:
 	moveq	#-1,d1                              	; 2947e
 
+; Selects the drive with the other control bits in D1
 disk_select_unit:
-	move.b	d1,$bfd100.l                        	; 29480
+	move.b	d1,(ciab_prb).l                     	; 29480
 	move.w	disk_unit(pc),d0                    	; 29486
 	addq.l	#$3,d0                              	; 2948a
 	bclr	d0,d1                               	; 2948c
-	move.b	d1,$bfd100.l                        	; 2948e
+	move.b	d1,(ciab_prb).l                     	; 2948e
 	rts	                                    	; 29494
 
+; Motor on, waits for it to run at speed. D0 = 34 if the drive never says it is ready
 disk_motor_on:
 	moveq	#-1,d1                              	; 29496
-	move.b	d1,$bfd100.l                        	; 29498
+	move.b	d1,(ciab_prb).l                     	; 29498
 	bclr	#$7,d1                              	; 2949e
 	bsr.s	disk_select_unit                    	; 294a2
 	move.l	#$30d40,d0                          	; 294a4
@@ -738,7 +764,7 @@ disk_motor_on:
 	move.w	#$c350,d0                           	; 294ae
 
 loc_294b2:
-	btst	#$5,$bfe001.l                       	; 294b2
+	btst	#$5,(ciaa_pra).l                    	; 294b2
 	beq.s	loc_294c4                           	; 294ba
 	dbra	d0,loc_294b2                        	; 294bc
 	moveq	#34,d0                              	; 294c0
@@ -748,6 +774,7 @@ loc_294c4:
 	moveq	#0,d0                               	; 294c4
 	rts	                                    	; 294c6
 
+; Moves the head to track D2, by way of track 0 if its place is not known
 disk_seek:
 	movem.l	d2-d3,-(a7)                         	; 294c8
 	move.l	d2,d3                               	; 294cc
@@ -789,12 +816,13 @@ loc_29518:
 	movem.l	(a7)+,d2-d3                         	; 29518
 	rts	                                    	; 2951c
 
+; Steps out until the drive says track 0. D0 = 30 after 86 steps
 disk_seek_track0:
 	movem.l	d2,-(a7)                            	; 2951e
 	moveq	#85,d2                              	; 29522
 
 loc_29524:
-	btst	#$4,$bfe001.l                       	; 29524
+	btst	#$4,(ciaa_pra).l                    	; 29524
 	beq.s	loc_2953c                           	; 2952c
 	moveq	#-1,d1                              	; 2952e
 	bsr.w	disk_step                           	; 29530
@@ -813,6 +841,7 @@ loc_2954c:
 	movem.l	(a7)+,d2                            	; 2954c
 	rts	                                    	; 29550
 
+; One step: D1 negative = outwards
 disk_step:
 	bsr.w	disk_control_bits                   	; 29552
 	tst.b	d1                                  	; 29556
@@ -821,16 +850,17 @@ disk_step:
 
 loc_2955e:
 	bclr	#$0,d0                              	; 2955e
-	move.b	d0,$bfd100.l                        	; 29562
+	move.b	d0,(ciab_prb).l                     	; 29562
 	bset	#$0,d0                              	; 29568
-	move.b	d0,$bfd100.l                        	; 2956c
+	move.b	d0,(ciab_prb).l                     	; 2956c
 	move.l	#$bb8,d0                            	; 29572
 	bsr.s	disk_delay                          	; 29578
 	rts	                                    	; 2957a
 
+; Selects the side from the lowest bit of the track, and waits
 disk_set_side:
 	bsr.w	disk_control_bits                   	; 2957c
-	move.b	d0,$bfd100.l                        	; 29580
+	move.b	d0,(ciab_prb).l                     	; 29580
 	move.l	#$3a98,d0                           	; 29586
 
 ; a CPU loop, so shorter on a faster processor
@@ -839,10 +869,11 @@ disk_delay:
 	bne.s	disk_delay                          	; 2958e
 	rts	                                    	; 29590
 
+; D0 = CIA-B port B with this drive and side selected
 disk_control_bits:
 	movem.w	d1-d2,-(a7)                         	; 29592
 	move.w	disk_unit(pc),d0                    	; 29596
-	move.b	$bfd100.l,d2                        	; 2959a
+	move.b	(ciab_prb).l,d2                     	; 2959a
 	ori.b	#$7f,d2                             	; 295a0
 	addi.b	#$3,d0                              	; 295a4
 	bclr	d0,d2                               	; 295a8

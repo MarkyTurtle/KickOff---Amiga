@@ -3,9 +3,9 @@
 
 
 keeper_update:
-	move.w	$a4(a5),d0                          	; 269fc
+	move.w	pl_action(a5),d0                    	; 269fc
 	bne.w	loc_26a08                           	; 26a00
-	move.w	$c(a5),d0                           	; 26a04
+	move.w	pl_state(a5),d0                     	; 26a04
 
 loc_26a08:
 	lea.l	keeper_state_table,a2               	; 26a08
@@ -13,10 +13,10 @@ loc_26a08:
 	movea.l	(a2,d0.w),a2                        	; 26a10
 	jsr	(a2)                                	; 26a14
 	jsr	ball_distance_sq                    	; 26a16
-	move.l	d0,$16(a5)                          	; 26a1c
-	tst.w	$1c(a5)                             	; 26a20
+	move.l	d0,pl_ball_distance(a5)             	; 26a1c
+	tst.w	pl_no_touch(a5)                     	; 26a20
 	ble.w	loc_26a2e                           	; 26a24
-	subi.w	#$1,$1c(a5)                         	; 26a28
+	subi.w	#$1,pl_no_touch(a5)                 	; 26a28
 
 loc_26a2e:
 	rts	                                    	; 26a2e
@@ -78,18 +78,20 @@ keeper_state_table:
 	dc.l	keeper_penalty_guess                	; 26b00
 	dc.l	keeper_place_ball                   	; 26b04
 
+; Not a state for the keeper: stops the program
 keeper_bad_state:
-	move.w	#$1,$c(a5)                          	; 26b08
-	clr.w	$a4(a5)                             	; 26b0e
+	move.w	#$1,pl_state(a5)                    	; 26b08  state 1: keeper_guard
+	clr.w	pl_action(a5)                       	; 26b0e
 	rts	                                    	; 26b12
 
+; State 0. Not on the pitch
 keeper_absent:
 	rts	                                    	; 26b14
 
-; returns 0 if he holds the ball. Two rolls against his accuracy: miss the first and it goes past or loops off him, miss the second and he parries it
+; Returns 0 if he holds the ball. Two rolls: against his accuracy to reach it, then against his ball control: if that is higher he parries it, else it goes past or loops off him
 keeper_save_roll:
 	jsr	note_ball_owner                     	; 26b16
-	tst.w	$1c(a5)                             	; 26b1c
+	tst.w	pl_no_touch(a5)                     	; 26b1c
 	bgt.w	loc_26c08                           	; 26b20
 	tst.w	foul_flag                           	; 26b24
 	bne.w	loc_26c08                           	; 26b2a
@@ -100,14 +102,14 @@ keeper_save_roll:
 	andi.l	#$ffff,d0                           	; 26b44
 	divu.w	#$82,d0                             	; 26b4a
 	swap	d0                                  	; 26b4e
-	cmp.w	$28(a5),d0                          	; 26b50
+	cmp.w	pl_skill_accuracy(a5),d0            	; 26b50
 	blt.w	loc_26c0c                           	; 26b54
 	jsr	random                              	; 26b58
 	move.w	rnd_seed,d0                         	; 26b5e
 	andi.l	#$ffff,d0                           	; 26b64
 	divu.w	#$64,d0                             	; 26b6a
 	swap	d0                                  	; 26b6e
-	cmp.w	$2e(a5),d0                          	; 26b70
+	cmp.w	pl_skill_control(a5),d0             	; 26b70
 	bgt.w	loc_26b94                           	; 26b74
 	lea.l	sound_parry,a2                      	; 26b78
 	jsr	sfx_ch0_if_free                     	; 26b7e
@@ -146,7 +148,7 @@ loc_26bac:
 	swap	d0                                  	; 26bf6
 	muls.w	#$64,d0                             	; 26bf8
 	add.l	d0,ball_vz                          	; 26bfc
-	move.w	#$f,$1c(a5)                         	; 26c02
+	move.w	#$f,pl_no_touch(a5)                 	; 26c02
 
 loc_26c08:
 	moveq	#1,d0                               	; 26c08
@@ -156,19 +158,20 @@ loc_26c0c:
 	moveq	#0,d0                               	; 26c0c
 	rts	                                    	; 26c0e
 
+; He has it: everybody else goes to states 16 and 17, and he picks a place to carry it to
 keeper_has_ball:
-	move.l	a5,$4(a0)                           	; 26c10
-	clr.l	$4(a1)                              	; 26c14
+	move.l	a5,tm_owner(a0)                     	; 26c10
+	clr.l	tm_owner(a1)                        	; 26c14
 	clr.l	ball_vx                             	; 26c18
 	clr.l	ball_vy                             	; 26c1e
 	clr.l	ball_vz                             	; 26c24
 	clr.w	ball_z                              	; 26c2a
-	move.w	0(a5),ball_x                        	; 26c30
-	move.w	$4(a5),ball_y                       	; 26c38
-	move.w	#$10,d0                             	; 26c40
+	move.w	pl_x(a5),ball_x                     	; 26c30
+	move.w	pl_y(a5),ball_y                     	; 26c38
+	move.w	#$10,d0                             	; 26c40  state 16: player_our_goal_kick
 	movea.l	a0,a2                               	; 26c44
 	jsr	team_set_state                      	; 26c46
-	move.w	#$11,d0                             	; 26c4c
+	move.w	#$11,d0                             	; 26c4c  state 17: player_their_goal_kick
 	movea.l	a1,a2                               	; 26c50
 	jsr	team_set_state                      	; 26c52
 	jsr	random                              	; 26c58
@@ -178,22 +181,22 @@ keeper_has_ball:
 	swap	d0                                  	; 26c6e
 	muls.w	#$b4,d0                             	; 26c70
 	addi.w	#$114,d0                            	; 26c74
-	move.w	d0,$88(a5)                          	; 26c78
-	move.w	#$be,$98(a5)                        	; 26c7c
-	tst.w	$8(a0)                              	; 26c82
+	move.w	d0,pl_target_x(a5)                  	; 26c78
+	move.w	#$be,pl_target_y(a5)                	; 26c7c
+	tst.w	tm_end(a0)                          	; 26c82
 	beq.w	loc_26c90                           	; 26c86
-	move.w	#$4b2,$98(a5)                       	; 26c8a
+	move.w	#$4b2,pl_target_y(a5)               	; 26c8a
 
 loc_26c90:
 	jsr	ball_hide                           	; 26c90
-	move.w	#$ffff,$12(a5)                      	; 26c96
+	move.w	#$ffff,pl_half_heading(a5)          	; 26c96
 	move.w	#$32,keeper_timer                   	; 26c9c
 	move.w	#$0,keeper_steps                    	; 26ca4
 	rts	                                    	; 26cac
 
-; if the ball is within 120 and coming, works out where it will cross and dives, jumps or crouches; otherwise stands on the line between ball and goal, or comes out for a ball within 80 in his area
+; State 1. If the ball is within 120 and coming, works out where it will cross and dives, jumps or crouches; otherwise stands on the line between ball and goal, or comes out for a ball within 160 in his area
 keeper_guard:
-	cmpi.l	#$3840,$16(a5)                      	; 26cae
+	cmpi.l	#$3840,pl_ball_distance(a5)         	; 26cae
 	bgt.w	loc_26eee                           	; 26cb6
 	move.w	ball_direction,d2                   	; 26cba
 	eori.w	#$4,d2                              	; 26cc0
@@ -221,7 +224,7 @@ loc_26d12:
 	cmpi.w	#$38,ball_z                         	; 26d12
 	bgt.w	loc_26eee                           	; 26d1a
 	moveq	#0,d0                               	; 26d1e
-	tst.w	$8(a0)                              	; 26d20
+	tst.w	tm_end(a0)                          	; 26d20
 	beq.w	loc_26d2c                           	; 26d24
 	move.w	#$570,d0                            	; 26d28
 
@@ -240,13 +243,13 @@ loc_26d2c:
 	bvs.w	loc_26eee                           	; 26d50
 	add.w	ball_x,d0                           	; 26d54
 	move.w	d0,d1                               	; 26d5a
-	sub.w	0(a5),d1                            	; 26d5c
+	sub.w	pl_x(a5),d1                         	; 26d5c
 	move.w	d1,keeper_slide_speed               	; 26d60
 	cmpi.w	#$18c,d0                            	; 26d66
 	blt.w	loc_26eee                           	; 26d6a
 	cmpi.w	#$204,d0                            	; 26d6e
 	bgt.w	loc_26eee                           	; 26d72
-	move.w	$4(a5),d0                           	; 26d76
+	move.w	pl_y(a5),d0                         	; 26d76
 	sub.w	ball_y,d0                           	; 26d7a
 	move.l	ball_vx,d1                          	; 26d80
 	asl.l	#$8,d1                              	; 26d86
@@ -260,7 +263,7 @@ loc_26d2c:
 	divs.w	d1,d0                               	; 26d9c
 	bvs.w	loc_26eee                           	; 26d9e
 	add.w	ball_x,d0                           	; 26da2
-	sub.w	0(a5),d0                            	; 26da8
+	sub.w	pl_x(a5),d0                         	; 26da8
 	cmpi.w	#$30,d0                             	; 26dac
 	ble.w	loc_26db8                           	; 26db0
 	move.w	#$30,d0                             	; 26db4
@@ -282,33 +285,33 @@ loc_26dc4:
 	move.w	keeper_slide_speed,d0               	; 26de6
 	beq.w	loc_26e40                           	; 26dec
 	bmi.w	loc_26e0c                           	; 26df0
-	move.w	#$1,$8(a5)                          	; 26df4
-	tst.w	$8(a0)                              	; 26dfa
+	move.w	#$1,pl_heading(a5)                  	; 26df4
+	tst.w	tm_end(a0)                          	; 26dfa
 	bne.w	loc_26e20                           	; 26dfe
-	move.w	#$3,$8(a5)                          	; 26e02
+	move.w	#$3,pl_heading(a5)                  	; 26e02
 	bra.w	loc_26e20                           	; 26e08
 
 loc_26e0c:
-	move.w	#$7,$8(a5)                          	; 26e0c
-	tst.w	$8(a0)                              	; 26e12
+	move.w	#$7,pl_heading(a5)                  	; 26e0c
+	tst.w	tm_end(a0)                          	; 26e12
 	bne.w	loc_26e20                           	; 26e16
-	move.w	#$5,$8(a5)                          	; 26e1a
+	move.w	#$5,pl_heading(a5)                  	; 26e1a
 
 loc_26e20:
-	move.w	#$2d,$a4(a5)                        	; 26e20
-	move.w	#$1,$c(a5)                          	; 26e26
-	clr.w	$10(a5)                             	; 26e2c
-	move.w	#$ffff,$12(a5)                      	; 26e30
-	clr.w	$a(a5)                              	; 26e36
+	move.w	#$2d,pl_action(a5)                  	; 26e20  state 45: keeper_dive_low
+	move.w	#$1,pl_state(a5)                    	; 26e26  state 1: keeper_guard
+	clr.w	pl_frame(a5)                        	; 26e2c
+	move.w	#$ffff,pl_half_heading(a5)          	; 26e30
+	clr.w	pl_speed(a5)                        	; 26e36
 	jmp	keeper_dive_low_draw                	; 26e3a
 
 loc_26e40:
-	move.w	#$33,$c(a5)                         	; 26e40
-	move.w	#$0,$a4(a5)                         	; 26e46
+	move.w	#$33,pl_state(a5)                   	; 26e40  state 51: keeper_crouch
+	move.w	#$0,pl_action(a5)                   	; 26e46  no action
 	move.w	#$32,keeper_timer                   	; 26e4c
-	clr.w	$10(a5)                             	; 26e54
-	move.w	#$ffff,$12(a5)                      	; 26e58
-	clr.w	$a(a5)                              	; 26e5e
+	clr.w	pl_frame(a5)                        	; 26e54
+	move.w	#$ffff,pl_half_heading(a5)          	; 26e58
+	clr.w	pl_speed(a5)                        	; 26e5e
 	jsr	face_ball                           	; 26e62
 	jmp	keeper_run_draw                     	; 26e68
 
@@ -316,37 +319,37 @@ loc_26e6e:
 	move.w	keeper_slide_speed,d0               	; 26e6e
 	beq.w	loc_26ec8                           	; 26e74
 	bmi.w	loc_26e94                           	; 26e78
-	move.w	#$1,$8(a5)                          	; 26e7c
-	tst.w	$8(a0)                              	; 26e82
+	move.w	#$1,pl_heading(a5)                  	; 26e7c
+	tst.w	tm_end(a0)                          	; 26e82
 	bne.w	loc_26ea8                           	; 26e86
-	move.w	#$3,$8(a5)                          	; 26e8a
+	move.w	#$3,pl_heading(a5)                  	; 26e8a
 	bra.w	loc_26ea8                           	; 26e90
 
 loc_26e94:
-	move.w	#$7,$8(a5)                          	; 26e94
-	tst.w	$8(a0)                              	; 26e9a
+	move.w	#$7,pl_heading(a5)                  	; 26e94
+	tst.w	tm_end(a0)                          	; 26e9a
 	bne.w	loc_26ea8                           	; 26e9e
-	move.w	#$5,$8(a5)                          	; 26ea2
+	move.w	#$5,pl_heading(a5)                  	; 26ea2
 
 loc_26ea8:
-	move.w	#$30,$a4(a5)                        	; 26ea8
-	move.w	#$1,$c(a5)                          	; 26eae
-	clr.w	$10(a5)                             	; 26eb4
-	move.w	#$ffff,$12(a5)                      	; 26eb8
-	clr.w	$a(a5)                              	; 26ebe
+	move.w	#$30,pl_action(a5)                  	; 26ea8  state 48: keeper_dive_high
+	move.w	#$1,pl_state(a5)                    	; 26eae  state 1: keeper_guard
+	clr.w	pl_frame(a5)                        	; 26eb4
+	move.w	#$ffff,pl_half_heading(a5)          	; 26eb8
+	clr.w	pl_speed(a5)                        	; 26ebe
 	jmp	keeper_dive_high_draw               	; 26ec2
 
 loc_26ec8:
-	move.w	#$25,$a4(a5)                        	; 26ec8
-	move.w	#$1,$c(a5)                          	; 26ece
-	clr.w	$10(a5)                             	; 26ed4
-	move.w	#$ffff,$12(a5)                      	; 26ed8
-	clr.w	$a(a5)                              	; 26ede
+	move.w	#$25,pl_action(a5)                  	; 26ec8  state 37: keeper_jump
+	move.w	#$1,pl_state(a5)                    	; 26ece  state 1: keeper_guard
+	clr.w	pl_frame(a5)                        	; 26ed4
+	move.w	#$ffff,pl_half_heading(a5)          	; 26ed8
+	clr.w	pl_speed(a5)                        	; 26ede
 	jsr	face_ball                           	; 26ee2
 	jmp	keeper_jump_draw                    	; 26ee8
 
 loc_26eee:
-	cmpi.l	#$6400,$16(a5)                      	; 26eee
+	cmpi.l	#$6400,pl_ball_distance(a5)         	; 26eee
 	blt.w	loc_26f98                           	; 26ef6
 
 loc_26efa:
@@ -389,7 +392,7 @@ loc_26f54:
 
 loc_26f5a:
 	move.w	#$56a,d1                            	; 26f5a
-	tst.w	$8(a0)                              	; 26f5e
+	tst.w	tm_end(a0)                          	; 26f5e
 	bne.w	loc_26f6a                           	; 26f62
 	move.w	#$6,d1                              	; 26f66
 
@@ -407,11 +410,11 @@ loc_26f82:
 	jsr	run_to                              	; 26f82
 	jmp	keeper_run_draw                     	; 26f88
 		; never reached
-	clr.w	$a(a5)                              	; 26f8e
+	clr.w	pl_speed(a5)                        	; 26f8e
 	jmp	keeper_run_draw                     	; 26f92
 
 loc_26f98:
-	tst.w	$8(a0)                              	; 26f98
+	tst.w	tm_end(a0)                          	; 26f98
 	beq.w	loc_26fc0                           	; 26f9c
 	move.w	#$564,d1                            	; 26fa0
 	cmpi.w	#$498,ball_y                        	; 26fa4
@@ -432,12 +435,12 @@ loc_26fda:
 	blt.w	loc_26efa                           	; 26fe2
 	cmpi.w	#$2d0,ball_x                        	; 26fe6
 	bgt.w	loc_26efa                           	; 26fee
-	clr.w	$a(a5)                              	; 26ff2
-	cmpi.l	#$90,$16(a5)                        	; 26ff6
+	clr.w	pl_speed(a5)                        	; 26ff2
+	cmpi.l	#$90,pl_ball_distance(a5)           	; 26ff6
 	bgt.w	loc_27070                           	; 26ffe
 	cmpi.w	#$8,ball_z                          	; 27002
 	bgt.w	loc_27058                           	; 2700a
-	tst.w	$1c(a5)                             	; 2700e
+	tst.w	pl_no_touch(a5)                     	; 2700e
 	bgt.w	loc_27058                           	; 27012
 	cmpa.l	last_player,a5                      	; 27016
 	bne.w	loc_2702a                           	; 2701c
@@ -454,8 +457,8 @@ loc_27030:
 	tst.w	foul_flag                           	; 27040
 	bne.w	loc_27058                           	; 27046
 	jsr	keeper_has_ball(pc)                 	; 2704a
-	move.w	#$2c,$c(a5)                         	; 2704e
-	clr.w	$a4(a5)                             	; 27054
+	move.w	#$2c,pl_state(a5)                   	; 2704e  state 44: keeper_hold_ball
+	clr.w	pl_action(a5)                       	; 27054
 
 loc_27058:
 	move.w	ball_x,d0                           	; 27058
@@ -464,47 +467,54 @@ loc_27058:
 	jmp	keeper_run_draw                     	; 2706a
 
 loc_27070:
-	move.w	$24(a5),$a(a5)                      	; 27070
+	move.w	pl_skill_speed(a5),pl_speed(a5)     	; 27070
 	jsr	run_at_ball                         	; 27076
 	jmp	keeper_run_draw                     	; 2707c
 
+; State 2. To his kick-off place
 keeper_our_kick_off:
-	move.w	$76(a5),d0                          	; 27082
-	move.w	$78(a5),d1                          	; 27086
+	move.w	pl_our_kick_off_x(a5),d0            	; 27082
+	move.w	pl_our_kick_off_y(a5),d1            	; 27086
 	jsr	run_to                              	; 2708a
 	jmp	keeper_run_draw                     	; 27090
 
+; State 3. The same
 keeper_their_kick_off:
-	move.w	$7a(a5),d0                          	; 27096
-	move.w	$7c(a5),d1                          	; 2709a
+	move.w	pl_their_kick_off_x(a5),d0          	; 27096
+	move.w	pl_their_kick_off_y(a5),d1          	; 2709a
 	jsr	run_to                              	; 2709e
 	jmp	keeper_run_draw                     	; 270a4
 
+; State 4. Walks to the tunnel
 keeper_walk_off:
 	move.w	#$fe70,d0                           	; 270aa
 	move.w	#$2a8,d1                            	; 270ae
-	tst.w	$8(a0)                              	; 270b2
+	tst.w	tm_end(a0)                          	; 270b2
 	bne.w	loc_270be                           	; 270b6
 	move.w	#$2c8,d1                            	; 270ba
 
 loc_270be:
-	move.w	#$64,$a(a5)                         	; 270be
+	move.w	#$64,pl_speed(a5)                   	; 270be
 	jsr	run_to                              	; 270c4
 	jmp	keeper_run_draw                     	; 270ca
 
+; State 5. Formation place during a throw-in
 keeper_our_throw:
 	jsr	run_to_formation_place              	; 270d0
 	jmp	keeper_run_draw                     	; 270d6
 
+; State 6. The same
 keeper_their_throw:
 	jsr	run_to_formation_place              	; 270dc
 	jmp	keeper_run_draw                     	; 270e2
 
+; State 16. Our goal kick: waits first
 keeper_goal_kick:
 	move.w	#$64,keeper_timer                   	; 270e8
-	move.w	#$35,$c(a5)                         	; 270f0
-	move.w	#$0,$a4(a5)                         	; 270f6
+	move.w	#$35,pl_state(a5)                   	; 270f0  state 53: keeper_place_ball
+	move.w	#$0,pl_action(a5)                   	; 270f6  no action
 
+; State 53. Walks to the ball and puts it on the corner of the goal area
 keeper_place_ball:
 	move.w	#$15c,d0                            	; 270fc
 	cmpi.w	#$1c8,ball_out_x                    	; 27100
@@ -513,7 +523,7 @@ keeper_place_ball:
 
 loc_27110:
 	move.w	#$c,d1                              	; 27110
-	tst.w	$8(a0)                              	; 27114
+	tst.w	tm_end(a0)                          	; 27114
 	beq.w	loc_27120                           	; 27118
 	move.w	#$564,d1                            	; 2711c
 
@@ -529,7 +539,7 @@ loc_27120:
 
 loc_2714a:
 	move.w	#$42,d1                             	; 2714a
-	tst.w	$8(a0)                              	; 2714e
+	tst.w	tm_end(a0)                          	; 2714e
 	beq.w	loc_2715a                           	; 27152
 	move.w	#$52e,d1                            	; 27156
 
@@ -541,9 +551,9 @@ loc_2715a:
 	clr.l	ball_vy                             	; 27172
 	clr.l	ball_vz                             	; 27178
 	jsr	ball_draw                           	; 2717e
-	move.w	#$12,$c(a5)                         	; 27184
-	clr.w	$a4(a5)                             	; 2718a
-	move.w	#$ffff,$12(a5)                      	; 2718e
+	move.w	#$12,pl_state(a5)                   	; 27184  state 18: keeper_goal_kick_run
+	clr.w	pl_action(a5)                       	; 2718a
+	move.w	#$ffff,pl_half_heading(a5)          	; 2718e
 	jsr	keeper_time_wasting                 	; 27194
 	jsr	random                              	; 2719a
 	move.w	rnd_seed,d0                         	; 271a0
@@ -551,31 +561,33 @@ loc_2715a:
 	divu.w	#$96,d0                             	; 271ac
 	swap	d0                                  	; 271b0
 	addi.w	#$64,d0                             	; 271b2
-	sub.w	$a(a5),d0                           	; 271b6
+	sub.w	pl_speed(a5),d0                     	; 271b6
 	cmpi.w	#$19,d0                             	; 271ba
 	bgt.w	loc_271c6                           	; 271be
 	move.w	#$19,d0                             	; 271c2
 
 loc_271c6:
 	move.w	d0,keeper_timer                     	; 271c6
-	clr.w	$10(a5)                             	; 271cc
+	clr.w	pl_frame(a5)                        	; 271cc
 	jsr	face_ball                           	; 271d0
-	clr.w	$a(a5)                              	; 271d6
+	clr.w	pl_speed(a5)                        	; 271d6
 	jmp	keeper_run_draw                     	; 271da
 
 loc_271e0:
 	jsr	keeper_time_wasting                 	; 271e0
 	jmp	keeper_run_draw                     	; 271e6
 
+; State 17. Stands
 keeper_stand:
-	clr.w	$a(a5)                              	; 271ec
+	clr.w	pl_speed(a5)                        	; 271ec
 	jmp	keeper_run_draw                     	; 271f0
 
+; State 18. Runs up and kicks it far. With a joystick: FIRE kicks at once, the stick steers it a little
 keeper_goal_kick_run:
-	move.l	$12(a0),d0                          	; 271f6
+	move.l	tm_joystick(a0),d0                  	; 271f6
 	beq.w	loc_27208                           	; 271fa
 	movea.l	d0,a2                               	; 271fe
-	tst.w	$2(a2)                              	; 27200
+	tst.w	js_fire(a2)                         	; 27200
 	bmi.w	loc_27214                           	; 27204
 
 loc_27208:
@@ -588,16 +600,16 @@ loc_27214:
 	move.w	ball_y,d1                           	; 27222
 	jsr	run_to                              	; 27228
 	bne.w	loc_272ae                           	; 2722e
-	clr.l	$4(a1)                              	; 27232
-	clr.l	$4(a0)                              	; 27236
+	clr.l	tm_owner(a1)                        	; 27232
+	clr.l	tm_owner(a0)                        	; 27236
 	jsr	note_ball_owner                     	; 2723a
 	move.l	a5,last_kicker                      	; 27240
 	jsr	face_goal                           	; 27246
 	move.b	(a6),d0                             	; 2724c
 	ext.w	d0                                  	; 2724e
-	move.w	d0,$8(a5)                           	; 27250
+	move.w	d0,pl_heading(a5)                   	; 27250
 	jsr	keeper_kick                         	; 27254
-	move.l	$12(a0),d0                          	; 2725a
+	move.l	tm_joystick(a0),d0                  	; 2725a
 	beq.w	loc_27298                           	; 2725e
 	movea.l	d0,a2                               	; 27262
 	move.w	(a2),d0                             	; 27264
@@ -618,43 +630,45 @@ loc_27282:
 	add.w	d1,ball_vy                          	; 27292
 
 loc_27298:
-	move.w	#$d00,$10(a5)                       	; 27298
-	move.w	#$1,$c(a5)                          	; 2729e
-	clr.w	$a4(a5)                             	; 272a4
-	move.w	#$ffff,$12(a5)                      	; 272a8
+	move.w	#$d00,pl_frame(a5)                  	; 27298
+	move.w	#$1,pl_state(a5)                    	; 2729e  state 1: keeper_guard
+	clr.w	pl_action(a5)                       	; 272a4
+	move.w	#$ffff,pl_half_heading(a5)          	; 272a8
 
 loc_272ae:
 	jmp	keeper_run_draw                     	; 272ae
 
+; State 19. The throw is over: back to state 1
 keeper_thrown:
-	tst.w	$10(a5)                             	; 272b4
+	tst.w	pl_frame(a5)                        	; 272b4
 	bpl.w	loc_272dc                           	; 272b8
-	move.w	#$1,$c(a5)                          	; 272bc
-	clr.w	$a4(a5)                             	; 272c2
-	clr.w	$10(a5)                             	; 272c6
-	move.w	#$ffff,$12(a5)                      	; 272ca
+	move.w	#$1,pl_state(a5)                    	; 272bc  state 1: keeper_guard
+	clr.w	pl_action(a5)                       	; 272c2
+	clr.w	pl_frame(a5)                        	; 272c6
+	move.w	#$ffff,pl_half_heading(a5)          	; 272ca
 	jsr	ball_draw                           	; 272d0
 	jmp	keeper_run_draw                     	; 272d6
 
 loc_272dc:
 	jmp	keeper_throw_draw                   	; 272dc
 
+; State 20. Two strides, or as far as his place, then throws to a free man, else kicks. With a joystick: FIRE does it at once, the stick steers the kick a little
 keeper_carry_ball:
 	cmpi.w	#$2,keeper_steps                    	; 272e2
 	blt.w	loc_272f6                           	; 272ea
-	clr.w	$a(a5)                              	; 272ee
+	clr.w	pl_speed(a5)                        	; 272ee
 	bra.w	loc_27322                           	; 272f2
 
 loc_272f6:
-	move.l	$12(a0),d0                          	; 272f6
+	move.l	tm_joystick(a0),d0                  	; 272f6
 	beq.w	loc_27308                           	; 272fa
 	movea.l	d0,a2                               	; 272fe
-	tst.w	$2(a2)                              	; 27300
+	tst.w	js_fire(a2)                         	; 27300
 	bmi.w	loc_27344                           	; 27304
 
 loc_27308:
-	move.l	0(a5),ball_x                        	; 27308
-	move.l	$4(a5),ball_y                       	; 27310
+	move.l	pl_x(a5),ball_x                     	; 27308
+	move.l	pl_y(a5),ball_y                     	; 27310
 	jsr	run_to_own_target                   	; 27318
 	bne.w	loc_27420                           	; 2731e
 
@@ -662,7 +676,7 @@ loc_27322:
 	jsr	face_goal                           	; 27322
 	move.b	(a6),d0                             	; 27328
 	ext.w	d0                                  	; 2732a
-	move.w	d0,$8(a5)                           	; 2732c
+	move.w	d0,pl_heading(a5)                   	; 2732c
 	jsr	scan_neighbours                     	; 27330
 	jsr	keeper_choose_throw                 	; 27336
 	cmpi.w	#$8,d5                              	; 2733c
@@ -670,7 +684,7 @@ loc_27322:
 
 loc_27344:
 	jsr	keeper_kick                         	; 27344
-	move.l	$12(a0),d0                          	; 2734a
+	move.l	tm_joystick(a0),d0                  	; 2734a
 	beq.w	loc_27388                           	; 2734e
 	movea.l	d0,a2                               	; 27352
 	move.w	(a2),d0                             	; 27354
@@ -691,16 +705,16 @@ loc_27372:
 	add.w	d1,ball_vy                          	; 27382
 
 loc_27388:
-	move.w	#$d00,$10(a5)                       	; 27388
-	move.w	#$1,$c(a5)                          	; 2738e
-	clr.w	$a4(a5)                             	; 27394
-	move.w	#$ffff,$12(a5)                      	; 27398
+	move.w	#$d00,pl_frame(a5)                  	; 27388
+	move.w	#$1,pl_state(a5)                    	; 2738e  state 1: keeper_guard
+	clr.w	pl_action(a5)                       	; 27394
+	move.w	#$ffff,pl_half_heading(a5)          	; 27398
 	jsr	ball_draw                           	; 2739e
 	movea.l	a0,a2                               	; 273a4
-	move.w	#$1,d0                              	; 273a6
+	move.w	#$1,d0                              	; 273a6  state 1: player_play
 	jsr	team_set_state                      	; 273aa
 	movea.l	a1,a2                               	; 273b0
-	move.w	#$1,d0                              	; 273b2
+	move.w	#$1,d0                              	; 273b2  state 1: player_play
 	jsr	team_set_state                      	; 273b6
 	jsr	note_ball_owner                     	; 273bc
 	jmp	keeper_run_draw                     	; 273c2
@@ -711,15 +725,15 @@ loc_273c8:
 	jsr	keeper_throw                        	; 273d4
 	move.w	#$8,ball_z                          	; 273da
 	movea.l	a0,a2                               	; 273e2
-	move.w	#$1,d0                              	; 273e4
+	move.w	#$1,d0                              	; 273e4  state 1: player_play
 	jsr	team_set_state                      	; 273e8
 	movea.l	a1,a2                               	; 273ee
-	move.w	#$1,d0                              	; 273f0
+	move.w	#$1,d0                              	; 273f0  state 1: player_play
 	jsr	team_set_state                      	; 273f4
-	move.w	#$13,$c(a5)                         	; 273fa
-	clr.w	$a4(a5)                             	; 27400
-	move.w	#$ffff,$12(a5)                      	; 27404
-	clr.w	$10(a5)                             	; 2740a
+	move.w	#$13,pl_state(a5)                   	; 273fa  state 19: keeper_thrown
+	clr.w	pl_action(a5)                       	; 27400
+	move.w	#$ffff,pl_half_heading(a5)          	; 27404
+	clr.w	pl_frame(a5)                        	; 2740a
 	jsr	note_ball_owner                     	; 2740e
 	move.l	a5,last_kicker                      	; 27414
 	jmp	keeper_throw_draw                   	; 2741a
@@ -728,42 +742,48 @@ loc_27420:
 	jsr	keeper_time_wasting                 	; 27420
 	jmp	keeper_carry_draw                   	; 27426
 
+; State 21. Formation place
 keeper_our_corner:
 	jsr	run_to_formation_place              	; 2742c
 	jmp	keeper_run_draw                     	; 27432
 
+; State 22. Formation place
 keeper_their_corner:
 	jsr	run_to_formation_place              	; 27438
 	jmp	keeper_run_draw                     	; 2743e
 
+; State 26. Formation place
 keeper_our_free_kick:
 	jsr	run_to_formation_place              	; 27444
 	jmp	keeper_run_draw                     	; 2744a
 
+; State 27. Formation place
 keeper_their_free_kick:
 	jsr	run_to_formation_place              	; 27450
 	jmp	keeper_run_draw                     	; 27456
 
+; State 33. Walks to his place in the line-up
 keeper_line_up:
-	move.w	$8c(a5),d0                          	; 2745c
-	move.w	$8e(a5),d1                          	; 27460
-	move.w	#$64,$a(a5)                         	; 27464
+	move.w	pl_line_up_x(a5),d0                 	; 2745c
+	move.w	pl_line_up_y(a5),d1                 	; 27460
+	move.w	#$64,pl_speed(a5)                   	; 27464
 	jsr	run_to                              	; 2746a
 	bne.w	loc_2748c                           	; 27470
-	clr.w	$a(a5)                              	; 27474
-	move.w	#$4,$8(a5)                          	; 27478
-	tst.w	$8(a0)                              	; 2747e
+	clr.w	pl_speed(a5)                        	; 27474
+	move.w	#$4,pl_heading(a5)                  	; 27478
+	tst.w	tm_end(a0)                          	; 2747e
 	beq.w	loc_2748c                           	; 27482
-	move.w	#$0,$8(a5)                          	; 27486
+	move.w	#$0,pl_heading(a5)                  	; 27486
 
 loc_2748c:
 	jmp	keeper_run_draw                     	; 2748c
 
+; State 37. Jumping: catches the ball between heights 10 and 32
 keeper_jump:
 	jsr	keeper_slide                        	; 27492
-	move.w	$10(a5),d0                          	; 27498
+	move.w	pl_frame(a5),d0                     	; 27498
 	bmi.w	loc_274ea                           	; 2749c
-	cmpi.l	#$90,$16(a5)                        	; 274a0
+	cmpi.l	#$90,pl_ball_distance(a5)           	; 274a0
 	bgt.w	loc_27500                           	; 274a8
 	cmpi.w	#$20,ball_z                         	; 274ac
 	bgt.w	loc_27500                           	; 274b4
@@ -772,26 +792,27 @@ keeper_jump:
 	jsr	keeper_save_roll(pc)                	; 274c4
 	bne.w	loc_27500                           	; 274c8
 	jsr	keeper_has_ball(pc)                 	; 274cc
-	move.w	#$27,$c(a5)                         	; 274d0
-	clr.w	$a4(a5)                             	; 274d6
-	move.w	#$ffff,$12(a5)                      	; 274da
-	clr.w	$10(a5)                             	; 274e0
+	move.w	#$27,pl_state(a5)                   	; 274d0  state 39: keeper_land_ball
+	clr.w	pl_action(a5)                       	; 274d6
+	move.w	#$ffff,pl_half_heading(a5)          	; 274da
+	clr.w	pl_frame(a5)                        	; 274e0
 	jmp	keeper_land_ball_draw               	; 274e4
 
 loc_274ea:
-	move.w	#$26,$a4(a5)                        	; 274ea
-	move.w	#$ffff,$12(a5)                      	; 274f0
-	clr.w	$10(a5)                             	; 274f6
+	move.w	#$26,pl_action(a5)                  	; 274ea  state 38: keeper_land
+	move.w	#$ffff,pl_half_heading(a5)          	; 274f0
+	clr.w	pl_frame(a5)                        	; 274f6
 	jmp	keeper_land_draw                    	; 274fa
 
 loc_27500:
 	jmp	keeper_jump_draw                    	; 27500
 
+; State 38. Coming down: may still catch it
 keeper_land:
 	jsr	keeper_slide                        	; 27506
-	move.w	$10(a5),d0                          	; 2750c
+	move.w	pl_frame(a5),d0                     	; 2750c
 	bmi.w	loc_2755a                           	; 27510
-	cmpi.l	#$90,$16(a5)                        	; 27514
+	cmpi.l	#$90,pl_ball_distance(a5)           	; 27514
 	bgt.w	loc_2756e                           	; 2751c
 	cmpi.w	#$20,ball_z                         	; 27520
 	bgt.w	loc_2756e                           	; 27528
@@ -800,38 +821,40 @@ keeper_land:
 	jsr	keeper_save_roll(pc)                	; 27538
 	bne.w	loc_2756e                           	; 2753c
 	jsr	keeper_has_ball(pc)                 	; 27540
-	move.w	#$27,$c(a5)                         	; 27544
-	clr.w	$a4(a5)                             	; 2754a
-	move.w	#$ffff,$12(a5)                      	; 2754e
+	move.w	#$27,pl_state(a5)                   	; 27544  state 39: keeper_land_ball
+	clr.w	pl_action(a5)                       	; 2754a
+	move.w	#$ffff,pl_half_heading(a5)          	; 2754e
 	jmp	keeper_land_ball_draw               	; 27554
 
 loc_2755a:
-	clr.w	$a4(a5)                             	; 2755a
-	move.w	#$ffff,$12(a5)                      	; 2755e
-	clr.w	$10(a5)                             	; 27564
+	clr.w	pl_action(a5)                       	; 2755a
+	move.w	#$ffff,pl_half_heading(a5)          	; 2755e
+	clr.w	pl_frame(a5)                        	; 27564
 	jmp	keeper_run_draw                     	; 27568
 
 loc_2756e:
 	jmp	keeper_land_draw                    	; 2756e
 
+; State 39. Coming down with the ball
 keeper_land_ball:
 	jsr	keeper_slide                        	; 27574
-	move.w	$10(a5),d0                          	; 2757a
+	move.w	pl_frame(a5),d0                     	; 2757a
 	bmi.w	loc_27598                           	; 2757e
-	move.l	0(a5),ball_x                        	; 27582
-	move.l	$4(a5),ball_y                       	; 2758a
+	move.l	pl_x(a5),ball_x                     	; 27582
+	move.l	pl_y(a5),ball_y                     	; 2758a
 	jmp	keeper_land_ball_draw               	; 27592
 
 loc_27598:
-	clr.w	$a4(a5)                             	; 27598
-	move.w	#$2c,$c(a5)                         	; 2759c
+	clr.w	pl_action(a5)                       	; 27598
+	move.w	#$2c,pl_state(a5)                   	; 2759c  state 44: keeper_hold_ball
 	move.w	#$32,keeper_timer                   	; 275a2
-	move.w	#$ffff,$12(a5)                      	; 275aa
-	clr.w	$10(a5)                             	; 275b0
+	move.w	#$ffff,pl_half_heading(a5)          	; 275aa
+	clr.w	pl_frame(a5)                        	; 275b0
 	jmp	keeper_carry_draw                   	; 275b4
 
+; State 43. To the middle of his line
 keeper_penalty_line:
-	tst.w	$8(a0)                              	; 275ba
+	tst.w	tm_end(a0)                          	; 275ba
 	bne.w	loc_275ce                           	; 275be
 	move.w	#$1c8,d0                            	; 275c2
 	move.w	#$2,d1                              	; 275c6
@@ -844,68 +867,71 @@ loc_275ce:
 loc_275d6:
 	jsr	run_to                              	; 275d6
 	bne.w	loc_275f0                           	; 275dc
-	clr.w	$10(a5)                             	; 275e0
-	tst.l	$12(a0)                             	; 275e4
+	clr.w	pl_frame(a5)                        	; 275e0
+	tst.l	tm_joystick(a0)                     	; 275e4
 	beq.w	loc_275f0                           	; 275e8
-	move.l	a5,$16(a0)                          	; 275ec
+	move.l	a5,tm_controlled(a0)                	; 275ec
 
 loc_275f0:
 	jmp	keeper_run_draw                     	; 275f0
 
+; State 44. Holds it a moment, then state 20 to get rid of it
 keeper_hold_ball:
 	subi.w	#$1,keeper_timer                    	; 275f6
 	bgt.w	loc_27616                           	; 275fe
 	tst.w	practice_penalties                  	; 27602
 	bne.w	loc_27616                           	; 27608
-	move.w	#$14,$c(a5)                         	; 2760c
-	clr.w	$a4(a5)                             	; 27612
+	move.w	#$14,pl_state(a5)                   	; 2760c  state 20: keeper_carry_ball
+	clr.w	pl_action(a5)                       	; 27612
 
 loc_27616:
-	move.w	#$0,$8(a5)                          	; 27616
-	tst.w	$8(a0)                              	; 2761c
+	move.w	#$0,pl_heading(a5)                  	; 27616
+	tst.w	tm_end(a0)                          	; 2761c
 	bne.w	loc_2762a                           	; 27620
-	move.w	#$4,$8(a5)                          	; 27624
+	move.w	#$4,pl_heading(a5)                  	; 27624
 
 loc_2762a:
-	clr.w	$a(a5)                              	; 2762a
-	move.l	0(a5),ball_x                        	; 2762e
-	move.l	$4(a5),ball_y                       	; 27636
+	clr.w	pl_speed(a5)                        	; 2762a
+	move.l	pl_x(a5),ball_x                     	; 2762e
+	move.l	pl_y(a5),ball_y                     	; 27636
 	jmp	keeper_carry_draw                   	; 2763e
 
+; State 45. Diving low: catches the ball below height 18
 keeper_dive_low:
-	move.w	$10(a5),d0                          	; 27644
+	move.w	pl_frame(a5),d0                     	; 27644
 	bmi.w	loc_2768c                           	; 27648
 	jsr	keeper_slide                        	; 2764c
-	cmpi.l	#$90,$16(a5)                        	; 27652
+	cmpi.l	#$90,pl_ball_distance(a5)           	; 27652
 	bgt.w	loc_27686                           	; 2765a
 	cmpi.w	#$12,ball_z                         	; 2765e
 	bgt.w	loc_27686                           	; 27666
 	jsr	keeper_save_roll(pc)                	; 2766a
 	bne.w	loc_27686                           	; 2766e
 	jsr	keeper_has_ball(pc)                 	; 27672
-	move.w	#$2f,$c(a5)                         	; 27676
-	clr.w	$a4(a5)                             	; 2767c
-	move.w	#$ffff,$12(a5)                      	; 27680
+	move.w	#$2f,pl_state(a5)                   	; 27676  state 47: keeper_dive_low_ball
+	clr.w	pl_action(a5)                       	; 2767c
+	move.w	#$ffff,pl_half_heading(a5)          	; 27680
 
 loc_27686:
 	jmp	keeper_dive_low_draw                	; 27686
 
 loc_2768c:
-	move.w	#$2e,$a4(a5)                        	; 2768c
+	move.w	#$2e,pl_action(a5)                  	; 2768c  state 46: keeper_lie
 	move.w	#$19,keeper_timer                   	; 27692
 	jmp	keeper_dive_low_draw                	; 2769a
 
+; State 46. On the ground after a dive
 keeper_lie:
 	jsr	keeper_slide                        	; 276a0
-	cmpi.l	#$90,$16(a5)                        	; 276a6
+	cmpi.l	#$90,pl_ball_distance(a5)           	; 276a6
 	bgt.w	loc_276da                           	; 276ae
 	cmpi.w	#$8,ball_z                          	; 276b2
 	bgt.w	loc_276da                           	; 276ba
 	jsr	keeper_save_roll(pc)                	; 276be
 	bne.w	loc_276da                           	; 276c2
 	jsr	keeper_has_ball(pc)                 	; 276c6
-	move.w	#$32,$c(a5)                         	; 276ca
-	clr.w	$a4(a5)                             	; 276d0
+	move.w	#$32,pl_state(a5)                   	; 276ca  state 50: keeper_lie_ball
+	clr.w	pl_action(a5)                       	; 276d0
 	jmp	keeper_dive_low_ball_draw           	; 276d4
 
 loc_276da:
@@ -913,34 +939,36 @@ loc_276da:
 	bgt.w	loc_27704                           	; 276e2
 	tst.w	practice_penalties                  	; 276e6
 	bne.w	loc_27704                           	; 276ec
-	clr.w	$a4(a5)                             	; 276f0
-	move.w	#$ffff,$12(a5)                      	; 276f4
-	clr.w	$10(a5)                             	; 276fa
+	clr.w	pl_action(a5)                       	; 276f0
+	move.w	#$ffff,pl_half_heading(a5)          	; 276f4
+	clr.w	pl_frame(a5)                        	; 276fa
 	jmp	keeper_run_draw                     	; 276fe
 
 loc_27704:
 	jmp	keeper_dive_low_draw                	; 27704
 
+; State 47. Diving low with the ball
 keeper_dive_low_ball:
 	jsr	keeper_slide                        	; 2770a
-	move.w	$10(a5),d0                          	; 27710
+	move.w	pl_frame(a5),d0                     	; 27710
 	bmi.w	loc_2772e                           	; 27714
-	move.l	0(a5),ball_x                        	; 27718
-	move.l	$4(a5),ball_y                       	; 27720
+	move.l	pl_x(a5),ball_x                     	; 27718
+	move.l	pl_y(a5),ball_y                     	; 27720
 	jmp	keeper_dive_low_ball_draw           	; 27728
 
 loc_2772e:
-	move.w	#$32,$c(a5)                         	; 2772e
-	clr.w	$a4(a5)                             	; 27734
+	move.w	#$32,pl_state(a5)                   	; 2772e  state 50: keeper_lie_ball
+	clr.w	pl_action(a5)                       	; 27734
 	move.w	#$64,keeper_timer                   	; 27738
 	jmp	keeper_dive_low_ball_draw           	; 27740
 
+; State 48. Diving high: catches it between heights 10 and 32
 keeper_dive_high:
-	move.w	$10(a5),d0                          	; 27746
+	move.w	pl_frame(a5),d0                     	; 27746
 	bmi.w	loc_2779e                           	; 2774a
 	move.l	keeper_slide_speed,d0               	; 2774e
-	add.l	d0,0(a5)                            	; 27754
-	cmpi.l	#$90,$16(a5)                        	; 27758
+	add.l	d0,pl_x(a5)                         	; 27754
+	cmpi.l	#$90,pl_ball_distance(a5)           	; 27758
 	bgt.w	loc_27798                           	; 27760
 	cmpi.w	#$20,ball_z                         	; 27764
 	bgt.w	loc_27798                           	; 2776c
@@ -949,91 +977,96 @@ keeper_dive_high:
 	jsr	keeper_save_roll(pc)                	; 2777c
 	bne.w	loc_27798                           	; 27780
 	jsr	keeper_has_ball(pc)                 	; 27784
-	move.w	#$31,$c(a5)                         	; 27788
-	clr.w	$a4(a5)                             	; 2778e
-	move.w	#$ffff,$12(a5)                      	; 27792
+	move.w	#$31,pl_state(a5)                   	; 27788  state 49: keeper_dive_high_ball
+	clr.w	pl_action(a5)                       	; 2778e
+	move.w	#$ffff,pl_half_heading(a5)          	; 27792
 
 loc_27798:
 	jmp	keeper_dive_high_draw               	; 27798
 
 loc_2779e:
-	move.w	#$2e,$a4(a5)                        	; 2779e
+	move.w	#$2e,pl_action(a5)                  	; 2779e  state 46: keeper_lie
 	move.w	#$19,keeper_timer                   	; 277a4
 	jmp	keeper_dive_high_draw               	; 277ac
 
+; State 49. Diving high with the ball
 keeper_dive_high_ball:
-	move.w	$10(a5),d0                          	; 277b2
+	move.w	pl_frame(a5),d0                     	; 277b2
 	bmi.w	loc_277da                           	; 277b6
 	move.l	keeper_slide_speed,d0               	; 277ba
-	add.l	d0,0(a5)                            	; 277c0
-	move.l	0(a5),ball_x                        	; 277c4
-	move.l	$4(a5),ball_y                       	; 277cc
+	add.l	d0,pl_x(a5)                         	; 277c0
+	move.l	pl_x(a5),ball_x                     	; 277c4
+	move.l	pl_y(a5),ball_y                     	; 277cc
 	jmp	keeper_dive_high_ball_draw          	; 277d4
 
 loc_277da:
-	move.w	#$32,$c(a5)                         	; 277da
-	clr.w	$a4(a5)                             	; 277e0
+	move.w	#$32,pl_state(a5)                   	; 277da  state 50: keeper_lie_ball
+	clr.w	pl_action(a5)                       	; 277e0
 	move.w	#$64,keeper_timer                   	; 277e4
 	jmp	keeper_dive_high_ball_draw          	; 277ec
 
+; State 50. On the ground with the ball, then gets up
 keeper_lie_ball:
 	jsr	keeper_slide                        	; 277f2
 	subi.w	#$1,keeper_timer                    	; 277f8
 	bgt.w	loc_27826                           	; 27800
-	move.w	#$2c,$c(a5)                         	; 27804
-	clr.w	$a4(a5)                             	; 2780a
+	move.w	#$2c,pl_state(a5)                   	; 27804  state 44: keeper_hold_ball
+	clr.w	pl_action(a5)                       	; 2780a
 	move.w	#$32,keeper_timer                   	; 2780e
-	move.w	#$ffff,$12(a5)                      	; 27816
-	clr.w	$10(a5)                             	; 2781c
+	move.w	#$ffff,pl_half_heading(a5)          	; 27816
+	clr.w	pl_frame(a5)                        	; 2781c
 	jmp	keeper_carry_draw                   	; 27820
 
 loc_27826:
 	jmp	keeper_dive_low_ball_draw           	; 27826
 
+; State 51. Crouches for a ball straight at him, at most a second
 keeper_crouch:
 	jsr	keeper_slide                        	; 2782c
-	cmpi.l	#$90,$16(a5)                        	; 27832
+	cmpi.l	#$90,pl_ball_distance(a5)           	; 27832
 	bgt.w	loc_2786e                           	; 2783a
 	cmpi.w	#$12,ball_z                         	; 2783e
 	bgt.w	loc_2786e                           	; 27846
 	jsr	keeper_save_roll(pc)                	; 2784a
 	bne.w	loc_2786e                           	; 2784e
 	jsr	keeper_has_ball(pc)                 	; 27852
-	move.w	#$2c,$c(a5)                         	; 27856
-	clr.w	$a4(a5)                             	; 2785c
+	move.w	#$2c,pl_state(a5)                   	; 27856  state 44: keeper_hold_ball
+	clr.w	pl_action(a5)                       	; 2785c
 	move.w	#$64,keeper_timer                   	; 27860
 	jmp	keeper_carry_draw                   	; 27868
 
 loc_2786e:
 	subq.w	#$1,keeper_timer                    	; 2786e
 	bgt.w	loc_27882                           	; 27874
-	clr.w	$a4(a5)                             	; 27878
-	move.w	#$1,$c(a5)                          	; 2787c
+	clr.w	pl_action(a5)                       	; 27878
+	move.w	#$1,pl_state(a5)                    	; 2787c  state 1: keeper_guard
 
 loc_27882:
 	jmp	keeper_run_draw                     	; 27882
 
+; Moves sideways by keeper_slide_speed, which loses 1/16 a frame
 keeper_slide:
 	move.l	keeper_slide_speed,d0               	; 27888
-	add.l	d0,0(a5)                            	; 2788e
+	add.l	d0,pl_x(a5)                         	; 2788e
 	asr.l	#$4,d0                              	; 27892
 	sub.l	d0,keeper_slide_speed               	; 27894
 	rts	                                    	; 2789a
 
-; the computer picks one of six at random; a joystick keeper picks with stick and fire
+; State 52. The computer picks one of six at random; a joystick keeper picks with stick and fire
 keeper_penalty_guess:
-	move.l	$12(a0),d2                          	; 2789c
+	move.l	tm_joystick(a0),d2                  	; 2789c
 	beq.w	keeper_guess_random                 	; 278a0
 	movea.l	d2,a2                               	; 278a4
-	tst.w	$2(a2)                              	; 278a6
+	tst.w	js_fire(a2)                         	; 278a6
 	bpl.w	loc_278b4                           	; 278aa
 	move.w	(a2),d0                             	; 278ae
 	bra.w	loc_278e4                           	; 278b0
 
 loc_278b4:
-	clr.w	$a(a5)                              	; 278b4
+	clr.w	pl_speed(a5)                        	; 278b4
 	jmp	keeper_run_draw                     	; 278b8
 
+; The computer: one of six, all equally likely
 keeper_guess_random:
 	jsr	random                              	; 278be
 	move.w	rnd_seed,d0                         	; 278c4
@@ -1048,6 +1081,7 @@ keeper_guess_random:
 loc_278e4:
 	jmp	keeper_guess_dive                   	; 278e4
 
+; D0 = direction 0-7 or -1: starts the dive, jump or crouch for it
 keeper_guess_dive:
 	moveq	#0,d2                               	; 278ea
 	move.w	d0,d1                               	; 278ec
@@ -1067,35 +1101,37 @@ loc_2790e:
 	move.w	keeper_slide_speed,d0               	; 27918
 	beq.w	keeper_guess_crouch                 	; 2791e
 	bmi.w	loc_2793e                           	; 27922
-	move.w	#$1,$8(a5)                          	; 27926
-	tst.w	$8(a0)                              	; 2792c
+	move.w	#$1,pl_heading(a5)                  	; 27926
+	tst.w	tm_end(a0)                          	; 2792c
 	bne.w	loc_27952                           	; 27930
-	move.w	#$3,$8(a5)                          	; 27934
+	move.w	#$3,pl_heading(a5)                  	; 27934
 	bra.w	loc_27952                           	; 2793a
 
 loc_2793e:
-	move.w	#$7,$8(a5)                          	; 2793e
-	tst.w	$8(a0)                              	; 27944
+	move.w	#$7,pl_heading(a5)                  	; 2793e
+	tst.w	tm_end(a0)                          	; 27944
 	bne.w	loc_27952                           	; 27948
-	move.w	#$5,$8(a5)                          	; 2794c
+	move.w	#$5,pl_heading(a5)                  	; 2794c
 
 loc_27952:
-	move.w	#$2d,$a4(a5)                        	; 27952
-	move.w	#$1,$c(a5)                          	; 27958
-	clr.w	$10(a5)                             	; 2795e
-	move.w	#$ffff,$12(a5)                      	; 27962
-	clr.w	$a(a5)                              	; 27968
+	move.w	#$2d,pl_action(a5)                  	; 27952  state 45: keeper_dive_low
+	move.w	#$1,pl_state(a5)                    	; 27958  state 1: keeper_guard
+	clr.w	pl_frame(a5)                        	; 2795e
+	move.w	#$ffff,pl_half_heading(a5)          	; 27962
+	clr.w	pl_speed(a5)                        	; 27968
 	jmp	keeper_dive_low_draw                	; 2796c
 
+; Stays in the middle, low
 keeper_guess_crouch:
-	move.w	#$33,$c(a5)                         	; 27972
-	move.w	#$0,$a4(a5)                         	; 27978
-	clr.w	$10(a5)                             	; 2797e
-	move.w	#$ffff,$12(a5)                      	; 27982
-	clr.w	$a(a5)                              	; 27988
+	move.w	#$33,pl_state(a5)                   	; 27972  state 51: keeper_crouch
+	move.w	#$0,pl_action(a5)                   	; 27978  no action
+	clr.w	pl_frame(a5)                        	; 2797e
+	move.w	#$ffff,pl_half_heading(a5)          	; 27982
+	clr.w	pl_speed(a5)                        	; 27988
 	jsr	face_ball                           	; 2798c
 	jmp	keeper_run_draw                     	; 27992
 
+; Dives high
 keeper_guess_high:
 	moveq	#0,d2                               	; 27998
 	tst.w	d0                                  	; 2799a
@@ -1111,31 +1147,32 @@ loc_279ae:
 	move.w	keeper_slide_speed,d0               	; 279b8
 	beq.w	keeper_guess_jump                   	; 279be
 	bmi.w	loc_279de                           	; 279c2
-	move.w	#$1,$8(a5)                          	; 279c6
-	tst.w	$8(a0)                              	; 279cc
+	move.w	#$1,pl_heading(a5)                  	; 279c6
+	tst.w	tm_end(a0)                          	; 279cc
 	bne.w	loc_279f2                           	; 279d0
-	move.w	#$3,$8(a5)                          	; 279d4
+	move.w	#$3,pl_heading(a5)                  	; 279d4
 	bra.w	loc_279f2                           	; 279da
 
 loc_279de:
-	move.w	#$7,$8(a5)                          	; 279de
-	tst.w	$8(a0)                              	; 279e4
+	move.w	#$7,pl_heading(a5)                  	; 279de
+	tst.w	tm_end(a0)                          	; 279e4
 	bne.w	loc_279f2                           	; 279e8
-	move.w	#$5,$8(a5)                          	; 279ec
+	move.w	#$5,pl_heading(a5)                  	; 279ec
 
 loc_279f2:
-	move.w	#$30,$a4(a5)                        	; 279f2
-	move.w	#$1,$c(a5)                          	; 279f8
-	clr.w	$10(a5)                             	; 279fe
-	move.w	#$ffff,$12(a5)                      	; 27a02
-	clr.w	$a(a5)                              	; 27a08
+	move.w	#$30,pl_action(a5)                  	; 279f2  state 48: keeper_dive_high
+	move.w	#$1,pl_state(a5)                    	; 279f8  state 1: keeper_guard
+	clr.w	pl_frame(a5)                        	; 279fe
+	move.w	#$ffff,pl_half_heading(a5)          	; 27a02
+	clr.w	pl_speed(a5)                        	; 27a08
 	jmp	keeper_dive_high_draw               	; 27a0c
 
+; Stays in the middle, high
 keeper_guess_jump:
-	move.w	#$25,$a4(a5)                        	; 27a12
-	move.w	#$1,$c(a5)                          	; 27a18
-	clr.w	$10(a5)                             	; 27a1e
-	move.w	#$ffff,$12(a5)                      	; 27a22
-	clr.w	$a(a5)                              	; 27a28
+	move.w	#$25,pl_action(a5)                  	; 27a12  state 37: keeper_jump
+	move.w	#$1,pl_state(a5)                    	; 27a18  state 1: keeper_guard
+	clr.w	pl_frame(a5)                        	; 27a1e
+	move.w	#$ffff,pl_half_heading(a5)          	; 27a22
+	clr.w	pl_speed(a5)                        	; 27a28
 	jsr	face_ball                           	; 27a2c
 	jmp	keeper_jump_draw                    	; 27a32

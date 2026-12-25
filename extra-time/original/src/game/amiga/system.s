@@ -6,29 +6,32 @@ dos_open_library:
 	movea.l	$4.w,a6                             	; 27a38
 	lea.l	dos_library_name,a1                 	; 27a3c
 	clr.l	d0                                  	; 27a42
-	jsr	-$198(a6)                           	; 27a44
+	jsr	_LVOOldOpenLibrary(a6)              	; 27a44
 	move.l	d0,dos_base                         	; 27a48
 	jsr	dos_opened_hook                     	; 27a4e
 	rts	                                    	; 27a54
 
+; D1 = file name, D2 = mode. Returns D0 = file, 0 = failed. Keeps the other registers, like all four
 dos_open:
 	movem.l	d1-d7/a0-a6,-(a7)                   	; 27a56
 	movea.l	dos_base,a6                         	; 27a5a
-	jsr	-$1e(a6)                            	; 27a60
+	jsr	_LVOOpen(a6)                        	; 27a60
 	movem.l	(a7)+,d1-d7/a0-a6                   	; 27a64
 	rts	                                    	; 27a68
 
+; D1 = file, D2 = address, D3 = bytes. Returns D0 = bytes read
 dos_read:
 	movem.l	d1-d7/a0-a6,-(a7)                   	; 27a6a
 	movea.l	dos_base,a6                         	; 27a6e
-	jsr	-$2a(a6)                            	; 27a74
+	jsr	_LVORead(a6)                        	; 27a74
 	movem.l	(a7)+,d1-d7/a0-a6                   	; 27a78
 	rts	                                    	; 27a7c
 
+; The same for writing. Nothing calls it
 dos_write:
 	movem.l	d1-d7/a0-a6,-(a7)                   	; 27a7e
 	movea.l	dos_base,a6                         	; 27a82
-	jsr	-$30(a6)                            	; 27a88
+	jsr	_LVOWrite(a6)                       	; 27a88
 	movem.l	(a7)+,d1-d7/a0-a6                   	; 27a8c
 	rts	                                    	; 27a90
 
@@ -36,41 +39,44 @@ dos_write:
 dos_close:
 	movem.l	d1-d7/a0-a6,-(a7)                   	; 27a92
 	movea.l	dos_base,a6                         	; 27a96
-	jsr	-$24(a6)                            	; 27a9c
-	move.b	#$ff,$bfd100.l                      	; 27aa0
-	move.b	#$f7,$bfd100.l                      	; 27aa8
+	jsr	_LVOClose(a6)                       	; 27a9c
+	move.b	#$ff,(ciab_prb).l                   	; 27aa0
+	move.b	#$f7,(ciab_prb).l                   	; 27aa8
 	movem.l	(a7)+,d1-d7/a0-a6                   	; 27ab0
 	rts	                                    	; 27ab4
 
+; Waits for the beam to pass line 244: once a frame
 wait_vblank:
-	cmpi.b	#$f4,$dff006.l                      	; 27ab6
+	cmpi.b	#$f4,(custom+vhposr).l              	; 27ab6
 	bcs.s	wait_vblank                         	; 27abe
 
 loc_27ac0:
-	cmpi.b	#$f4,$dff006.l                      	; 27ac0
+	cmpi.b	#$f4,(custom+vhposr).l              	; 27ac0
 	bcc.s	loc_27ac0                           	; 27ac8
 	rts	                                    	; 27aca
 
+; Waits for line 0 (or 256)
 wait_top:
-	cmpi.b	#$0,$dff006.l                       	; 27acc
+	cmpi.b	#$0,(custom+vhposr).l               	; 27acc
 	bne.s	wait_top                            	; 27ad4
 	rts	                                    	; 27ad6
 
+; Shows the 4-plane picture at A2, 320 x 256, through menu_copper. Returns A4 = $DFF000
 show_screen_4pl:
 	jsr	wait_top(pc)                        	; 27ad8
-	lea.l	$dff000.l,a4                        	; 27adc
-	move.w	#$3a0,$96(a4)                       	; 27ae2
+	lea.l	custom.l,a4                         	; 27adc
+	move.w	#$3a0,dmacon(a4)                    	; 27ae2
 	lea.l	menu_copper,a3                      	; 27ae8
-	move.l	a3,$80(a4)                          	; 27aee
-	move.w	$88(a4),d0                          	; 27af2
-	move.w	#$4200,$100(a4)                     	; 27af6
-	move.w	#$0,$102(a4)                        	; 27afc
-	move.w	#$78,$108(a4)                       	; 27b02
-	move.w	#$78,$10a(a4)                       	; 27b08
-	move.w	#$38,$92(a4)                        	; 27b0e
-	move.w	#$d0,$94(a4)                        	; 27b14
-	move.w	#$2c81,$8e(a4)                      	; 27b1a
-	move.w	#$2cc1,$90(a4)                      	; 27b20
+	move.l	a3,cop1lc(a4)                       	; 27aee
+	move.w	copjmp1(a4),d0                      	; 27af2
+	move.w	#$4200,bplcon0(a4)                  	; 27af6
+	move.w	#$0,bplcon1(a4)                     	; 27afc
+	move.w	#$78,bpl1mod(a4)                    	; 27b02
+	move.w	#$78,bpl2mod(a4)                    	; 27b08
+	move.w	#$38,ddfstrt(a4)                    	; 27b0e
+	move.w	#$d0,ddfstop(a4)                    	; 27b14
+	move.w	#$2c81,diwstrt(a4)                  	; 27b1a
+	move.w	#$2cc1,diwstop(a4)                  	; 27b20
 	move.l	a2,d0                               	; 27b26
 	move.w	d0,menu_copper_p1_low               	; 27b28
 	swap	d0                                  	; 27b2e
@@ -91,25 +97,26 @@ show_screen_4pl:
 	swap	d0                                  	; 27b70
 	move.w	d0,menu_copper_p4_high              	; 27b72
 	swap	d0                                  	; 27b78
-	move.w	#$8380,$96(a4)                      	; 27b7a
-	move.w	#$20,$96(a4)                        	; 27b80
+	move.w	#$8380,dmacon(a4)                   	; 27b7a
+	move.w	#$20,dmacon(a4)                     	; 27b80
 	rts	                                    	; 27b86
 
+; The same with 5 planes: the title picture
 show_screen_5pl:
 	jsr	wait_top(pc)                        	; 27b88
-	lea.l	$dff000.l,a4                        	; 27b8c
-	move.w	#$3a0,$96(a4)                       	; 27b92
+	lea.l	custom.l,a4                         	; 27b8c
+	move.w	#$3a0,dmacon(a4)                    	; 27b92
 	lea.l	menu_copper,a3                      	; 27b98
-	move.l	a3,$80(a4)                          	; 27b9e
-	move.w	$88(a4),d0                          	; 27ba2
-	move.w	#$5200,$100(a4)                     	; 27ba6
-	move.w	#$0,$102(a4)                        	; 27bac
-	move.w	#$a0,$108(a4)                       	; 27bb2
-	move.w	#$a0,$10a(a4)                       	; 27bb8
-	move.w	#$38,$92(a4)                        	; 27bbe
-	move.w	#$d0,$94(a4)                        	; 27bc4
-	move.w	#$2c81,$8e(a4)                      	; 27bca
-	move.w	#$2cc1,$90(a4)                      	; 27bd0
+	move.l	a3,cop1lc(a4)                       	; 27b9e
+	move.w	copjmp1(a4),d0                      	; 27ba2
+	move.w	#$5200,bplcon0(a4)                  	; 27ba6
+	move.w	#$0,bplcon1(a4)                     	; 27bac
+	move.w	#$a0,bpl1mod(a4)                    	; 27bb2
+	move.w	#$a0,bpl2mod(a4)                    	; 27bb8
+	move.w	#$38,ddfstrt(a4)                    	; 27bbe
+	move.w	#$d0,ddfstop(a4)                    	; 27bc4
+	move.w	#$2c81,diwstrt(a4)                  	; 27bca
+	move.w	#$2cc1,diwstop(a4)                  	; 27bd0
 	move.l	a2,d0                               	; 27bd6
 	move.w	d0,menu_copper_p1_low               	; 27bd8
 	swap	d0                                  	; 27bde
@@ -135,42 +142,54 @@ show_screen_5pl:
 	swap	d0                                  	; 27c36
 	move.w	d0,menu_copper_p5_high              	; 27c38
 	swap	d0                                  	; 27c3e
-	move.w	#$8380,$96(a4)                      	; 27c40
+	move.w	#$8380,dmacon(a4)                   	; 27c40
 	rts	                                    	; 27c46
 
+; Copper list of the menu screens: only the bitplane pointers
 menu_copper:
 	dc.w	$00e0                               	; 27c48
 
+; The value half of each MOVE is patched by show_screen_4pl and _5pl
 menu_copper_p1_high:
 	dc.w	$0003,$00e2                         	; 27c4a
 
+; Plane 1, low word of the address
 menu_copper_p1_low:
 	dc.w	$0000,$00e4                         	; 27c4e
 
+; Plane 2, high word of the address
 menu_copper_p2_high:
 	dc.w	$0003,$00e6                         	; 27c52
 
+; Plane 2, low word of the address
 menu_copper_p2_low:
 	dc.w	$0000,$00e8                         	; 27c56
 
+; Plane 3, high word of the address
 menu_copper_p3_high:
 	dc.w	$0003,$00ea                         	; 27c5a
 
+; Plane 3, low word of the address
 menu_copper_p3_low:
 	dc.w	$0000,$00ec                         	; 27c5e
 
+; Plane 4, high word of the address
 menu_copper_p4_high:
 	dc.w	$0003,$00ee                         	; 27c62
 
+; Plane 4, low word of the address
 menu_copper_p4_low:
 	dc.w	$0000,$00f0                         	; 27c66
 
+; Plane 5, high word of the address
 menu_copper_p5_high:
 	dc.w	$0000,$00f2                         	; 27c6a
 
+; Plane 5, low word of the address
 menu_copper_p5_low:
 	dc.w	$0000,$ffff,$fffe                   	; 27c6e
 
+; Reads D3 + 1 colours from the CMAP of the IFF file at A2 to A3. Counts on the CMAP being at +48
 iff_palette:
 	adda.l	#$30,a2                             	; 27c74
 
@@ -189,6 +208,7 @@ loc_27c7a:
 	dbra	d3,loc_27c7a                        	; 27c96
 	rts	                                    	; 27c9a
 
+; Unpacks ByteRun1 data from A4 to A3 until D3 bytes are written
 iff_unpack:
 	clr.l	d1                                  	; 27c9c
 
@@ -217,12 +237,14 @@ loc_27cbe:
 	blt.s	loc_27c9e                           	; 27cc0
 	rts	                                    	; 27cc2
 
+; Called after dos.library is opened: does nothing
 dos_opened_hook:
 	rts	                                    	; 27cc4
 
+; Waits for the next key to go down. D0 = raw key, in the bits as they come from the keyboard
 key_wait:
 	moveq	#0,d0                               	; 27cc6
-	move.b	$bfec01.l,d0                        	; 27cc8
+	move.b	(ciaa_sdr).l,d0                     	; 27cc8
 	cmp.b	last_key,d0                         	; 27cce
 	beq.s	key_wait                            	; 27cd4
 	move.b	d0,last_key                         	; 27cd6
@@ -231,9 +253,10 @@ key_wait:
 	lsr.w	#$1,d0                              	; 27ce2
 	rts	                                    	; 27ce4
 
+; The same without waiting: D0 = -1 if there is no new key
 key_poll:
 	moveq	#0,d0                               	; 27ce6
-	move.b	$bfec01.l,d0                        	; 27ce8
+	move.b	(ciaa_sdr).l,d0                     	; 27ce8
 	cmp.b	last_key,d0                         	; 27cee
 	beq.w	loc_27d0a                           	; 27cf4
 	move.b	d0,last_key                         	; 27cf8
@@ -246,6 +269,7 @@ loc_27d0a:
 	move.w	#$ffff,d0                           	; 27d0a
 	rts	                                    	; 27d0e
 
+; D0 = raw key from key_poll -> character, through key_table. $80 = no character
 key_to_ascii:
 	move.l	a0,-(a7)                            	; 27d10
 	lea.l	key_table,a0                        	; 27d12
@@ -257,12 +281,15 @@ key_to_ascii:
 	rts	                                    	; 27d28
 	dc.w	$0000                               	; 27d2a
 
+; Six bytes of state. The first word is the random number
 rnd_seed:
 	dc.b	$01,$c5,$be                         	; 27d2c
 
+; Read by random
 rnd_seed_byte3:
 	dc.b	$29,$60                             	; 27d2f
 
+; Read by random
 rnd_seed_byte5:
 	dc.b	$6e                                 	; 27d31
 
@@ -280,3 +307,107 @@ random:
 	roxl.w	(a0)                                	; 27d4c
 	movem.l	(a7)+,d0-d1/a0                      	; 27d4e
 	rts	                                    	; 27d52
+
+; Not used. D0 = decimal number at A0. Meant to report an error in the carry flag when there are no digits, but both branches go to the same place
+text_to_number:
+	movem.w	d1-d2,-(a7)                         	; 27d54
+	clr.w	d0                                  	; 27d58
+	clr.w	d2                                  	; 27d5a
+
+loc_27d5c:
+	move.b	(a0)+,d1                            	; 27d5c
+	subi.b	#$30,d1                             	; 27d5e
+	cmpi.b	#$a,d1                              	; 27d62
+	bcc.w	loc_27d76                           	; 27d66
+	addq.w	#$1,d2                              	; 27d6a
+	ext.w	d1                                  	; 27d6c
+	mulu.w	#$a,d0                              	; 27d6e
+	add.w	d1,d0                               	; 27d72
+	bra.s	loc_27d5c                           	; 27d74
+
+loc_27d76:
+	tst.w	d2                                  	; 27d76
+	beq.w	loc_27d80                           	; 27d78
+	bra.w	loc_27d80                           	; 27d7c
+
+loc_27d80:
+	movem.w	(a7)+,d1-d2                         	; 27d80
+	rts	                                    	; 27d84
+
+; Not used. Text "h:m:s d/m/y" at A0 to D1, the packed date and time of the Atari ST
+text_to_date:
+	cmpi.b	#$20,(a0)+                          	; 27d86
+	beq.s	text_to_date                        	; 27d8a
+	tst.b	-(a0)                               	; 27d8c
+	jsr	text_to_number(pc)                  	; 27d8e
+	bcs.w	loc_27e58                           	; 27d92
+	cmpi.w	#$3c,d0                             	; 27d96
+	bcc.w	loc_27e58                           	; 27d9a
+	asr.w	#$1,d0                              	; 27d9e
+	ext.l	d0                                  	; 27da0
+	move.l	d0,d1                               	; 27da2
+	tst.b	(a0)+                               	; 27da4
+	jsr	text_to_number(pc)                  	; 27da6
+	bcs.w	loc_27e58                           	; 27daa
+	cmpi.w	#$3c,d0                             	; 27dae
+	bcc.w	loc_27e58                           	; 27db2
+	lsl.w	#$5,d0                              	; 27db6
+	or.w	d0,d1                               	; 27db8
+	tst.b	(a0)+                               	; 27dba
+	jsr	text_to_number(pc)                  	; 27dbc
+	bcs.w	loc_27e58                           	; 27dc0
+	cmpi.w	#$18,d0                             	; 27dc4
+	bcc.w	loc_27e58                           	; 27dc8
+	move.w	#$b,d2                              	; 27dcc
+	lsl.w	d2,d0                               	; 27dd0
+	or.w	d0,d1                               	; 27dd2
+
+loc_27dd4:
+	cmpi.b	#$20,(a0)+                          	; 27dd4
+	beq.s	loc_27dd4                           	; 27dd8
+	tst.b	-(a0)                               	; 27dda
+	jsr	text_to_number(pc)                  	; 27ddc
+	bcs.w	loc_27e58                           	; 27de0
+	cmpi.w	#$1,d0                              	; 27de4
+	blt.w	loc_27e58                           	; 27de8
+	cmpi.w	#$1f,d0                             	; 27dec
+	bgt.w	loc_27e58                           	; 27df0
+	ext.l	d0                                  	; 27df4
+	swap	d0                                  	; 27df6
+	or.l	d0,d1                               	; 27df8
+	tst.b	(a0)+                               	; 27dfa
+	jsr	text_to_number(pc)                  	; 27dfc
+	bcs.w	loc_27e58                           	; 27e00
+	cmpi.w	#$1,d0                              	; 27e04
+	blt.w	loc_27e58                           	; 27e08
+	cmpi.w	#$c,d0                              	; 27e0c
+	bgt.w	loc_27e58                           	; 27e10
+	ext.l	d0                                  	; 27e14
+	swap	d0                                  	; 27e16
+	asl.l	#$5,d0                              	; 27e18
+	or.l	d0,d1                               	; 27e1a
+	tst.b	(a0)+                               	; 27e1c
+	jsr	text_to_number(pc)                  	; 27e1e
+	bcs.w	loc_27e58                           	; 27e22
+	cmpi.w	#$64,d0                             	; 27e26
+	blt.w	loc_27e36                           	; 27e2a
+	subi.w	#$7bc,d0                            	; 27e2e
+	bra.w	loc_27e42                           	; 27e32
+
+loc_27e36:
+	subi.w	#$50,d0                             	; 27e36
+	bpl.w	loc_27e42                           	; 27e3a
+	addi.w	#$64,d0                             	; 27e3e
+
+loc_27e42:
+	cmpi.w	#$78,d0                             	; 27e42
+	bcc.w	loc_27e58                           	; 27e46
+	ext.l	d0                                  	; 27e4a
+	swap	d0                                  	; 27e4c
+	move.w	#$9,d2                              	; 27e4e
+	lsl.l	d2,d0                               	; 27e52
+	or.l	d0,d1                               	; 27e54
+	rts	                                    	; 27e56
+
+loc_27e58:
+	rts	                                    	; 27e58

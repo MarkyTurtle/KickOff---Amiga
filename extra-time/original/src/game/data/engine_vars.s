@@ -5,21 +5,27 @@
 disk_unit:
 	dc.w	$0000                               	; 295c6
 
+; How many still to do
 disk_sectors_left:
 	dc.w	$0000                               	; 295c8
 
+; 0 = read
 disk_write_flag:
 	dc.w	$0000                               	; 295ca
 
+; Address of the sectors in memory
 disk_sector_data:
 	dc.w	$0000,$0000                         	; 295cc
 
+; Address of the buffer for the raw track
 disk_raw_track:
 	dc.w	$0000,$0000                         	; 295d0
 
+; Track wanted: cylinder x 2 + side
 disk_track:
 	dc.w	$0000                               	; 295d4
 
+; First sector wanted on this track
 disk_first_sector:
 	dc.w	$0000                               	; 295d6
 
@@ -34,6 +40,7 @@ disk_check_1:
 	dc.w	$ffff,$ffff,$0000,$0001,$0000,$0000,$0000,$0000	; 2968a
 	dc.w	$0000                               	; 2969a
 
+; Not examined
 disk_check_1_start:
 	dc.w	$2f0e,$4dfa,$ff8a,$48d6,$ffff,$4dee,$0040,$2d5f	; 2969c
 	dc.w	$fff8,$2039,$0000,$0010,$487a,$000a,$23df,$0000	; 296ac
@@ -210,6 +217,7 @@ disk_check_2:
 	dc.b	$ca,$6b,$04,$4e,$7b,$00,$02,$48,$f9,$00,$ff,$00,$00,$00,$08,$4c	; 2a15b
 	dc.b	$fa,$7f,$ff,$fa,$4e,$4e,$73,$4e,$75,$64,$66,$30,$3a	; 2a16b
 
+; Name typed at LOAD and SAVE LEAGUE, up to 15 letters and a 0
 league_file_name:
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 2a178
 	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000	; 2a188
@@ -226,21 +234,27 @@ game_block:
 frame_hook:
 	dc.w	$0000,$0000                         	; 2a1ac
 
+; Address of the bitmap that is drawn into now
 players_layer:
 	dc.w	$0000,$0000                         	; 2a1b0
 
+; 1 = PRACTICE SKILLS: one team, no whistle, no crowd
 practice_mode:
 	dc.w	$0000                               	; 2a1b4
 
+; Team record, 60 bytes: see structs.i
 team_a:
 	dcb.b	60,0                                	; 2a1b6
 
+; The same for the other team
 team_b:
 	dcb.b	60,0                                	; 2a1f2
 
+; Goals of team A
 score_a:
 	dc.w	$0000                               	; 2a22e
 
+; Goals of team B
 score_b:
 	dc.w	$0000                               	; 2a230
 
@@ -248,18 +262,23 @@ score_b:
 joystick_a:
 	dc.w	$0000,$0000                         	; 2a232
 
+; The same for team B
 joystick_b:
 	dc.w	$0000,$0000                         	; 2a236
 
+; 0 = 4-2-4, 1 = 4-3-3, 2 = 4-4-2, 3 = 5-3-2
 formation_a:
 	dc.w	$0000                               	; 2a23a
 
+; The same for team B
 formation_b:
 	dc.w	$0000                               	; 2a23c
 
+; Shirt colour, $RGB
 colour_a:
 	dc.w	$0000                               	; 2a23e
 
+; Shirt colour of team B
 colour_b:
 	dc.w	$0000                               	; 2a240
 
@@ -271,60 +290,79 @@ ends_swapped:
 kick_off_team:
 	dc.w	$0000                               	; 2a244
 
+; Frames played, counting on through the second half
 match_clock:
 	dc.w	$0000                               	; 2a246
 
+; Low word, for team_update
 match_clock_low:
 	dc.w	$0000                               	; 2a248
 
+; match_clock at which this half ends
 match_end_time:
 	dc.w	$0000,$0000                         	; 2a24a
 
+; Frames lost to free kicks, added at the end of the half
 injury_time:
 	dc.w	$0000,$0000                         	; 2a24e
 
+; 0 = the clock stands still
 clock_running:
 	dc.w	$0000                               	; 2a252
 
+; 1 = leave the match loop
 match_over:
 	dc.w	$0000                               	; 2a254
 
+; Team that touched the ball last
 last_team:
 	dc.w	$0000,$0000                         	; 2a256
 
+; The other one: gets the throw-in or corner
 other_team:
 	dc.w	$0000,$0000                         	; 2a25a
 
+; Player who touched the ball last
 last_player:
 	dc.w	$0000,$0000                         	; 2a25e
 
+; 1 = a foul has been given and not yet dealt with
 foul_flag:
 	dc.w	$0000                               	; 2a262
 
+; Where the foul was
 foul_x:
 	dc.w	$0000                               	; 2a264
 
+; See foul_x
 foul_y:
 	dc.w	$0000                               	; 2a266
 
+; Gets the free kick
 fouled_team:
 	dc.w	$0000,$0000                         	; 2a268
 
+; The other one
 fouling_team:
 	dc.w	$0000,$0000                         	; 2a26c
 
+; Takes the free kick
 fouled_player:
 	dc.w	$0000,$0000                         	; 2a270
 
+; Gets the card
 fouling_player:
 	dc.w	$0000,$0000                         	; 2a274
 
+; 8 colours for the players' layer. Room for 16
 player_palette:
 	dcb.b	32,0                                	; 2a278
 
+; Speed of the air, 16.16. A ball in the air is dragged towards it
 wind_x:
 	dc.w	$0000,$0000                         	; 2a298
 
+; See wind_x
 wind_y:
 	dc.w	$0000,$0000                         	; 2a29c
 
@@ -332,18 +370,23 @@ wind_y:
 last_kicker:
 	dc.w	$0000,$0000                         	; 2a2a0
 
+; 1 = PRACTICE PENALTIES
 practice_penalties:
 	dc.w	$0000                               	; 2a2a4
 
+; 0 normal, 1 artificial, 2 hard, 3 wet, 4 soggy
 surface:
 	dc.w	$0000                               	; 2a2a6
 
+; Not 0: something from menu_ball_control is on, shown by a second bar under the player
 ball_control:
 	dc.b	$00                                 	; 2a2a8
 
+; Bit 0 = shot power, bit 1 = after touch
 ball_control_bits:
 	dc.b	$00                                 	; 2a2a9
 
+; Each player tires once in this many frames + 1: 63, 127 or 255
 tiring_mask:
 	dc.w	$0000,$0040,$0700,$0500,$0770,$0750,$0007,$0005	; 2a2aa
 	dc.w	$0000,$0777,$0700,$0500,$0770,$0750,$0007,$0005	; 2a2ba
@@ -353,9 +396,11 @@ tiring_mask:
 	dc.w	$ffff,$0001,$0000,$0000,$0000,$ffff,$0000,$0001	; 2a2fa
 	dc.w	$0001,$0000,$0001,$ffff,$0001       	; 2a30a
 
+; The first 256 lines of the player pictures
 file_player_sheet1:
 	dc.b	'FBGRAPH.NEW',0                     	; 2a314
 
+; The rest
 file_player_sheet2:
 	dc.b	'FBGRAPH2.NEW',0                    	; 2a320
 	dc.b	$00,$00,$00                         	; 2a32d
@@ -376,5 +421,6 @@ font_symbols:
 	dc.b	$27                                 	; 2a33b
 	dc.b	'/\=?_.*!: #',0                     	; 2a33c
 
+; All three fonts in one picture
 file_fonts:
 	dc.b	'FONTS.BL3',0                       	; 2a348

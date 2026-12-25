@@ -24,6 +24,7 @@ loc_23f1c:
 	jsr	panel_score_right                   	; 23f56
 	rts	                                    	; 23f5c
 
+; Prints (XOR) shown_minutes
 panel_minutes:
 	move.w	#$7b,print_x                        	; 23f5e
 	move.w	#$e,print_y                         	; 23f66
@@ -31,6 +32,7 @@ panel_minutes:
 	move.w	shown_minutes,d0                    	; 23f76
 	jmp	print_number                        	; 23f7c
 
+; Prints (XOR) shown_seconds, always two digits
 panel_seconds:
 	move.w	#$8d,print_x                        	; 23f82
 	move.w	#$e,print_y                         	; 23f8a
@@ -38,6 +40,7 @@ panel_seconds:
 	move.w	shown_seconds,d0                    	; 23f9a
 	jmp	print_number                        	; 23fa0
 
+; Prints (XOR) message A4 in the middle of the panel
 panel_message_draw:
 	moveq	#-1,d0                              	; 23fa6
 	move.l	a4,-(a7)                            	; 23fa8
@@ -57,6 +60,7 @@ loc_23faa:
 	jsr	print_string                        	; 23fd4
 	rts	                                    	; 23fda
 
+; The clock, which counts down, or PRACTICE SKILLS when practising
 panel_clock_draw:
 	tst.w	practice_mode                       	; 23fdc
 	bne.w	loc_23ffa                           	; 23fe2
@@ -66,12 +70,14 @@ panel_clock_draw:
 	jsr	panel_seconds(pc)                   	; 23ff4
 	rts	                                    	; 23ff8
 
+; text 1: PRACTICE SKILLS
 loc_23ffa:
 	movea.w	#$1,a4                              	; 23ffa
 	jsr	get_text                            	; 23ffe
 	jsr	panel_message_draw(pc)              	; 24004
 	rts	                                    	; 24008
 
+; End of the half: removes all that is on the panel
 panel_erase:
 	tst.b	shown_message                       	; 2400a
 	bne.w	loc_2401c                           	; 24010
@@ -88,6 +94,7 @@ loc_24026:
 	jsr	panel_number_draw                   	; 24032
 	rts	                                    	; 24038
 
+; Every frame: a new message, the clock and the score, each only if it has changed. When message_timer runs out the clock comes back
 panel_update:
 	tst.l	new_message                         	; 2403a
 	beq.w	loc_24086                           	; 24040
@@ -170,11 +177,15 @@ loc_24140:
 
 loc_24166:
 	rts	                                    	; 24166
+
+; Not used. Counts message_timer down, but not below 1
+message_timer_tick:
 	cmpi.w	#$1,message_timer                   	; 24168
 	ble.s	loc_24166                           	; 24170
 	subi.w	#$1,message_timer                   	; 24172
 	rts	                                    	; 2417a
 
+; Prints D0 with a space in front if below 10
 print_2_digits:
 	ext.l	d0                                  	; 2417c
 	divu.w	#$a,d0                              	; 2417e
@@ -193,6 +204,7 @@ loc_24194:
 	jsr	print_char                          	; 241a0
 	rts	                                    	; 241a6
 
+; Prints D0 without the space
 print_2_digits_left:
 	ext.l	d0                                  	; 241a8
 	divu.w	#$a,d0                              	; 241aa
@@ -207,6 +219,7 @@ loc_241be:
 	jsr	print_char                          	; 241c4
 	rts	                                    	; 241ca
 
+; Prints (XOR) shown_score_a
 panel_score_left:
 	move.w	#$10a,print_x                       	; 241cc
 	move.w	#$e,print_y                         	; 241d4
@@ -214,6 +227,7 @@ panel_score_left:
 	move.w	shown_score_a,d0                    	; 241e4
 	jmp	print_2_digits(pc)                  	; 241ea
 
+; Prints (XOR) shown_score_b
 panel_score_right:
 	move.w	#$11a,print_x                       	; 241ee
 	move.w	#$e,print_y                         	; 241f6
@@ -221,11 +235,12 @@ panel_score_right:
 	move.w	shown_score_b,d0                    	; 24206
 	jmp	print_2_digits_left(pc)             	; 2420c
 
+; Prints (XOR) the number of panel_player, in the colour and on the side of his team
 panel_number_draw:
 	tst.l	panel_player                        	; 24210
 	beq.w	loc_24266                           	; 24216
 	movea.l	panel_player,a2                     	; 2421a
-	move.w	$14(a2),d0                          	; 24220
+	move.w	pl_number(a2),d0                    	; 24220
 	addq.w	#$1,d0                              	; 24224
 	move.w	#$d,print_y                         	; 24226
 	movea.l	team_b,a3                           	; 2422e
@@ -244,6 +259,7 @@ loc_24252:
 loc_24266:
 	rts	                                    	; 24266
 
+; Every frame: shows the number of the player who touched the ball last
 panel_player_number:
 	tst.l	last_player                         	; 24268
 	beq.w	loc_242d8                           	; 2426e
@@ -253,7 +269,7 @@ panel_player_number:
 	jsr	panel_number_draw(pc)               	; 24282
 	movea.l	last_player,a2                      	; 24286
 	move.l	a2,panel_player                     	; 2428c
-	move.w	$14(a2),d0                          	; 24292
+	move.w	pl_number(a2),d0                    	; 24292
 	addq.w	#$1,d0                              	; 24296
 	move.w	#$d,print_y                         	; 24298
 	movea.l	team_b,a3                           	; 242a0

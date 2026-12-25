@@ -8,6 +8,8 @@
 	ifnd	LOAD_ADDRESS
 LOAD_ADDRESS	equ	$1b000
 	endc
+	include	"structs.i"	; records: player, team, league row ...
+	include	"hardware.i"	; registers, library calls
 	org	LOAD_ADDRESS
 program_start:
 	include	"game/frontend/menus.s"	; program header, start-up, main menu, single game, options, team stats, wind

@@ -1,12 +1,14 @@
 ; league.s - league competition: tables, fixtures, results, load and save
 
 
+; Not used here: belonged to the original's loader
 load_failed:
 	move.l	#$ff88ee8f,d0                       	; 1c660
 	jmp	fatal_exit                          	; 1c666
 	dc.w	$203c,$ffff,$0001                   	; 1c66c
 	jmp	fatal_exit                          	; 1c672
 
+; Prints the text at A4 (small font) in the middle of the screen
 print_middle:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1c678
 	moveq	#-1,d0                              	; 1c67c
@@ -26,18 +28,20 @@ loc_1c680:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1c6a0
 	rts	                                    	; 1c6a4
 
+; Start-up: names in the chosen language, all played by the computer, and league_disk_init
 league_init:
 	jsr	league_default_names                           	; 1c6a6
 	lea.l	league_table,a3                        	; 1c6ac
 	move.w	#$7,d7                              	; 1c6b2
 
 loc_1c6b6:
-	clr.w	0(a3)                               	; 1c6b6
+	clr.w	lr_who(a3)                          	; 1c6b6
 	adda.l	#$10,a3                             	; 1c6ba
 	dbra	d7,loc_1c6b6                        	; 1c6c0
 	jsr	league_disk_init                           	; 1c6c4
 	rts	                                    	; 1c6ca
 
+; Copies the 8 country names of the chosen language to league_names
 league_default_names:
 	lea.l	country_names,a3                        	; 1c6cc
 	move.w	language,d7                        	; 1c6d2
@@ -62,13 +66,14 @@ loc_1c6f8:
 	bne.s	loc_1c6e8                           	; 1c6fe
 	rts	                                    	; 1c700
 
+; Prints the name of row D7 at its place in the table. XOR: a second call removes it
 league_name_draw:
 	lea.l	league_table,a3                        	; 1c702
 	move.w	d7,d6                               	; 1c708
 	mulu.w	#$10,d6                             	; 1c70a
 	adda.l	d6,a3                               	; 1c70e
 	lea.l	league_names,a4                        	; 1c710
-	move.w	$c(a3),d1                           	; 1c716
+	move.w	lr_position(a3),d1                  	; 1c716
 	mulu.w	#$10,d1                             	; 1c71a
 	addi.w	#$58,d1                             	; 1c71e
 	move.w	d1,print_y                        	; 1c722
@@ -80,6 +85,7 @@ league_name_draw:
 	jsr	print_string                        	; 1c740
 	rts	                                    	; 1c746
 
+; Draws row D7 of the table: who plays, name, played, won, drawn, lost, points, and its colour
 league_row_draw:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1c748
 	jsr	league_name_draw(pc)                       	; 1c74c
@@ -91,7 +97,7 @@ league_row_draw:
 	lea.l	league_colours,a4                        	; 1c764
 	move.w	d7,d5                               	; 1c76a
 	lsl.w	#$1,d5                              	; 1c76c
-	move.w	$c(a3),d4                           	; 1c76e
+	move.w	lr_position(a3),d4                  	; 1c76e
 	lsl.w	#$1,d4                              	; 1c772
 	lea.l	target_colour1,a5                        	; 1c774
 	move.w	(a4,d5.w),(a5,d4.w)                 	; 1c77a
@@ -125,6 +131,7 @@ loc_1c7be:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1c7d8
 	rts	                                    	; 1c7dc
 
+; Toggles the cursor if it is showing: call before and after changing the name
 name_cursor_if_shown:
 	tst.w	name_cursor_shown                           	; 1c7de
 	bne.w	name_cursor_toggle                           	; 1c7e4
@@ -137,6 +144,7 @@ name_cursor_toggle:
 	subi.w	#$6,print_x                       	; 1c7f4
 	rts	                                    	; 1c7fc
 
+; Takes the last letter off the name of row D7 and redraws it
 name_backspace:
 	jsr	league_name_draw(pc)                       	; 1c7fe
 	jsr	name_cursor_if_shown(pc)                       	; 1c802
@@ -160,6 +168,7 @@ loc_1c828:
 	jsr	name_cursor_if_shown(pc)                       	; 1c82c
 	rts	                                    	; 1c830
 
+; Adds letter D2 to the name of row D7, up to 15, and redraws it
 name_add_char:
 	jsr	league_name_draw(pc)                       	; 1c832
 	jsr	name_cursor_if_shown(pc)                       	; 1c836
@@ -183,6 +192,7 @@ loc_1c85e:
 	jsr	name_cursor_if_shown(pc)                       	; 1c862
 	rts	                                    	; 1c866
 
+; Edits the team at position D7: type a name, F1 changes computer/person. Return or FIRE ends
 league_edit_team:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1c868
 	jsr	hook_empty_1                           	; 1c86c
@@ -190,7 +200,7 @@ league_edit_team:
 	move.w	#$0,d6                              	; 1c878
 
 loc_1c87c:
-	cmp.w	$c(a3),d7                           	; 1c87c
+	cmp.w	lr_position(a3),d7                  	; 1c87c
 	beq.w	loc_1c88e                           	; 1c880
 	addq.w	#$1,d6                              	; 1c884
 	adda.l	#$10,a3                             	; 1c886
@@ -205,6 +215,7 @@ loc_1c88e:
 	jsr	name_cursor_toggle(pc)                       	; 1c8a8
 	move.w	#$19,d6                             	; 1c8ac
 
+; Once a frame: blinks the cursor every 26 frames, reads FIRE and the keyboard
 name_edit_loop:
 	subi.w	#$1,d6                              	; 1c8b0
 	bpl.w	loc_1c8c8                           	; 1c8b4
@@ -216,7 +227,7 @@ loc_1c8c8:
 	jsr	wait_vblank                         	; 1c8c8
 	jsr	joystick_read                       	; 1c8ce
 	lea.l	joystick1,a3                        	; 1c8d4
-	tst.w	$2(a3)                              	; 1c8da
+	tst.w	js_fire(a3)                         	; 1c8da
 	bpl.w	loc_1c8f0                           	; 1c8de
 	tst.w	input_held                           	; 1c8e2
 	beq.w	name_edit_done                           	; 1c8e8
@@ -239,13 +250,13 @@ loc_1c8f6:
 	move.w	d7,d0                               	; 1c924
 	mulu.w	#$10,d0                             	; 1c926
 	adda.l	d0,a4                               	; 1c92a
-	tst.w	0(a4)                               	; 1c92c
+	tst.w	lr_who(a4)                          	; 1c92c
 	beq.w	loc_1c93e                           	; 1c930
-	move.w	#$0,0(a4)                           	; 1c934
+	move.w	#$0,lr_who(a4)                      	; 1c934
 	bra.w	loc_1c944                           	; 1c93a
 
 loc_1c93e:
-	move.w	#$3,0(a4)                           	; 1c93e
+	move.w	#$3,lr_who(a4)                      	; 1c93e
 
 loc_1c944:
 	jsr	league_row_draw(pc)                       	; 1c944
@@ -287,11 +298,13 @@ loc_1c9ac:
 	jsr	name_add_char(pc)                       	; 1c9ae
 	bra.w	name_edit_loop                           	; 1c9b2
 
+; Removes the cursor
 name_edit_done:
 	jsr	name_cursor_if_shown(pc)                       	; 1c9b6
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1c9ba
 	rts	                                    	; 1c9be
 
+; Draws all 8 rows
 league_table_draw:
 	move.w	#$7,d7                              	; 1c9c0
 
@@ -335,14 +348,15 @@ loc_1ca04:
 	swap	d1                                  	; 1ca32
 	mulu.w	#$10,d0                             	; 1ca34
 	mulu.w	#$10,d1                             	; 1ca38
-	move.w	$c(a2,d0.w),d2                      	; 1ca3c
-	move.w	$c(a2,d1.w),$c(a2,d0.w)             	; 1ca40
-	move.w	d2,$c(a2,d1.w)                      	; 1ca46
-	move.w	d2,$e(a2,d1.w)                      	; 1ca4a
-	move.w	$c(a2,d0.w),$e(a2,d0.w)             	; 1ca4e
+	move.w	lr_position(a2,d0.w),d2             	; 1ca3c
+	move.w	lr_position(a2,d1.w),lr_position(a2,d0.w)	; 1ca40
+	move.w	d2,lr_position(a2,d1.w)             	; 1ca46
+	move.w	d2,lr_order(a2,d1.w)                	; 1ca4a
+	move.w	lr_position(a2,d0.w),lr_order(a2,d0.w)	; 1ca4e
 	dbra	d7,loc_1ca04                        	; 1ca54
 	clr.w	league_match                           	; 1ca58
 
+; Loads and draws the league screen, before the first match
 league_screen:
 	lea.l	file_mainleague,a2                        	; 1ca5e
 	jsr	load_menu_picture                           	; 1ca64
@@ -360,6 +374,7 @@ league_screen:
 loc_1ca9a:
 	jsr	league_table_draw(pc)                       	; 1ca9a
 
+; Modify, load, or done
 league_buttons:
 	lea.l	files_lmenu1,a3                        	; 1ca9e
 	move.w	#$b,d0                              	; 1caa4
@@ -383,6 +398,7 @@ loc_1caf0:
 	jsr	league_modify                           	; 1caf0
 	bra.s	league_buttons                           	; 1caf6
 
+; Returns in D2 the row whose starting order is D1
 league_find_team:
 	lea.l	league_table,a3                        	; 1caf8
 	move.w	#$7,d2                              	; 1cafe
@@ -390,15 +406,16 @@ league_find_team:
 loc_1cb02:
 	move.w	d2,d3                               	; 1cb02
 	mulu.w	#$10,d3                             	; 1cb04
-	cmp.w	$e(a3,d3.w),d1                      	; 1cb08
+	cmp.w	lr_order(a3,d3.w),d1                	; 1cb08
 	dbeq	d2,loc_1cb02                        	; 1cb0c
 	rts	                                    	; 1cb10
 
+; Draws or removes a box round team D1 in the table
 league_mark_team:
 	lea.l	league_table,a3                        	; 1cb12
 	mulu.w	#$10,d1                             	; 1cb18
 	adda.l	d1,a3                               	; 1cb1c
-	move.w	$c(a3),d1                           	; 1cb1e
+	move.w	lr_position(a3),d1                  	; 1cb1e
 	mulu.w	#$10,d1                             	; 1cb22
 	addi.w	#$55,d1                             	; 1cb26
 	move.w	#$15,d0                             	; 1cb2a
@@ -408,6 +425,7 @@ league_mark_team:
 	jsr	box_draw_xor                           	; 1cb3a
 	rts	                                    	; 1cb40
 
+; Works out the positions: points, then played, won, lost, starting order
 league_sort:
 	move.w	#$7,d7                              	; 1cb42
 
@@ -426,24 +444,24 @@ loc_1cb4c:
 	adda.l	d0,a4                               	; 1cb62
 	cmp.w	d6,d7                               	; 1cb64
 	beq.w	loc_1cbc4                           	; 1cb66
-	move.w	$a(a4),d0                           	; 1cb6a
-	cmp.w	$a(a3),d0                           	; 1cb6e
+	move.w	lr_points(a4),d0                    	; 1cb6a
+	cmp.w	lr_points(a3),d0                    	; 1cb6e
 	bgt.w	loc_1cbc4                           	; 1cb72
 	blt.w	loc_1cbc0                           	; 1cb76
-	move.w	$2(a4),d0                           	; 1cb7a
-	cmp.w	$2(a3),d0                           	; 1cb7e
+	move.w	lr_played(a4),d0                    	; 1cb7a
+	cmp.w	lr_played(a3),d0                    	; 1cb7e
 	bgt.w	loc_1cbc4                           	; 1cb82
 	blt.w	loc_1cbc0                           	; 1cb86
-	move.w	$4(a4),d0                           	; 1cb8a
-	cmp.w	$4(a3),d0                           	; 1cb8e
+	move.w	lr_won(a4),d0                       	; 1cb8a
+	cmp.w	lr_won(a3),d0                       	; 1cb8e
 	bgt.w	loc_1cbc4                           	; 1cb92
 	blt.w	loc_1cbc0                           	; 1cb96
-	move.w	$8(a4),d0                           	; 1cb9a
-	cmp.w	$8(a3),d0                           	; 1cb9e
+	move.w	lr_lost(a4),d0                      	; 1cb9a
+	cmp.w	lr_lost(a3),d0                      	; 1cb9e
 	blt.w	loc_1cbc4                           	; 1cba2
 	bgt.w	loc_1cbc0                           	; 1cba6
-	move.w	$e(a4),d0                           	; 1cbaa
-	cmp.w	$e(a3),d0                           	; 1cbae
+	move.w	lr_order(a4),d0                     	; 1cbaa
+	cmp.w	lr_order(a3),d0                     	; 1cbae
 	blt.w	loc_1cbc4                           	; 1cbb2
 	bgt.w	loc_1cbc0                           	; 1cbb6
 	jmp	front_end_stop                           	; 1cbba
@@ -453,20 +471,21 @@ loc_1cbc0:
 
 loc_1cbc4:
 	dbra	d6,loc_1cb4c                        	; 1cbc4
-	move.w	d5,$c(a4)                           	; 1cbc8
+	move.w	d5,lr_position(a4)                  	; 1cbc8
 	dbra	d7,loc_1cb46                        	; 1cbcc
 	rts	                                    	; 1cbd0
 
+; Gives the joysticks for this match: one person uses joystick 1; two people, 1 at home and 2 away
 league_who_plays:
-	clr.l	$8a(a6)                             	; 1cbd2
-	clr.l	$8e(a6)                             	; 1cbd6
+	clr.l	gb_joystick_a(a6)                   	; 1cbd2
+	clr.l	gb_joystick_b(a6)                   	; 1cbd6
 	lea.l	league_table,a3                        	; 1cbda
 	move.w	#$7,d0                              	; 1cbe0
 
 loc_1cbe4:
-	tst.w	0(a3)                               	; 1cbe4
+	tst.w	lr_who(a3)                          	; 1cbe4
 	beq.w	loc_1cbf2                           	; 1cbe8
-	move.w	#$3,0(a3)                           	; 1cbec
+	move.w	#$3,lr_who(a3)                      	; 1cbec
 
 loc_1cbf2:
 	adda.l	#$10,a3                             	; 1cbf2
@@ -479,31 +498,32 @@ loc_1cbf2:
 	move.w	away_row,d0                        	; 1cc10
 	mulu.w	#$10,d0                             	; 1cc16
 	adda.l	d0,a4                               	; 1cc1a
-	tst.w	0(a3)                               	; 1cc1c
+	tst.w	lr_who(a3)                          	; 1cc1c
 	beq.w	loc_1cc5c                           	; 1cc20
 	lea.l	joystick1,a2                        	; 1cc24
-	move.l	a2,$8a(a6)                          	; 1cc2a
+	move.l	a2,gb_joystick_a(a6)                	; 1cc2a
 	move.w	home_row,d7                        	; 1cc2e
-	move.w	#$1,0(a3)                           	; 1cc34
-	tst.w	0(a4)                               	; 1cc3a
+	move.w	#$1,lr_who(a3)                      	; 1cc34
+	tst.w	lr_who(a4)                          	; 1cc3a
 	beq.w	loc_1cc7a                           	; 1cc3e
 	lea.l	joystick2,a2                        	; 1cc42
-	move.l	a2,$8e(a6)                          	; 1cc48
+	move.l	a2,gb_joystick_b(a6)                	; 1cc48
 	move.w	away_row,d7                        	; 1cc4c
-	move.w	#$2,0(a4)                           	; 1cc52
+	move.w	#$2,lr_who(a4)                      	; 1cc52
 	bra.w	loc_1cc7a                           	; 1cc58
 
 loc_1cc5c:
-	tst.w	0(a4)                               	; 1cc5c
+	tst.w	lr_who(a4)                          	; 1cc5c
 	beq.w	loc_1cc7a                           	; 1cc60
 	lea.l	joystick1,a2                        	; 1cc64
-	move.l	a2,$8e(a6)                          	; 1cc6a
+	move.l	a2,gb_joystick_b(a6)                	; 1cc6a
 	move.w	away_row,d7                        	; 1cc6e
-	move.w	#$1,0(a4)                           	; 1cc74
+	move.w	#$1,lr_who(a4)                      	; 1cc74
 
 loc_1cc7a:
 	rts	                                    	; 1cc7a
 
+; Shows the table with the two teams of the next match marked, and three buttons: play, save, leave
 league_next_match:
 	lea.l	file_mainleague,a2                        	; 1cc7c
 	jsr	load_menu_picture                           	; 1cc82
@@ -542,19 +562,20 @@ league_next_match:
 	bmi.w	league_next_match                           	; 1cd1e
 	rts	                                    	; 1cd22
 
+; Colours, wind, skills and names, then play_match; two computer teams go to match_simulate. Adds the result to the table
 league_play_match:
 	lea.l	league_colours,a2                        	; 1cd24
 	move.w	home_row,d0                        	; 1cd2a
 	lsl.w	#$1,d0                              	; 1cd30
-	move.w	(a2,d0.w),$96(a6)                   	; 1cd32
+	move.w	(a2,d0.w),gb_colour_a(a6)           	; 1cd32
 	move.w	away_row,d0                        	; 1cd38
 	lsl.w	#$1,d0                              	; 1cd3e
-	move.w	(a2,d0.w),$98(a6)                   	; 1cd40
+	move.w	(a2,d0.w),gb_colour_b(a6)           	; 1cd40
 	jsr	match_random_wind                   	; 1cd46
-	movea.l	$16(a6),a5                          	; 1cd4c
+	movea.l	gb_team_a(a6),a5                    	; 1cd4c
 	move.w	home_row,d0                        	; 1cd50
 	jsr	team_make_stats                     	; 1cd56
-	movea.l	$4e(a6),a5                          	; 1cd5c
+	movea.l	gb_team_b(a6),a5                    	; 1cd5c
 	move.w	away_row,d0                        	; 1cd60
 	jsr	team_make_stats                     	; 1cd66
 	lea.l	league_names,a3                        	; 1cd6c
@@ -577,29 +598,30 @@ league_play_match:
 	mulu.w	#$10,d0                             	; 1cdc2
 	lea.l	league_table,a4                        	; 1cdc6
 	adda.l	d0,a4                               	; 1cdcc
-	addi.w	#$1,$2(a3)                          	; 1cdce
-	addi.w	#$1,$2(a4)                          	; 1cdd4
-	move.w	$86(a6),d0                          	; 1cdda
-	cmp.w	$88(a6),d0                          	; 1cdde
+	addi.w	#$1,lr_played(a3)                   	; 1cdce
+	addi.w	#$1,lr_played(a4)                   	; 1cdd4
+	move.w	gb_score_a(a6),d0                   	; 1cdda
+	cmp.w	gb_score_b(a6),d0                   	; 1cdde
 	beq.w	loc_1ce16                           	; 1cde2
 	blt.w	loc_1ce00                           	; 1cde6
-	addi.w	#$1,$4(a3)                          	; 1cdea
-	addi.w	#$1,$8(a4)                          	; 1cdf0
-	addi.w	#$3,$a(a3)                          	; 1cdf6
+	addi.w	#$1,lr_won(a3)                      	; 1cdea
+	addi.w	#$1,lr_lost(a4)                     	; 1cdf0
+	addi.w	#$3,lr_points(a3)                   	; 1cdf6
 	bra.w	league_match_done                           	; 1cdfc
 
 loc_1ce00:
-	addi.w	#$1,$4(a4)                          	; 1ce00
-	addi.w	#$1,$8(a3)                          	; 1ce06
-	addi.w	#$3,$a(a4)                          	; 1ce0c
+	addi.w	#$1,lr_won(a4)                      	; 1ce00
+	addi.w	#$1,lr_lost(a3)                     	; 1ce06
+	addi.w	#$3,lr_points(a4)                   	; 1ce0c
 	bra.w	league_match_done                           	; 1ce12
 
 loc_1ce16:
-	addi.w	#$1,$6(a3)                          	; 1ce16
-	addi.w	#$1,$6(a4)                          	; 1ce1c
-	addi.w	#$1,$a(a3)                          	; 1ce22
-	addi.w	#$1,$a(a4)                          	; 1ce28
+	addi.w	#$1,lr_drawn(a3)                    	; 1ce16
+	addi.w	#$1,lr_drawn(a4)                    	; 1ce1c
+	addi.w	#$1,lr_points(a3)                   	; 1ce22
+	addi.w	#$1,lr_points(a4)                   	; 1ce28
 
+; Sorts the table and goes to the next match, or shows the final table after 56
 league_match_done:
 	jsr	league_sort(pc)                       	; 1ce2e
 	addi.w	#$1,league_match                       	; 1ce32
@@ -616,6 +638,7 @@ loc_1ce48:
 	jsr	fade_to_palette                           	; 1ce64
 	jsr	key_wait                            	; 1ce6a
 
+; Back to the main menu
 league_leave:
 	rts	                                    	; 1ce70
 
@@ -677,17 +700,23 @@ league_file:
 	movem.l	(a7)+,a1/a4
 	rts
 
+; Not 0 = the disk in the drive is the game's own
 on_program_disk:
 	dc.b	0
+; On any other disk they are in the root
 root_drawer:
 	dc.b	'DF0:',0
+; On the game's own disk the leagues are in a drawer
 leagues_drawer:
 	dc.b	'DF0:LEAGUES',0
+; Every league file ends with this
 league_suffix:
 	dc.b	'.LGE',0
+; Drawer, name and suffix are put together here
 league_path:
 	dcb.b	40,0
 	even
+; Where the drawer ends and the name goes
 league_path_end:
 	dc.l	0
 
@@ -753,6 +782,7 @@ league_list_files:
 	tst.l	d0
 	rts
 
+; Compares the names at A3 and A4. Z set = the same
 names_equal:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1d014
 	move.w	#$f,d2                              	; 1d018
@@ -770,6 +800,7 @@ loc_1d032:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1d032
 	rts	                                    	; 1d036
 
+; D0 = number of the league with the name at A4, or -1
 league_find_file:
 	move.w	#$0,d0                              	; 1d038
 	lea.l	league_file_names,a3                        	; 1d03c
@@ -786,6 +817,7 @@ loc_1d042:
 loc_1d05e:
 	rts	                                    	; 1d05e
 
+; Prints (XOR) league name D6 in the list
 league_file_draw:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1d060
 	move.w	d6,d5                               	; 1d064
@@ -801,6 +833,7 @@ league_file_draw:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1d090
 	rts	                                    	; 1d094
 
+; Prints (XOR) the name typed so far
 file_name_draw:
 	lea.l	league_file_name,a4                        	; 1d096
 	move.w	#$b4,print_x                      	; 1d09c
@@ -809,6 +842,7 @@ file_name_draw:
 	jsr	print_string                        	; 1d0b2
 	rts	                                    	; 1d0b8
 
+; Type a name, or choose one with the stick and FIRE. Returns A4 = name; an empty one means stop
 file_name_input:
 	move.w	#$ffff,file_chosen                    	; 1d0ba
 	move.w	#$e,print_style                       	; 1d0c2
@@ -818,12 +852,14 @@ file_name_input:
 	jsr	print_string                        	; 1d0e0
 	bra.w	loc_1d0fa                           	; 1d0e6
 
+; The line to type on
 file_name_underline:
 	dc.b	'_______________',0
 
 loc_1d0fa:
 	move.w	#$66,print_x                      	; 1d0fa
 	move.w	#$2d,print_y                      	; 1d102
+		; text 49: ENTER FILENAME:
 	movea.l	#$31,a4                             	; 1d10a
 	jsr	get_text                           	; 1d110
 	jsr	print_string                        	; 1d116
@@ -834,6 +870,7 @@ loc_1d0fa:
 	jsr	league_file_draw(pc)                       	; 1d134
 	move.w	#$ffff,input_held                    	; 1d138
 
+; Loop: stick, FIRE, then keyboard
 file_input_loop:
 	jsr	joystick_read                       	; 1d140
 	lea.l	joystick1,a3                        	; 1d146
@@ -867,7 +904,7 @@ loc_1d194:
 
 loc_1d1a0:
 	jsr	joystick_read                       	; 1d1a0
-	tst.w	$2(a3)                              	; 1d1a6
+	tst.w	js_fire(a3)                         	; 1d1a6
 	bpl.w	loc_1d1f0                           	; 1d1aa
 	move.w	#$d,print_style                       	; 1d1ae
 	jsr	file_name_draw(pc)                       	; 1d1b6
@@ -886,7 +923,7 @@ loc_1d1d4:
 
 loc_1d1e4:
 	jsr	joystick_read                       	; 1d1e4
-	tst.w	$2(a3)                              	; 1d1ea
+	tst.w	js_fire(a3)                         	; 1d1ea
 	bmi.s	loc_1d1e4                           	; 1d1ee
 
 loc_1d1f0:
@@ -956,35 +993,42 @@ loc_1d2ac:
 	jsr	file_name_draw(pc)                       	; 1d2b4
 	bra.w	file_input_loop                           	; 1d2b8
 
+; Returns A4 = league_file_name
 file_input_done:
 	lea.l	league_file_name,a4                        	; 1d2bc
 	rts	                                    	; 1d2c2
 
+; Prints INSERT DATA DISK, or removes it (XOR)
 text_insert_data_disk:
 	move.w	#$54,print_x                      	; 1d2c4
 	move.w	#$a0,print_y                      	; 1d2cc
 	move.w	#$d,print_style                       	; 1d2d4
+		; text 46: INSERT DATA DISK
 	movea.l	#$2e,a4                             	; 1d2dc
 	jsr	get_text                           	; 1d2e2
 	jsr	print_middle(pc)                       	; 1d2e8
 	move.w	#$48,print_x                      	; 1d2ec
 	move.w	#$b0,print_y                      	; 1d2f4
 	move.w	#$d,print_style                       	; 1d2fc
+		; text 48: PRESS F.B. WHEN READY
 	movea.l	#$30,a4                             	; 1d304
 	jsr	get_text                           	; 1d30a
 	jsr	print_middle(pc)                       	; 1d310
 	rts	                                    	; 1d314
 
+; Prints INSERT PROGRAM DISK, or removes it (XOR)
 text_insert_program_disk:
 	move.w	#$48,print_x                      	; 1d316
 	move.w	#$a0,print_y                      	; 1d31e
 	move.w	#$d,print_style                       	; 1d326
+		; text 47: INSERT PROGRAM DISK
 	movea.l	#$2f,a4                             	; 1d32e
 	jsr	get_text                           	; 1d334
 	jsr	print_middle(pc)                       	; 1d33a
 	move.w	#$48,print_x                      	; 1d33e
 	move.w	#$b0,print_y                      	; 1d346
 	move.w	#$d,print_style                       	; 1d34e
+		; text 48: PRESS F.B. WHEN READY
 	movea.l	#$30,a4                             	; 1d356
 	jsr	get_text                           	; 1d35c
 	jsr	print_middle(pc)                       	; 1d362
@@ -1015,6 +1059,7 @@ ask_program_disk:
 .done:
 	rts	
 
+; Clears 40 KB of menu_memory: a black screen
 menu_screen_clear:
 	move.l	#$27ff,d0                           	; 1d3c8
 	movea.l	menu_memory,a0                        	; 1d3ce
@@ -1024,11 +1069,13 @@ loc_1d3d4:
 	dbra	d0,loc_1d3d4                        	; 1d3d6
 	rts	                                    	; 1d3da
 
+; The LOAD LEAGUE screen. D0 = 0 if a league was loaded, else -1
 league_load:
 	jsr	menu_screen_clear(pc)                       	; 1d3dc
 	move.w	#$78,print_x                      	; 1d3e0
 	move.w	#$0,print_y                       	; 1d3e8
 	move.w	#$d,print_style                       	; 1d3f0
+		; text 44: LOAD LEAGUE
 	movea.l	#$2c,a4                             	; 1d3f8
 	jsr	get_text                           	; 1d3fe
 	jsr	print_middle(pc)                       	; 1d404
@@ -1063,11 +1110,13 @@ loc_1d462:
 	move.w	#$0,d0                              	; 1d46c
 	rts	                                    	; 1d470
 
+; The SAVE LEAGUE screen. Overwrites a league with the same name, else adds one. D0 = 0 or -1
 league_save:
 	jsr	menu_screen_clear(pc)                       	; 1d472
 	move.w	#$78,print_x                      	; 1d476
 	move.w	#$0,print_y                       	; 1d47e
 	move.w	#$d,print_style                       	; 1d486
+		; text 45: SAVE LEAGUE
 	movea.l	#$2d,a4                             	; 1d48e
 	jsr	get_text                           	; 1d494
 	jsr	print_middle(pc)                       	; 1d49a
@@ -1118,6 +1167,7 @@ loc_1d526:
 	jsr	print_string                        	; 1d544
 	bra.w	loc_1d55c                           	; 1d54a
 
+; Not translated
 msg_load_failed:
 	dc.b	'LOAD FAILED.',0                    	; 1d54e
 	dc.b	$00                                 	; 1d55b
@@ -1138,6 +1188,7 @@ loc_1d570:
 	jsr	print_string                        	; 1d58e
 	bra.w	loc_1d5a6                           	; 1d594
 
+; Not translated
 msg_save_failed:
 	dc.b	'SAVE FAILED.',0                    	; 1d598
 	dc.b	$00                                 	; 1d5a5
@@ -1166,6 +1217,7 @@ disk_reason:
 .none:
 	rts
 
+; Error number of DOSIO, then its text, for LOAD FAILED and SAVE FAILED
 disk_reasons:
 	dc.w	28
 	dc.l	reason_protected
@@ -1178,18 +1230,24 @@ disk_reasons:
 	dc.w	ERROR_NOT_OFS
 	dc.l	reason_not_ofs
 	dc.w	0
+; Not translated
 reason_protected:
 	dc.b	'DISK IS WRITE PROTECTED.',0
+; As above
 reason_no_disk:
 	dc.b	'NO DISK IN DRIVE.',0
+; As above
 reason_full:
 	dc.b	'DISK IS FULL.',0
+; As above
 reason_not_dos:
 	dc.b	'NOT AN AMIGADOS DISK.',0
+; As above
 reason_not_ofs:
 	dc.b	'NEEDS AN OFS DISK. THIS IS FFS.',0
 	even
 
+; The MODIFY buttons: choose a team to edit, or leave
 league_modify:
 	lea.l	files_lmenu2,a3                        	; 1d5ba
 	move.w	#$b,d0                              	; 1d5c0
@@ -1204,7 +1262,7 @@ league_modify:
 loc_1d5e4:
 	jsr	joystick_read                       	; 1d5e4
 	lea.l	joystick1,a3                        	; 1d5ea
-	tst.w	$2(a3)                              	; 1d5f0
+	tst.w	js_fire(a3)                         	; 1d5f0
 	bmi.s	loc_1d5e4                           	; 1d5f4
 	lea.l	buttons_modify,a2                        	; 1d5f6
 	jsr	button_select_from                           	; 1d5fc

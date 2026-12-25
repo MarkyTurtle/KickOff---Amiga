@@ -1,20 +1,20 @@
 ; players.s - player state machine (44 states), computer and joystick control
 
 player_update:
-	tst.w	$14(a5)
+	tst.w	pl_number(a5)
 	bne.w	loc_201fc
 	jmp	keeper_update
 
 loc_201fc:
-	cmpa.l	$16(a0),a5
+	cmpa.l	tm_controlled(a0),a5
 	beq.w	loc_2032a
-	move.w	$c(a5),d0
+	move.w	pl_state(a5),d0
 	lea.l	state_table_other,a2
 	lsl.w	#$2,d0
 	movea.l	(a2,d0.w),a2
 	jsr	(a2)
 	jsr	ball_distance_sq
-	move.l	d0,$16(a5)
+	move.l	d0,pl_ball_distance(a5)
 	cmp.l	second_distance,d0
 	bgt.w	loc_20266
 	cmp.l	nearest_distance,d0
@@ -30,14 +30,14 @@ loc_2025a:
 	move.l	a5,second_player
 
 loc_20266:
-	tst.w	$1c(a5)
+	tst.w	pl_no_touch(a5)
 	ble.w	loc_20274
-	subi.w	#$1,$1c(a5)
+	subi.w	#$1,pl_no_touch(a5)
 
 loc_20274:
 	rts
 
-; 44 states for players not under joystick control
+; 45 states for players not under joystick control
 state_table_other:
 	dc.l	player_absent
 	dc.l	player_play
@@ -86,13 +86,13 @@ state_table_other:
 	dc.l	player_shot_follow
 
 loc_2032a:
-	move.w	$c(a5),d0
+	move.w	pl_state(a5),d0
 	lea.l	state_table_controlled,a2
 	lsl.w	#$2,d0
 	movea.l	(a2,d0.w),a2
 	jsr	(a2)
 	jsr	ball_distance_sq
-	move.l	d0,$16(a5)
+	move.l	d0,pl_ball_distance(a5)
 	cmp.l	second_distance,d0
 	bgt.w	loc_2038c
 	cmp.l	nearest_distance,d0
@@ -108,14 +108,14 @@ loc_20380:
 	move.l	a5,second_player
 
 loc_2038c:
-	tst.w	$1c(a5)
+	tst.w	pl_no_touch(a5)
 	ble.w	loc_2039a
-	subi.w	#$1,$1c(a5)
+	subi.w	#$1,pl_no_touch(a5)
 
 loc_2039a:
 	rts
 
-; the same 44 states for the joystick-controlled player
+; The same 45 states for the joystick-controlled player
 state_table_controlled:
 	dc.l	player_absent
 	dc.l	joystick_play
@@ -163,22 +163,25 @@ state_table_controlled:
 	dc.l	player_leave_area
 	dc.l	player_shot_follow
 
+; A state that only the other table has: stops the program
 joystick_bad_state:
 	jmp	fatal_exit
 
+; The same for the computer's table
 player_bad_state:
 	jmp	fatal_exit
 
+; State 0. Not on the pitch
 player_absent:
 	rts
 
 ; state 1, computer: 2% chance of heading a high ball, chase it if nearest, tackle, or go to the formation place for this zone. On the ball: shoot, pass, dribble or clear
 player_play:
-	cmpa.l	$4(a0),a5
+	cmpa.l	tm_owner(a0),a5
 	beq.w	computer_owns_ball
 	cmpi.w	#$10,ball_z
 	ble.w	computer_near_ball_test
-	cmpi.l	#$384,$16(a5)
+	cmpi.l	#$384,pl_ball_distance(a5)
 	bgt.w	computer_near_ball_test
 	jsr	random
 	move.w	rnd_seed,d0
@@ -187,11 +190,12 @@ player_play:
 	swap	d0
 	cmpi.w	#$c8,d0
 	bgt.w	computer_near_ball_test
-	move.w	#$d,$c(a5)
-	move.w	#$ffff,$12(a5)
-	move.w	$24(a5),$a(a5)
+	move.w	#$d,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
 	jmp	player_header_draw
 
+; May he go for the ball? In front of a goal, within 100 pixels; elsewhere within 50, or if he is one of the nearest two
 computer_near_ball_test:
 	move.w	ball_zone,d2
 	cmpi.w	#$4,d2
@@ -200,103 +204,110 @@ computer_near_ball_test:
 	bne.w	loc_204d8
 
 loc_204cc:
-	cmpi.l	#$2710,$16(a5)
+	cmpi.l	#$2710,pl_ball_distance(a5)
 	blt.w	computer_try_tackle
 
 loc_204d8:
-	cmpi.l	#$9c4,$16(a5)
+	cmpi.l	#$9c4,pl_ball_distance(a5)
 	blt.w	computer_try_tackle
-	cmpa.l	$a(a0),a5
+	cmpa.l	tm_nearest(a0),a5
 	beq.w	computer_try_tackle
-	cmpa.l	$e(a0),a5
+	cmpa.l	tm_second_nearest(a0),a5
 	bne.w	computer_to_place
-	movea.l	$a(a0),a4
-	move.w	0(a4),d0
-	move.w	$4(a4),d1
+	movea.l	tm_nearest(a0),a4
+	move.w	pl_x(a4),d0
+	move.w	pl_y(a4),d1
 	jsr	distance_sq
 	cmpi.l	#$384,d0
 	bgt.w	computer_try_tackle
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jmp	player_run_draw
 
+; An opponent has it within 60: tackles, more often the more aggressive he is
 computer_try_tackle:
-	tst.l	$4(a1)
+	tst.l	tm_owner(a1)
 	beq.w	computer_go_for_ball
-	movea.l	$4(a1),a4
-	cmpi.l	#$e10,$16(a5)
+	movea.l	tm_owner(a1),a4
+	cmpi.l	#$e10,pl_ball_distance(a5)
 	bgt.w	computer_go_for_ball
 	jsr	random
 	move.w	rnd_seed,d0
 	andi.l	#$ffff,d0
 	divu.w	#$9c4,d0
 	swap	d0
-	move.w	$2c(a5),d1
+	move.w	pl_skill_aggression(a5),d1
 	cmp.w	d1,d0
 	bge.w	computer_go_for_ball
-	move.w	$2c(a5),d1
+	move.w	pl_skill_aggression(a5),d1
 	asr.w	#$2,d1
 	cmp.w	d1,d0
 	blt.w	computer_tackle
-	move.w	0(a4),d0
-	move.w	$4(a4),d1
+	move.w	pl_x(a4),d0
+	move.w	pl_y(a4),d1
 	jsr	direction_to
-	cmp.w	$8(a5),d4
+	cmp.w	pl_heading(a5),d4
 	bne.w	computer_tackle
-	move.w	0(a4),d0
-	move.w	$4(a4),d1
+	move.w	pl_x(a4),d0
+	move.w	pl_y(a4),d1
 	jsr	distance_sq
-	cmp.l	$16(a5),d0
+	cmp.l	pl_ball_distance(a5),d0
 	ble.w	computer_go_for_ball
 
+; Slides at twice his speed
 computer_tackle:
-	move.w	#$c,$c(a5)
-	move.w	#$ffff,$12(a5)
-	move.w	#$0,$88(a5)
-	move.w	$24(a5),$a(a5)
-	asl.w	$a(a5)
+	move.w	#$c,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	move.w	#$0,pl_target_x(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	asl.w	pl_speed(a5)
 	jmp	player_tackle_draw
 
+; Runs for the ball
 computer_go_for_ball:
 	jsr	chase_ball_jump
 	jmp	player_run_draw
 
+; Runs to his place in the formation
 computer_to_place:
 	jsr	run_to_formation_place
 	jmp	player_run_draw
 
+; He has the ball
 computer_owns_ball:
-	move.w	$24(a5),$a(a5)
-	tst.w	$1c(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	tst.w	pl_no_touch(a5)
 	bgt.w	computer_follow_ball
-	cmpi.l	#$40,$16(a5)
+	cmpi.l	#$40,pl_ball_distance(a5)
 	bgt.w	computer_follow_ball
 	cmpi.w	#$c,ball_z
 	ble.w	computer_on_ball
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 
+; ... but it is not at his feet: after it. Loses it when pl_hold has run out
 computer_follow_ball:
-	tst.w	$1e(a5)
+	tst.w	pl_hold(a5)
 	bpl.w	loc_205fc
-	clr.l	$4(a0)
+	clr.l	tm_owner(a0)
 
 loc_205fc:
-	subi.w	#$1,$1e(a5)
+	subi.w	#$1,pl_hold(a5)
 	jsr	run_at_ball
 	jmp	player_run_draw
 
+; At his feet: stops it, then shoots, clears, passes or dribbles, by the distance to the goal
 computer_on_ball:
 	jsr	note_ball_owner
 	clr.l	ball_vx
 	clr.l	ball_vy
 	clr.l	ball_vz
-	move.w	#$12c,$1e(a5)
-	tst.l	$12(a0)
+	move.w	#$12c,pl_hold(a5)
+	tst.l	tm_joystick(a0)
 	beq.w	loc_2063e
-	move.l	a5,$16(a0)
+	move.l	a5,tm_controlled(a0)
 	jmp	player_run_draw
 
 loc_2063e:
-	tst.w	$8(a0)
+	tst.w	tm_end(a0)
 	beq.w	loc_20652
 	move.w	#$1c8,d2
 	move.w	#$ffe8,d3
@@ -322,6 +333,7 @@ loc_2065a:
 	cmpi.w	#$1e,d0
 	bgt.w	computer_clear_or_pass
 
+; Always within 270 pixels of the goal, 31% of the time up to 456
 computer_shoot:
 	move.w	d2,d0
 	move.w	d3,d1
@@ -329,10 +341,11 @@ computer_shoot:
 	move.l	a5,last_kicker
 	jmp	player_run_draw
 
+; Close to a goal line: clears it
 computer_clear_or_pass:
-	cmpi.w	#$96,$4(a5)
+	cmpi.w	#$96,pl_y(a5)
 	blt.w	loc_206c2
-	cmpi.w	#$4da,$4(a5)
+	cmpi.w	#$4da,pl_y(a5)
 	blt.w	computer_pass_or_dribble
 
 loc_206c2:
@@ -342,6 +355,7 @@ loc_206c2:
 	move.l	a5,last_kicker
 	jmp	player_run_draw
 
+; Passes if one of the three best directions is free, else dribbles, else a worse pass
 computer_pass_or_dribble:
 	move.w	d2,d0
 	move.w	d3,d1
@@ -371,41 +385,47 @@ loc_2070e:
 	move.l	a5,last_kicker
 	jmp	player_run_draw
 
+; Pushes the ball on
 computer_dribble:
 	jsr	dribble
 	move.l	a5,last_kicker
 	jmp	player_run_draw
 
+; The pass found before, although in a poor direction
 computer_worse_pass:
-	move.w	pass_direction_found,$8(a5)
+	move.w	pass_direction_found,pl_heading(a5)
 	jsr	pass_to_player
 	move.l	a5,last_kicker
 	jmp	player_run_draw
 
+; State 2. To his kick-off place, we kick off
 player_our_kick_off:
-	move.w	$76(a5),d0
-	move.w	$78(a5),d1
+	move.w	pl_our_kick_off_x(a5),d0
+	move.w	pl_our_kick_off_y(a5),d1
 	jsr	run_to
 	jmp	player_run_draw
 
+; State 3. To his kick-off place, they kick off
 player_their_kick_off:
-	move.w	$7a(a5),d0
-	move.w	$7c(a5),d1
+	move.w	pl_their_kick_off_x(a5),d0
+	move.w	pl_their_kick_off_y(a5),d1
 	jsr	run_to
 	jmp	player_run_draw
 
+; State 4. Walks to the tunnel
 player_walk_off:
 	move.w	#$fe70,d0
 	move.w	#$2a8,d1
-	tst.w	$8(a0)
+	tst.w	tm_end(a0)
 	bne.w	loc_207c2
 	move.w	#$2c8,d1
 
 loc_207c2:
-	move.w	#$64,$a(a5)
+	move.w	#$64,pl_speed(a5)
 	jsr	run_to
 	jmp	player_run_draw
 
+; State 5. Our throw-in: in his formation place, but not nearer than 60 pixels
 player_our_throw_far:
 	jsr	run_to_formation_place
 	move.w	ball_out_x,d0
@@ -415,10 +435,10 @@ player_our_throw_far:
 	blt.w	loc_20818
 	cmpi.l	#$1440,d0
 	bgt.w	loc_2083c
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jsr	direction_to_ball
-	move.w	d4,$8(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d4,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	bra.w	loc_2083c
 
 loc_20818:
@@ -427,13 +447,14 @@ loc_20818:
 	jsr	direction_to
 	addi.w	#$4,d4
 	andi.w	#$7,d4
-	move.w	$24(a5),$a(a5)
-	move.w	d4,$8(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	move.w	d4,pl_heading(a5)
 
 loc_2083c:
 	jsr	player_turn_at_side(pc)
 	jmp	player_run_draw
 
+; State 6. Their throw-in: in his formation place, but not nearer than 120 pixels
 player_their_throw_far:
 	jsr	run_to_formation_place
 	move.w	ball_out_x,d0
@@ -443,10 +464,10 @@ player_their_throw_far:
 	blt.w	loc_2088a
 	cmpi.l	#$5100,d0
 	bgt.w	loc_208ae
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jsr	direction_to_ball
-	move.w	d4,$8(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d4,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	bra.w	loc_208ae
 
 loc_2088a:
@@ -455,13 +476,14 @@ loc_2088a:
 	jsr	direction_to
 	addi.w	#$4,d4
 	andi.w	#$7,d4
-	move.w	$24(a5),$a(a5)
-	move.w	d4,$8(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	move.w	d4,pl_heading(a5)
 
 loc_208ae:
 	jsr	player_turn_at_side(pc)
 	jmp	player_run_draw
 
+; State 7. Our throw-in: runs up to stand 84 to 96 pixels away
 player_our_throw_near:
 	move.w	ball_out_x,d0
 	move.w	ball_out_y,d1
@@ -473,10 +495,10 @@ player_our_throw_near:
 	blt.w	loc_20908
 	cmpi.l	#$2400,d0
 	bgt.w	loc_2092c
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jsr	direction_to_ball
-	move.w	d4,$8(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d4,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	bra.w	loc_2092c
 
 loc_20908:
@@ -485,13 +507,14 @@ loc_20908:
 	jsr	direction_to
 	addi.w	#$4,d4
 	andi.w	#$7,d4
-	move.w	$24(a5),$a(a5)
-	move.w	d4,$8(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	move.w	d4,pl_heading(a5)
 
 loc_2092c:
 	jsr	player_turn_at_side(pc)
 	jmp	player_run_draw
 
+; State 8. Their throw-in: runs up to stand 120 to 144 pixels away
 player_their_throw_near:
 	move.w	ball_out_x,d0
 	move.w	ball_out_y,d1
@@ -503,10 +526,10 @@ player_their_throw_near:
 	blt.w	loc_20986
 	cmpi.l	#$5100,d0
 	bgt.w	loc_209aa
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jsr	direction_to_ball
-	move.w	d4,$8(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d4,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	bra.w	loc_209aa
 
 loc_20986:
@@ -515,13 +538,14 @@ loc_20986:
 	jsr	direction_to
 	addi.w	#$4,d4
 	andi.w	#$7,d4
-	move.w	$24(a5),$a(a5)
-	move.w	d4,$8(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	move.w	d4,pl_heading(a5)
 
 loc_209aa:
 	jsr	player_turn_at_side(pc)
 	jmp	player_run_draw
 
+; State 9. Runs to where it went out and picks the ball up
 player_fetch_throw_in:
 	move.w	ball_out_x,d0
 	bgt.w	loc_209c6
@@ -535,24 +559,24 @@ loc_209ca:
 	move.w	ball_out_y,d1
 	jsr	run_to
 	bne.w	loc_20a50
-	move.w	0(a5),ball_x
-	move.w	$4(a5),ball_y
+	move.w	pl_x(a5),ball_x
+	move.w	pl_y(a5),ball_y
 	move.w	#$0,ball_z
 	clr.l	ball_vx
 	clr.l	ball_vy
 	clr.l	ball_vz
-	clr.w	$10(a5)
-	move.w	#$a,$c(a5)
-	move.w	#$ffff,$12(a5)
+	clr.w	pl_frame(a5)
+	move.w	#$a,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	jsr	note_ball_owner
 	move.l	a5,last_kicker
-	move.l	a5,$4(a0)
-	clr.l	$4(a1)
+	move.l	a5,tm_owner(a0)
+	clr.l	tm_owner(a1)
 	jsr	ball_hide
-	move.w	#$2,$8(a5)
-	tst.w	0(a5)
+	move.w	#$2,pl_heading(a5)
+	tst.w	pl_x(a5)
 	blt.w	loc_20a42
-	move.w	#$6,$8(a5)
+	move.w	#$6,pl_heading(a5)
 
 loc_20a42:
 	move.w	#$32,throw_in_timer
@@ -561,6 +585,7 @@ loc_20a42:
 loc_20a50:
 	jmp	player_run_draw
 
+; State 10. Looks for a free team mate, then throws
 throw_in_state:
 	subi.w	#$1,throw_in_timer
 	bgt.w	loc_20aae
@@ -577,69 +602,72 @@ loc_20a8e:
 	jsr	throw_in
 
 loc_20a94:
-	tst.w	$10(a5)
+	tst.w	pl_frame(a5)
 	bpl.w	loc_20aae
 	jsr	ball_draw
-	move.w	#$1d,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	#$1d,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 
 loc_20aae:
 	jmp	player_throw_draw
 
+; State 11. Back to state 1
 player_to_play:
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
-	clr.w	$10(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	clr.w	pl_frame(a5)
 	jmp	player_run_draw
 
+; State 12. Slides and slows down. Foul if he reaches the man first, a kick if he reaches the ball
 player_tackle:
-	move.w	$a(a5),d0
+	move.w	pl_speed(a5),d0
 	asr.w	#$5,d0
-	sub.w	d0,$a(a5)
-	cmpi.w	#$20,$a(a5)
+	sub.w	d0,pl_speed(a5)
+	cmpi.w	#$20,pl_speed(a5)
 	bgt.w	loc_20af8
-	clr.w	$a(a5)
-	clr.w	$10(a5)
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
+	clr.w	pl_speed(a5)
+	clr.w	pl_frame(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	jmp	player_run_draw
 
 loc_20af8:
-	cmpi.w	#$46,$a(a5)
+	cmpi.w	#$46,pl_speed(a5)
 	blt.w	loc_20b2c
-	tst.l	$4(a1)
+	tst.l	tm_owner(a1)
 	beq.w	loc_20b2c
-	movea.l	$4(a1),a4
-	move.w	0(a4),d0
-	move.w	$4(a4),d1
+	movea.l	tm_owner(a1),a4
+	move.w	pl_x(a4),d0
+	move.w	pl_y(a4),d1
 	jsr	distance_sq
 	cmpi.l	#$64,d0
 	bgt.w	loc_20b2c
 	jsr	foul_check
 
 loc_20b2c:
-	cmpi.l	#$40,$16(a5)
+	cmpi.l	#$40,pl_ball_distance(a5)
 	bgt.w	loc_20b64
 	cmpi.w	#$c,ball_z
 	bgt.w	loc_20b64
-	tst.w	$1c(a5)
+	tst.w	pl_no_touch(a5)
 	bgt.w	loc_20b64
 	jsr	note_ball_owner
 	move.l	a5,last_kicker
-	move.w	#$1,$88(a5)
+	move.w	#$1,pl_target_x(a5)
 	jsr	tackle_kick
 
 loc_20b64:
 	jmp	player_tackle_draw
 
+; State 13. In the air: heads at goal if the ball is there
 player_header:
-	move.w	$10(a5),d0
+	move.w	pl_frame(a5),d0
 	bmi.w	loc_20baa
-	cmpi.l	#$24,$16(a5)
+	cmpi.l	#$24,pl_ball_distance(a5)
 	bgt.w	loc_20bc4
 	cmpi.w	#$18,ball_z
 	bgt.w	loc_20bc4
-	tst.w	$1c(a5)
+	tst.w	pl_no_touch(a5)
 	bgt.w	loc_20bc4
 	jsr	note_ball_owner
 	move.l	a5,last_kicker
@@ -647,58 +675,63 @@ player_header:
 	jmp	player_header_draw
 
 loc_20baa:
-	clr.w	$a(a5)
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
-	clr.w	$10(a5)
+	clr.w	pl_speed(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	clr.w	pl_frame(a5)
 	jmp	player_run_draw
 
 loc_20bc4:
 	jmp	player_header_draw
 
+; State 14. Falls and slides on
 player_fall:
-	tst.w	$10(a5)
+	tst.w	pl_frame(a5)
 	bmi.w	loc_20bf0
-	move.w	$a(a5),d0
+	move.w	pl_speed(a5),d0
 	asr.w	#$4,d0
-	sub.w	d0,$a(a5)
-	cmpi.w	#$10,$a(a5)
+	sub.w	d0,pl_speed(a5)
+	cmpi.w	#$10,pl_speed(a5)
 	bgt.w	loc_20bea
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 
 loc_20bea:
 	jmp	player_fall_draw
 
 loc_20bf0:
-	clr.w	$10(a5)
-	move.w	#$f,$c(a5)
-	move.w	#$ffff,$12(a5)
+	clr.w	pl_frame(a5)
+	move.w	#$f,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	jmp	player_get_up_draw
 
+; State 15. Gets up, then state 1
 player_get_up:
-	tst.w	$10(a5)
+	tst.w	pl_frame(a5)
 	bmi.w	loc_20c18
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jmp	player_get_up_draw
 
 loc_20c18:
-	clr.w	$10(a5)
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
+	clr.w	pl_frame(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	jmp	player_run_draw
 
+; State 16. To his place for our goal kick
 player_our_goal_kick:
-	move.w	$7e(a5),d0
-	move.w	$80(a5),d1
+	move.w	pl_our_goal_kick_x(a5),d0
+	move.w	pl_our_goal_kick_y(a5),d1
 	jsr	run_to
 	jmp	player_run_draw
 
+; State 17. To his place for theirs
 player_their_goal_kick:
-	move.w	$82(a5),d0
-	move.w	$84(a5),d1
+	move.w	pl_their_goal_kick_x(a5),d0
+	move.w	pl_their_goal_kick_y(a5),d1
 	jsr	run_to
 	jmp	player_run_draw
 
+; State 21. Our corner: in his formation place, but not nearer than 60 pixels
 player_our_corner:
 	jsr	run_to_formation_place
 	move.w	ball_out_x,d0
@@ -708,10 +741,10 @@ player_our_corner:
 	blt.w	loc_20c9a
 	cmpi.l	#$1440,d0
 	bgt.w	loc_20cbe
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jsr	direction_to_ball
-	move.w	d4,$8(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d4,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	bra.w	loc_20cbe
 
 loc_20c9a:
@@ -720,12 +753,13 @@ loc_20c9a:
 	jsr	direction_to
 	addi.w	#$4,d4
 	andi.w	#$7,d4
-	move.w	$24(a5),$a(a5)
-	move.w	d4,$8(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	move.w	d4,pl_heading(a5)
 
 loc_20cbe:
 	jmp	player_run_draw
 
+; State 22. Their corner: in his formation place, but not nearer than 120 pixels
 player_their_corner:
 	jsr	run_to_formation_place
 	move.w	ball_out_x,d0
@@ -735,10 +769,10 @@ player_their_corner:
 	blt.w	loc_20d08
 	cmpi.l	#$5100,d0
 	bgt.w	loc_20d2c
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jsr	direction_to_ball
-	move.w	d4,$8(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d4,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	bra.w	loc_20d2c
 
 loc_20d08:
@@ -747,28 +781,29 @@ loc_20d08:
 	jsr	direction_to
 	addi.w	#$4,d4
 	andi.w	#$7,d4
-	move.w	$24(a5),$a(a5)
-	move.w	d4,$8(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	move.w	d4,pl_heading(a5)
 
 loc_20d2c:
 	jmp	player_run_draw
 
+; State 23. Runs to the corner flag and puts the ball down
 player_corner_run:
-	move.w	$88(a5),d0
-	move.w	$98(a5),d1
+	move.w	pl_target_x(a5),d0
+	move.w	pl_target_y(a5),d1
 	jsr	run_to
 	bne.w	loc_20dea
-	move.w	#$18,$c(a5)
-	move.w	#$ffff,$12(a5)
-	tst.l	$12(a0)
+	move.w	#$18,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	tst.l	tm_joystick(a0)
 	beq.w	loc_20d64
-	move.w	#$19,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	#$19,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 
 loc_20d64:
 	move.w	#$96,corner_timer
-	clr.l	$4(a0)
-	clr.l	$4(a1)
+	clr.l	tm_owner(a0)
+	clr.l	tm_owner(a1)
 	cmpi.w	#$1c8,ball_out_x
 	bge.w	loc_20d8c
 	move.w	#$8,ball_x
@@ -792,8 +827,8 @@ loc_20db2:
 	clr.l	ball_vz
 	clr.l	ball_z
 	jsr	direction_to_ball
-	move.w	d4,$8(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d4,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	tst.w	ball_visible
 	bne.w	loc_20dea
 	jsr	ball_draw
@@ -801,11 +836,12 @@ loc_20db2:
 loc_20dea:
 	jmp	player_run_draw
 
+; State 24. Computer: waits 3 seconds, then one of the nine corners at random
 player_corner_kick:
 	subi.w	#$1,corner_timer
 	bgt.w	loc_20e34
 	jsr	chase_ball_jump
-	cmpa.l	$4(a0),a5
+	cmpa.l	tm_owner(a0),a5
 	bne.w	loc_20e34
 	jsr	random
 	move.w	rnd_seed,d0
@@ -819,18 +855,19 @@ player_corner_kick:
 loc_20e34:
 	jmp	player_run_draw
 
+; State 26. Our free kick: the two nearest run up, the others go to their places, none nearer than 60 pixels
 player_our_free_kick:
-	cmpi.w	#$390,0(a5)
+	cmpi.w	#$390,pl_x(a5)
 	bcs.w	loc_20e5e
-	move.l	#$e10,$a0(a5)
-	move.w	#$28,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.l	#$e10,pl_timer(a5)
+	move.w	#$28,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	jmp	player_run_draw
 
 loc_20e5e:
-	cmpa.l	$e(a0),a5
+	cmpa.l	tm_second_nearest(a0),a5
 	beq.w	loc_20e78
-	cmpa.l	$a(a0),a5
+	cmpa.l	tm_nearest(a0),a5
 	beq.w	loc_20e78
 	jsr	run_to_formation_place
 	bra.w	loc_20e8a
@@ -848,10 +885,10 @@ loc_20e8a:
 	blt.w	loc_20ec8
 	cmpi.l	#$1440,d0
 	bgt.w	loc_20eec
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jsr	direction_to_ball
-	move.w	d4,$8(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d4,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	bra.w	loc_20eec
 
 loc_20ec8:
@@ -860,24 +897,25 @@ loc_20ec8:
 	jsr	direction_to
 	addi.w	#$4,d4
 	andi.w	#$7,d4
-	move.w	$24(a5),$a(a5)
-	move.w	d4,$8(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	move.w	d4,pl_heading(a5)
 
 loc_20eec:
 	jmp	player_run_draw
 
+; State 27. Their free kick: the two nearest run up, the others go to their places, none nearer than 120 pixels
 player_their_free_kick:
-	cmpi.w	#$390,0(a5)
+	cmpi.w	#$390,pl_x(a5)
 	bcs.w	loc_20f16
-	move.l	#$e10,$a0(a5)
-	move.w	#$28,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.l	#$e10,pl_timer(a5)
+	move.w	#$28,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	jmp	player_run_draw
 
 loc_20f16:
-	cmpa.l	$e(a0),a5
+	cmpa.l	tm_second_nearest(a0),a5
 	beq.w	loc_20f30
-	cmpa.l	$a(a0),a5
+	cmpa.l	tm_nearest(a0),a5
 	beq.w	loc_20f30
 	jsr	run_to_formation_place
 	bra.w	loc_20f42
@@ -895,10 +933,10 @@ loc_20f42:
 	blt.w	loc_20f80
 	cmpi.l	#$5100,d0
 	bgt.w	loc_20fa4
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jsr	direction_to_ball
-	move.w	d4,$8(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	d4,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	bra.w	loc_20fa4
 
 loc_20f80:
@@ -907,47 +945,51 @@ loc_20f80:
 	jsr	direction_to
 	addi.w	#$4,d4
 	andi.w	#$7,d4
-	move.w	$24(a5),$a(a5)
-	move.w	d4,$8(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	move.w	d4,pl_heading(a5)
 
 loc_20fa4:
 	jmp	player_run_draw
 
+; State 28. Runs to the ball
 player_free_kick_run:
 	move.w	foul_x,d0
 	move.w	foul_y,d1
 	jsr	run_to
 	bne.w	loc_20fcc
-	move.w	#$1f,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	#$1f,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 
 loc_20fcc:
 	jmp	player_run_draw
 
+; State 29. Has thrown: stands until somebody else touches it
 player_threw:
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	cmpa.l	last_player,a5
 	beq.w	loc_20ff6
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
-	clr.w	$10(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	clr.w	pl_frame(a5)
 	jmp	player_run_draw
 
 loc_20ff6:
 	jmp	player_throw_draw
 
+; State 30. Stands until he may touch the ball again
 player_kicked:
-	clr.w	$a(a5)
-	tst.w	$1c(a5)
+	clr.w	pl_speed(a5)
+	tst.w	pl_no_touch(a5)
 	bgt.w	loc_21018
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
-	clr.w	$10(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	clr.w	pl_frame(a5)
 
 loc_21018:
 	jsr	face_ball
 	jmp	player_run_draw
 
+; State 31. Runs to the ball and passes it
 player_kick_off:
 	move.w	ball_x,d0
 	move.w	ball_y,d1
@@ -955,50 +997,53 @@ player_kick_off:
 	bne.w	loc_21086
 	jsr	note_ball_owner
 	move.l	a5,last_kicker
-	move.l	a5,$4(a0)
-	clr.l	$4(a1)
+	move.l	a5,tm_owner(a0)
+	clr.l	tm_owner(a1)
 	jsr	face_goal
 	jsr	scan_neighbours
 	jsr	choose_pass_kick_off
 	cmpi.w	#$8,d5
 	bge.w	loc_21086
 	jsr	pass_to_player
-	move.w	#$20,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	#$20,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	jmp	player_run_draw
 	jmp	fatal_exit
 
 loc_21086:
 	jmp	player_run_draw
 
+; State 32. Has taken a kick: stands until somebody else touches it
 player_wait_touch:
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	cmpa.l	last_player,a5
 	beq.w	loc_210aa
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
-	clr.w	$10(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	clr.w	pl_frame(a5)
 
 loc_210aa:
 	jmp	player_run_draw
 
+; State 33. Walks to his place in the line-up, then faces the other goal
 player_line_up:
-	move.w	$8c(a5),d0
-	move.w	$8e(a5),d1
-	move.w	#$64,$a(a5)
+	move.w	pl_line_up_x(a5),d0
+	move.w	pl_line_up_y(a5),d1
+	move.w	#$64,pl_speed(a5)
 	jsr	run_to
 	bne.w	loc_210e0
-	clr.w	$a(a5)
-	move.w	#$4,$8(a5)
-	tst.w	$8(a0)
+	clr.w	pl_speed(a5)
+	move.w	#$4,pl_heading(a5)
+	tst.w	tm_end(a0)
 	beq.w	loc_210e0
-	move.w	#$0,$8(a5)
+	move.w	#$0,pl_heading(a5)
 
 loc_210e0:
 	jmp	player_run_draw
 
+; State 34. Flashes while the card is shown
 player_booked:
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	addi.w	#$1,card_flash_timer
 	bpl.w	loc_210fe
 	move.w	#$0,card_flash_timer
@@ -1018,60 +1063,64 @@ loc_21126:
 	jsr	player_run_draw
 	rts
 
+; State 35. Jumps, then runs for a second or two
 player_celebrate_jump:
-	move.w	$10(a5),d0
+	move.w	pl_frame(a5),d0
 	bmi.w	loc_2113c
 	jmp	player_celebrate_draw
 
 loc_2113c:
-	clr.w	$10(a5)
+	clr.w	pl_frame(a5)
 	jsr	random
 	move.w	rnd_seed,d0
 	andi.l	#$ffff,d0
 	divu.w	#$32,d0
 	swap	d0
 	addi.w	#$32,d0
-	move.w	d0,$88(a5)
-	move.w	#$24,$c(a5)
-	move.w	$7a(a5),d0
-	move.w	$7c(a5),d1
+	move.w	d0,pl_target_x(a5)
+	move.w	#$24,pl_state(a5)
+	move.w	pl_their_kick_off_x(a5),d0
+	move.w	pl_their_kick_off_y(a5),d1
 	jsr	run_to
 	jmp	player_run_draw
 
+; State 36. Runs towards his own half, then jumps again
 player_celebrate_run:
-	subi.w	#$1,$88(a5)
+	subi.w	#$1,pl_target_x(a5)
 	ble.w	loc_21198
-	move.w	$7a(a5),d0
-	move.w	$7c(a5),d1
+	move.w	pl_their_kick_off_x(a5),d0
+	move.w	pl_their_kick_off_y(a5),d1
 	jsr	run_to
 	jmp	player_run_draw
 
 loc_21198:
-	clr.w	$10(a5)
-	move.w	#$23,$c(a5)
+	clr.w	pl_frame(a5)
+	move.w	#$23,pl_state(a5)
 	jmp	player_celebrate_draw
 
+; State 40. Off the pitch, or too near the free kick: walks back in
 player_return_to_pitch:
 	move.w	foul_x,d0
 	move.w	foul_y,d1
 	jsr	distance_sq
-	cmp.l	$a0(a5),d0
+	cmp.l	pl_timer(a5),d0
 	blt.w	loc_211d6
-	cmpi.w	#$390,0(a5)
+	cmpi.w	#$390,pl_x(a5)
 	bcc.w	loc_211d6
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jmp	player_run_draw
 
 loc_211d6:
-	move.w	#$2,$8(a5)
-	cmpi.w	#$1c8,0(a5)
+	move.w	#$2,pl_heading(a5)
+	cmpi.w	#$1c8,pl_x(a5)
 	blt.w	loc_211ec
-	move.w	#$6,$8(a5)
+	move.w	#$6,pl_heading(a5)
 
 loc_211ec:
-	move.w	$24(a5),$a(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
 	jmp	player_run_draw
 
+; State 41. Stands behind the ball
 player_penalty_wait:
 	move.w	ball_x,d0
 	move.w	ball_y,d1
@@ -1087,8 +1136,9 @@ loc_21218:
 	jsr	run_to
 	jmp	player_run_draw
 
+; State 42. Takes the penalty. Joystick: aims with the moving cross, FIRE shoots, longer is harder
 player_penalty_run:
-	tst.l	$12(a0)
+	tst.l	tm_joystick(a0)
 	bne.w	loc_21284
 	move.w	ball_x,d0
 	move.w	ball_y,d1
@@ -1102,11 +1152,11 @@ player_penalty_run:
 	move.w	#$1,d0
 	movea.l	a1,a2
 	jsr	team_set_state
-	movea.l	0(a1),a2
-	move.w	#$34,$c(a2)
+	movea.l	tm_players(a1),a2
+	move.w	#$34,pl_state(a2)
 	jsr	shoot_penalty
-	clr.w	$4(a0)
-	clr.w	$4(a1)
+	clr.w	tm_owner(a0)
+	clr.w	tm_owner(a1)
 
 loc_2127e:
 	jmp	player_run_draw
@@ -1114,8 +1164,8 @@ loc_2127e:
 loc_21284:
 	tst.w	aim_power
 	bne.w	loc_212a2
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bpl.w	loc_21376
 	move.w	#$1,aim_power
 
@@ -1123,7 +1173,7 @@ loc_212a2:
 	move.w	ball_x,d0
 	move.w	ball_y,d1
 	jsr	run_to
-	move.w	#$96,$a(a5)
+	move.w	#$96,pl_speed(a5)
 	tst.w	d0
 	bne.w	loc_21362
 	jsr	note_ball_owner
@@ -1134,8 +1184,8 @@ loc_212a2:
 	move.w	#$1,d0
 	movea.l	a1,a2
 	jsr	team_set_state
-	movea.l	0(a1),a2
-	move.w	#$34,$c(a2)
+	movea.l	tm_players(a1),a2
+	move.w	#$34,pl_state(a2)
 	lea.l	aim_blit,a3
 	jsr	xor_erase
 	move.w	aim_x,d0
@@ -1149,18 +1199,18 @@ loc_212a2:
 	move.w	aim_power,d2
 	mulu.w	#$4e20,d2
 	move.l	d2,ball_vz
-	clr.w	$4(a0)
-	clr.w	$4(a1)
+	clr.w	tm_owner(a0)
+	clr.w	tm_owner(a1)
 	clr.w	aim_power
 	clr.w	aim_active
-	move.w	#$f,$1c(a5)
+	move.w	#$f,pl_no_touch(a5)
 	lea.l	sound_penalty_kick,a2
 	jsr	sfx_ch0_if_free
 	jmp	player_run_draw
 
 loc_21362:
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bpl.w	loc_21376
 	addi.w	#$1,aim_power
 
@@ -1168,6 +1218,7 @@ loc_21376:
 	jsr	penalty_aim_draw
 	jmp	player_run_draw
 
+; Draws and moves the aiming cross
 penalty_aim_draw:
 	tst.w	aim_active
 	bne.w	loc_213d6
@@ -1214,29 +1265,29 @@ loc_2143a:
 loc_21440:
 	rts
 
-; stays outside the penalty area and 120-125 pixels from the spot
+; State 43. Stays outside the penalty area and 120 to 125 pixels from the spot
 player_leave_area:
 	cmpi.w	#$2b8,ball_y
 	bgt.w	loc_214b0
-	cmpi.l	#$3840,$16(a5)
+	cmpi.l	#$3840,pl_ball_distance(a5)
 	blt.w	loc_2148c
-	cmpi.l	#$3d09,$16(a5)
+	cmpi.l	#$3d09,pl_ball_distance(a5)
 	bge.w	loc_21474
-	cmpi.w	#$d8,$4(a5)
+	cmpi.w	#$d8,pl_y(a5)
 	blt.w	loc_2148c
 	bra.w	loc_21512
 
 loc_21474:
-	cmpi.w	#$d8,$4(a5)
+	cmpi.w	#$d8,pl_y(a5)
 	blt.w	loc_2148c
-	cmpi.w	#$e8,$4(a5)
+	cmpi.w	#$e8,pl_y(a5)
 	blt.w	loc_21512
 	bge.w	loc_214a4
 
 loc_2148c:
-	move.w	#$4,$8(a5)
-	move.w	#$ffff,$12(a5)
-	move.w	$24(a5),$a(a5)
+	move.w	#$4,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
 	jmp	player_run_draw
 
 loc_214a4:
@@ -1244,25 +1295,25 @@ loc_214a4:
 	jmp	player_run_draw
 
 loc_214b0:
-	cmpi.l	#$3840,$16(a5)
+	cmpi.l	#$3840,pl_ball_distance(a5)
 	blt.w	loc_214ee
-	cmpi.l	#$3d09,$16(a5)
+	cmpi.l	#$3d09,pl_ball_distance(a5)
 	bge.w	loc_214d6
-	cmpi.w	#$498,$4(a5)
+	cmpi.w	#$498,pl_y(a5)
 	bgt.w	loc_214ee
 	bra.w	loc_21512
 
 loc_214d6:
-	cmpi.w	#$498,$4(a5)
+	cmpi.w	#$498,pl_y(a5)
 	bgt.w	loc_214ee
-	cmpi.w	#$488,$4(a5)
+	cmpi.w	#$488,pl_y(a5)
 	bgt.w	loc_21512
 	ble.w	loc_21506
 
 loc_214ee:
-	move.w	#$0,$8(a5)
-	move.w	#$ffff,$12(a5)
-	move.w	$24(a5),$a(a5)
+	move.w	#$0,pl_heading(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
 	jmp	player_run_draw
 
 loc_21506:
@@ -1270,34 +1321,36 @@ loc_21506:
 	jmp	player_run_draw
 
 loc_21512:
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jsr	face_ball
 	jmp	player_run_draw
 	dc.w	$0000
 
+; No shot to bend
 shot_reset:
 	clr.l	shot_player
 	rts
 
 ; state 1 under the joystick: run, dribble by touching the ball ahead, FIRE = tackle, header, trap or shot depending on where the ball is
 joystick_play:
-	move.w	#$ffff,$12(a5)
-	movea.l	$12(a0),a2
-	tst.w	$14(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	movea.l	tm_joystick(a0),a2
+	tst.w	pl_number(a5)
 	beq.w	loc_21c08
-	cmpa.l	$4(a0),a5
+	cmpa.l	tm_owner(a0),a5
 	beq.w	joystick_owns_ball
-	tst.l	$4(a1)
+	tst.l	tm_owner(a1)
 	beq.w	joystick_loose_ball
-	movea.l	$4(a1),a4
-	tst.w	$14(a4)
+	movea.l	tm_owner(a1),a4
+	tst.w	pl_number(a4)
 	bne.w	joystick_opponent_owns
 	jsr	joystick_run
 	jmp	player_run_draw
 
+; An opponent has the ball
 joystick_opponent_owns:
-	move.w	0(a4),d0
-	move.w	$4(a4),d1
+	move.w	pl_x(a4),d0
+	move.w	pl_y(a4),d1
 	jsr	distance_sq
 	cmpi.l	#$90,d0
 	bgt.w	loc_21590
@@ -1306,69 +1359,72 @@ joystick_opponent_owns:
 	jmp	player_run_draw
 
 loc_21590:
-	cmpi.l	#$40,$16(a5)
+	cmpi.l	#$40,pl_ball_distance(a5)
 	bgt.w	loc_215ea
 	cmpi.w	#$c,ball_z
 	bgt.w	loc_215ea
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bpl.w	joystick_win_ball
 	jsr	take_ball
-	move.w	#$b,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	#$b,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	clr.l	ball_vx
 	clr.l	ball_vy
 	clr.l	ball_vz
 	jmp	player_run_draw
 
+; Takes it from him
 joystick_win_ball:
 	jsr	take_ball
 	jmp	player_run_draw
 
 loc_215ea:
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bpl.w	loc_2164e
-	tst.w	$6(a2)
+	tst.w	js_fire_used(a2)
 	bmi.w	loc_2164e
 	cmpi.w	#$10,ball_z
 	ble.w	joystick_start_slide
-	move.w	#$d,$c(a5)
-	move.w	#$ffff,$12(a5)
-	clr.w	$10(a5)
-	move.w	#$ffff,$6(a2)
+	move.w	#$d,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	clr.w	pl_frame(a5)
+	move.w	#$ffff,js_fire_used(a2)
 	jmp	player_header_draw
 
+; FIRE, ball low: sliding tackle. This press of FIRE is then used up
 joystick_start_slide:
-	move.w	#$c,$c(a5)
-	move.w	#$ffff,$12(a5)
-	move.w	#$0,$88(a5)
-	move.w	$24(a5),$a(a5)
-	asl.w	$a(a5)
-	move.w	#$ffff,$6(a2)
+	move.w	#$c,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	move.w	#$0,pl_target_x(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	asl.w	pl_speed(a5)
+	move.w	#$ffff,js_fire_used(a2)
 	jmp	player_tackle_draw
 
 loc_2164e:
 	jsr	joystick_run
 	jmp	player_run_draw
 
+; Nobody has the ball
 joystick_loose_ball:
-	cmpi.l	#$40,$16(a5)
+	cmpi.l	#$40,pl_ball_distance(a5)
 	bgt.w	joystick_ball_away
 	cmpi.w	#$c,ball_z
 	bgt.w	joystick_ball_away
-	tst.w	$1c(a5)
+	tst.w	pl_no_touch(a5)
 	ble.w	loc_21686
 	jsr	joystick_run
 	jmp	player_run_draw
 
 loc_21686:
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bpl.w	loc_216bc
 	jsr	take_ball
-	move.w	#$b,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	#$b,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	clr.l	ball_vx
 	clr.l	ball_vy
 	clr.l	ball_vz
@@ -1378,18 +1434,19 @@ loc_216bc:
 	jsr	take_ball
 	jmp	player_run_draw
 
+; ... and it is out of reach. FIRE and high: header
 joystick_ball_away:
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bpl.w	loc_21710
-	tst.w	$6(a2)
+	tst.w	js_fire_used(a2)
 	bmi.w	loc_21704
 	cmpi.w	#$10,ball_z
 	ble.w	loc_21704
-	move.w	#$d,$c(a5)
-	move.w	#$ffff,$12(a5)
-	clr.w	$10(a5)
-	move.w	#$ffff,$6(a2)
+	move.w	#$d,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	clr.w	pl_frame(a5)
+	move.w	#$ffff,js_fire_used(a2)
 	jmp	player_header_draw
 
 loc_21704:
@@ -1400,29 +1457,31 @@ loc_21710:
 	jsr	joystick_run
 	jmp	player_run_draw
 
+; He has the ball. FIRE just after a touch: shoots, then state 44 so the stick can bend it
 joystick_owns_ball:
-	tst.w	$1c(a5)
+	tst.w	pl_no_touch(a5)
 	ble.w	joystick_dribble_test
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bpl.w	joystick_chip_test
-	cmpi.l	#$100,$16(a5)
+	cmpi.l	#$100,pl_ball_distance(a5)
 	bgt.w	loc_217be
-	move.w	#$ffff,$6(a2)
-	move.w	$8(a5),d0
+	move.w	#$ffff,js_fire_used(a2)
+	move.w	pl_heading(a5),d0
 	jsr	shoot
 	move.l	a5,last_kicker
 	move.l	a5,shot_player
-	move.w	$8(a5),shot_direction
-	move.w	#$2c,$c(a5)
-	move.w	#$ffff,$12(a5)
-	clr.w	$a(a5)
+	move.w	pl_heading(a5),shot_direction
+	move.w	#$2c,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	clr.w	pl_speed(a5)
 	jmp	player_run_draw
 
+; The stick pulled right back just after a touch: a lob
 joystick_chip_test:
 	move.w	(a2),d6
 	bmi.w	loc_217be
-	move.w	$8(a5),d0
+	move.w	pl_heading(a5),d0
 	sub.w	d6,d0
 	bpl.w	loc_21788
 	neg.w	d0
@@ -1437,90 +1496,95 @@ loc_21788:
 loc_21798:
 	cmpi.w	#$3,d0
 	blt.w	loc_217b6
-	move.w	$8(a5),d4
+	move.w	pl_heading(a5),d4
 	jsr	chip
 	move.l	a5,last_kicker
 	jmp	player_run_draw
 
 loc_217b6:
-	cmp.w	$8(a5),d6
+	cmp.w	pl_heading(a5),d6
 	bne.w	joystick_dribble_test
 
 loc_217be:
 	jsr	joystick_run
 	jmp	player_run_draw
 
+; The ball is at his feet. FIRE: traps it
 joystick_dribble_test:
-	cmpi.l	#$40,$16(a5)
+	cmpi.l	#$40,pl_ball_distance(a5)
 	bgt.w	joystick_losing_ball
 	cmpi.w	#$c,ball_z
 	bgt.w	joystick_losing_ball
-	move.w	#$12c,$1e(a5)
+	move.w	#$12c,pl_hold(a5)
 	jsr	note_ball_owner
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bpl.w	joystick_knock_on
-	move.w	#$b,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	#$b,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	clr.l	ball_vx
 	clr.l	ball_vy
 	clr.l	ball_vz
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	jmp	player_run_draw
 
+; Pushes it on in the direction of the stick
 joystick_knock_on:
 	move.w	(a2),d6
 	bmi.w	joystick_stand_still
 	move.l	a5,last_player
-	move.w	$24(a5),$a(a5)
-	move.w	d6,$8(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	move.w	d6,pl_heading(a5)
 	jsr	dribble
 	move.l	a5,last_kicker
 	jmp	player_run_draw
 
+; Stick centred: stops
 joystick_stand_still:
 	jsr	player_stop
 	jmp	player_run_draw
 
+; The ball is out of reach. Loses it when pl_hold has run out
 joystick_losing_ball:
-	subi.w	#$1,$1e(a5)
+	subi.w	#$1,pl_hold(a5)
 	bge.w	loc_21864
-	clr.l	$4(a0)
+	clr.l	tm_owner(a0)
 
 loc_21864:
 	jsr	joystick_run
 	jmp	player_run_draw
 
+; State 10. Takes control of the second nearest player while the thrower throws
 joystick_throw_in:
-	move.w	#$ffff,$12(a5)
-	move.l	$e(a0),$16(a0)
+	move.w	#$ffff,pl_half_heading(a5)
+	move.l	tm_second_nearest(a0),tm_controlled(a0)
 	jmp	throw_in_state
 
 ; state 11: ball held still while FIRE is down. Released with a direction = pass that way, or shoot if nobody is there; released without = play on
 joystick_trap:
-	move.w	#$ffff,$12(a5)
-	cmpa.l	$4(a0),a5
+	move.w	#$ffff,pl_half_heading(a5)
+	cmpa.l	tm_owner(a0),a5
 	bne.w	loc_21970
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bpl.w	loc_218cc
-	move.l	0(a5),ball_x
-	move.l	$4(a5),ball_y
+	move.l	pl_x(a5),ball_x
+	move.l	pl_y(a5),ball_y
 	move.w	(a2),d6
 	bpl.w	loc_218be
 	jsr	player_stop
 	jmp	player_run_draw
 
 loc_218be:
-	move.w	d6,$8(a5)
-	clr.w	$a(a5)
+	move.w	d6,pl_heading(a5)
+	clr.w	pl_speed(a5)
 	jmp	player_run_draw
 
 loc_218cc:
 	move.w	(a2),d6
 	bmi.w	loc_21970
 	jsr	scan_for_pass
-	move.w	$8(a5),d0
+	move.w	pl_heading(a5),d0
 	btst	d0,d2
 	bne.w	loc_21938
 	move.w	d0,d1
@@ -1536,11 +1600,11 @@ loc_218cc:
 	move.w	d0,d4
 	lsl.w	#$2,d4
 	movea.l	(a3,d4.w),a4
-	move.l	$16(a4),d5
+	move.l	pl_ball_distance(a4),d5
 	move.w	d1,d4
 	lsl.w	#$2,d4
 	movea.l	(a3,d4.w),a4
-	cmp.l	$16(a4),d5
+	cmp.l	pl_ball_distance(a4),d5
 	blt.w	loc_21938
 	move.w	d1,d0
 	bra.w	loc_21938
@@ -1558,78 +1622,80 @@ loc_21938:
 	jmp	player_run_draw
 
 loc_2194a:
-	move.w	$24(a5),$a(a5)
-	movea.l	$12(a0),a2
-	move.w	d6,$8(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	movea.l	tm_joystick(a0),a2
+	move.w	d6,pl_heading(a5)
 	move.w	d6,d0
 	jsr	shoot
 	move.l	a5,last_kicker
-	clr.l	$4(a0)
+	clr.l	tm_owner(a0)
 	jmp	player_run_draw
 
 loc_21970:
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	jmp	player_run_draw
 
+; State 12. As player_tackle. Stays down while FIRE is held
 joystick_tackle:
-	move.w	#$ffff,$12(a5)
-	move.w	$a(a5),d0
+	move.w	#$ffff,pl_half_heading(a5)
+	move.w	pl_speed(a5),d0
 	asr.w	#$5,d0
-	sub.w	d0,$a(a5)
-	cmpi.w	#$20,$a(a5)
+	sub.w	d0,pl_speed(a5)
+	cmpi.w	#$20,pl_speed(a5)
 	bgt.w	loc_219c2
-	clr.w	$a(a5)
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	clr.w	pl_speed(a5)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bmi.w	loc_219bc
-	clr.w	$10(a5)
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
+	clr.w	pl_frame(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 
 loc_219bc:
 	jmp	player_run_draw
 
 loc_219c2:
-	tst.l	$4(a1)
+	tst.l	tm_owner(a1)
 	beq.w	loc_219ec
-	movea.l	$4(a1),a4
-	move.w	0(a4),d0
-	move.w	$4(a4),d1
+	movea.l	tm_owner(a1),a4
+	move.w	pl_x(a4),d0
+	move.w	pl_y(a4),d1
 	jsr	distance_sq
 	cmpi.l	#$64,d0
 	bgt.w	loc_219ec
 	jsr	foul_check
 
 loc_219ec:
-	cmpi.l	#$40,$16(a5)
+	cmpi.l	#$40,pl_ball_distance(a5)
 	bgt.w	loc_21a24
 	cmpi.w	#$c,ball_z
 	bgt.w	loc_21a24
-	tst.w	$1c(a5)
+	tst.w	pl_no_touch(a5)
 	bgt.w	loc_21a24
 	jsr	note_ball_owner
 	move.l	a5,last_kicker
-	move.w	#$1,$88(a5)
+	move.w	#$1,pl_target_x(a5)
 	jsr	tackle_kick
 
 loc_21a24:
 	jmp	player_tackle_draw
 
+; State 13. As player_header, but the stick gives the direction
 joystick_header:
-	move.w	#$ffff,$12(a5)
-	move.w	$10(a5),d0
+	move.w	#$ffff,pl_half_heading(a5)
+	move.w	pl_frame(a5),d0
 	bmi.w	loc_21a7e
-	cmpi.l	#$24,$16(a5)
+	cmpi.l	#$24,pl_ball_distance(a5)
 	bgt.w	loc_21a9e
 	cmpi.w	#$18,ball_z
 	bgt.w	loc_21a9e
-	tst.w	$1c(a5)
+	tst.w	pl_no_touch(a5)
 	bgt.w	loc_21a66
-	movea.l	$12(a0),a2
+	movea.l	tm_joystick(a0),a2
 	move.w	(a2),d0
 	bmi.w	loc_21a66
-	move.w	d0,$8(a5)
+	move.w	d0,pl_heading(a5)
 
 loc_21a66:
 	jsr	note_ball_owner
@@ -1638,19 +1704,20 @@ loc_21a66:
 	jmp	player_header_draw
 
 loc_21a7e:
-	clr.w	$a(a5)
-	movea.l	$12(a0),a2
-	tst.w	$2(a2)
+	clr.w	pl_speed(a5)
+	movea.l	tm_joystick(a0),a2
+	tst.w	js_fire(a2)
 	bmi.w	loc_21a9e
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
-	clr.w	$10(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
+	clr.w	pl_frame(a5)
 
 loc_21a9e:
 	jmp	player_header_draw
 
+; State 25. Shows the choice of nine corners, then kicks
 player_corner_aim:
-	move.w	#$ffff,$12(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 	subi.w	#$1,corner_timer
 	cmpi.w	#$32,corner_timer
 	bne.w	loc_21aca
@@ -1661,7 +1728,7 @@ loc_21aca:
 	tst.w	corner_timer
 	bgt.w	loc_21b1c
 	jsr	chase_ball_jump
-	cmpa.l	$4(a0),a5
+	cmpa.l	tm_owner(a0),a5
 	bne.w	loc_21b1c
 	move.w	corner_type,d0
 	jsr	corner_kick
@@ -1676,7 +1743,7 @@ loc_21aca:
 loc_21b0c:
 	jsr	note_ball_owner
 	move.l	a5,last_kicker
-	clr.w	$10(a5)
+	clr.w	pl_frame(a5)
 
 loc_21b1c:
 	jmp	player_run_draw
@@ -1685,11 +1752,11 @@ loc_21b1c:
 player_shot_follow:
 	btst	#$1,ball_control_bits
 	beq.w	loc_21ba4
-	cmpa.l	$16(a0),a5
+	cmpa.l	tm_controlled(a0),a5
 	bne.w	loc_21ba4
-	tst.w	$1c(a5)
+	tst.w	pl_no_touch(a5)
 	ble.w	loc_21ba4
-	movea.l	$12(a0),a2
+	movea.l	tm_joystick(a0),a2
 	move.w	(a2),d0
 	bmi.w	loc_21bb0
 	sub.w	shot_direction,d0
@@ -1717,34 +1784,37 @@ loc_21b92:
 	bra.w	loc_21bb0
 
 loc_21ba4:
-	move.w	#$1,$c(a5)
-	move.w	#$ffff,$12(a5)
+	move.w	#$1,pl_state(a5)
+	move.w	#$ffff,pl_half_heading(a5)
 
 loc_21bb0:
 	jmp	player_run_draw
 	jmp	fatal_exit
 
+; A5 becomes the owner
 take_ball:
-	move.l	a5,$4(a0)
-	clr.l	$4(a1)
-	move.w	#$c8,$1e(a5)
+	move.l	a5,tm_owner(a0)
+	clr.l	tm_owner(a1)
+	move.w	#$c8,pl_hold(a5)
 	jsr	note_ball_owner
 	rts
 
+; Runs the way of the stick, a little faster than his skill: + 20. A2 = joystick
 joystick_run:
 	move.w	(a2),d6
 	bmi.w	loc_21bea
-	move.w	d6,$8(a5)
-	move.w	$24(a5),$a(a5)
-	addi.w	#$14,$a(a5)
+	move.w	d6,pl_heading(a5)
+	move.w	pl_skill_speed(a5),pl_speed(a5)
+	addi.w	#$14,pl_speed(a5)
 	rts
 
 loc_21bea:
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	rts
 
+; Speed 0
 player_stop:
-	clr.w	$a(a5)
+	clr.w	pl_speed(a5)
 	rts
 	dc.w	$3b52,$0008,$3b6d,$0024,$000a,$066d,$0014,$000a
 	dc.w	$4e75

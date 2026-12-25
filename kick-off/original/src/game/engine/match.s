@@ -8,6 +8,7 @@ save_exit_sp:
 	rts	                                    	; 1d638
 	dc.w	$4e75                               	; 1d63a
 
+; A5 of team A0 has touched the ball: sets last_team, other_team and last_player, which decide throw-ins, corners and goals. In practice there is no last team
 note_ball_owner:
 	move.l	a0,last_team                        	; 1d63c
 	move.l	a1,other_team                       	; 1d642
@@ -20,13 +21,13 @@ loc_1d65e:
 	move.l	a5,last_player                      	; 1d65e
 	rts	                                    	; 1d664
 
+; Gives up from anywhere: puts back the stack saved by save_exit_sp and returns to AmigaDOS
 fatal_exit:
 	movea.l	exit_stack_pointer,a7               	; 1d666
 	rts	                                    	; 1d66c
-	dc.w	$4efa,$fffe                         	; 1d66e
-		; load pitch, sounds, player sheets, fonts, corner selector
-	dc.w	$0000                               	; 1d672
+	dc.w	$4efa,$fffe,$0000                   	; 1d66e
 
+; Loads everything for the match. A5 starts at the end of the program and moves on past each thing loaded
 engine_load:
 	lea.l	program_file_end,a5                 	; 1d674
 	jsr	load_pitch                          	; 1d67a
@@ -56,11 +57,11 @@ match_run:
 	lea.l	ball_x,a0                           	; 1d6f8
 	move.l	a0,camera_target                    	; 1d6fe
 	clr.w	clock_running                       	; 1d704
-	move.w	colour_b,$dff194.l                  	; 1d70a
-	move.w	colour_a,$dff198.l                  	; 1d714
+	move.w	colour_b,(custom+color+10*2).l      	; 1d70a
+	move.w	colour_a,(custom+color+12*2).l      	; 1d714
 	jsr	match_setup                         	; 1d71e
-	move.w	$dff01c.l,saved_intena              	; 1d724
-	move.w	#$3877,$dff09a.l                    	; 1d72e
+	move.w	(custom+intenar).l,saved_intena     	; 1d724
+	move.w	#$3877,(custom+intena).l            	; 1d72e
 
 ; per-frame order: scroll, ball, radar ball, joysticks, players, rules, name panel, keyboard
 match_frame:
@@ -82,18 +83,21 @@ match_frame:
 	eori.w	#$1,crowd_off                       	; 1d77c
 	bra.s	match_frame                         	; 1d784
 
+; Q: sound off, on
 key_q_sound:
 	cmpi.w	#$6f,d0                             	; 1d786
 	bne.w	key_p_pause                         	; 1d78a
 	eori.w	#$1,sound_off                       	; 1d78e
 	bra.s	match_frame                         	; 1d796
 
+; P: stops until the next key
 key_p_pause:
 	cmpi.w	#$66,d0                             	; 1d798
 	bne.w	key_x_radar_size                    	; 1d79c
 	jsr	key_wait                            	; 1d7a0
 	bra.s	match_frame                         	; 1d7a6
 
+; X: next radar size: 16, 20, 24, 8, 12
 key_x_radar_size:
 	cmpi.w	#$4d,d0                             	; 1d7a8
 	bne.w	key_d_radar                         	; 1d7ac
@@ -109,6 +113,7 @@ loc_1d7d2:
 	jsr	radar_place                         	; 1d7d2
 	bra.w	match_frame                         	; 1d7d8
 
+; D: radar off, on
 key_d_radar:
 	cmpi.w	#$5d,d0                             	; 1d7dc
 	bne.w	key_esc_end_half                    	; 1d7e0
@@ -121,16 +126,18 @@ loc_1d7fa:
 	jsr	radar_on                            	; 1d7fa
 	bra.w	match_frame                         	; 1d800
 
+; Esc: leaves the match loop, unless it is a league match
 key_esc_end_half:
 	cmpi.w	#$3a,d0                             	; 1d804
 	bne.w	match_frame                         	; 1d808
 	tst.w	league_match_flag                   	; 1d80c
 	bne.w	match_frame                         	; 1d812
 
+; End of a half: clears the panel and gives the interrupts back
 match_leave:
 	jsr	panel_erase                         	; 1d816
 	move.w	saved_intena,d0                     	; 1d81c
 	ori.w	#$8000,d0                           	; 1d822
-	move.w	d0,$dff09a.l                        	; 1d826
+	move.w	d0,(custom+intena).l                	; 1d826
 	rts	                                    	; 1d82c
 	dc.w	$0000                               	; 1d82e

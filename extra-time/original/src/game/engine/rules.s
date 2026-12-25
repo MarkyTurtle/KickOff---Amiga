@@ -7,11 +7,12 @@
 	clr.l	corner_cursor_blit                  	; 2321a
 	move.w	#$ffff,d4                           	; 23220
 
+; Loop until FIRE. Moves the cursor when the stick moves
 corner_selector_loop:
 	jsr	joystick_read(pc)                   	; 23224
 	move.w	corner_picture_x,d0                 	; 23228
 	move.w	corner_picture_y,d1                 	; 2322e
-	movea.l	$12(a0),a2                          	; 23234
+	movea.l	tm_joystick(a0),a2                  	; 23234
 	move.w	(a2),d2                             	; 23238
 	addi.w	#$1,d2                              	; 2323a
 	cmp.w	d2,d4                               	; 2323e
@@ -27,8 +28,9 @@ corner_selector_loop:
 	move.w	#$27c,d3                            	; 23268
 	jsr	ball_draw_xor                       	; 2326c
 
+; FIRE: removes the pictures and returns D0 = corner type 0-8: 0 for the stick centred, else its direction + 1
 corner_chosen:
-	tst.w	$2(a2)                              	; 23272
+	tst.w	js_fire(a2)                         	; 23272
 	bpl.s	corner_selector_loop                	; 23276
 	lea.l	corner_cursor_blit,a3               	; 23278
 	jsr	xor_erase                           	; 2327e
@@ -46,6 +48,7 @@ corner_chosen:
 loc_232aa:
 	jmp	fatal_exit                          	; 232aa
 
+; Start of a half: no foul, normal play, no injury time
 rules_init:
 	clr.w	foul_flag                           	; 232b0
 	clr.w	match_phase                         	; 232b6
@@ -85,52 +88,55 @@ ball_to_centre:
 loc_23358:
 	rts	                                    	; 23358
 
+; D0 = state for team A, D1 = state for team B
 teams_set_states:
 	lea.l	team_a,a0                           	; 2335a
 	lea.l	team_b,a1                           	; 23360
 
 ; D0 = state for team A0, D1 = state for team A1
 teams_set_states_2:
-	movea.l	0(a0),a5                            	; 23366
+	movea.l	tm_players(a0),a5                   	; 23366
 	move.w	#$a,d6                              	; 2336a
 
 loc_2336e:
-	tst.w	$c(a5)                              	; 2336e
+	tst.w	pl_state(a5)                        	; 2336e
 	beq.w	loc_23380                           	; 23372
-	move.w	d0,$c(a5)                           	; 23376
-	move.w	#$ffff,$12(a5)                      	; 2337a
+	move.w	d0,pl_state(a5)                     	; 23376
+	move.w	#$ffff,pl_half_heading(a5)          	; 2337a
 
 loc_23380:
-	adda.l	#$172,a5                            	; 23380
+	adda.l	#pl_sizeof,a5                       	; 23380
 	dbra	d6,loc_2336e                        	; 23386
-	movea.l	0(a1),a5                            	; 2338a
+	movea.l	tm_players(a1),a5                   	; 2338a
 	move.w	#$a,d6                              	; 2338e
 
 loc_23392:
-	tst.w	$c(a5)                              	; 23392
+	tst.w	pl_state(a5)                        	; 23392
 	beq.w	loc_233a4                           	; 23396
-	move.w	d1,$c(a5)                           	; 2339a
-	move.w	#$ffff,$12(a5)                      	; 2339e
+	move.w	d1,pl_state(a5)                     	; 2339a
+	move.w	#$ffff,pl_half_heading(a5)          	; 2339e
 
 loc_233a4:
-	adda.l	#$172,a5                            	; 233a4
+	adda.l	#pl_sizeof,a5                       	; 233a4
 	dbra	d6,loc_23392                        	; 233aa
 	rts	                                    	; 233ae
 
+; Z set when nobody on the pitch has any speed
 anyone_moving:
 	movea.l	team_a,a2                           	; 233b0
 	move.w	#$15,d6                             	; 233b6
 
 loc_233ba:
-	tst.w	$c(a2)                              	; 233ba
+	tst.w	pl_state(a2)                        	; 233ba
 	beq.w	loc_233c6                           	; 233be
-	tst.w	$a(a2)                              	; 233c2
+	tst.w	pl_speed(a2)                        	; 233c2
 
 loc_233c6:
-	adda.l	#$172,a2                            	; 233c6
+	adda.l	#pl_sizeof,a2                       	; 233c6
 	dbne	d6,loc_233ba                        	; 233cc
 	rts	                                    	; 233d0
 
+; Both teams for this half: side, joystick, formation. For practice removes the players who are not needed
 halves_setup:
 	move.w	ends_swapped,d1                     	; 233d2
 	eori.w	#$1,d1                              	; 233d8
@@ -151,26 +157,27 @@ loc_23418:
 	beq.w	loc_23468                           	; 2341e
 	movea.l	team_a,a5                           	; 23422
 	move.w	#$9,d0                              	; 23428
-	adda.l	#$172,a5                            	; 2342c
+	adda.l	#pl_sizeof,a5                       	; 2342c
 
 loc_23432:
-	clr.w	$c(a5)                              	; 23432
-	adda.l	#$172,a5                            	; 23436
+	clr.w	pl_state(a5)                        	; 23432
+	adda.l	#pl_sizeof,a5                       	; 23436
 	dbra	d0,loc_23432                        	; 2343c
 	movea.l	team_b,a5                           	; 23440
-	clr.w	$c(a5)                              	; 23446
-	adda.l	#$172,a5                            	; 2344a
-	adda.l	#$172,a5                            	; 23450
+	clr.w	pl_state(a5)                        	; 23446
+	adda.l	#pl_sizeof,a5                       	; 2344a
+	adda.l	#pl_sizeof,a5                       	; 23450
 	move.w	#$8,d0                              	; 23456
 
 loc_2345a:
-	clr.w	$c(a5)                              	; 2345a
-	adda.l	#$172,a5                            	; 2345e
+	clr.w	pl_state(a5)                        	; 2345a
+	adda.l	#pl_sizeof,a5                       	; 2345e
 	dbra	d0,loc_2345a                        	; 23464
 
 loc_23468:
 	rts	                                    	; 23468
 
+; Start of a half: the ball, the camera, the walk-on, the clock. Practice penalties go their own way
 match_setup:
 	tst.w	practice_penalties                  	; 2346a
 	bne.w	loc_23518                           	; 23470
@@ -181,7 +188,7 @@ match_setup:
 	lea.l	camera_point,a2                     	; 23492
 	move.l	a2,camera_target                    	; 23498
 	jsr	halves_setup(pc)                    	; 2349e
-	move.w	#$a,match_phase                     	; 234a2
+	move.w	#$a,match_phase                     	; 234a2  phase 10: phase_walk_on
 	clr.w	match_over                          	; 234aa
 	clr.w	second_half                         	; 234b0
 	tst.l	match_clock                         	; 234b6
@@ -194,15 +201,16 @@ loc_234c8:
 	move.w	#$15,d7                             	; 234d4
 
 loc_234d8:
-	cmpi.w	#$2,$9e(a4)                         	; 234d8
+	cmpi.w	#$2,pl_cards(a4)                    	; 234d8
 	blt.w	loc_234e8                           	; 234de
 	jsr	player_remove                       	; 234e2
 
 loc_234e8:
-	adda.l	#$172,a4                            	; 234e8
+	adda.l	#pl_sizeof,a4                       	; 234e8
 	dbra	d7,loc_234d8                        	; 234ee
 	rts	                                    	; 234f2
 
+; Prints (XOR) the number of the penalty
 practice_round_draw:
 	move.w	#$28,print_x                        	; 234f4
 	move.w	#$be,print_y                        	; 234fc
@@ -216,6 +224,7 @@ loc_23518:
 	jsr	practice_penalty_next               	; 23524
 	rts	                                    	; 2352a
 
+; Next penalty: puts the keeper, the player and the ball in place
 practice_penalty_next:
 	addi.w	#$1,practice_round                  	; 2352c
 	jsr	practice_round_draw(pc)             	; 23534
@@ -223,18 +232,18 @@ practice_penalty_next:
 	clr.w	second_half                         	; 2353e
 	clr.w	practice_scored                     	; 23544
 	movea.l	team_b,a5                           	; 2354a
-	adda.l	#$172,a5                            	; 23550
-	move.w	#$1c8,0(a5)                         	; 23556
-	move.w	#$f0,$4(a5)                         	; 2355c
-	clr.w	$10(a5)                             	; 23562
-	clr.w	$a(a5)                              	; 23566
+	adda.l	#pl_sizeof,a5                       	; 23550
+	move.w	#$1c8,pl_x(a5)                      	; 23556
+	move.w	#$f0,pl_y(a5)                       	; 2355c
+	clr.w	pl_frame(a5)                        	; 23562
+	clr.w	pl_speed(a5)                        	; 23566
 	movea.l	team_a,a4                           	; 2356a
-	move.w	#$1c8,0(a4)                         	; 23570
-	move.w	#$20,$4(a4)                         	; 23576
-	move.w	#$2b,$c(a4)                         	; 2357c
-	clr.w	$a4(a4)                             	; 23582
-	clr.w	$10(a4)                             	; 23586
-	clr.w	$a(a4)                              	; 2358a
+	move.w	#$1c8,pl_x(a4)                      	; 23570
+	move.w	#$20,pl_y(a4)                       	; 23576
+	move.w	#$2b,pl_state(a4)                   	; 2357c  state 43: player_leave_area
+	clr.w	pl_action(a4)                       	; 23582
+	clr.w	pl_frame(a4)                        	; 23586
+	clr.w	pl_speed(a4)                        	; 2358a
 	move.l	a5,fouled_player                    	; 2358e
 	move.w	#$1c8,ball_x                        	; 23594
 	move.w	#$8c,ball_y                         	; 2359c
@@ -245,20 +254,20 @@ practice_penalty_next:
 	jsr	ball_draw                           	; 235bc
 	clr.w	ball_out_state                      	; 235c2
 	lea.l	team_a,a0                           	; 235c8
-	tst.l	$12(a0)                             	; 235ce
+	tst.l	tm_joystick(a0)                     	; 235ce
 	beq.w	loc_235de                           	; 235d2
-	move.l	team_a,$16(a0)                      	; 235d6
+	move.l	team_a,tm_controlled(a0)            	; 235d6
 
 loc_235de:
-	tst.w	$8(a0)                              	; 235de
+	tst.w	tm_end(a0)                          	; 235de
 	beq.w	loc_235fa                           	; 235e2
-	move.w	#$480,$4(a5)                        	; 235e6
-	move.w	#$550,$4(a4)                        	; 235ec
+	move.w	#$480,pl_y(a5)                      	; 235e6
+	move.w	#$550,pl_y(a4)                      	; 235ec
 	move.w	#$4e4,ball_y                        	; 235f2
 
 loc_235fa:
-	move.w	#$29,$c(a5)                         	; 235fa
-	move.w	#$20,match_phase                    	; 23600
+	move.w	#$29,pl_state(a5)                   	; 235fa  state 41: player_penalty_wait
+	move.w	#$20,match_phase                    	; 23600  phase 32: phase_penalty_ready
 	move.l	#$1c80000,camera_point              	; 23608
 	move.l	#$500000,camera_point_y             	; 23612
 	cmpi.w	#$2b8,ball_y                        	; 2361c
@@ -270,6 +279,7 @@ loc_23632:
 	move.l	a2,camera_target                    	; 23638
 	lea.l	message_buffer,a3                   	; 2363e
 	move.w	#$400,print_style                   	; 23644
+		; text 2: PRACTICE PENALTIES
 	movea.w	#$2,a4                              	; 2364c
 	jsr	get_text                            	; 23650
 	jsr	print_string                        	; 23656
@@ -280,22 +290,25 @@ loc_23632:
 	move.w	#$64,phase_timer                    	; 23674
 	rts	                                    	; 2367c
 
+; The clock has run out: whistle, message, and phase 12
 half_over:
 	tst.w	time_is_up                          	; 2367e
 	bne.w	loc_236e8                           	; 23684
 	jsr	sound_final_whistle                 	; 23688
 	move.w	#$1,time_is_up                      	; 2368e
-	move.w	#$4,d0                              	; 23696
-	move.w	#$4,d1                              	; 2369a
+	move.w	#$4,d0                              	; 23696  team A: state 4: player_walk_off
+	move.w	#$4,d1                              	; 2369a  team B: state 4: player_walk_off
 	jsr	teams_set_states(pc)                	; 2369e
-	move.w	#$c,match_phase                     	; 236a2
+	move.w	#$c,match_phase                     	; 236a2  phase 12: phase_final_whistle
 	clr.w	clock_running                       	; 236aa
 	move.w	#$64,phase_timer                    	; 236b0
+		; text 26: HALF TIME
 	movea.w	#$1a,a4                             	; 236b8
 	jsr	get_text                            	; 236bc
 	movea.l	a4,a2                               	; 236c2
 	tst.w	second_half                         	; 236c4
 	beq.w	loc_236da                           	; 236ca
+		; text 25: FULL TIME
 	movea.w	#$19,a4                             	; 236ce
 	jsr	get_text                            	; 236d2
 	movea.l	a4,a2                               	; 236d8
@@ -307,10 +320,11 @@ loc_236da:
 loc_236e8:
 	rts	                                    	; 236e8
 
+; Phase 0. Play goes on. Looks for a foul, the ball out, or a goal, and starts the phase for it
 phase_play:
 	tst.w	foul_flag                           	; 236ea
 	beq.w	loc_23702                           	; 236f0
-	move.w	#$14,match_phase                    	; 236f4
+	move.w	#$14,match_phase                    	; 236f4  phase 20: phase_judge_foul
 	jmp	loc_23d60                           	; 236fc
 
 loc_23702:
@@ -322,11 +336,11 @@ loc_23702:
 	beq.w	loc_2374c                           	; 23720
 	cmpi.w	#$3,ball_out_state                  	; 23724
 	beq.w	loc_2373e                           	; 2372c
-	move.w	#$17,match_phase                    	; 23730
+	move.w	#$17,match_phase                    	; 23730  phase 23: phase_goal_b
 	jmp	loc_23d60                           	; 23738
 
 loc_2373e:
-	move.w	#$16,match_phase                    	; 2373e
+	move.w	#$16,match_phase                    	; 2373e  phase 22: phase_goal_a
 	jmp	loc_23d60                           	; 23746
 
 loc_2374c:
@@ -334,12 +348,13 @@ loc_2374c:
 	rts	                                    	; 23752
 
 loc_23754:
-	move.w	#$15,match_phase                    	; 23754
+	move.w	#$15,match_phase                    	; 23754  phase 21: phase_give_throw_in
 	jmp	loc_23d60                           	; 2375c
 
 loc_23762:
 	rts	                                    	; 23762
 
+; Over the goal line: the side that touched it last decides
 goal_kick_or_corner:
 	movea.l	last_team,a0                        	; 23764
 	movea.l	other_team,a1                       	; 2376a
@@ -349,7 +364,7 @@ goal_kick_or_corner:
 	bne.w	loc_237c2                           	; 23780
 	tst.l	last_team                           	; 23784
 	beq.w	loc_237b2                           	; 2378a
-	tst.w	$8(a0)                              	; 2378e
+	tst.w	tm_end(a0)                          	; 2378e
 	beq.w	loc_237a4                           	; 23792
 	tst.w	ball_out_y                          	; 23796
 	ble.w	loc_237b4                           	; 2379c
@@ -364,14 +379,14 @@ loc_237b2:
 	rts	                                    	; 237b2
 
 loc_237b4:
-	move.w	#$18,match_phase                    	; 237b4
+	move.w	#$18,match_phase                    	; 237b4  phase 24: phase_give_goal_kick
 	jmp	loc_23d60                           	; 237bc
 
 loc_237c2:
-	move.w	#$19,match_phase                    	; 237c2
+	move.w	#$19,match_phase                    	; 237c2  phase 25: phase_give_corner
 	jmp	loc_23d60                           	; 237ca
 
-; the offender's running total goes up; if a random number below the referee's limit is less, it is a card, the second one red
+; Phase 20. The offender's running total goes up; if a random number below the referee's limit is less, it is a card, the second one red. A team that has lost five players gets no more red cards
 phase_judge_foul:
 	jsr	random                              	; 237d0
 	move.w	rnd_seed,d0                         	; 237d6
@@ -387,72 +402,73 @@ phase_judge_foul:
 	andi.l	#$ffff,d0                           	; 2380a
 	divu.w	referee_limit,d0                    	; 23810
 	swap	d0                                  	; 23816
-	addi.w	#$1,$9c(a4)                         	; 23818
-	cmp.w	$9c(a4),d0                          	; 2381e
+	addi.w	#$1,pl_fouls(a4)                    	; 23818
+	cmp.w	pl_fouls(a4),d0                     	; 2381e
 	bge.w	loc_238c2                           	; 23822
-	addi.w	#$1,$9e(a4)                         	; 23826
+	addi.w	#$1,pl_cards(a4)                    	; 23826
 	cmpi.w	#$c8,referee_after_card             	; 2382c
 	bge.w	loc_2384c                           	; 23834
-	cmpi.w	#$1,$9e(a4)                         	; 23838
+	cmpi.w	#$1,pl_cards(a4)                    	; 23838
 	beq.w	loc_238ac                           	; 2383e
-	cmpi.w	#$2,$9e(a4)                         	; 23842
+	cmpi.w	#$2,pl_cards(a4)                    	; 23842
 	bne.w	loc_238c2                           	; 23848
 
 loc_2384c:
 	lea.l	team_b,a1                           	; 2384c
-	move.l	0(a1),d0                            	; 23852
+	move.l	tm_players(a1),d0                   	; 23852
 	cmp.l	a4,d0                               	; 23856
 	blt.w	loc_23862                           	; 23858
 	lea.l	team_a,a1                           	; 2385c
 
 loc_23862:
-	movea.l	0(a1),a3                            	; 23862
+	movea.l	tm_players(a1),a3                   	; 23862
 	moveq	#0,d0                               	; 23866
 	moveq	#10,d1                              	; 23868
 
 loc_2386a:
-	tst.w	$c(a3)                              	; 2386a
+	tst.w	pl_state(a3)                        	; 2386a
 	bne.w	loc_23874                           	; 2386e
 	addq.w	#$1,d0                              	; 23872
 
 loc_23874:
-	adda.l	#$172,a3                            	; 23874
+	adda.l	#pl_sizeof,a3                       	; 23874
 	dbra	d1,loc_2386a                        	; 2387a
 	cmpi.w	#$5,d0                              	; 2387e
 	blt.w	loc_2389a                           	; 23882
-	cmpi.w	#$1,$9e(a4)                         	; 23886
+	cmpi.w	#$1,pl_cards(a4)                    	; 23886
 	bne.w	loc_238cc                           	; 2388c
-	move.w	#$3,$9e(a4)                         	; 23890
+	move.w	#$3,pl_cards(a4)                    	; 23890
 	bra.w	loc_238ac                           	; 23896
 
 loc_2389a:
-	move.w	#$2,$9e(a4)                         	; 2389a
-	move.w	#$f,match_phase                     	; 238a0
+	move.w	#$2,pl_cards(a4)                    	; 2389a
+	move.w	#$f,match_phase                     	; 238a0  phase 15: phase_red_card
 	bra.w	loc_238de                           	; 238a8
 
 loc_238ac:
 	move.w	referee_after_card,d0               	; 238ac
-	add.w	d0,$9c(a4)                          	; 238b2
-	move.w	#$10,match_phase                    	; 238b6
+	add.w	d0,pl_fouls(a4)                     	; 238b2
+	move.w	#$10,match_phase                    	; 238b6  phase 16: phase_yellow_card
 	bra.w	loc_238de                           	; 238be
 
 loc_238c2:
 	move.w	referee_after_letoff,d0             	; 238c2
-	add.w	d0,$9c(a4)                          	; 238c8
+	add.w	d0,pl_fouls(a4)                     	; 238c8
 
 loc_238cc:
 	move.l	fouled_player,camera_target         	; 238cc
-	move.w	#$6,match_phase                     	; 238d6
+	move.w	#$6,match_phase                     	; 238d6  phase 6: phase_foul
 
 loc_238de:
 	move.l	match_clock,stopped_at              	; 238de
 	move.w	#$400,print_style                   	; 238e8
 	lea.l	message_buffer,a3                   	; 238f0
+		; text 22: FOUL BY
 	movea.w	#$16,a4                             	; 238f6
 	jsr	get_text                            	; 238fa
 	jsr	print_string                        	; 23900
 	movea.l	fouling_player,a4                   	; 23906
-	adda.l	#$36,a4                             	; 2390c
+	adda.l	#pl_name,a4                         	; 2390c
 	jsr	print_string                        	; 23912
 	move.b	#$0,(a3)                            	; 23918
 	lea.l	message_buffer,a3                   	; 2391c
@@ -468,23 +484,25 @@ loc_238de:
 loc_23952:
 	rts	                                    	; 23952
 
+; Phase 22. Goal for team A: score, message, celebration, kick-off to B
 phase_goal_a:
 	addi.w	#$1,score_a                         	; 23954
 	tst.w	practice_mode                       	; 2395c
 	bne.w	loc_239e2                           	; 23962
 	move.w	#$1,kick_off_team                   	; 23966
-	move.w	#$2,d1                              	; 2396e
-	move.w	#$3,d0                              	; 23972
+	move.w	#$2,d1                              	; 2396e  team B: state 2: player_our_kick_off
+	move.w	#$3,d0                              	; 23972  team A: state 3: player_their_kick_off
 	jsr	teams_set_states(pc)                	; 23976
 	move.w	#$96,phase_timer                    	; 2397a
-	move.w	#$1e,match_phase                    	; 23982
+	move.w	#$1e,match_phase                    	; 23982  phase 30: phase_show_scorer
 	lea.l	message_buffer,a3                   	; 2398a
 	move.w	#$400,print_style                   	; 23990
+		; text 53: GOAL! -
 	movea.w	#$35,a4                             	; 23998
 	jsr	get_text                            	; 2399c
 	jsr	print_string                        	; 239a2
 	lea.l	team_a,a0                           	; 239a8
-	lea.l	$2a(a0),a4                          	; 239ae
+	lea.l	tm_name(a0),a4                      	; 239ae
 	jsr	print_string                        	; 239b2
 	move.b	#$0,(a3)                            	; 239b8
 	lea.l	message_buffer,a3                   	; 239bc
@@ -497,28 +515,30 @@ phase_goal_a:
 
 loc_239e2:
 	move.w	#$0,kick_off_team                   	; 239e2
-	move.w	#$2,d0                              	; 239ea
-	move.w	#$3,d1                              	; 239ee
+	move.w	#$2,d0                              	; 239ea  team A: state 2: player_our_kick_off
+	move.w	#$3,d1                              	; 239ee  team B: state 3: player_their_kick_off
 	jsr	teams_set_states(pc)                	; 239f2
 	move.w	#$12c,phase_timer                   	; 239f6
-	move.w	#$9,match_phase                     	; 239fe
+	move.w	#$9,match_phase                     	; 239fe  phase 9: phase_goal_scored
 	rts	                                    	; 23a06
 
+; Phase 23. Goal for team B
 phase_goal_b:
 	addi.w	#$1,score_b                         	; 23a08
 	move.w	#$0,kick_off_team                   	; 23a10
-	move.w	#$2,d0                              	; 23a18
-	move.w	#$3,d1                              	; 23a1c
+	move.w	#$2,d0                              	; 23a18  team A: state 2: player_our_kick_off
+	move.w	#$3,d1                              	; 23a1c  team B: state 3: player_their_kick_off
 	jsr	teams_set_states(pc)                	; 23a20
 	move.w	#$96,phase_timer                    	; 23a24
-	move.w	#$1e,match_phase                    	; 23a2c
+	move.w	#$1e,match_phase                    	; 23a2c  phase 30: phase_show_scorer
 	lea.l	message_buffer,a3                   	; 23a34
 	move.w	#$400,print_style                   	; 23a3a
+		; text 53: GOAL! -
 	movea.w	#$35,a4                             	; 23a42
 	jsr	get_text                            	; 23a46
 	jsr	print_string                        	; 23a4c
 	lea.l	team_b,a0                           	; 23a52
-	lea.l	$2a(a0),a4                          	; 23a58
+	lea.l	tm_name(a0),a4                      	; 23a58
 	jsr	print_string                        	; 23a5c
 	move.b	#$0,(a3)                            	; 23a62
 	lea.l	message_buffer,a3                   	; 23a66
@@ -529,9 +549,10 @@ phase_goal_b:
 	bge.w	celebrate_goal                      	; 23a86
 	rts	                                    	; 23a8a
 
+; The scorer A2 celebrates: state 35, whistle and crowd
 celebrate_goal:
-	move.w	#$23,$c(a2)                         	; 23a8c
-	clr.w	$10(a2)                             	; 23a92
+	move.w	#$23,pl_state(a2)                   	; 23a8c  state 35: player_celebrate_jump
+	clr.w	pl_frame(a2)                        	; 23a92
 	lea.l	script_final_whistle,a2             	; 23a96
 	jsr	sound_whistle_a2                    	; 23a9c
 	tst.w	crowd_off                           	; 23aa2
@@ -542,6 +563,7 @@ celebrate_goal:
 loc_23ab8:
 	rts	                                    	; 23ab8
 
+; Phase 21. Whistle, message, and the nearest player of the other side goes to fetch the ball
 phase_give_throw_in:
 	jsr	sound_whistle                       	; 23aba
 	cmpi.w	#$10,ball_out_y                     	; 23ac0
@@ -553,6 +575,7 @@ loc_23ad4:
 	ble.w	loc_23ae8                           	; 23adc
 	move.w	#$560,ball_out_y                    	; 23ae0
 
+; text 55: THROW IN
 loc_23ae8:
 	movea.w	#$37,a4                             	; 23ae8
 	jsr	get_text                            	; 23aec
@@ -562,145 +585,149 @@ loc_23ae8:
 	movea.l	other_team,a0                       	; 23b02
 	tst.l	other_team                          	; 23b08
 	beq.w	loc_23bce                           	; 23b0e
-	movea.l	0(a0),a5                            	; 23b12
+	movea.l	tm_players(a0),a5                   	; 23b12
 	move.w	#$a,d6                              	; 23b16
 
 loc_23b1a:
-	tst.w	$c(a5)                              	; 23b1a
+	tst.w	pl_state(a5)                        	; 23b1a
 	beq.w	loc_23b62                           	; 23b1e
-	cmpa.l	$a(a0),a5                           	; 23b22
+	cmpa.l	tm_nearest(a0),a5                   	; 23b22
 	bne.w	loc_23b3c                           	; 23b26
-	move.w	#$9,$c(a5)                          	; 23b2a
+	move.w	#$9,pl_state(a5)                    	; 23b2a  state 9: player_fetch_throw_in
 	move.l	a5,throw_in_player                  	; 23b30
 	jmp	loc_23b62                           	; 23b36
 
 loc_23b3c:
-	cmpi.l	#$1fa40,$16(a5)                     	; 23b3c
+	cmpi.l	#$1fa40,pl_ball_distance(a5)        	; 23b3c
 	blt.w	loc_23b50                           	; 23b44
-	cmpa.l	$e(a0),a5                           	; 23b48
+	cmpa.l	tm_second_nearest(a0),a5            	; 23b48
 	bne.w	loc_23b5c                           	; 23b4c
 
 loc_23b50:
-	move.w	#$7,$c(a5)                          	; 23b50
+	move.w	#$7,pl_state(a5)                    	; 23b50  state 7: player_our_throw_near
 	jmp	loc_23b62                           	; 23b56
 
 loc_23b5c:
-	move.w	#$5,$c(a5)                          	; 23b5c
+	move.w	#$5,pl_state(a5)                    	; 23b5c  state 5: player_our_throw_far
 
 loc_23b62:
-	adda.l	#$172,a5                            	; 23b62
+	adda.l	#pl_sizeof,a5                       	; 23b62
 	dbra	d6,loc_23b1a                        	; 23b68
 	tst.w	practice_mode                       	; 23b6c
 	bne.w	loc_23bce                           	; 23b72
 	movea.l	last_team,a1                        	; 23b76
 	tst.l	last_team                           	; 23b7c
 	beq.w	loc_23bce                           	; 23b82
-	movea.l	0(a1),a5                            	; 23b86
+	movea.l	tm_players(a1),a5                   	; 23b86
 	move.w	#$a,d6                              	; 23b8a
 
 loc_23b8e:
-	tst.w	$c(a5)                              	; 23b8e
+	tst.w	pl_state(a5)                        	; 23b8e
 	beq.w	loc_23bc4                           	; 23b92
-	cmpi.l	#$1fa40,$16(a5)                     	; 23b96
+	cmpi.l	#$1fa40,pl_ball_distance(a5)        	; 23b96
 	blt.w	loc_23bb2                           	; 23b9e
-	cmpa.l	$a(a1),a5                           	; 23ba2
+	cmpa.l	tm_nearest(a1),a5                   	; 23ba2
 	beq.w	loc_23bb2                           	; 23ba6
-	cmpa.l	$e(a1),a5                           	; 23baa
+	cmpa.l	tm_second_nearest(a1),a5            	; 23baa
 	bne.w	loc_23bbe                           	; 23bae
 
 loc_23bb2:
-	move.w	#$8,$c(a5)                          	; 23bb2
+	move.w	#$8,pl_state(a5)                    	; 23bb2  state 8: player_their_throw_near
 	jmp	loc_23bc4                           	; 23bb8
 
 loc_23bbe:
-	move.w	#$6,$c(a5)                          	; 23bbe
+	move.w	#$6,pl_state(a5)                    	; 23bbe  state 6: player_their_throw_far
 
 loc_23bc4:
-	adda.l	#$172,a5                            	; 23bc4
+	adda.l	#pl_sizeof,a5                       	; 23bc4
 	dbra	d6,loc_23b8e                        	; 23bca
 
 loc_23bce:
-	move.w	#$3,match_phase                     	; 23bce
+	move.w	#$3,match_phase                     	; 23bce  phase 3: phase_throw_in
 	move.w	#$190,phase_timer                   	; 23bd6
 	rts	                                    	; 23bde
 
+; Phase 24. Whistle, message, everybody to his goal-kick place
 phase_give_goal_kick:
 	jsr	sound_whistle                       	; 23be0
+		; text 23: GOAL KICK
 	movea.w	#$17,a4                             	; 23be6
 	jsr	get_text                            	; 23bea
 	movea.l	a4,a2                               	; 23bf0
 	move.l	a2,new_message                      	; 23bf2
 	move.w	#$15e,message_timer                 	; 23bf8
-	move.w	#$11,d0                             	; 23c00
-	move.w	#$10,d1                             	; 23c04
+	move.w	#$11,d0                             	; 23c00  team A0: state 17: player_their_goal_kick
+	move.w	#$10,d1                             	; 23c04  team A1: state 16: player_our_goal_kick
 	jsr	teams_set_states_2(pc)              	; 23c08
-	move.w	#$5,match_phase                     	; 23c0c
+	move.w	#$5,match_phase                     	; 23c0c  phase 5: phase_goal_kick
 	clr.l	last_player                         	; 23c14
 	rts	                                    	; 23c1a
 
+; Phase 25. Whistle, message, and the nearest player goes to the corner
 phase_give_corner:
 	jsr	sound_whistle                       	; 23c1c
+		; text 54: CORNER KICK
 	movea.w	#$36,a4                             	; 23c22
 	jsr	get_text                            	; 23c26
 	movea.l	a4,a2                               	; 23c2c
 	move.l	a2,new_message                      	; 23c2e
 	move.w	#$15e,message_timer                 	; 23c34
-	movea.l	0(a1),a5                            	; 23c3c
+	movea.l	tm_players(a1),a5                   	; 23c3c
 	move.w	#$a,d6                              	; 23c40
 
 loc_23c44:
-	tst.w	$c(a5)                              	; 23c44
+	tst.w	pl_state(a5)                        	; 23c44
 	beq.w	loc_23ca6                           	; 23c48
-	cmpa.l	$a(a1),a5                           	; 23c4c
+	cmpa.l	tm_nearest(a1),a5                   	; 23c4c
 	bne.w	loc_23ca0                           	; 23c50
-	move.w	#$17,$c(a5)                         	; 23c54
+	move.w	#$17,pl_state(a5)                   	; 23c54  state 23: player_corner_run
 	clr.l	last_player                         	; 23c5a
 	move.l	a5,corner_player                    	; 23c60
 	cmpi.w	#$1c8,ball_out_x                    	; 23c66
 	blt.w	loc_23c7c                           	; 23c6e
-	move.w	#$3bc,$88(a5)                       	; 23c72
+	move.w	#$3bc,pl_target_x(a5)               	; 23c72
 	bra.w	loc_23c82                           	; 23c78
 
 loc_23c7c:
-	move.w	#$ffd4,$88(a5)                      	; 23c7c
+	move.w	#$ffd4,pl_target_x(a5)              	; 23c7c
 
 loc_23c82:
 	tst.w	ball_out_y                          	; 23c82
 	bgt.w	loc_23c96                           	; 23c88
-	move.w	#$ffd4,$98(a5)                      	; 23c8c
+	move.w	#$ffd4,pl_target_y(a5)              	; 23c8c
 	bra.w	loc_23c9c                           	; 23c92
 
 loc_23c96:
-	move.w	#$59c,$98(a5)                       	; 23c96
+	move.w	#$59c,pl_target_y(a5)               	; 23c96
 
 loc_23c9c:
 	bra.w	loc_23ca6                           	; 23c9c
 
 loc_23ca0:
-	move.w	#$15,$c(a5)                         	; 23ca0
+	move.w	#$15,pl_state(a5)                   	; 23ca0  state 21: player_our_corner
 
 loc_23ca6:
-	adda.l	#$172,a5                            	; 23ca6
+	adda.l	#pl_sizeof,a5                       	; 23ca6
 	dbra	d6,loc_23c44                        	; 23cac
 	tst.w	practice_mode                       	; 23cb0
 	bne.w	loc_23cda                           	; 23cb6
-	movea.l	0(a0),a5                            	; 23cba
+	movea.l	tm_players(a0),a5                   	; 23cba
 	move.w	#$a,d6                              	; 23cbe
 
 loc_23cc2:
-	tst.w	$c(a5)                              	; 23cc2
+	tst.w	pl_state(a5)                        	; 23cc2
 	beq.w	loc_23cd0                           	; 23cc6
-	move.w	#$16,$c(a5)                         	; 23cca
+	move.w	#$16,pl_state(a5)                   	; 23cca  state 22: player_their_corner
 
 loc_23cd0:
-	adda.l	#$172,a5                            	; 23cd0
+	adda.l	#pl_sizeof,a5                       	; 23cd0
 	dbra	d6,loc_23cc2                        	; 23cd6
 
 loc_23cda:
-	move.w	#$4,match_phase                     	; 23cda
+	move.w	#$4,match_phase                     	; 23cda  phase 4: phase_corner
 	rts	                                    	; 23ce2
 
-; match clock, then a jump through rule_table on the current phase
+; Match clock, which stands still after a foul, then a jump through rule_table on the current phase
 rules_update:
 	tst.w	clock_running                       	; 23ce4
 	beq.w	loc_23cf8                           	; 23cea
@@ -724,6 +751,7 @@ loc_23d38:
 	move.l	match_end_time,match_clock          	; 23d38
 	bra.w	loc_23d60                           	; 23d42
 
+; text 24: INJURY TIME
 loc_23d46:
 	movea.w	#$18,a4                             	; 23d46
 	jsr	get_text                            	; 23d4a
@@ -744,7 +772,7 @@ loc_23d60:
 	movea.l	(a2,d0.w),a2                        	; 23d7c
 	jmp	(a2)                                	; 23d80
 
-; 36 phase handlers, indexed by the current match phase
+; 37 phase handlers, indexed by the current match phase
 rule_table:
 	dc.l	phase_play                          	; 23d82
 	dc.l	phase_wait_still                    	; 23d86
@@ -784,26 +812,29 @@ rule_table:
 	dc.l	phase_penalty_result                	; 23e0e
 	dc.l	phase_wait_kick_off                 	; 23e12
 
+; Nothing
 phase_unused:
 	rts	                                    	; 23e16
 
+; Phase 1. Before a kick-off: until everybody stands still
 phase_wait_still:
 	jsr	anyone_moving(pc)                   	; 23e18
 	bne.w	loc_23e36                           	; 23e1c
-	move.w	#$2,match_phase                     	; 23e20
+	move.w	#$2,match_phase                     	; 23e20  phase 2: phase_kick_off
 	move.w	#$f,phase_timer                     	; 23e28
 	clr.l	last_player                         	; 23e30
 
 loc_23e36:
 	rts	                                    	; 23e36
 
+; Phase 2. 15 frames later: the nearest player of the side kicks off
 phase_kick_off:
 	subi.w	#$1,phase_timer                     	; 23e38
 	bgt.w	loc_23e92                           	; 23e40
-	move.w	#$1,d0                              	; 23e44
-	move.w	#$3,d1                              	; 23e48
+	move.w	#$1,d0                              	; 23e44  team A: state 1: player_play
+	move.w	#$3,d1                              	; 23e48  team B: state 3: player_their_kick_off
 	jsr	teams_set_states(pc)                	; 23e4c
-	move.w	#$24,match_phase                    	; 23e50
+	move.w	#$24,match_phase                    	; 23e50  phase 36: phase_wait_kick_off
 	lea.l	ball_x,a2                           	; 23e58
 	move.l	a2,camera_target                    	; 23e5e
 	lea.l	team_a,a2                           	; 23e64
@@ -812,25 +843,27 @@ phase_kick_off:
 	lea.l	team_b,a2                           	; 23e74
 
 loc_23e7a:
-	movea.l	$a(a2),a5                           	; 23e7a
-	move.w	#$1f,$c(a5)                         	; 23e7e
+	movea.l	tm_nearest(a2),a5                   	; 23e7a
+	move.w	#$1f,pl_state(a5)                   	; 23e7e  state 31: player_kick_off
 	move.w	#$1,clock_running                   	; 23e84
 	jsr	sound_whistle                       	; 23e8c
 
 loc_23e92:
 	rts	                                    	; 23e92
 
+; Phase 36. New: the side that does not kick off stays back until the ball has been touched
 phase_wait_kick_off:
 	tst.l	last_player                         	; 23e94
 	beq.w	loc_23eb0                           	; 23e9a
-	move.w	#$1,d0                              	; 23e9e
-	move.w	#$1,d1                              	; 23ea2
+	move.w	#$1,d0                              	; 23e9e  team A: state 1: player_play
+	move.w	#$1,d1                              	; 23ea2  team B: state 1: player_play
 	jsr	teams_set_states(pc)                	; 23ea6
 	clr.w	match_phase                         	; 23eaa
 
 loc_23eb0:
 	rts	                                    	; 23eb0
 
+; Phase 3. Until the ball is in play again or 8 seconds are over, then everybody to state 1
 phase_throw_in:
 	subq.w	#$1,phase_timer                     	; 23eb2
 	blt.w	loc_23ec6                           	; 23eb8
@@ -839,50 +872,53 @@ phase_throw_in:
 
 loc_23ec6:
 	movea.l	throw_in_player,a2                  	; 23ec6
-	move.w	$c(a2),d2                           	; 23ecc
-	move.w	#$1,d0                              	; 23ed0
-	move.w	#$1,d1                              	; 23ed4
+	move.w	pl_state(a2),d2                     	; 23ecc
+	move.w	#$1,d0                              	; 23ed0  team A: state 1: player_play
+	move.w	#$1,d1                              	; 23ed4  team B: state 1: player_play
 	jsr	teams_set_states(pc)                	; 23ed8
-	move.w	d2,$c(a2)                           	; 23edc
-	move.w	#$0,match_phase                     	; 23ee0
+	move.w	d2,pl_state(a2)                     	; 23edc
+	move.w	#$0,match_phase                     	; 23ee0  phase 0: phase_play
 
 loc_23ee8:
 	rts	                                    	; 23ee8
 
+; Phase 4. Until the corner has been taken
 phase_corner:
 	movea.l	corner_player,a2                    	; 23eea
 	cmpa.l	last_player,a2                      	; 23ef0
 	bne.w	loc_23f0e                           	; 23ef6
-	move.w	#$1,d0                              	; 23efa
-	move.w	#$1,d1                              	; 23efe
+	move.w	#$1,d0                              	; 23efa  team A: state 1: player_play
+	move.w	#$1,d1                              	; 23efe  team B: state 1: player_play
 	jsr	teams_set_states(pc)                	; 23f02
-	move.w	#$0,match_phase                     	; 23f06
+	move.w	#$0,match_phase                     	; 23f06  phase 0: phase_play
 
 loc_23f0e:
 	rts	                                    	; 23f0e
 
+; Phase 5. Until somebody has touched the ball
 phase_goal_kick:
 	tst.l	last_player                         	; 23f10
 	beq.w	loc_23f2e                           	; 23f16
-	move.w	#$1,d0                              	; 23f1a
-	move.w	#$1,d1                              	; 23f1e
+	move.w	#$1,d0                              	; 23f1a  team A: state 1: player_play
+	move.w	#$1,d1                              	; 23f1e  team B: state 1: player_play
 	jsr	teams_set_states(pc)                	; 23f22
-	move.w	#$0,match_phase                     	; 23f26
+	move.w	#$0,match_phase                     	; 23f26  phase 0: phase_play
 
 loc_23f2e:
 	rts	                                    	; 23f2e
 
+; Phase 6. The offender has been shown long enough: puts the ball down and sends everybody to his place
 phase_foul:
 	subi.w	#$1,phase_timer                     	; 23f30
 	bgt.w	loc_23fac                           	; 23f38
 	movea.l	fouled_team,a0                      	; 23f3c
 	movea.l	fouling_team,a1                     	; 23f42
 	movea.l	fouled_player,a2                    	; 23f48
-	move.w	$c(a2),d2                           	; 23f4e
-	move.w	#$1a,d0                             	; 23f52
-	move.w	#$1b,d1                             	; 23f56
+	move.w	pl_state(a2),d2                     	; 23f4e
+	move.w	#$1a,d0                             	; 23f52  team A0: state 26: player_our_free_kick
+	move.w	#$1b,d1                             	; 23f56  team A1: state 27: player_their_free_kick
 	jsr	teams_set_states_2(pc)              	; 23f5a
-	move.w	d2,$c(a2)                           	; 23f5e
+	move.w	d2,pl_state(a2)                     	; 23f5e
 	move.w	foul_x,ball_x                       	; 23f62
 	move.w	foul_y,ball_y                       	; 23f6c
 	clr.l	ball_z                              	; 23f76
@@ -895,36 +931,38 @@ phase_foul:
 	jsr	ball_draw                           	; 23f9e
 
 loc_23fa4:
-	move.w	#$7,match_phase                     	; 23fa4
+	move.w	#$7,match_phase                     	; 23fa4  phase 7: phase_free_kick_ready
 
 loc_23fac:
 	rts	                                    	; 23fac
 
+; Phase 7. Until the player is there. In the penalty area: a penalty instead
 phase_free_kick_ready:
 	jsr	foul_in_area                        	; 23fae
 	bne.w	loc_23fd8                           	; 23fb4
 	movea.l	fouled_player,a4                    	; 23fb8
-	cmpi.w	#$1,$c(a4)                          	; 23fbe
+	cmpi.w	#$1,pl_state(a4)                    	; 23fbe  state 1: player_play
 	bne.w	loc_23fd6                           	; 23fc4
-	move.w	#$1c,$c(a4)                         	; 23fc8
-	move.w	#$8,match_phase                     	; 23fce
+	move.w	#$1c,pl_state(a4)                   	; 23fc8  state 28: player_free_kick_run
+	move.w	#$8,match_phase                     	; 23fce  phase 8: phase_free_kick
 
 loc_23fd6:
 	rts	                                    	; 23fd6
 
 loc_23fd8:
-	move.w	#$21,match_phase                    	; 23fd8
+	move.w	#$21,match_phase                    	; 23fd8  phase 33: phase_give_penalty
 	rts	                                    	; 23fe0
 
+; Phase 8. Until the kick is taken. The time lost becomes injury time
 phase_free_kick:
 	movea.l	fouled_player,a2                    	; 23fe2
 	cmpa.l	last_player,a2                      	; 23fe8
 	bne.w	loc_24036                           	; 23fee
-	move.w	$c(a2),d2                           	; 23ff2
-	move.w	#$1,d0                              	; 23ff6
-	move.w	#$1,d1                              	; 23ffa
+	move.w	pl_state(a2),d2                     	; 23ff2
+	move.w	#$1,d0                              	; 23ff6  team A: state 1: player_play
+	move.w	#$1,d1                              	; 23ffa  team B: state 1: player_play
 	jsr	teams_set_states(pc)                	; 23ffe
-	move.w	d2,$c(a2)                           	; 24002
+	move.w	d2,pl_state(a2)                     	; 24002
 	lea.l	ball_x,a2                           	; 24006
 	move.l	a2,camera_target                    	; 2400c
 	clr.w	foul_flag                           	; 24012
@@ -937,24 +975,27 @@ phase_free_kick:
 loc_24036:
 	rts	                                    	; 24036
 
+; Phase 9. The celebration, then back to the middle
 phase_goal_scored:
 	subi.w	#$1,phase_timer                     	; 24038
 	bgt.w	loc_24050                           	; 24040
-	move.w	#$1,match_phase                     	; 24044
+	move.w	#$1,match_phase                     	; 24044  phase 1: phase_wait_still
 	jsr	ball_to_centre(pc)                  	; 2404c
 
 loc_24050:
 	rts	                                    	; 24050
 
+; Phase 10. Until everybody is at his place in the line-up
 phase_walk_on:
 	jsr	anyone_moving(pc)                   	; 24052
 	bne.w	loc_2406a                           	; 24056
-	move.w	#$b,match_phase                     	; 2405a
+	move.w	#$b,match_phase                     	; 2405a  phase 11: phase_line_up
 	move.w	#$64,phase_timer                    	; 24062
 
 loc_2406a:
 	rts	                                    	; 2406a
 
+; Phase 11. 100 frames in line, then off to the kick-off places
 phase_line_up:
 	subi.w	#$1,phase_timer                     	; 2406c
 	bgt.w	loc_240d4                           	; 24074
@@ -962,33 +1003,34 @@ phase_line_up:
 	move.w	#$3,d1                              	; 2407c
 	tst.w	kick_off_team                       	; 24080
 	beq.w	loc_24092                           	; 24086
-	move.w	#$3,d0                              	; 2408a
-	move.w	#$2,d1                              	; 2408e
+	move.w	#$3,d0                              	; 2408a  team A: state 3: player_their_kick_off
+	move.w	#$2,d1                              	; 2408e  team B: state 2: player_our_kick_off
 
 loc_24092:
 	jsr	teams_set_states(pc)                	; 24092
-	move.w	#$1,match_phase                     	; 24096
+	move.w	#$1,match_phase                     	; 24096  phase 1: phase_wait_still
 	movea.l	team_a,a2                           	; 2409e
 	tst.w	kick_off_team                       	; 240a4
 	beq.w	loc_240b4                           	; 240aa
 	movea.l	team_b,a2                           	; 240ae
 
 loc_240b4:
-	adda.l	#$d02,a2                            	; 240b4
+	adda.l	#9*pl_sizeof,a2                     	; 240b4
 
 loc_240ba:
-	tst.w	$c(a2)                              	; 240ba
+	tst.w	pl_state(a2)                        	; 240ba
 	bne.w	loc_240ca                           	; 240be
-	suba.l	#$172,a2                            	; 240c2
+	suba.l	#pl_sizeof,a2                       	; 240c2
 	bra.s	loc_240ba                           	; 240c8
 
 loc_240ca:
-	lea.l	0(a2),a2                            	; 240ca
+	lea.l	pl_x(a2),a2                         	; 240ca
 	move.l	a2,camera_target                    	; 240ce
 
 loc_240d4:
 	rts	                                    	; 240d4
 
+; Phase 12. Moves the camera to the tunnel
 phase_final_whistle:
 	subi.w	#$1,phase_timer                     	; 240d6
 	bgt.w	loc_24112                           	; 240de
@@ -996,24 +1038,26 @@ phase_final_whistle:
 	move.l	#$2b80000,camera_point_y            	; 240ec
 	lea.l	camera_point,a2                     	; 240f6
 	move.l	a2,camera_target                    	; 240fc
-	move.w	#$d,match_phase                     	; 24102
+	move.w	#$d,match_phase                     	; 24102  phase 13: phase_walk_off
 	move.w	#$64,phase_timer                    	; 2410a
 
 loc_24112:
 	rts	                                    	; 24112
 
+; Phase 13. Everybody walks off
 phase_walk_off:
 	subi.w	#$1,phase_timer                     	; 24114
 	bgt.w	loc_2413c                           	; 2411c
-	move.w	#$4,d0                              	; 24120
-	move.w	#$4,d1                              	; 24124
+	move.w	#$4,d0                              	; 24120  team A: state 4: player_walk_off
+	move.w	#$4,d1                              	; 24124  team B: state 4: player_walk_off
 	jsr	teams_set_states(pc)                	; 24128
-	move.w	#$e,match_phase                     	; 2412c
+	move.w	#$e,match_phase                     	; 2412c  phase 14: phase_end
 	move.w	#$64,phase_timer                    	; 24134
 
 loc_2413c:
 	rts	                                    	; 2413c
 
+; Phase 14. 100 frames later: leaves the match loop
 phase_end:
 	subi.w	#$1,phase_timer                     	; 2413e
 	bgt.w	loc_24152                           	; 24146
@@ -1022,17 +1066,18 @@ phase_end:
 loc_24152:
 	rts	                                    	; 24152
 
+; Phase 15. Shows the card, puts the ball down, and sends him off
 phase_red_card:
 	subi.w	#$1,phase_timer                     	; 24154
 	bgt.w	loc_24252                           	; 2415c
 	movea.l	fouled_team,a0                      	; 24160
 	movea.l	fouling_team,a1                     	; 24166
 	movea.l	fouled_player,a2                    	; 2416c
-	move.w	$c(a2),d2                           	; 24172
-	move.w	#$1a,d0                             	; 24176
-	move.w	#$1b,d1                             	; 2417a
+	move.w	pl_state(a2),d2                     	; 24172
+	move.w	#$1a,d0                             	; 24176  team A0: state 26: player_our_free_kick
+	move.w	#$1b,d1                             	; 2417a  team A1: state 27: player_their_free_kick
 	jsr	teams_set_states_2(pc)              	; 2417e
-	move.w	d2,$c(a2)                           	; 24182
+	move.w	d2,pl_state(a2)                     	; 24182
 	move.w	foul_x,ball_x                       	; 24186
 	move.w	foul_y,ball_y                       	; 24190
 	clr.w	ball_z                              	; 2419a
@@ -1048,18 +1093,19 @@ loc_241b0:
 	move.l	fouling_player,camera_target        	; 241c8
 	move.w	#$400,print_style                   	; 241d2
 	lea.l	message_buffer,a3                   	; 241da
+		; text 29: RED CARD!
 	movea.w	#$1d,a4                             	; 241e0
 	jsr	get_text                            	; 241e4
 	jsr	print_string                        	; 241ea
 	movea.l	fouling_player,a4                   	; 241f0
-	move.w	#$22,$c(a4)                         	; 241f6
-	adda.l	#$36,a4                             	; 241fc
+	move.w	#$22,pl_state(a4)                   	; 241f6  state 34: player_booked
+	adda.l	#pl_name,a4                         	; 241fc
 	jsr	print_string                        	; 24202
 	move.b	#$0,(a3)                            	; 24208
 	lea.l	message_buffer,a3                   	; 2420c
 	move.l	a3,new_message                      	; 24212
 	move.w	#$7530,message_timer                	; 24218
-	move.w	#$13,match_phase                    	; 24220
+	move.w	#$13,match_phase                    	; 24220  phase 19: phase_sent_off_wait
 	move.w	#$96,phase_timer                    	; 24228
 	lea.l	script_red_card,a2                  	; 24230
 	jsr	sound_whistle_a2                    	; 24236
@@ -1071,17 +1117,18 @@ loc_241b0:
 loc_24252:
 	rts	                                    	; 24252
 
+; Phase 16. Shows the card and puts the ball down
 phase_yellow_card:
 	subi.w	#$1,phase_timer                     	; 24254
 	bgt.w	loc_24352                           	; 2425c
 	movea.l	fouled_team,a0                      	; 24260
 	movea.l	fouling_team,a1                     	; 24266
 	movea.l	fouled_player,a2                    	; 2426c
-	move.w	$c(a2),d2                           	; 24272
-	move.w	#$1a,d0                             	; 24276
-	move.w	#$1b,d1                             	; 2427a
+	move.w	pl_state(a2),d2                     	; 24272
+	move.w	#$1a,d0                             	; 24276  team A0: state 26: player_our_free_kick
+	move.w	#$1b,d1                             	; 2427a  team A1: state 27: player_their_free_kick
 	jsr	teams_set_states_2(pc)              	; 2427e
-	move.w	d2,$c(a2)                           	; 24282
+	move.w	d2,pl_state(a2)                     	; 24282
 	move.w	foul_x,ball_x                       	; 24286
 	move.w	foul_y,ball_y                       	; 24290
 	clr.w	ball_z                              	; 2429a
@@ -1097,19 +1144,20 @@ loc_242b0:
 	move.l	fouling_player,camera_target        	; 242c8
 	move.w	#$400,print_style                   	; 242d2
 	lea.l	message_buffer,a3                   	; 242da
+		; text 28: YELLOW CARD!
 	movea.w	#$1c,a4                             	; 242e0
 	jsr	get_text                            	; 242e4
 	jsr	print_string                        	; 242ea
 	movea.l	fouling_player,a4                   	; 242f0
-	move.w	#$22,$c(a4)                         	; 242f6
-	adda.l	#$36,a4                             	; 242fc
+	move.w	#$22,pl_state(a4)                   	; 242f6  state 34: player_booked
+	adda.l	#pl_name,a4                         	; 242fc
 	jsr	print_string                        	; 24302
 	move.b	#$0,(a3)                            	; 24308
 	lea.l	message_buffer,a3                   	; 2430c
 	move.l	a3,new_message                      	; 24312
 	move.w	#$12c,message_timer                 	; 24318
 	move.w	#$96,phase_timer                    	; 24320
-	move.w	#$12,match_phase                    	; 24328
+	move.w	#$12,match_phase                    	; 24328  phase 18: phase_booked
 	lea.l	script_yellow_card,a2               	; 24330
 	jsr	sound_whistle_a2                    	; 24336
 	tst.w	crowd_off                           	; 2433c
@@ -1120,79 +1168,85 @@ loc_242b0:
 loc_24352:
 	rts	                                    	; 24352
 
+; Phase 17. The camera follows him to the side line, where he disappears
 phase_sent_off:
 	movea.l	fouled_player,a3                    	; 24354
-	move.w	#$e,$c(a3)                          	; 2435a
-	move.w	#$a00,$10(a3)                       	; 24360
+	move.w	#$e,pl_state(a3)                    	; 2435a  state 14: player_fall
+	move.w	#$a00,pl_frame(a3)                  	; 24360
 	movea.l	fouling_player,a4                   	; 24366
-	cmpi.w	#$8c,0(a4)                          	; 2436c
+	cmpi.w	#$8c,pl_x(a4)                       	; 2436c
 	bgt.w	loc_243b6                           	; 24372
 	lea.l	sent_off_camera,a2                  	; 24376
 	move.l	a2,camera_target                    	; 2437c
-	cmpi.w	#$ffc4,0(a4)                        	; 24382
+	cmpi.w	#$ffc4,pl_x(a4)                     	; 24382
 	bge.w	loc_243b4                           	; 24388
 	jsr	player_remove                       	; 2438c
 	move.l	fouled_player,camera_target         	; 24392
 	move.w	#$32,phase_timer                    	; 2439c
-	move.w	#$7,match_phase                     	; 243a4
+	move.w	#$7,match_phase                     	; 243a4  phase 7: phase_free_kick_ready
 	move.w	#$1,message_timer                   	; 243ac
 
 loc_243b4:
 	rts	                                    	; 243b4
 
 loc_243b6:
-	move.l	0(a4),sent_off_camera               	; 243b6
-	move.l	$4(a4),sent_off_camera_y            	; 243be
+	move.l	pl_x(a4),sent_off_camera            	; 243b6
+	move.l	pl_y(a4),sent_off_camera_y          	; 243be
 	rts	                                    	; 243c6
 
+; Phase 18. 50 frames, then on with the free kick
 phase_booked:
 	subi.w	#$1,phase_timer                     	; 243c8
 	bgt.w	loc_243ee                           	; 243d0
 	move.l	fouled_player,camera_target         	; 243d4
 	move.w	#$32,phase_timer                    	; 243de
-	move.w	#$7,match_phase                     	; 243e6
+	move.w	#$7,match_phase                     	; 243e6  phase 7: phase_free_kick_ready
 
 loc_243ee:
 	rts	                                    	; 243ee
 
+; Phase 19. He starts to walk off
 phase_sent_off_wait:
 	subi.w	#$1,phase_timer                     	; 243f0
 	bgt.w	loc_24410                           	; 243f8
-	move.w	#$11,match_phase                    	; 243fc
+	move.w	#$11,match_phase                    	; 243fc  phase 17: phase_sent_off
 	movea.l	fouling_player,a4                   	; 24404
-	move.w	#$4,$c(a4)                          	; 2440a
+	move.w	#$4,pl_state(a4)                    	; 2440a  state 4: player_walk_off
 
 loc_24410:
 	rts	                                    	; 24410
 
+; Phase 30. SCORER and the name, 150 frames after the goal
 phase_show_scorer:
 	subi.w	#$1,phase_timer                     	; 24412
 	bgt.w	loc_2447a                           	; 2441a
 	lea.l	message_buffer,a3                   	; 2441e
 	move.w	#$400,print_style                   	; 24424
+		; text 56: SCORER -
 	movea.w	#$38,a4                             	; 2442c
 	jsr	get_text                            	; 24430
 	jsr	print_string                        	; 24436
 	movea.l	last_kicker,a2                      	; 2443c
 	move.l	a2,camera_target                    	; 24442
-	lea.l	$36(a2),a4                          	; 24448
+	lea.l	pl_name(a2),a4                      	; 24448
 	jsr	print_string                        	; 2444c
 	move.b	#$0,(a3)                            	; 24452
 	lea.l	message_buffer,a3                   	; 24456
 	move.l	a3,new_message                      	; 2445c
 	move.w	#$96,message_timer                  	; 24462
-	move.w	#$9,match_phase                     	; 2446a
+	move.w	#$9,match_phase                     	; 2446a  phase 9: phase_goal_scored
 	move.w	#$96,phase_timer                    	; 24472
 
 loc_2447a:
 	rts	                                    	; 2447a
 
+; Phase 31. PENALTY! Until the player is behind the ball
 phase_penalty_wait:
 	movea.l	fouled_player,a4                    	; 2447c
-	cmpi.w	#$1,$c(a4)                          	; 24482
+	cmpi.w	#$1,pl_state(a4)                    	; 24482  state 1: player_play
 	bne.w	loc_24530                           	; 24488
-	move.w	#$29,$c(a4)                         	; 2448c
-	move.w	#$20,match_phase                    	; 24492
+	move.w	#$29,pl_state(a4)                   	; 2448c  state 41: player_penalty_wait
+	move.w	#$20,match_phase                    	; 24492  phase 32: phase_penalty_ready
 	move.l	#$1c80000,camera_point              	; 2449a
 	move.l	#$500000,camera_point_y             	; 244a4
 	cmpi.w	#$2b8,ball_y                        	; 244ae
@@ -1204,6 +1258,7 @@ loc_244c4:
 	move.l	a2,camera_target                    	; 244ca
 	lea.l	message_buffer,a3                   	; 244d0
 	move.w	#$400,print_style                   	; 244d6
+		; text 31: PENALTY!
 	movea.w	#$1f,a4                             	; 244de
 	jsr	get_text                            	; 244e2
 	jsr	print_string                        	; 244e8
@@ -1222,33 +1277,35 @@ loc_244c4:
 loc_24530:
 	rts	                                    	; 24530
 
+; Phase 32. Until everybody stands still, then he may shoot
 phase_penalty_ready:
 	jsr	anyone_moving(pc)                   	; 24532
 	bne.w	loc_24560                           	; 24536
 	subi.w	#$1,phase_timer                     	; 2453a
 	bge.w	loc_24560                           	; 24542
 	movea.l	fouled_player,a2                    	; 24546
-	move.w	#$2a,$c(a2)                         	; 2454c
+	move.w	#$2a,pl_state(a2)                   	; 2454c  state 42: player_penalty_run
 	clr.w	foul_flag                           	; 24552
-	move.w	#$22,match_phase                    	; 24558
+	move.w	#$22,match_phase                    	; 24558  phase 34: phase_penalty_kick
 
 loc_24560:
 	rts	                                    	; 24560
 
+; Phase 33. Stops the clock, puts the ball on the spot and sends everybody but two out of the area
 phase_give_penalty:
 	clr.w	clock_running                       	; 24562
 	movea.l	fouled_team,a0                      	; 24568
 	movea.l	fouling_team,a1                     	; 2456e
 	movea.l	fouled_player,a2                    	; 24574
-	move.w	$c(a2),d2                           	; 2457a
-	move.w	#$2b,d0                             	; 2457e
-	move.w	#$2b,d1                             	; 24582
+	move.w	pl_state(a2),d2                     	; 2457a
+	move.w	#$2b,d0                             	; 2457e  team A0: state 43: player_leave_area
+	move.w	#$2b,d1                             	; 24582  team A1: state 43: player_leave_area
 	jsr	teams_set_states_2(pc)              	; 24586
-	move.w	d2,$c(a2)                           	; 2458a
+	move.w	d2,pl_state(a2)                     	; 2458a
 	move.w	#$1c8,ball_x                        	; 2458e
 	move.w	#$8c,ball_y                         	; 24596
 	clr.l	ball_z                              	; 2459e
-	tst.w	$8(a0)                              	; 245a4
+	tst.w	tm_end(a0)                          	; 245a4
 	bne.w	loc_245b4                           	; 245a8
 	move.w	#$4e4,ball_y                        	; 245ac
 
@@ -1257,7 +1314,7 @@ loc_245b4:
 	clr.l	ball_vy                             	; 245ba
 	clr.l	ball_vz                             	; 245c0
 	clr.w	ball_out_state                      	; 245c6
-	move.w	#$1f,match_phase                    	; 245cc
+	move.w	#$1f,match_phase                    	; 245cc  phase 31: phase_penalty_wait
 	tst.w	ball_visible                        	; 245d4
 	bne.w	loc_245e4                           	; 245da
 	jsr	ball_draw                           	; 245de
@@ -1265,6 +1322,7 @@ loc_245b4:
 loc_245e4:
 	rts	                                    	; 245e4
 
+; Phase 34. Until the ball has left the spot
 phase_penalty_kick:
 	move.w	camera_point_y,d0                   	; 245e6
 	cmpi.w	#$2b8,d0                            	; 245ec
@@ -1290,12 +1348,13 @@ loc_24612:
 	move.l	a2,camera_target                    	; 2462c
 	tst.w	practice_penalties                  	; 24632
 	beq.w	loc_2464c                           	; 24638
-	move.w	#$23,match_phase                    	; 2463c
+	move.w	#$23,match_phase                    	; 2463c  phase 35: phase_penalty_result
 	move.w	#$c8,phase_timer                    	; 24644
 
 loc_2464c:
 	rts	                                    	; 2464c
 
+; Phase 35. Practice only: 4 seconds to see if it goes in, then the next one, five in all
 phase_penalty_result:
 	subi.w	#$1,phase_timer                     	; 2464e
 	ble.w	loc_24672                           	; 24656
@@ -1317,21 +1376,23 @@ loc_2468a:
 	jmp	practice_penalty_next(pc)           	; 2469a
 
 loc_2469e:
-	move.w	#$e,match_phase                     	; 2469e
+	move.w	#$e,match_phase                     	; 2469e  phase 14: phase_end
 	move.w	#$64,phase_timer                    	; 246a6
 
 loc_246ae:
 	rts	                                    	; 246ae
 
+; Takes player A4 off the pitch: far away and state 0
 player_remove:
-	lea.l	$a6(a4),a3                          	; 246b0
+	lea.l	pl_blit(a4),a3                      	; 246b0
 	jsr	xor_erase                           	; 246b4
-	move.w	#$ec78,0(a4)                        	; 246ba
-	move.w	#$ec78,$4(a4)                       	; 246c0
-	move.w	#$0,$c(a4)                          	; 246c6
-	move.w	#$0,$a(a4)                          	; 246cc
+	move.w	#$ec78,pl_x(a4)                     	; 246ba
+	move.w	#$ec78,pl_y(a4)                     	; 246c0
+	move.w	#$0,pl_state(a4)                    	; 246c6  absent
+	move.w	#$0,pl_speed(a4)                    	; 246cc
 	rts	                                    	; 246d2
 
+; D0 = -1 (NZ) if the foul was in the offender's own penalty area, else 0
 foul_in_area:
 	cmpi.w	#$d8,foul_y                         	; 246d4
 	blt.w	loc_246ec                           	; 246dc
@@ -1344,7 +1405,7 @@ loc_246ec:
 	cmpi.w	#$2d0,foul_x                        	; 246f8
 	bgt.w	loc_24734                           	; 24700
 	movea.l	fouled_team,a2                      	; 24704
-	tst.w	$8(a2)                              	; 2470a
+	tst.w	tm_end(a2)                          	; 2470a
 	bne.w	loc_24722                           	; 2470e
 	cmpi.w	#$2b8,foul_y                        	; 24712
 	bgt.w	loc_2472e                           	; 2471a
@@ -1362,6 +1423,7 @@ loc_24734:
 	move.w	#$0,d0                              	; 24734
 	rts	                                    	; 24738
 
+; Crowd at the kick-off. None of these play in practice mode
 sound_kick_off:
 	tst.w	practice_mode                       	; 2473a
 	bne.w	loc_2475a                           	; 24740
@@ -1373,6 +1435,7 @@ sound_kick_off:
 loc_2475a:
 	rts	                                    	; 2475a
 
+; One blow
 sound_whistle:
 	tst.w	practice_mode                       	; 2475c
 	bne.w	loc_24772                           	; 24762
@@ -1382,6 +1445,7 @@ sound_whistle:
 loc_24772:
 	rts	                                    	; 24772
 
+; Two blows
 sound_final_whistle:
 	tst.w	practice_mode                       	; 24774
 	bne.w	loc_2478a                           	; 2477a
@@ -1390,13 +1454,20 @@ sound_final_whistle:
 
 loc_2478a:
 	rts	                                    	; 2478a
+
+; Not used. Plays script_penalty
+sound_penalty:
 	lea.l	script_penalty,a2                   	; 2478c
 	jsr	sfx_ch1                             	; 24792
 	rts	                                    	; 24798
+
+; Not used. Plays script_foul
+sound_foul:
 	lea.l	script_foul,a2                      	; 2479a
 	jsr	sfx_ch1                             	; 247a0
 	rts	                                    	; 247a6
 
+; Script A2 on the whistle's channel
 sound_whistle_a2:
 	tst.w	practice_mode                       	; 247a8
 	bne.w	loc_247b8                           	; 247ae
@@ -1405,6 +1476,7 @@ sound_whistle_a2:
 loc_247b8:
 	rts	                                    	; 247b8
 
+; Script A2 on the crowd's channel
 sound_crowd_a2:
 	tst.w	practice_mode                       	; 247ba
 	bne.w	loc_247ca                           	; 247c0
@@ -1413,6 +1485,7 @@ sound_crowd_a2:
 loc_247ca:
 	rts	                                    	; 247ca
 
+; Start of a half: nothing shown yet. PRACTICE SKILLS as standing message when practising
 panel_init:
 	clr.l	panel_player                        	; 247cc
 	clr.l	new_message                         	; 247d2
@@ -1421,6 +1494,7 @@ panel_init:
 	clr.l	standing_message                    	; 247e4
 	tst.w	practice_mode                       	; 247ea
 	beq.w	loc_24806                           	; 247f0
+		; text 1: PRACTICE SKILLS
 	movea.w	#$1,a4                              	; 247f4
 	jsr	get_text                            	; 247f8
 	movea.l	a4,a2                               	; 247fe

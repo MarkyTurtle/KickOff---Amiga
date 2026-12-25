@@ -1,0 +1,86 @@
+; hardware.i - the hardware registers and library calls the game uses. Made by kick-off/original/tools/symbols.py, kept by hand from here on
+
+custom	equ	$dff000
+
+dmaconr	equ	$002
+vposr	equ	$004
+vhposr	equ	$006
+joy0dat	equ	$00a
+joy1dat	equ	$00c
+dskbytr	equ	$01a
+intenar	equ	$01c
+intreqr	equ	$01e
+dskpt	equ	$020
+dsklen	equ	$024
+dskdat	equ	$026
+bltcon0	equ	$040
+bltcon1	equ	$042
+bltafwm	equ	$044
+bltalwm	equ	$046
+bltcpt	equ	$048
+bltbpt	equ	$04c
+bltapt	equ	$050
+bltdpt	equ	$054
+bltsize	equ	$058
+bltcmod	equ	$060
+bltbmod	equ	$062
+bltamod	equ	$064
+bltdmod	equ	$066
+bltcdat	equ	$070
+bltbdat	equ	$072
+bltadat	equ	$074
+dsksync	equ	$07e
+cop1lc	equ	$080
+cop2lc	equ	$084
+copjmp1	equ	$088
+copjmp2	equ	$08a
+diwstrt	equ	$08e
+diwstop	equ	$090
+ddfstrt	equ	$092
+ddfstop	equ	$094
+dmacon	equ	$096
+intena	equ	$09a
+intreq	equ	$09c
+adkcon	equ	$09e
+aud0lc	equ	$0a0
+aud0len	equ	$0a4
+aud0per	equ	$0a6
+aud0vol	equ	$0a8
+aud1lc	equ	$0b0
+aud1len	equ	$0b4
+aud1per	equ	$0b6
+aud1vol	equ	$0b8
+aud2lc	equ	$0c0
+aud2len	equ	$0c4
+aud2per	equ	$0c6
+aud2vol	equ	$0c8
+aud3lc	equ	$0d0
+aud3len	equ	$0d4
+aud3per	equ	$0d6
+aud3vol	equ	$0d8
+bplpt	equ	$0e0
+bplcon0	equ	$100
+bplcon1	equ	$102
+bplcon2	equ	$104
+bpl1mod	equ	$108
+bpl2mod	equ	$10a
+sprpt	equ	$120
+color	equ	$180
+
+ciaa_cra	equ	$bfee01
+ciaa_icr	equ	$bfed01
+ciaa_sdr	equ	$bfec01
+ciaa_pra	equ	$bfe001
+ciab_icr	equ	$bfdd00
+ciab_prb	equ	$bfd100
+
+; graphics.library: LoadView, WaitTOF, WaitBlit, OwnBlitter.
+; exec.library: the others
+_LVOForbid	equ	-132
+_LVOOldOpenLibrary	equ	-408
+_LVOSupervisor	equ	-30
+_LVOAllocMem	equ	-198
+_LVOLoadView	equ	-222
+_LVOWaitTOF	equ	-270
+_LVOWaitBlit	equ	-228
+_LVOOwnBlitter	equ	-456

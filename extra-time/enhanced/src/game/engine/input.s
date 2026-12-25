@@ -34,8 +34,8 @@ load_corner_selector:
 ; both ports to direction 0-7 or -1, and fire flag
 joystick_read:
 	movem.l	d0-d1/a2,-(a7)
-	lea.l	$dff000.l,a2
-	move.w	$a(a2),d0
+	lea.l	custom.l,a2
+	move.w	joy0dat(a2),d0
 	andi.w	#$303,d0
 	move.w	d0,d1
 	lsr.w	#$6,d1
@@ -43,7 +43,7 @@ joystick_read:
 	move.b	joystick_directions(pc,d1.w),d0
 	ext.w	d0
 	move.w	d0,joystick2
-	btst	#$6,$bfe001.l
+	btst	#$6,(ciaa_pra).l
 	seq.b	d0
 	ext.w	d0
 	move.w	d0,joystick2_fire
@@ -51,7 +51,7 @@ joystick_read:
 	clr.w	joystick2_fire_used
 
 loc_230da:
-	move.w	$c(a2),d0
+	move.w	joy1dat(a2),d0
 	andi.w	#$303,d0
 	move.w	d0,d1
 	lsr.w	#$6,d1
@@ -59,7 +59,7 @@ loc_230da:
 	move.b	joystick_directions(pc,d1.w),d0
 	ext.w	d0
 	move.w	d0,joystick1
-	btst	#$7,$bfe001.l
+	btst	#$7,(ciaa_pra).l
 	seq.b	d0
 	ext.w	d0
 	move.w	d0,joystick1_fire
@@ -70,9 +70,11 @@ loc_23110:
 	movem.l	(a7)+,d0-d1/a2
 	rts
 
+; Port bits (right, left, down, up differences) to direction 0-7. -1 = none, or impossible
 joystick_directions:
 	dc.w	$ff04,$0302,$00ff,$ff01,$07ff,$ffff,$0605,$ffff
 
+; Draws or removes (XOR) picture A5, 96 x 96, at D0, D1 in the players layer
 corner_selector_draw:
 	movem.l	d0-d7/a0-a6,-(a7)
 	mulu.w	#$7e,d1
@@ -97,6 +99,7 @@ loc_2314a:
 	movem.l	(a7)+,d0-d7/a0-a6
 	rts
 
+; Shows the nine corner types and lets the joystick at A2 choose. The game waits meanwhile
 corner_selector_run:
 	movem.l	d1-d7/a0-a6,-(a7)
 	movea.l	corner_picture_left,a5

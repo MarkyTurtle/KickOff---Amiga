@@ -83,6 +83,7 @@ pack_find:
 	moveq	#0,d0
 	rts
 
+; Loads START.DAT to the end of the heap
 load_start_pack:
 	move.l	#start_name,d1
 	move.l	#chip_heap+HEAP_SIZE-START_PACK_SIZE,d2
@@ -90,6 +91,7 @@ load_start_pack:
 	move.l	d2,start_pack
 	rts
 
+; Loads FORMATIONS.DAT and, if there is memory for it, LEAGUE.DAT. The space of START.DAT is free again
 load_kept_packs:
 	movem.l	d0-d2,-(a7)
 	move.l	#formations_name,d1
@@ -120,6 +122,7 @@ dos_call:
 ; all of the start-up files are in
 loading_done:
 	st	loading_over
+; DOSIO leaves the motor running
 dos_motor_off:
 	movem.l	d0-d3,-(a7)
 	moveq	#0,d0
@@ -134,6 +137,7 @@ dos_motor_off:
 ; before a disk is used. A0 = 512-byte buffer. Returns the error in D0 and dos_error, with the flags set for it
 ERROR_NOT_DOS		equ	225		; as in dosio
 ERROR_NOT_OFS		equ	1225		; ours
+; The rest of the answer is in dos_error
 check_disk:
 	moveq	#0,d1				; the boot block
 	bsr.s	read_block
@@ -175,25 +179,36 @@ read_block:
 	rts
 
 	cnop	0,4
+; Address of the memory for LEAGUE.DAT
 league_memory:
 	dc.l	0				; where LEAGUE.DAT will go, or 0 if memory is short (startup.s)
+; Three longs, as below
 packs:						; where they are, 0 = not loaded
+; Addresses of the packs, in the order they are searched
 start_pack:
 	dc.l	0
+; See start_pack
 formation_pack:
 	dc.l	0
+; See start_pack
 league_pack:
 	dc.l	0
+; Error number of the last call, 0 = none. 28 write-protected, 29 no disk, 221 full, and the two of check_disk
 dos_error:
 	dc.l	0
+; Length of the last file
 dos_length:
 	dc.l	0
+; 1 = start-up is done
 loading_over:
 	dc.b	0
+; File names of the packs
 start_name:
 	dc.b	'START.DAT',0
+; See start_name
 formations_name:
 	dc.b	'FORMATIONS.DAT',0
+; See start_name
 league_name:
 	dc.b	'LEAGUE.DAT',0
 	even

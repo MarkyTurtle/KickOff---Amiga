@@ -4,9 +4,9 @@
 
 ; waits for line 268 ($10C), moves the view by D0,D1 (16.16), draws the tile column/row that came into view, patches the copper list
 scroll_sync:
-	cmpi.b	#$c,$dff006.l                       	; 1e7be
+	cmpi.b	#$c,(custom+vhposr).l               	; 1e7be
 	bne.s	scroll_sync                         	; 1e7c6
-	cmpi.b	#$1,$dff005.l                       	; 1e7c8
+	cmpi.b	#$1,(custom+vposr+1).l              	; 1e7c8
 	bne.s	scroll_sync                         	; 1e7d0
 	move.w	view_x,d2                           	; 1e7d2
 	move.w	view_y,d3                           	; 1e7d8
@@ -81,6 +81,7 @@ loc_1e844:
 	move.w	d4,copper_wrap_p3_high              	; 1e8d4
 	bra.w	scroll_rows                         	; 1e8da
 
+; The view moved left into a new column: moves the buffer back 2 bytes and draws the column
 scroll_new_left:
 	subq.l	#$2,pitch_buffer_view               	; 1e8de
 	subq.l	#$2,pitch_buffer_left               	; 1e8e4
@@ -106,6 +107,7 @@ scroll_new_left:
 	swap	d4                                  	; 1e940
 	move.w	d4,copper_wrap_p3_high              	; 1e942
 
+; Has the view moved into a new row? Down: draws the new row at the bottom
 scroll_rows:
 	move.l	d7,view_y                           	; 1e948
 	cmp.w	d3,d5                               	; 1e94e
@@ -127,6 +129,7 @@ scroll_rows:
 loc_1e99c:
 	bra.w	scroll_fine                         	; 1e99c
 
+; Up: draws the new row at the top
 scroll_new_top:
 	subi.l	#$7e0,pitch_buffer_view             	; 1e9a0
 	movea.l	pitch_buffer,a1                     	; 1e9aa
@@ -141,6 +144,7 @@ loc_1e9c4:
 	asr.w	#$4,d4                              	; 1e9d2
 	jsr	draw_tile_row                       	; 1e9d4
 
+; Puts the address, the fine scroll and the place of the wrap into the copper list
 scroll_fine:
 	move.w	view_x,d2                           	; 1e9da
 	andi.w	#$f,d2                              	; 1e9e0
@@ -232,15 +236,16 @@ loc_1eb5a:
 	move.w	#$20,copper_dmacon                  	; 1eb5a
 	rts	                                    	; 1eb62
 
+; Z set while FIRE on joystick 1 is down
 fire_released:
-	btst	#$7,$bfe001.l                       	; 1eb64
+	btst	#$7,(ciaa_pra).l                    	; 1eb64
 	rts	                                    	; 1eb6c
 
 ; left over: joystick 1 as a scroll speed of 4 pixels a frame
 stick_to_scroll:
 	clr.l	d0                                  	; 1eb6e
 	clr.l	d1                                  	; 1eb70
-	move.w	$dff00c.l,d2                        	; 1eb72
+	move.w	(custom+joy1dat).l,d2               	; 1eb72
 	btst	#$1,d2                              	; 1eb78
 	beq.w	loc_1eb86                           	; 1eb7c
 	move.l	#$40000,d0                          	; 1eb80
@@ -377,6 +382,7 @@ loc_1ed66:
 	dbra	d2,loc_1ed62                        	; 1ed72
 	rts	                                    	; 1ed76
 
+; Points sprite D0 in the copper list at A0
 sprite_set_pointer:
 	movem.l	d0-d1/a0,-(a7)                      	; 1ed78
 	move.l	a0,d1                               	; 1ed7c
@@ -388,6 +394,7 @@ sprite_set_pointer:
 	movem.l	(a7)+,d0-d1/a0                      	; 1ed90
 	rts	                                    	; 1ed94
 
+; Points sprites 0-5 at the goal net
 net_sprites_on:
 	lea.l	net_sprite0,a0                      	; 1ed96
 	moveq	#0,d0                               	; 1ed9c
@@ -409,6 +416,7 @@ net_sprites_on:
 	jsr	sprite_set_pointer(pc)              	; 1edda
 	rts	                                    	; 1edde
 
+; Puts the six net sprites at D0, D1, 16 pixels apart. D2 = height, D3 = the picture's last word
 net_sprites_place:
 	add.w	d1,d2                               	; 1ede0
 	lea.l	net_sprite0,a0                      	; 1ede2
@@ -473,8 +481,8 @@ display_init:
 	move.l	#$0,view_y                          	; 1eec6
 	move.l	#$0,draw_offset_x                   	; 1eed0
 	move.l	#$0,draw_offset_y                   	; 1eeda
-	lea.l	$dff000.l,a0                        	; 1eee4
-	move.w	#$100,$96(a0)                       	; 1eeea
+	lea.l	custom.l,a0                         	; 1eee4
+	move.w	#$100,dmacon(a0)                    	; 1eeea
 	move.l	match_memory,pitch_buffer           	; 1eef0
 	addi.l	#$200,pitch_buffer                  	; 1eefa
 	movea.l	players_buffer,a1                   	; 1ef04
@@ -496,10 +504,10 @@ loc_1ef26:
 loc_1ef38:
 	jsr	sprite_set_pointer(pc)              	; 1ef38
 	dbra	d0,loc_1ef38                        	; 1ef3c
-	lea.l	$dff000.l,a0                        	; 1ef40
+	lea.l	custom.l,a0                         	; 1ef40
 	move.w	#$20,copper_dmacon                  	; 1ef46
 	lea.l	match_copper,a1                     	; 1ef4e
-	move.l	a1,$80(a0)                          	; 1ef54
+	move.l	a1,cop1lc(a0)                       	; 1ef54
 	move.l	a1,d0                               	; 1ef58
 	move.w	d0,copper_restart_low               	; 1ef5a
 	swap	d0                                  	; 1ef60
@@ -509,17 +517,17 @@ loc_1ef38:
 	move.w	d0,copper_next_low                  	; 1ef70
 	swap	d0                                  	; 1ef76
 	move.w	d0,copper_next_high                 	; 1ef78
-	move.w	$88(a0),d0                          	; 1ef7e
-	move.w	#$120,$96(a0)                       	; 1ef82
-	move.w	#$6600,$100(a0)                     	; 1ef88
-	move.w	#$0,$102(a0)                        	; 1ef8e
-	move.w	#$64,$104(a0)                       	; 1ef94
-	move.w	#$54,$108(a0)                       	; 1ef9a
-	move.w	#$54,$10a(a0)                       	; 1efa0
-	move.w	#$30,$92(a0)                        	; 1efa6
-	move.w	#$d0,$94(a0)                        	; 1efac
-	move.w	#$2c81,$8e(a0)                      	; 1efb2
-	move.w	#$2cc1,$90(a0)                      	; 1efb8
+	move.w	copjmp1(a0),d0                      	; 1ef7e
+	move.w	#$120,dmacon(a0)                    	; 1ef82
+	move.w	#$6600,bplcon0(a0)                  	; 1ef88
+	move.w	#$0,bplcon1(a0)                     	; 1ef8e
+	move.w	#$64,bplcon2(a0)                    	; 1ef94
+	move.w	#$54,bpl1mod(a0)                    	; 1ef9a
+	move.w	#$54,bpl2mod(a0)                    	; 1efa0
+	move.w	#$30,ddfstrt(a0)                    	; 1efa6
+	move.w	#$d0,ddfstop(a0)                    	; 1efac
+	move.w	#$2c81,diwstrt(a0)                  	; 1efb2
+	move.w	#$2cc1,diwstop(a0)                  	; 1efb8
 	movea.l	pitch_buffer,a2                     	; 1efbe
 	move.l	a2,pitch_buffer_view                	; 1efc4
 	move.l	a2,pitch_buffer_left                	; 1efca
@@ -597,7 +605,7 @@ loc_1f0fa:
 	addq.l	#$4,a3                              	; 1f0fc
 	dbra	d3,loc_1f0fa                        	; 1f0fe
 	move.w	#$7,d3                              	; 1f102
-	lea.l	$dff190.l,a3                        	; 1f106
+	lea.l	(custom+color+8*2).l,a3             	; 1f106
 	lea.l	player_palette,a2                   	; 1f10c
 
 loc_1f112:
@@ -606,25 +614,26 @@ loc_1f112:
 	moveq	#0,d0                               	; 1f118
 	moveq	#0,d1                               	; 1f11a
 	jsr	scroll_sync(pc)                     	; 1f11c
-	lea.l	$dff1a0.l,a0                        	; 1f120
+	lea.l	(custom+color+16*2).l,a0            	; 1f120
 	move.w	#$f,d0                              	; 1f126
 
 loc_1f12a:
 	move.w	#$0,(a0)+                           	; 1f12a
 	dbra	d0,loc_1f12a                        	; 1f12e
 	jsr	net_sprites_on(pc)                  	; 1f132
-	lea.l	$dff000.l,a0                        	; 1f136
-	move.w	#$8380,$96(a0)                      	; 1f13c
+	lea.l	custom.l,a0                         	; 1f136
+	move.w	#$8380,dmacon(a0)                   	; 1f13c
 	rts	                                    	; 1f142
 
+; Draws 21 tiles of map row D4 from column D2 into the pitch buffer
 draw_tile_row:
 	movem.l	d0-d7/a0-a6,tile_row_registers      	; 1f144
-	lea.l	$dff000.l,a6                        	; 1f14c
-	move.w	#$28,$66(a6)                        	; 1f152
-	move.w	#$26,$62(a6)                        	; 1f158
-	move.w	#$5cc,$40(a6)                       	; 1f15e
-	clr.w	$42(a6)                             	; 1f164
-	move.w	#$8400,$96(a6)                      	; 1f168
+	lea.l	custom.l,a6                         	; 1f14c
+	move.w	#$28,bltdmod(a6)                    	; 1f152
+	move.w	#$26,bltbmod(a6)                    	; 1f158
+	move.w	#$5cc,bltcon0(a6)                   	; 1f15e
+	clr.w	bltcon1(a6)                         	; 1f164
+	move.w	#$8400,dmacon(a6)                   	; 1f168
 	mulu.w	pitch_width,d4                      	; 1f16e
 	add.w	d2,d4                               	; 1f174
 	move.w	#$14,d2                             	; 1f176
@@ -639,12 +648,12 @@ loc_1f186:
 	movea.l	frame_offsets,a3                    	; 1f190
 	move.w	(a3,d0.w),d0                        	; 1f196
 	add.l	pitch_tiles,d0                      	; 1f19a
-	move.l	d1,$54(a6)                          	; 1f1a0
-	move.l	d0,$4c(a6)                          	; 1f1a4
-	move.w	#$c01,$58(a6)                       	; 1f1a8
+	move.l	d1,bltdpt(a6)                       	; 1f1a0
+	move.l	d0,bltbpt(a6)                       	; 1f1a4
+	move.w	#$c01,bltsize(a6)                   	; 1f1a8
 
 loc_1f1ae:
-	btst	#$e,$2(a6)                          	; 1f1ae
+	btst	#$e,dmaconr(a6)                     	; 1f1ae
 	bne.s	loc_1f1ae                           	; 1f1b4
 	addq.w	#$1,d4                              	; 1f1b6
 	addq.l	#$2,d1                              	; 1f1b8
@@ -652,17 +661,19 @@ loc_1f1ae:
 	movem.l	tile_row_registers,d0-d7/a0-a6      	; 1f1be
 	rts	                                    	; 1f1c6
 
+; Registers are saved here instead of on the stack
 tile_row_registers:
 	dcb.b	64,0                                	; 1f1c8
 
+; Draws 15 tiles of map column D2 from row D4. D6 = where in the row: 0 left, $28 right
 draw_tile_column:
 	movem.l	d0-d7/a0-a6,tile_column_registers   	; 1f208
-	lea.l	$dff000.l,a6                        	; 1f210
-	move.w	#$28,$66(a6)                        	; 1f216
-	move.w	#$26,$62(a6)                        	; 1f21c
-	move.w	#$5cc,$40(a6)                       	; 1f222
-	clr.w	$42(a6)                             	; 1f228
-	move.w	#$8400,$96(a6)                      	; 1f22c
+	lea.l	custom.l,a6                         	; 1f210
+	move.w	#$28,bltdmod(a6)                    	; 1f216
+	move.w	#$26,bltbmod(a6)                    	; 1f21c
+	move.w	#$5cc,bltcon0(a6)                   	; 1f222
+	clr.w	bltcon1(a6)                         	; 1f228
+	move.w	#$8400,dmacon(a6)                   	; 1f22c
 	mulu.w	pitch_width,d4                      	; 1f232
 	add.w	d2,d4                               	; 1f238
 	move.l	pitch_buffer_view,d1                	; 1f23a
@@ -678,12 +689,12 @@ loc_1f24c:
 	movea.l	frame_offsets,a3                    	; 1f256
 	move.w	(a3,d0.w),d0                        	; 1f25c
 	add.l	pitch_tiles,d0                      	; 1f260
-	move.l	d1,$54(a6)                          	; 1f266
-	move.l	d0,$4c(a6)                          	; 1f26a
-	move.w	#$c01,$58(a6)                       	; 1f26e
+	move.l	d1,bltdpt(a6)                       	; 1f266
+	move.l	d0,bltbpt(a6)                       	; 1f26a
+	move.w	#$c01,bltsize(a6)                   	; 1f26e
 
 loc_1f274:
-	btst	#$e,$2(a6)                          	; 1f274
+	btst	#$e,dmaconr(a6)                     	; 1f274
 	bne.s	loc_1f274                           	; 1f27a
 	add.w	pitch_width,d4                      	; 1f27c
 	addi.l	#$7e0,d1                            	; 1f282
@@ -698,6 +709,7 @@ loc_1f2a0:
 	movem.l	tile_column_registers,d0-d7/a0-a6   	; 1f2a4
 	rts	                                    	; 1f2ac
 
+; The same for draw_tile_column
 tile_column_registers:
 	dcb.b	64,0                                	; 1f2ae
 

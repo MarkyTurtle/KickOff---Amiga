@@ -12,7 +12,7 @@ load_font:
 	move.l	a2,d1                               	; 1e18a
 	jsr	dos_open                            	; 1e18c
 	move.l	d0,font_file                        	; 1e192
-	beq.w	loc_1e792                           	; 1e198
+	beq.w	debug_stop                          	; 1e198
 	movea.l	a5,a4                               	; 1e19c
 	adda.l	#$1fa6,a4                           	; 1e19e
 	move.l	a4,d2                               	; 1e1a4
@@ -29,6 +29,7 @@ loc_1e1ce:
 	dbra	d0,loc_1e1ce                        	; 1e1d0
 	rts	                                    	; 1e1d4
 
+; D2 = character, returns its number in the font: A-Z 0-25, 0-9 26-35, then font_symbols. Unknown ones give 54
 font_index:
 	cmpi.w	#$41,d2                             	; 1e1d6
 	blt.w	loc_1e1ec                           	; 1e1da
@@ -89,23 +90,23 @@ glyph_set_plane:
 	adda.l	d1,a0                               	; 1e264
 	swap	d0                                  	; 1e266
 	move.w	d0,d4                               	; 1e268
-	lea.l	$dff000.l,a3                        	; 1e26a
-	move.l	a0,$54(a3)                          	; 1e270
-	move.l	a0,$48(a3)                          	; 1e274
-	move.l	a1,$50(a3)                          	; 1e278
-	move.w	#$9c,$66(a3)                        	; 1e27c
-	move.w	#$9c,$60(a3)                        	; 1e282
-	move.w	#$24,$64(a3)                        	; 1e288
-	clr.w	$46(a3)                             	; 1e28e
-	move.w	#$ffff,$44(a3)                      	; 1e292
+	lea.l	custom.l,a3                         	; 1e26a
+	move.l	a0,bltdpt(a3)                       	; 1e270
+	move.l	a0,bltcpt(a3)                       	; 1e274
+	move.l	a1,bltapt(a3)                       	; 1e278
+	move.w	#$9c,bltdmod(a3)                    	; 1e27c
+	move.w	#$9c,bltcmod(a3)                    	; 1e282
+	move.w	#$24,bltamod(a3)                    	; 1e288
+	clr.w	bltalwm(a3)                         	; 1e28e
+	move.w	#$ffff,bltafwm(a3)                  	; 1e292
 	ror.w	#$4,d4                              	; 1e298
 	ori.w	#$bfa,d4                            	; 1e29a
-	move.w	d4,$40(a3)                          	; 1e29e
-	clr.w	$42(a3)                             	; 1e2a2
-	move.w	#$402,$58(a3)                       	; 1e2a6
+	move.w	d4,bltcon0(a3)                      	; 1e29e
+	clr.w	bltcon1(a3)                         	; 1e2a2
+	move.w	#$402,bltsize(a3)                   	; 1e2a6
 
 loc_1e2ac:
-	btst	#$e,$2(a3)                          	; 1e2ac
+	btst	#$e,dmaconr(a3)                     	; 1e2ac
 	bne.s	loc_1e2ac                           	; 1e2b2
 	movem.l	(a7)+,d0-d2/d4/d7/a0-a3             	; 1e2b4
 
@@ -138,23 +139,23 @@ glyph_clear_plane:
 	adda.l	d1,a0                               	; 1e2fa
 	swap	d0                                  	; 1e2fc
 	move.w	d0,d4                               	; 1e2fe
-	lea.l	$dff000.l,a3                        	; 1e300
-	move.l	a0,$54(a3)                          	; 1e306
-	move.l	a0,$48(a3)                          	; 1e30a
-	move.l	a1,$50(a3)                          	; 1e30e
-	move.w	#$9c,$66(a3)                        	; 1e312
-	move.w	#$9c,$60(a3)                        	; 1e318
-	move.w	#$24,$64(a3)                        	; 1e31e
-	clr.w	$46(a3)                             	; 1e324
-	move.w	#$ffff,$44(a3)                      	; 1e328
+	lea.l	custom.l,a3                         	; 1e300
+	move.l	a0,bltdpt(a3)                       	; 1e306
+	move.l	a0,bltcpt(a3)                       	; 1e30a
+	move.l	a1,bltapt(a3)                       	; 1e30e
+	move.w	#$9c,bltdmod(a3)                    	; 1e312
+	move.w	#$9c,bltcmod(a3)                    	; 1e318
+	move.w	#$24,bltamod(a3)                    	; 1e31e
+	clr.w	bltalwm(a3)                         	; 1e324
+	move.w	#$ffff,bltafwm(a3)                  	; 1e328
 	ror.w	#$4,d4                              	; 1e32e
 	ori.w	#$b0a,d4                            	; 1e330
-	move.w	d4,$40(a3)                          	; 1e334
-	clr.w	$42(a3)                             	; 1e338
-	move.w	#$402,$58(a3)                       	; 1e33c
+	move.w	d4,bltcon0(a3)                      	; 1e334
+	clr.w	bltcon1(a3)                         	; 1e338
+	move.w	#$402,bltsize(a3)                   	; 1e33c
 
 loc_1e342:
-	btst	#$e,$2(a3)                          	; 1e342
+	btst	#$e,dmaconr(a3)                     	; 1e342
 	bne.s	loc_1e342                           	; 1e348
 	movem.l	(a7)+,d0-d2/d4/d7/a0-a3             	; 1e34a
 
@@ -187,23 +188,23 @@ glyph_xor_plane:
 	adda.l	d1,a0                               	; 1e390
 	swap	d0                                  	; 1e392
 	move.w	d0,d4                               	; 1e394
-	lea.l	$dff000.l,a3                        	; 1e396
-	move.l	a0,$54(a3)                          	; 1e39c
-	move.l	a0,$48(a3)                          	; 1e3a0
-	move.l	a1,$50(a3)                          	; 1e3a4
-	move.w	#$9c,$66(a3)                        	; 1e3a8
-	move.w	#$9c,$60(a3)                        	; 1e3ae
-	move.w	#$24,$64(a3)                        	; 1e3b4
-	clr.w	$46(a3)                             	; 1e3ba
-	move.w	#$ffff,$44(a3)                      	; 1e3be
+	lea.l	custom.l,a3                         	; 1e396
+	move.l	a0,bltdpt(a3)                       	; 1e39c
+	move.l	a0,bltcpt(a3)                       	; 1e3a0
+	move.l	a1,bltapt(a3)                       	; 1e3a4
+	move.w	#$9c,bltdmod(a3)                    	; 1e3a8
+	move.w	#$9c,bltcmod(a3)                    	; 1e3ae
+	move.w	#$24,bltamod(a3)                    	; 1e3b4
+	clr.w	bltalwm(a3)                         	; 1e3ba
+	move.w	#$ffff,bltafwm(a3)                  	; 1e3be
 	ror.w	#$4,d4                              	; 1e3c4
 	ori.w	#$b5a,d4                            	; 1e3c6
-	move.w	d4,$40(a3)                          	; 1e3ca
-	clr.w	$42(a3)                             	; 1e3ce
-	move.w	#$402,$58(a3)                       	; 1e3d2
+	move.w	d4,bltcon0(a3)                      	; 1e3ca
+	clr.w	bltcon1(a3)                         	; 1e3ce
+	move.w	#$402,bltsize(a3)                   	; 1e3d2
 
 loc_1e3d8:
-	btst	#$e,$2(a3)                          	; 1e3d8
+	btst	#$e,dmaconr(a3)                     	; 1e3d8
 	bne.s	loc_1e3d8                           	; 1e3de
 	movem.l	(a7)+,d0-d2/d4/d7/a0-a3             	; 1e3e0
 
@@ -246,6 +247,7 @@ loc_1e428:
 	dbra	d4,loc_1e41c                        	; 1e430
 	rts	                                    	; 1e434
 
+; Prints character D0 at print_x, print_y in print_style and moves print_x on. The high byte of the style picks the font
 print_char:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1e436
 	move.b	print_style,d1                      	; 1e43a
@@ -261,6 +263,7 @@ print_char:
 	beq.w	print_to_memory                     	; 1e464
 	jmp	fatal_exit                          	; 1e468
 
+; Font 0: 6 pixels, XOR
 print_small:
 	move.w	d0,d2                               	; 1e46e
 	jsr	font_index(pc)                      	; 1e470
@@ -288,6 +291,7 @@ loc_1e4be:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1e4c6
 	rts	                                    	; 1e4ca
 
+; Font 1: 12 pixels
 print_wide:
 	move.w	d0,d2                               	; 1e4cc
 	jsr	font_index(pc)                      	; 1e4ce
@@ -314,6 +318,7 @@ loc_1e518:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1e520
 	rts	                                    	; 1e524
 
+; Font 2: 12 x 32, from two pictures
 print_tall:
 	move.w	d0,d2                               	; 1e526
 	jsr	font_index(pc)                      	; 1e528
@@ -360,6 +365,7 @@ loc_1e5ba:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1e5c2
 	rts	                                    	; 1e5c6
 
+; Font 3: to the Atari ST's printer. The code is still here but skipped
 print_st_printer:
 	bra.w	loc_1e5dc                           	; 1e5c8
 		; skipped by the BRA above. Atari ST: GEMDOS function 5 (Cprnout) sends the character to the printer
@@ -377,6 +383,7 @@ loc_1e5dc:
 loc_1e5e2:
 	jmp	fatal_exit                          	; 1e5e2
 
+; Font 4: stores the character at A3 and moves A3 on
 print_to_memory:
 	move.b	d0,(a3)+                            	; 1e5e8
 	move.l	a3,print_memory_pos                 	; 1e5ea
@@ -384,6 +391,7 @@ print_to_memory:
 	movea.l	print_memory_pos,a3                 	; 1e5f4
 	rts	                                    	; 1e5fa
 
+; Prints the text at A4 up to the 0. Returns A4 after it
 print_string:
 	move.w	d0,-(a7)                            	; 1e5fc
 
@@ -398,6 +406,7 @@ loc_1e60c:
 	move.w	(a7)+,d0                            	; 1e60c
 	rts	                                    	; 1e60e
 
+; Prints D0, up to 5 digits. The high half of the style's low byte is the least number of digits
 print_number:
 	move.b	print_style,d4                      	; 1e610
 	ext.w	d4                                  	; 1e616
@@ -448,6 +457,9 @@ get_text:
 	movea.l	(a3,d0.w),a4                        	; 1e680
 	movem.l	(a7)+,d0/a3                         	; 1e684
 	rts	                                    	; 1e688
+
+; Not used. Like pixel_xor, but two pixels wide
+pixel_pair_xor:
 	tst.w	d0                                  	; 1e68a
 	blt.w	loc_1e6da                           	; 1e68c
 	cmpi.w	#$140,d0                            	; 1e690
@@ -482,6 +494,7 @@ loc_1e6d2:
 loc_1e6da:
 	rts	                                    	; 1e6da
 
+; Flips the pixel at D0, D1 in the planes set in D2. Outside 320 x 256 does nothing
 pixel_xor:
 	tst.w	d0                                  	; 1e6dc
 	blt.w	loc_1e72c                           	; 1e6de
@@ -517,6 +530,7 @@ loc_1e724:
 loc_1e72c:
 	rts	                                    	; 1e72c
 
+; Horizontal line of D3 pixels from D0, D1, planes D2. One pixel at a time
 hline_xor:
 	movem.w	d0-d4,-(a7)                         	; 1e72e
 	subq.w	#$1,d3                              	; 1e732
@@ -530,6 +544,7 @@ loc_1e734:
 	movem.w	(a7)+,d0-d4                         	; 1e748
 	rts	                                    	; 1e74c
 
+; Vertical line of D3 pixels
 vline_xor:
 	movem.w	d0-d4,-(a7)                         	; 1e74e
 	subq.w	#$1,d3                              	; 1e752
@@ -543,6 +558,7 @@ loc_1e754:
 	movem.w	(a7)+,d0-d4                         	; 1e768
 	rts	                                    	; 1e76c
 
+; Box at D0, D1, width D3, height D4, planes D2. A second call removes it
 box_draw_xor:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1e76e
 	jsr	hline_xor(pc)                       	; 1e772
@@ -557,11 +573,18 @@ box_draw_xor:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 1e78c
 	rts	                                    	; 1e790
 
-loc_1e792:
+; The font file is missing: stops with $FF88EE8F in D0, a number to look for in a debugger
+debug_stop:
 	move.l	#$ff88ee8f,d0                       	; 1e792
 	jmp	fatal_exit                          	; 1e798
-	dc.w	$0000,$4ef9                         	; 1e79e
-	dc.l	scroll_test                         	; 1e7a2
+	dc.w	$0000                               	; 1e79e
+
+; Not used. Jumps to scroll_test
+start_scroll_test:
+	jmp	scroll_test                         	; 1e7a0
+
+; Not used. The same as wait_26_frames
+wait_26_frames_2:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 1e7a6
 	move.w	#$19,d0                             	; 1e7aa
 

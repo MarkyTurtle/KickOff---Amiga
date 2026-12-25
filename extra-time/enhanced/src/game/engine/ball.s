@@ -1,5 +1,6 @@
 ; ball.s - ball physics, posts, goal and out-of-play detection
 
+; To the centre spot, with a tiny random push. Sets how the ball bounces and rolls on this surface
 ball_reset:
 	move.w	#$0,ball_visible
 	move.l	#$0,ball_vx
@@ -88,6 +89,7 @@ loc_1f4d8:
 	jsr	ball_draw_xor
 	rts
 
+; Removes the ball and its shadow, and stops drawing them
 ball_hide:
 	lea.l	ball_blit,a3
 	jsr	xor_erase
@@ -98,7 +100,7 @@ ball_hide:
 	clr.l	shadow_blit
 	rts
 
-; swerve added to vy and decays 1/16 per frame; gravity $D84; drag 1/128 towards wind (airborne) or 0 (on ground)
+; Swerve added to vy and decays 1/16 per frame; gravity $D84; drag 1/128 towards wind (airborne), or by surface_roll (on the ground)
 ball_move:
 	tst.l	ball_swerve
 	beq.w	loc_1f558
@@ -167,6 +169,7 @@ loc_1f5e2:
 	asr.l	d6,d3
 	sub.l	d3,d1
 
+; Sideways, and out over a side line
 ball_move_x:
 	add.l	d0,ball_x
 	cmpi.w	#$390,ball_x
@@ -183,6 +186,7 @@ loc_1f64a:
 	bne.w	ball_move_y
 	clr.w	ball_out_state
 
+; Lengthways, and over a goal line: goal, frame of the goal, net, or out
 ball_move_y:
 	add.l	d1,ball_y
 	cmpi.w	#$570,ball_y
@@ -300,6 +304,7 @@ loc_1f7e6:
 	sub.l	d3,d2
 	bra.w	ball_store_speed
 
+; Between height 28 and 36: off the bar. The angle comes from post_angles by the height
 ball_hit_bar:
 	cmpi.w	#$1c,ball_z
 	blt.w	ball_goal
@@ -363,6 +368,7 @@ loc_1f89e:
 	eori.w	#$7,ball_out_state
 	bra.w	ball_store_speed
 
+; Out for a goal kick or a corner. Notes where
 ball_over_goal_line:
 	tst.w	ball_out_state
 	bne.w	ball_store_speed
@@ -371,6 +377,7 @@ ball_over_goal_line:
 	move.w	ball_y,ball_out_y
 	bra.w	ball_store_speed
 
+; After a goal: the net slows and stops it
 ball_in_net:
 	cmpi.w	#$ffec,ball_y
 	bgt.w	loc_1f8f2
@@ -407,6 +414,7 @@ loc_1f930:
 	clr.w	ball_out_state
 	bra.w	ball_store_speed
 
+; Out, and behind the goal: may land on the net from outside
 ball_behind_goal:
 	cmpi.w	#$ffe8,ball_y
 	blt.w	ball_store_speed
@@ -443,6 +451,7 @@ loc_1f9d8:
 	neg.l	d0
 	asr.l	#$2,d0
 
+; Stores the new speed, draws the ball, then checks the boards
 ball_store_speed:
 	move.l	d0,ball_vx
 	move.l	d1,ball_vy
@@ -633,6 +642,7 @@ loc_1fbf2:
 	clr.w	hit_outer_wall
 	rts
 
+; Advertising boards. The first touch takes half the speed and turns it into height; later ones push it back a little
 board_left:
 	addi.l	#$fa0,ball_vx
 	tst.w	hit_board
@@ -651,6 +661,7 @@ loc_1fc3c:
 loc_1fc42:
 	rts
 
+; The same on the right
 board_right:
 	subi.l	#$fa0,ball_vx
 	tst.w	hit_board
@@ -669,6 +680,7 @@ loc_1fc76:
 loc_1fc7c:
 	rts
 
+; Behind the top goal
 board_top:
 	addi.l	#$fa0,ball_vy
 	tst.w	hit_board
@@ -686,6 +698,7 @@ loc_1fcac:
 loc_1fcb2:
 	rts
 
+; Behind the bottom goal
 board_bottom:
 	subi.l	#$fa0,ball_vy
 	tst.w	hit_board
@@ -703,11 +716,13 @@ loc_1fce2:
 loc_1fce8:
 	rts
 
+; Stands still
 ball_stop:
 	clr.l	ball_vx
 	clr.l	ball_vy
 	rts
 
+; The wall behind the boards: a quarter of the speed, the other way, once
 wall_side:
 	tst.w	hit_outer_wall
 	bne.w	loc_1fd18
@@ -720,6 +735,7 @@ wall_side:
 loc_1fd18:
 	rts
 
+; The wall behind the goals: stops it
 wall_end:
 	tst.w	hit_outer_wall
 	bne.w	loc_1fd3c

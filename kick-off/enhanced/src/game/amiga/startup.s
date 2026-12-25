@@ -3,18 +3,10 @@
 ; AmigaDOS loads the program. This takes what it needs from the system, then switches the system off for good:
 ; from here on the game owns the machine, and nothing may call exec, dos or graphics.
 
-_LVOSupervisor		equ	-30
-_LVOForbid		equ	-132
-_LVOAllocMem		equ	-198
-_LVOOldOpenLibrary	equ	-408
-_LVOLoadView		equ	-222
-_LVOWaitTOF		equ	-270
-_LVOWaitBlit		equ	-228
-_LVOOwnBlitter		equ	-456
-
 AttnFlags		equ	296		; in ExecBase
 AFB_68010		equ	0
 
+; AmigaDOS starts the program here
 program_entry:
 	move.l	$4.w,a6
 
@@ -74,6 +66,7 @@ program_entry:
 	move.w	#$83d0,$96(a0)			; DMACON: bitplanes, copper, blitter, disk
 	jmp	start
 
+; Runs in supervisor mode: D0 = vector base register
 read_vbr:
 	dc.w	$4e7a,$0801			; movec vbr,d0
 	rte
@@ -101,13 +94,16 @@ keyboard_irq:
 	rte
 
 	cnop	0,4
+; Where the exception vectors are: 0 on a 68000
 vector_base:
 	dc.l	0
+; For OldOpenLibrary
 graphics_name:
 	dc.b	'graphics.library',0
 	even
 
 	section	copper_menu,data_c
+; Shown until the title picture is there
 black_copper:
 	dc.w	$0100,$0200			; BPLCON0: no bitplanes
 	dc.w	$0180,$0000			; COLOR00

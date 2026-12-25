@@ -3,9 +3,9 @@
 
 ; waits for line 268 ($10C), moves the view by D0,D1 (16.16), draws the tile column/row that came into view, patches the copper list
 scroll_sync:
-	cmpi.b	#$c,$dff006.l                       	; 1e1be
+	cmpi.b	#$c,(custom+vhposr).l               	; 1e1be
 	bne.s	scroll_sync                         	; 1e1c6
-	cmpi.b	#$1,$dff005.l                       	; 1e1c8
+	cmpi.b	#$1,(custom+vposr+1).l              	; 1e1c8
 	bne.s	scroll_sync                         	; 1e1d0
 	move.w	view_x,d2                           	; 1e1d2
 	move.w	view_y,d3                           	; 1e1d8
@@ -80,6 +80,7 @@ loc_1e244:
 	move.w	d4,copper_wrap_p3_high                        	; 1e2d4
 	bra.w	scroll_rows                           	; 1e2da
 
+; The view moved left into a new column: moves the buffer back 2 bytes and draws the column
 scroll_new_left:
 	subq.l	#$2,pitch_buffer_view                       	; 1e2de
 	subq.l	#$2,pitch_buffer_left                       	; 1e2e4
@@ -105,6 +106,7 @@ scroll_new_left:
 	swap	d4                                  	; 1e340
 	move.w	d4,copper_wrap_p3_high                        	; 1e342
 
+; Has the view moved into a new row? Down: draws the new row at the bottom
 scroll_rows:
 	move.l	d7,view_y                           	; 1e348
 	cmp.w	d3,d5                               	; 1e34e
@@ -126,6 +128,7 @@ scroll_rows:
 loc_1e39c:
 	bra.w	scroll_fine                           	; 1e39c
 
+; Up: draws the new row at the top
 scroll_new_top:
 	subi.l	#$7e0,pitch_buffer_view                     	; 1e3a0
 	movea.l	pitch_buffer,a1                        	; 1e3aa
@@ -140,6 +143,7 @@ loc_1e3c4:
 	asr.w	#$4,d4                              	; 1e3d2
 	jsr	draw_tile_row                       	; 1e3d4
 
+; Puts the address, the fine scroll and the place of the wrap into the copper list
 scroll_fine:
 	move.w	view_x,d2                           	; 1e3da
 	andi.w	#$f,d2                              	; 1e3e0
@@ -223,23 +227,24 @@ loc_1e526:
 	bmi.w	loc_1e55a                           	; 1e53e
 	cmpi.w	#$140,d1                            	; 1e542
 	bgt.w	loc_1e55a                           	; 1e546
-	move.w	#$8020,$dff096.l                    	; 1e54a
+	move.w	#$8020,(custom+dmacon).l            	; 1e54a
 	jsr	net_sprites_place                           	; 1e552
 	rts	                                    	; 1e558
 
 loc_1e55a:
-	move.w	#$20,$dff096.l                      	; 1e55a
+	move.w	#$20,(custom+dmacon).l              	; 1e55a
 	rts	                                    	; 1e562
 
+; Z set while FIRE on joystick 1 is down
 fire_released:
-	btst	#$7,$bfe001.l                       	; 1e564
+	btst	#$7,(ciaa_pra).l                    	; 1e564
 	rts	                                    	; 1e56c
 
 ; left over: joystick 1 as a scroll speed of 4 pixels a frame
 stick_to_scroll:
 	clr.l	d0                                  	; 1e56e
 	clr.l	d1                                  	; 1e570
-	move.w	$dff00c.l,d2                        	; 1e572
+	move.w	(custom+joy1dat).l,d2               	; 1e572
 	btst	#$1,d2                              	; 1e578
 	beq.w	loc_1e586                           	; 1e57c
 	move.l	#$40000,d0                          	; 1e580
@@ -354,6 +359,7 @@ loc_1e766:
 	dbra	d2,loc_1e762                        	; 1e772
 	rts	                                    	; 1e776
 
+; Points sprite D0 in the copper list at A0
 sprite_set_pointer:
 	movem.l	d0-d1/a0,-(a7)                      	; 1e778
 	move.l	a0,d1                               	; 1e77c
@@ -365,6 +371,7 @@ sprite_set_pointer:
 	movem.l	(a7)+,d0-d1/a0                      	; 1e790
 	rts	                                    	; 1e794
 
+; Points sprites 0-5 at the goal net
 net_sprites_on:
 	lea.l	net_sprite0,a0                        	; 1e796
 	moveq	#0,d0                               	; 1e79c
@@ -386,6 +393,7 @@ net_sprites_on:
 	jsr	sprite_set_pointer(pc)                       	; 1e7da
 	rts	                                    	; 1e7de
 
+; Puts the six net sprites at D0, D1, 16 pixels apart. D2 = height, D3 = the picture's last word
 net_sprites_place:
 	add.w	d1,d2                               	; 1e7e0
 	lea.l	net_sprite0,a0                        	; 1e7e2
@@ -450,8 +458,8 @@ display_init:
 	move.l	#$0,view_y                          	; 1e8c6
 	move.l	#$0,draw_offset_x                       	; 1e8d0
 	move.l	#$0,draw_offset_y                       	; 1e8da
-	lea.l	$dff000.l,a0                        	; 1e8e4
-	move.w	#$100,$96(a0)                       	; 1e8ea
+	lea.l	custom.l,a0                         	; 1e8e4
+	move.w	#$100,dmacon(a0)                    	; 1e8ea
 	move.l	match_memory,pitch_buffer                 	; 1e8f0
 	addi.l	#$200,pitch_buffer                     	; 1e8fa
 	movea.l	players_buffer,a1                        	; 1e904
@@ -473,9 +481,9 @@ loc_1e926:
 loc_1e938:
 	jsr	sprite_set_pointer(pc)                       	; 1e938
 	dbra	d0,loc_1e938                        	; 1e93c
-	lea.l	$dff000.l,a0                        	; 1e940
+	lea.l	custom.l,a0                         	; 1e940
 	lea.l	match_copper,a1                        	; 1e946
-	move.l	a1,$80(a0)                          	; 1e94c
+	move.l	a1,cop1lc(a0)                       	; 1e94c
 	move.l	a1,d0                               	; 1e950
 	move.w	d0,copper_restart_low                        	; 1e952
 	swap	d0                                  	; 1e958
@@ -485,17 +493,17 @@ loc_1e938:
 	move.w	d0,copper_next_low                        	; 1e968
 	swap	d0                                  	; 1e96e
 	move.w	d0,copper_next_high                        	; 1e970
-	move.w	$88(a0),d0                          	; 1e976
-	move.w	#$120,$96(a0)                       	; 1e97a
-	move.w	#$6600,$100(a0)                     	; 1e980
-	move.w	#$0,$102(a0)                        	; 1e986
-	move.w	#$64,$104(a0)                       	; 1e98c
-	move.w	#$54,$108(a0)                       	; 1e992
-	move.w	#$54,$10a(a0)                       	; 1e998
-	move.w	#$30,$92(a0)                        	; 1e99e
-	move.w	#$d0,$94(a0)                        	; 1e9a4
-	move.w	#$2c81,$8e(a0)                      	; 1e9aa
-	move.w	#$2cc1,$90(a0)                      	; 1e9b0
+	move.w	copjmp1(a0),d0                      	; 1e976
+	move.w	#$120,dmacon(a0)                    	; 1e97a
+	move.w	#$6600,bplcon0(a0)                  	; 1e980
+	move.w	#$0,bplcon1(a0)                     	; 1e986
+	move.w	#$64,bplcon2(a0)                    	; 1e98c
+	move.w	#$54,bpl1mod(a0)                    	; 1e992
+	move.w	#$54,bpl2mod(a0)                    	; 1e998
+	move.w	#$30,ddfstrt(a0)                    	; 1e99e
+	move.w	#$d0,ddfstop(a0)                    	; 1e9a4
+	move.w	#$2c81,diwstrt(a0)                  	; 1e9aa
+	move.w	#$2cc1,diwstop(a0)                  	; 1e9b0
 	movea.l	pitch_buffer,a2                        	; 1e9b6
 	move.l	a2,pitch_buffer_view                        	; 1e9bc
 	move.l	a2,pitch_buffer_left                        	; 1e9c2
@@ -573,7 +581,7 @@ loc_1eaf2:
 	addq.l	#$4,a3                              	; 1eaf4
 	dbra	d3,loc_1eaf2                        	; 1eaf6
 	move.w	#$7,d3                              	; 1eafa
-	lea.l	$dff190.l,a3                        	; 1eafe
+	lea.l	(custom+color+8*2).l,a3             	; 1eafe
 	lea.l	player_palette,a2                        	; 1eb04
 
 loc_1eb0a:
@@ -582,25 +590,26 @@ loc_1eb0a:
 	moveq	#0,d0                               	; 1eb10
 	moveq	#0,d1                               	; 1eb12
 	jsr	scroll_sync(pc)                     	; 1eb14
-	lea.l	$dff1a0.l,a0                        	; 1eb18
+	lea.l	(custom+color+16*2).l,a0            	; 1eb18
 	move.w	#$f,d0                              	; 1eb1e
 
 loc_1eb22:
 	move.w	#$0,(a0)+                           	; 1eb22
 	dbra	d0,loc_1eb22                        	; 1eb26
 	jsr	net_sprites_on(pc)                       	; 1eb2a
-	lea.l	$dff000.l,a0                        	; 1eb2e
-	move.w	#$8380,$96(a0)                      	; 1eb34
+	lea.l	custom.l,a0                         	; 1eb2e
+	move.w	#$8380,dmacon(a0)                   	; 1eb34
 	rts	                                    	; 1eb3a
 
+; Draws 21 tiles of map row D4 from column D2 into the pitch buffer
 draw_tile_row:
 	movem.l	d0-d7/a0-a6,tile_row_registers               	; 1eb3c
-	lea.l	$dff000.l,a6                        	; 1eb44
-	move.w	#$28,$66(a6)                        	; 1eb4a
-	move.w	#$26,$62(a6)                        	; 1eb50
-	move.w	#$5cc,$40(a6)                       	; 1eb56
-	clr.w	$42(a6)                             	; 1eb5c
-	move.w	#$8400,$96(a6)                      	; 1eb60
+	lea.l	custom.l,a6                         	; 1eb44
+	move.w	#$28,bltdmod(a6)                    	; 1eb4a
+	move.w	#$26,bltbmod(a6)                    	; 1eb50
+	move.w	#$5cc,bltcon0(a6)                   	; 1eb56
+	clr.w	bltcon1(a6)                         	; 1eb5c
+	move.w	#$8400,dmacon(a6)                   	; 1eb60
 	mulu.w	pitch_width,d4                        	; 1eb66
 	add.w	d2,d4                               	; 1eb6c
 	move.w	#$14,d2                             	; 1eb6e
@@ -615,13 +624,13 @@ loc_1eb7e:
 	movea.l	frame_offsets,a3                        	; 1eb88
 	move.w	(a3,d0.w),d0                        	; 1eb8e
 	add.l	pitch_tiles,d0                        	; 1eb92
-	move.l	d1,$54(a6)                          	; 1eb98
-	move.l	d0,$4c(a6)                          	; 1eb9c
-	move.w	#$c01,$58(a6)                       	; 1eba0
+	move.l	d1,bltdpt(a6)                       	; 1eb98
+	move.l	d0,bltbpt(a6)                       	; 1eb9c
+	move.w	#$c01,bltsize(a6)                   	; 1eba0
 
-	tst.b	$2(a6)					; the busy flag can lag BLTSIZE: read once and ignore
+	tst.b	dmaconr(a6)                         	; the busy flag can lag BLTSIZE: read once and ignore
 loc_1eba6:
-	btst	#$e,$2(a6)                          	; 1eba6
+	btst	#$e,dmaconr(a6)                     	; 1eba6
 	bne.s	loc_1eba6                           	; 1ebac
 	addq.w	#$1,d4                              	; 1ebae
 	addq.l	#$2,d1                              	; 1ebb0
@@ -629,17 +638,19 @@ loc_1eba6:
 	movem.l	tile_row_registers,d0-d7/a0-a6               	; 1ebb6
 	rts	                                    	; 1ebbe
 
+; Registers are saved here instead of on the stack
 tile_row_registers:
 	dcb.b	64,0                                	; 1ebc0
 
+; Draws 15 tiles of map column D2 from row D4. D6 = where in the row: 0 left, $28 right
 draw_tile_column:
 	movem.l	d0-d7/a0-a6,tile_column_registers               	; 1ec00
-	lea.l	$dff000.l,a6                        	; 1ec08
-	move.w	#$28,$66(a6)                        	; 1ec0e
-	move.w	#$26,$62(a6)                        	; 1ec14
-	move.w	#$5cc,$40(a6)                       	; 1ec1a
-	clr.w	$42(a6)                             	; 1ec20
-	move.w	#$8400,$96(a6)                      	; 1ec24
+	lea.l	custom.l,a6                         	; 1ec08
+	move.w	#$28,bltdmod(a6)                    	; 1ec0e
+	move.w	#$26,bltbmod(a6)                    	; 1ec14
+	move.w	#$5cc,bltcon0(a6)                   	; 1ec1a
+	clr.w	bltcon1(a6)                         	; 1ec20
+	move.w	#$8400,dmacon(a6)                   	; 1ec24
 	mulu.w	pitch_width,d4                        	; 1ec2a
 	add.w	d2,d4                               	; 1ec30
 	move.l	pitch_buffer_view,d1                        	; 1ec32
@@ -655,13 +666,13 @@ loc_1ec44:
 	movea.l	frame_offsets,a3                        	; 1ec4e
 	move.w	(a3,d0.w),d0                        	; 1ec54
 	add.l	pitch_tiles,d0                        	; 1ec58
-	move.l	d1,$54(a6)                          	; 1ec5e
-	move.l	d0,$4c(a6)                          	; 1ec62
-	move.w	#$c01,$58(a6)                       	; 1ec66
+	move.l	d1,bltdpt(a6)                       	; 1ec5e
+	move.l	d0,bltbpt(a6)                       	; 1ec62
+	move.w	#$c01,bltsize(a6)                   	; 1ec66
 
-	tst.b	$2(a6)					; the busy flag can lag BLTSIZE: read once and ignore
+	tst.b	dmaconr(a6)                         	; the busy flag can lag BLTSIZE: read once and ignore
 loc_1ec6c:
-	btst	#$e,$2(a6)                          	; 1ec6c
+	btst	#$e,dmaconr(a6)                     	; 1ec6c
 	bne.s	loc_1ec6c                           	; 1ec72
 	add.w	pitch_width,d4                        	; 1ec74
 	addi.l	#$7e0,d1                            	; 1ec7a
@@ -676,6 +687,7 @@ loc_1ec98:
 	movem.l	tile_column_registers,d0-d7/a0-a6               	; 1ec9c
 	rts	                                    	; 1eca4
 
+; The same for draw_tile_column
 tile_column_registers:
 	dcb.b	64,0                                	; 1eca6
 

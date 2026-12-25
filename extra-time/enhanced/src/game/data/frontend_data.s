@@ -21,12 +21,15 @@
 	dc.b	'NuNu',0
 	dc.b	$00
 
+; Not translated
 text_joystick1:
 	dc.b	'JOYSTICK 1',0
 
+; Not translated
 text_joystick2:
 	dc.b	'JOYSTICK 2',0
 
+; Not translated
 text_computer:
 	dc.b	'COMPUTER',0
 	dc.b	$00
@@ -35,14 +38,17 @@ text_computer:
 wind_strengths:
 	dc.w	$0000,$00c8,$012c,$01f4,$04b0
 
+; Choices are texts 36-40. Format of all menus: docs/DATA.md
 menu_language:
 	dc.w	$0000,$ffff,$0000,$0102,$0000,$04ff,$0224,$ff03
 	dc.w	$25ff,$0426,$ff05,$27ff,$0628
 
+; Six choices, see menu_actions
 menu_main:
 	dc.w	$0000,$ffff,$0000,$0102,$0061,$04ff,$0201,$ff03
 	dc.w	$02ff,$0403,$ff05,$04ff,$064d
 
+; What the choices of menu_main do. The last one, OPTIONS, is menu_match_length
 menu_actions:
 	dc.l	menu_practice_skills
 	dc.l	menu_practice_penalties
@@ -50,53 +56,65 @@ menu_actions:
 	dc.l	menu_league_start
 	dc.l	menu_match_length
 
+; Up pitch, down pitch, exit
 menu_practice:
 	dc.w	$0000,$ffff,$0000,$0102,$0001,$02fa,$0308,$fa05
 	dc.w	$09fa,$070a
 
+; One player, two players, exit
 menu_penalties:
 	dc.w	$0000,$ffff,$0000,$0102,$0002,$02fa,$030b,$fa05
 	dc.w	$0cfa,$070a
 
+; One player, two players, exit
 menu_single:
 	dc.w	$0000,$ffff,$0000,$0102,$0003,$02fa,$030b,$fa05
 	dc.w	$0cfa,$070a
 
+; Class of the player on joystick 2
 menu_class_b:
 	dc.w	$0001,$ffff,$0000,$0102,$0039,$0001,$0002,$0102
 	dc.w	$000d,$04fc,$030e,$fc04,$0ffc,$0510,$fc06,$11fc
 	dc.w	$0712
 
+; Class of the player on joystick 1
 menu_class_joystick1:
 	dc.w	$0001,$ffff,$0000,$0102,$003a,$0001,$0002,$0102
 	dc.w	$000d,$04fc,$030e,$fc04,$0ffc,$0510,$fc06,$11fc
 	dc.w	$0712
 
+; Class of the computer
 menu_class_computer:
 	dc.w	$0001,$ffff,$0000,$0102,$003b,$0001,$0002,$0102
 	dc.w	$000d,$04fc,$030e,$fc04,$0ffc,$0510,$fc06,$11fc
 	dc.w	$0712
 
+; Match length, ball control, wind, pitch type, league level, exit
 menu_options:
 	dc.w	$0000,$ffff,$0000,$0102,$004d,$05fe,$0205,$fe03
 	dc.w	$4efe,$044f,$fe05,$59fe,$0650,$fe07,$0a00
 
+; Normal, shot power, after touch, both: bit 0 of ball_control = shot power, bit 1 = after touch
 menu_ball_control:
 	dc.w	$0000,$ffff,$0000,$0102,$004f,$03fe,$035a,$fe04
 	dc.w	$51fe,$0552,$fe06,$5300
 
+; Off, light, medium, strong, crazy: see wind_strengths
 menu_wind:
 	dc.w	$0000,$ffff,$0000,$0102,$004e,$04fe,$0254,$fe03
 	dc.w	$55fe,$0456,$fe05,$57fe,$0658
 
+; Normal, artificial, hard, wet, soggy, random
 menu_pitch_type:
 	dc.w	$0000,$ffff,$0000,$0102,$0059,$05fe,$0247,$fe03
 	dc.w	$48fe,$0449,$fe05,$4afe,$064b,$fe07,$4c00
 
+; Three levels, see league_level_speeds
 menu_league_level:
 	dc.w	$0000,$ffff,$0000,$0102,$0050,$02fe,$030e,$fe04
 	dc.w	$0ffe,$0510
 
+; Match length, see match_lengths
 menu_length:
 	dc.w	$0000,$ffff,$0000,$0102,$0005,$02fe,$033c,$fe04
 	dc.w	$3dfe,$053e
@@ -106,10 +124,12 @@ match_lengths:
 	dc.w	$0000,$3a98,$0000,$7530,$0000,$ea60,$0001,$5f90
 	dc.w	$0002,$0f58
 
+; Continue or exit
 menu_play_again:
 	dc.w	$0000,$ffff,$0001,$0102,$0022,$01ff,$0423,$ff06
 	dc.w	$0a00
 
+; 11 players x 5 words each. Row = class + 6
 team_class_table:
 	dc.l	class_practice
 	dc.l	class_sunday_league
@@ -126,6 +146,7 @@ team_class_table:
 	dc.l	class_ussr
 	dc.l	class_brazil
 
+; Speed, accuracy, ball control, stamina, aggression for each of 11 players, the goalkeeper first
 class_practice:
 	dc.w	$00c8,$0064,$0064,$0064,$0000,$00c8,$0064,$0064
 	dc.w	$0064,$0000,$00c8,$0064,$0064,$0064,$0000,$00c8
@@ -135,6 +156,7 @@ class_practice:
 	dc.w	$00c8,$0064,$0064,$0064,$0000,$00c8,$0064,$0064
 	dc.w	$0064,$0000,$00c8,$0064,$0064,$0064,$0000
 
+; As above
 class_sunday_league:
 	dc.w	$00b5,$0046,$0028,$004b,$0000,$00ab,$0005,$0028
 	dc.w	$004e,$001e,$00ba,$000c,$000a,$0048,$000a,$00a1
@@ -144,6 +166,7 @@ class_sunday_league:
 	dc.w	$00bf,$002d,$0005,$004c,$005a,$00c4,$0038,$0015
 	dc.w	$0054,$000a,$00b5,$0028,$001e,$004b,$001e
 
+; As above
 class_youth_league:
 	dc.w	$00bb,$0050,$003c,$0050,$0000,$00b6,$0019,$0032
 	dc.w	$0052,$0014,$00c0,$0020,$001e,$005a,$0019,$00b6
@@ -153,6 +176,7 @@ class_youth_league:
 	dc.w	$00bd,$0041,$0019,$0054,$0046,$00cf,$0042,$0029
 	dc.w	$0060,$0005,$00c0,$0032,$0032,$0050,$0019
 
+; As above
 class_reserve_league:
 	dc.w	$00cb,$005a,$0050,$005a,$0000,$00c1,$002d,$0046
 	dc.w	$0052,$000a,$00cb,$0034,$0032,$005a,$000f,$00cf
@@ -162,6 +186,7 @@ class_reserve_league:
 	dc.w	$00c8,$004b,$0032,$0054,$0032,$00c9,$004c,$003d
 	dc.w	$0056,$000f,$00cb,$0046,$0046,$005d,$0014
 
+; As above
 class_national_league:
 	dc.w	$00d6,$005f,$005a,$005a,$0000,$00cc,$0041,$005a
 	dc.w	$005c,$000a,$00db,$0048,$0046,$005a,$000f,$00d6
@@ -171,6 +196,7 @@ class_national_league:
 	dc.w	$00da,$0055,$0046,$0054,$0014,$00dc,$0056,$0051
 	dc.w	$0060,$000f,$00db,$0050,$005a,$0055,$001e
 
+; As above
 class_international:
 	dc.w	$00ea,$0063,$0063,$0063,$0000,$00e0,$004b,$0063
 	dc.w	$005c,$000a,$00ef,$0052,$005a,$005a,$000a,$00ea
@@ -180,6 +206,7 @@ class_international:
 	dc.w	$00ee,$0063,$005a,$005e,$000a,$00f0,$0063,$005b
 	dc.w	$0060,$0005,$0103,$005f,$0062,$005a,$0010
 
+; As above
 class_france:
 	dc.w	$00e0,$005a,$0050,$0055,$0000,$00e0,$003e,$0055
 	dc.w	$005e,$001e,$00e5,$004e,$005a,$005c,$0022,$00d6
@@ -189,6 +216,7 @@ class_france:
 	dc.w	$00da,$0059,$003a,$0052,$0028,$00d2,$0056,$0045
 	dc.w	$0053,$000a,$00d1,$004f,$003e,$0051,$0001
 
+; As above
 class_england:
 	dc.w	$00e3,$005f,$004b,$0055,$0000,$00dd,$0034,$0055
 	dc.w	$0062,$003c,$00e7,$0044,$005a,$0060,$0040,$00d3
@@ -198,6 +226,7 @@ class_england:
 	dc.w	$00dd,$005c,$003d,$0053,$000c,$00cf,$0053,$0048
 	dc.w	$0053,$0003,$00d5,$0052,$003b,$0054,$0006
 
+; As above
 class_italy:
 	dc.w	$00e0,$0062,$0048,$0055,$0000,$00d6,$003e,$0055
 	dc.w	$0054,$001e,$00db,$004e,$005a,$0052,$000e,$00ea
@@ -207,6 +236,7 @@ class_italy:
 	dc.w	$00da,$004f,$0058,$0052,$0014,$00d2,$004c,$0059
 	dc.w	$0053,$000f,$00d1,$004f,$0052,$0051,$000c
 
+; As above
 class_argentina:
 	dc.w	$00dd,$005b,$004f,$0050,$0000,$00d9,$0040,$0052
 	dc.w	$0054,$0032,$00d8,$004c,$0059,$0052,$0040,$00eb
@@ -216,6 +246,7 @@ class_argentina:
 	dc.w	$00dd,$0052,$0059,$0052,$003c,$00cf,$004d,$0056
 	dc.w	$0053,$0037,$00d4,$0051,$0055,$0051,$002a
 
+; As above
 class_west_germany:
 	dc.w	$00e0,$0062,$0048,$0050,$0000,$00d6,$0048,$0055
 	dc.w	$0054,$0014,$00db,$004e,$0046,$0052,$000e,$00d6
@@ -225,6 +256,7 @@ class_west_germany:
 	dc.w	$00e4,$0063,$0058,$005c,$0014,$00e6,$0060,$005d
 	dc.w	$005d,$0023,$00e5,$0059,$0059,$005b,$000c
 
+; As above
 class_spain:
 	dc.w	$00e3,$005c,$004e,$0050,$0000,$00d3,$004d,$0054
 	dc.w	$0051,$000a,$00dd,$004e,$0048,$0059,$0022,$00d3
@@ -234,6 +266,7 @@ class_spain:
 	dc.w	$00e7,$0063,$0057,$005e,$0032,$00e3,$005b,$005e
 	dc.w	$005b,$0041,$00e8,$005e,$0058,$005d,$0052
 
+; As above
 class_ussr:
 	dc.w	$00e0,$0032,$0063,$0050,$0000,$00e0,$0048,$0055
 	dc.w	$0054,$000a,$00e5,$004e,$0050,$0052,$000e,$00e0
@@ -243,6 +276,7 @@ class_ussr:
 	dc.w	$00e4,$0059,$0058,$0052,$000a,$00dc,$0056,$0053
 	dc.w	$0053,$000f,$00e5,$004f,$0059,$0051,$000c
 
+; As above
 class_brazil:
 	dc.w	$00ea,$0044,$005f,$0050,$0000,$00e1,$0048,$005f
 	dc.w	$004a,$003c,$00e0,$004e,$005a,$0048,$0040,$00e2
@@ -252,24 +286,30 @@ class_brazil:
 	dc.w	$00df,$004f,$0062,$0048,$003c,$00e1,$004c,$005d
 	dc.w	$0049,$0041,$00df,$004f,$0063,$0047,$003e
 
+; Two characters for each number, 0-11
 player_number_text:
 	dc.w	$2030,$2031,$2032,$2033,$2034,$2035,$2036,$2037
 	dc.w	$2038,$2039,$3130,$3131
 
+; Scoreboard picture, 4 planes
 file_scoreboard:
 	dc.b	'SCOREBOA.IFF',0
 
+; Title picture, 5 planes
 file_title:
 	dc.b	'TITLE',0
 	dc.b	$00
 
+; 16 x black, to fade out
 black_palette:
 	dcb.b	32,0
 
+; Which end: up pitch, down pitch
 menu_toss:
 	dc.w	$0000,$0001,$0005,$0102,$0022,$01ff,$0608,$ff07
 	dc.w	$0900
 
+; The eight formations, see tactic_files
 menu_formation:
 	dc.w	$0000,$0002,$0002,$0102,$0015,$0703,$0414,$0305
 	dc.w	$1e0d,$0429,$0d05,$2a03,$065c,$0307,$5d0d,$065e
@@ -282,7 +322,7 @@ surface_skills:
 	dc.w	$0000,$0000,$0000,$fffb,$000a,$0000,$fff6,$0000
 	dc.w	$fff6,$fffb
 
-; 16 pointers. Each referee: booking.w, added after a yellow, added after a let-off, chance % of giving the foul, name. Card if rnd(booking) <= the offender's running total, so a bigger first number means a softer referee
+; 32 pointers. Each referee, four bytes and a name: limit, added after a yellow card, added after a let-off, chance % of giving the foul. 200 or more in the second: he shows red at once
 referee_table:
 	dc.l	referee_r_j_fernandez
 	dc.l	referee_f_z_appa
@@ -317,144 +357,179 @@ referee_table:
 	dc.l	referee_m_thatcher
 	dc.l	referee_m_spurway
 
+; Limit, + after a card, + after a let-off, % of fouls given, name
 referee_r_j_fernandez:
 	dc.b	$0f,$06,$04
 	dc.b	'PR.J. FERNANDEZ',0
 
+; Limit 20, + 20 after a card, + 10 after a let-off, gives 85% of fouls
 referee_f_z_appa:
 	dc.b	$14,$14,$0a
 	dc.b	'UF.Z. APPA',0
 
+; Limit 5, + 3 after a card, + 0 after a let-off, gives 30% of fouls
 referee_j_daniels:
 	dc.b	$05,$03,$00,$1e
 	dc.b	'J. DANIELS',0
 
+; Limit 1, + 0 after a card, + 0 after a let-off, gives 40% of fouls
 referee_s_screech:
 	dc.b	$01,$00,$00
 	dc.b	'(S. SCREECH',0
 
+; Limit 20, + 10 after a card, + 0 after a let-off, gives 90% of fouls
 referee_j_brawn:
 	dc.b	$14,$0a,$00
 	dc.b	'ZJ. BRAWN',0
 
+; Limit 10, + 200 after a card, + 10 after a let-off, gives 10% of fouls
 referee_a_n_indi:
 	dc.w	$0ac8,$0a0a
 	dc.b	'A.N. INDI',0
 
+; Limit 10, + 5 after a card, + 2 after a let-off, gives 70% of fouls
 referee_d_morgan:
 	dc.b	$0a,$05,$02
 	dc.b	'FD. MORGAN',0
 
+; Limit 20, + 2 after a card, + 2 after a let-off, gives 30% of fouls
 referee_t_boylan:
 	dc.b	$14,$02,$02
 	dc.b	'(T. BOYLAN',0
 
+; Limit 15, + 4 after a card, + 4 after a let-off, gives 60% of fouls
 referee_n_rajah:
 	dc.b	$0f,$04,$04
 	dc.b	'<N. RAJAH',0
 
+; Limit 10, + 3 after a card, + 2 after a let-off, gives 80% of fouls
 referee_b_brown:
 	dc.b	$0a,$03,$02
 	dc.b	'PB. BROWN',0
 
+; Limit 30, + 10 after a card, + 5 after a let-off, gives 100% of fouls
 referee_j_martyn:
 	dc.b	$1e,$0a,$05
 	dc.b	'dJ. MARTYN',0
 
+; Limit 17, + 2 after a card, + 1 after a let-off, gives 75% of fouls
 referee_m_taylor:
 	dc.b	$11,$02,$01
 	dc.b	'KM. TAYLOR',0
 
+; Limit 20, + 20 after a card, + 7 after a let-off, gives 60% of fouls
 referee_r_harper:
 	dc.b	$14,$14,$07
 	dc.b	'<R. HARPER',0
 
+; Limit 1, + 0 after a card, + 0 after a let-off, gives 100% of fouls
 referee_a_gupta:
 	dc.b	$01,$00,$00
 	dc.b	'dA. GUPTA',0
 
+; Limit 5, + 0 after a card, + 0 after a let-off, gives 100% of fouls
 referee_r_fripp:
 	dc.b	$05,$00,$00
 	dc.b	'dR. FRIPP',0
 
+; Limit 25, + 7 after a card, + 7 after a let-off, gives 90% of fouls
 referee_a_dent:
 	dc.b	$19,$07,$07
 	dc.b	'ZA. DENT',0
 
+; Limit 16, + 1 after a card, + 1 after a let-off, gives 100% of fouls
 referee_i_ball:
 	dc.b	$10,$01,$01
 	dc.b	'dI. BALL',0
 
+; Limit 4, + 200 after a card, + 0 after a let-off, gives 80% of fouls
 referee_v_jones:
 	dc.b	$04,$c8,$00
 	dc.b	'PV. JONES',0
 
+; Limit 20, + 6 after a card, + 6 after a let-off, gives 30% of fouls
 referee_d_wooley:
 	dc.b	$14,$06,$06,$1e
 	dc.b	'D. WOOLEY',0
 
+; Limit 16, + 15 after a card, + 2 after a let-off, gives 50% of fouls
 referee_d_dufus:
 	dc.b	$10,$0f,$02
 	dc.b	'2D. DUFUS',0
 
+; Limit 25, + 6 after a card, + 1 after a let-off, gives 75% of fouls
 referee_g_ellis:
 	dc.b	$19,$06,$01
 	dc.b	'KG. ELLIS',0
 
+; Limit 8, + 2 after a card, + 1 after a let-off, gives 80% of fouls
 referee_s_fuse:
 	dc.b	$08,$02,$01
 	dc.b	'PS. FUSE',0
 
+; Limit 20, + 10 after a card, + 5 after a let-off, gives 90% of fouls
 referee_s_redpath:
 	dc.b	$14,$0a,$05
 	dc.b	'ZS. REDPATH',0
 
+; Limit 30, + 20 after a card, + 1 after a let-off, gives 100% of fouls
 referee_w_hale:
 	dc.b	$1e,$14,$01
 	dc.b	'dW. HALE',0
 
+; Limit 50, + 10 after a card, + 5 after a let-off, gives 90% of fouls
 referee_i_scream:
 	dc.b	$32,$0a,$05
 	dc.b	'ZI. SCREAM',0
 
+; Limit 10, + 1 after a card, + 1 after a let-off, gives 50% of fouls
 referee_b_a_mcgee:
 	dc.b	$0a,$01,$01
 	dc.b	'2B. A. MCGEE',0
 
+; Limit 50, + 50 after a card, + 5 after a let-off, gives 90% of fouls
 referee_i_willis:
 	dc.b	$32,$32,$05
 	dc.b	'ZI. WILLIS',0
 
+; Limit 5, + 5 after a card, + 2 after a let-off, gives 80% of fouls
 referee_e_mann:
 	dc.b	$05,$05,$02
 	dc.b	'PE. MANN',0
 
+; Limit 10, + 0 after a card, + 5 after a let-off, gives 70% of fouls
 referee_g_togni:
 	dc.b	$0a,$00,$05
 	dc.b	'FG. TOGNI',0
 
+; Limit 10, + 0 after a card, + 0 after a let-off, gives 100% of fouls
 referee_c_moore:
 	dc.b	$0a,$00,$00
 	dc.b	'dC. MOORE',0
 
+; Limit 1, + 0 after a card, + 0 after a let-off, gives 100% of fouls
 referee_m_thatcher:
 	dc.b	$01,$00,$00
 	dc.b	'dM. THATCHER',0
 
+; Limit 20, + 10 after a card, + 5 after a let-off, gives 90% of fouls
 referee_m_spurway:
 	dc.b	$14,$0a,$05
 	dc.b	'ZM. SPURWAY',0
 	dc.b	$00
 
+; 14 bytes each. The heading strip of the league screen: English is in MAINLEAGUE itself, so this starts with the second language
 files_topleague:
 	dc.b	'topleague.dut',0
 	dc.b	'topleague.fre',0
 	dc.b	'topleague.ger',0
 	dc.b	'topleague.ita',0
 
+; Added to the speed of all 22 players: + 40, 0, - 40
 league_level_speeds:
 	dc.w	$0028,$0000,$ffd8
 
+; 11 bytes each, one per language. Button strip with MODIFY, LOAD, DONE
 files_lmenu1:
 	dc.b	'LMENU1.ENG',0
 	dc.b	'LMENU1.DUT',0
@@ -462,6 +537,7 @@ files_lmenu1:
 	dc.b	'LMENU1.GER',0
 	dc.b	'LMENU1.ITA',0
 
+; Button strip while modifying
 files_lmenu2:
 	dc.b	'LMENU2.ENG',0
 	dc.b	'LMENU2.DUT',0
@@ -469,6 +545,7 @@ files_lmenu2:
 	dc.b	'LMENU2.GER',0
 	dc.b	'LMENU2.ITA',0
 
+; Button strip between matches
 files_lmenu3:
 	dc.b	'LMENU3.ENG',0
 	dc.b	'LMENU3.DUT',0
@@ -476,14 +553,17 @@ files_lmenu3:
 	dc.b	'LMENU3.GER',0
 	dc.b	'LMENU3.ITA',0
 
+; League screen
 file_mainleague:
 	dc.b	'MAINLEAGUE',0
 
+; Format of button lists: docs/DATA.md
 buttons_league:
 	dc.w	$0000,$0002,$0006,$00d6,$0058,$0015,$000e,$005e
 	dc.w	$00d6,$0082,$0015,$000e,$00e0,$00d6,$0057,$0015
 	dc.w	$000e
 
+; Eight teams and the way out
 buttons_modify:
 	dc.w	$0001,$0008,$0006,$0053,$0132,$0010,$0005,$0006
 	dc.w	$0063,$0132,$0010,$0005,$0006,$0073,$0132,$0010
@@ -492,11 +572,13 @@ buttons_modify:
 	dc.w	$0006,$00b3,$0132,$0010,$0005,$0006,$00c3,$0132
 	dc.w	$0010,$0005,$0006,$00d6,$0131,$0015,$000e
 
+; Three buttons
 buttons_match:
 	dc.w	$0000,$0002,$0006,$00d6,$0064,$0015,$000e,$006a
 	dc.w	$00d6,$0068,$0015,$000e,$00d2,$00d6,$0065,$0015
 	dc.w	$000e
 
+; x of played, won, drawn, lost, points and the player's name for the six columns
 league_columns:
 	dc.w	$009e,$00b7,$00cf,$00e7,$00ff,$0123
 
@@ -517,9 +599,11 @@ fixtures:
 	dc.w	$0005,$0003,$0004,$0002,$0007,$0001,$0006,$0000
 	dc.w	$0006,$0003,$0005,$0002,$0004,$0001,$0007,$0000
 
+; Shirt colours of the eight countries
 league_colours:
 	dc.w	$080a,$0fff,$000f,$00be,$0999,$0f80,$0e00,$0fc0
 
+; One list per language
 country_names:
 	dc.l	countries_english
 	dc.l	countries_spanish
@@ -527,6 +611,7 @@ country_names:
 	dc.l	countries_german
 	dc.l	countries_italian
 
+; Eight names, each ending with a 0
 countries_english:
 	dc.b	'FRANCE',0
 	dc.b	'ENGLAND',0
@@ -537,6 +622,7 @@ countries_english:
 	dc.b	'USSR',0
 	dc.b	'BRAZIL',0
 
+; The same in Spanish
 countries_spanish:
 	dc.b	'FRANKRIJK',0
 	dc.b	'ENGELAND',0
@@ -547,6 +633,7 @@ countries_spanish:
 	dc.b	'RUSLAND',0
 	dc.b	'BRAZILIE',0
 
+; The same in French
 countries_french:
 	dc.b	'FRANCE',0
 	dc.b	'ANGLETERRE',0
@@ -557,6 +644,7 @@ countries_french:
 	dc.b	'URSS',0
 	dc.b	'BRESIL',0
 
+; The same in German
 countries_german:
 	dc.b	'FRANKREICH',0
 	dc.b	'ENGLAND',0
@@ -567,6 +655,7 @@ countries_german:
 	dc.b	'UDSSR',0
 	dc.b	'BRASILIEN',0
 
+; The same in Italian
 countries_italian:
 	dc.b	'FRANCIA',0
 	dc.b	'INGHILTERRA',0

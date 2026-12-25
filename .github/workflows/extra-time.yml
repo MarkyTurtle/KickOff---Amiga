@@ -41,10 +41,13 @@ jobs:
         run: extra-time/original/build.sh
 
       - name: The committed source is what the annotations generate
-        run: extra-time/original/generate.sh && git diff --exit-code -- extra-time/original/src
+        run: extra-time/original/generate.sh && git diff --exit-code -- extra-time/original/src extra-time/original/INDEX.md
 
       - name: Build the one-disk version and check every file on it
         run: extra-time/enhanced/build.sh
+
+      - name: Every routine and data item of the enhanced source has a comment
+        run: python3 kick-off/original/tools/index.py extra-time/enhanced
 
       - uses: actions/upload-artifact@v4
         with:

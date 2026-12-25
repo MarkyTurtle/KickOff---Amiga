@@ -17,7 +17,10 @@ extra-time/enhanced/build.sh    # -> extra-time/enhanced/build/ExtraTime_enhance
 
 `original/src/` is generated from `original/tools/annotations.txt` by Kick Off's tools (`../kick-off/original/tools`), as Kick
 Off's is. The names were carried over by comparing the two programs; a routine with the same name does the same job in
-both. Every routine, table and variable has a name, and the 4,240 addresses in it are exactly the author's own list.
+both. Every routine, table and variable has a name and a comment: [INDEX.md](original/INDEX.md) lists them,
+[SOURCE.md](../kick-off/original/docs/SOURCE.md) says how to read them. The records have a few more fields than Kick Off's
+and some offsets moved: compare the two `src/structs.i`. The 4,240 addresses in the
+source are exactly the author's own list.
 The two disk checks are left as plain bytes and were not examined.
 
 To see what the author changed, compare a file here with the same file in `../kick-off/original/src/game/`.

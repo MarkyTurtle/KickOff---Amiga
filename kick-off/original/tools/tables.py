@@ -3,7 +3,7 @@ POINTERS = {0x1fbf6:44, 0x1fd16:44, 0x23498:36, 0x25f28:54, 0x27270:5, 0x2739a:1
             0x27d2e:5, 0x28d38:3, 0x28ede:330, 0x2ad54:6}
 
 TITLE = 'KICK OFF (Dino Dini, Anco 1989, version 1.1)'
-CODE_END = 0x27114      # data from here on
+CODE_END = 0x2721a      # data from here on
 RELOCS = None           # file with the author's address table, if it is to say what is an address
 
 # (first address, file, what it holds). A file starts at the first item at or after its address.
@@ -27,7 +27,7 @@ FILES = [
  (0x254f4,'engine/sound.s','sound effects, four channels, audio interrupt'),
  (0x25ef4,'engine/keeper.s','goalkeeper states'),
  (0x26df8,'amiga/system.s','DOS calls, screens, IFF unpacking, keyboard, random numbers'),
- (0x27114,'data/frontend_data.s','menus, team classes, referees, file names, fixtures, countries'),
+ (0x2721a,'data/frontend_data.s','menus, team classes, referees, file names, fixtures, countries'),
  (0x27ea4,'amiga/floppy.s','raw floppy driver for league saves'),
  (0x2871a,'data/engine_vars.s','floppy variables, left-over data, shared game block'),
  (0x28ede,'data/text.s','the five languages'),

@@ -2,9 +2,9 @@
 
 ; waits for line 268 ($10C), moves the view by D0,D1 (16.16), draws the tile column/row that came into view, patches the copper list
 scroll_sync:
-	cmpi.b	#$c,$dff006.l
+	cmpi.b	#$c,(custom+vhposr).l
 	bne.s	scroll_sync
-	cmpi.b	#$1,$dff005.l
+	cmpi.b	#$1,(custom+vposr+1).l
 	bne.s	scroll_sync
 	move.w	view_x,d2
 	move.w	view_y,d3
@@ -79,6 +79,7 @@ loc_1e844:
 	move.w	d4,copper_wrap_p3_high
 	bra.w	scroll_rows
 
+; The view moved left into a new column: moves the buffer back 2 bytes and draws the column
 scroll_new_left:
 	subq.l	#$2,pitch_buffer_view
 	subq.l	#$2,pitch_buffer_left
@@ -104,6 +105,7 @@ scroll_new_left:
 	swap	d4
 	move.w	d4,copper_wrap_p3_high
 
+; Has the view moved into a new row? Down: draws the new row at the bottom
 scroll_rows:
 	move.l	d7,view_y
 	cmp.w	d3,d5
@@ -125,6 +127,7 @@ scroll_rows:
 loc_1e99c:
 	bra.w	scroll_fine
 
+; Up: draws the new row at the top
 scroll_new_top:
 	subi.l	#$7e0,pitch_buffer_view
 	movea.l	pitch_buffer,a1
@@ -139,6 +142,7 @@ loc_1e9c4:
 	asr.w	#$4,d4
 	jsr	draw_tile_row
 
+; Puts the address, the fine scroll and the place of the wrap into the copper list
 scroll_fine:
 	move.w	view_x,d2
 	andi.w	#$f,d2
@@ -230,15 +234,16 @@ loc_1eb5a:
 	move.w	#$20,copper_dmacon
 	rts
 
+; Z set while FIRE on joystick 1 is down
 fire_released:
-	btst	#$7,$bfe001.l
+	btst	#$7,(ciaa_pra).l
 	rts
 
 ; left over: joystick 1 as a scroll speed of 4 pixels a frame
 stick_to_scroll:
 	clr.l	d0
 	clr.l	d1
-	move.w	$dff00c.l,d2
+	move.w	(custom+joy1dat).l,d2
 	btst	#$1,d2
 	beq.w	loc_1eb86
 	move.l	#$40000,d0
@@ -353,6 +358,7 @@ loc_1ed66:
 	dbra	d2,loc_1ed62
 	rts
 
+; Points sprite D0 in the copper list at A0
 sprite_set_pointer:
 	movem.l	d0-d1/a0,-(a7)
 	move.l	a0,d1
@@ -364,6 +370,7 @@ sprite_set_pointer:
 	movem.l	(a7)+,d0-d1/a0
 	rts
 
+; Points sprites 0-5 at the goal net
 net_sprites_on:
 	lea.l	net_sprite0,a0
 	moveq	#0,d0
@@ -385,6 +392,7 @@ net_sprites_on:
 	jsr	sprite_set_pointer(pc)
 	rts
 
+; Puts the six net sprites at D0, D1, 16 pixels apart. D2 = height, D3 = the picture's last word
 net_sprites_place:
 	add.w	d1,d2
 	lea.l	net_sprite0,a0
@@ -449,8 +457,8 @@ display_init:
 	move.l	#$0,view_y
 	move.l	#$0,draw_offset_x
 	move.l	#$0,draw_offset_y
-	lea.l	$dff000.l,a0
-	move.w	#$100,$96(a0)
+	lea.l	custom.l,a0
+	move.w	#$100,dmacon(a0)
 	move.l	match_memory,pitch_buffer
 	addi.l	#$200,pitch_buffer
 	movea.l	players_buffer,a1
@@ -472,10 +480,10 @@ loc_1ef26:
 loc_1ef38:
 	jsr	sprite_set_pointer(pc)
 	dbra	d0,loc_1ef38
-	lea.l	$dff000.l,a0
+	lea.l	custom.l,a0
 	move.w	#$20,copper_dmacon
 	lea.l	match_copper,a1
-	move.l	a1,$80(a0)
+	move.l	a1,cop1lc(a0)
 	move.l	a1,d0
 	move.w	d0,copper_restart_low
 	swap	d0
@@ -485,17 +493,17 @@ loc_1ef38:
 	move.w	d0,copper_next_low
 	swap	d0
 	move.w	d0,copper_next_high
-	move.w	$88(a0),d0
-	move.w	#$120,$96(a0)
-	move.w	#$6600,$100(a0)
-	move.w	#$0,$102(a0)
-	move.w	#$64,$104(a0)
-	move.w	#$54,$108(a0)
-	move.w	#$54,$10a(a0)
-	move.w	#$30,$92(a0)
-	move.w	#$d0,$94(a0)
-	move.w	#$2c81,$8e(a0)
-	move.w	#$2cc1,$90(a0)
+	move.w	copjmp1(a0),d0
+	move.w	#$120,dmacon(a0)
+	move.w	#$6600,bplcon0(a0)
+	move.w	#$0,bplcon1(a0)
+	move.w	#$64,bplcon2(a0)
+	move.w	#$54,bpl1mod(a0)
+	move.w	#$54,bpl2mod(a0)
+	move.w	#$30,ddfstrt(a0)
+	move.w	#$d0,ddfstop(a0)
+	move.w	#$2c81,diwstrt(a0)
+	move.w	#$2cc1,diwstop(a0)
 	movea.l	pitch_buffer,a2
 	move.l	a2,pitch_buffer_view
 	move.l	a2,pitch_buffer_left
@@ -573,7 +581,7 @@ loc_1f0fa:
 	addq.l	#$4,a3
 	dbra	d3,loc_1f0fa
 	move.w	#$7,d3
-	lea.l	$dff190.l,a3
+	lea.l	(custom+color+8*2).l,a3
 	lea.l	player_palette,a2
 
 loc_1f112:
@@ -582,25 +590,26 @@ loc_1f112:
 	moveq	#0,d0
 	moveq	#0,d1
 	jsr	scroll_sync(pc)
-	lea.l	$dff1a0.l,a0
+	lea.l	(custom+color+16*2).l,a0
 	move.w	#$f,d0
 
 loc_1f12a:
 	move.w	#$0,(a0)+
 	dbra	d0,loc_1f12a
 	jsr	net_sprites_on(pc)
-	lea.l	$dff000.l,a0
-	move.w	#$8380,$96(a0)
+	lea.l	custom.l,a0
+	move.w	#$8380,dmacon(a0)
 	rts
 
+; Draws 21 tiles of map row D4 from column D2 into the pitch buffer
 draw_tile_row:
 	movem.l	d0-d7/a0-a6,tile_row_registers
-	lea.l	$dff000.l,a6
-	move.w	#$28,$66(a6)
-	move.w	#$26,$62(a6)
-	move.w	#$5cc,$40(a6)
-	clr.w	$42(a6)
-	move.w	#$8400,$96(a6)
+	lea.l	custom.l,a6
+	move.w	#$28,bltdmod(a6)
+	move.w	#$26,bltbmod(a6)
+	move.w	#$5cc,bltcon0(a6)
+	clr.w	bltcon1(a6)
+	move.w	#$8400,dmacon(a6)
 	mulu.w	pitch_width,d4
 	add.w	d2,d4
 	move.w	#$14,d2
@@ -615,13 +624,13 @@ loc_1f186:
 	movea.l	frame_offsets,a3
 	move.w	(a3,d0.w),d0
 	add.l	pitch_tiles,d0
-	move.l	d1,$54(a6)
-	move.l	d0,$4c(a6)
-	move.w	#$c01,$58(a6)
+	move.l	d1,bltdpt(a6)
+	move.l	d0,bltbpt(a6)
+	move.w	#$c01,bltsize(a6)
 
-	tst.b	$2(a6)					; the busy flag can lag BLTSIZE: read once and ignore
+	tst.b	dmaconr(a6)                         	; the busy flag can lag BLTSIZE: read once and ignore
 loc_1f1ae:
-	btst	#$e,$2(a6)
+	btst	#$e,dmaconr(a6)
 	bne.s	loc_1f1ae
 	addq.w	#$1,d4
 	addq.l	#$2,d1
@@ -629,17 +638,19 @@ loc_1f1ae:
 	movem.l	tile_row_registers,d0-d7/a0-a6
 	rts
 
+; Registers are saved here instead of on the stack
 tile_row_registers:
 	dcb.b	64,0
 
+; Draws 15 tiles of map column D2 from row D4. D6 = where in the row: 0 left, $28 right
 draw_tile_column:
 	movem.l	d0-d7/a0-a6,tile_column_registers
-	lea.l	$dff000.l,a6
-	move.w	#$28,$66(a6)
-	move.w	#$26,$62(a6)
-	move.w	#$5cc,$40(a6)
-	clr.w	$42(a6)
-	move.w	#$8400,$96(a6)
+	lea.l	custom.l,a6
+	move.w	#$28,bltdmod(a6)
+	move.w	#$26,bltbmod(a6)
+	move.w	#$5cc,bltcon0(a6)
+	clr.w	bltcon1(a6)
+	move.w	#$8400,dmacon(a6)
 	mulu.w	pitch_width,d4
 	add.w	d2,d4
 	move.l	pitch_buffer_view,d1
@@ -655,13 +666,13 @@ loc_1f24c:
 	movea.l	frame_offsets,a3
 	move.w	(a3,d0.w),d0
 	add.l	pitch_tiles,d0
-	move.l	d1,$54(a6)
-	move.l	d0,$4c(a6)
-	move.w	#$c01,$58(a6)
+	move.l	d1,bltdpt(a6)
+	move.l	d0,bltbpt(a6)
+	move.w	#$c01,bltsize(a6)
 
-	tst.b	$2(a6)					; the busy flag can lag BLTSIZE: read once and ignore
+	tst.b	dmaconr(a6)                         	; the busy flag can lag BLTSIZE: read once and ignore
 loc_1f274:
-	btst	#$e,$2(a6)
+	btst	#$e,dmaconr(a6)
 	bne.s	loc_1f274
 	add.w	pitch_width,d4
 	addi.l	#$7e0,d1
@@ -676,6 +687,7 @@ loc_1f2a0:
 	movem.l	tile_column_registers,d0-d7/a0-a6
 	rts
 
+; The same for draw_tile_column
 tile_column_registers:
 	dcb.b	64,0
 

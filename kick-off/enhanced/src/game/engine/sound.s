@@ -3,7 +3,7 @@
 
 ; SOUNDS: long offset to table; table = count.w, offsets.l; sample = period.w, length.l, 8-bit signed data
 load_sounds:
-	move.w	#$f,$dff096.l                       	; 254f4
+	move.w	#$f,(custom+dmacon).l               	; 254f4
 	move.l	a5,sound_data                        	; 254fc
 	lea.l	file_sounds,a2                        	; 25508
 	move.l	a2,d1                               	; 2550e
@@ -32,6 +32,7 @@ load_sounds:
 	jsr	sfx_ch3                             	; 25598
 	rts	                                    	; 2559e
 
+; Waits. Used for the echoes of the start-up sound
 wait_19_frames:
 	movem.l	d0-d7/a0-a6,-(a7)                   	; 255a0
 	move.w	#$12,d0                             	; 255a4
@@ -42,6 +43,7 @@ loc_255a8:
 	movem.l	(a7)+,d0-d7/a0-a6                   	; 255b2
 	rts	                                    	; 255b6
 
+; Installs audio_irq and silences all channels
 audio_init:
 	lea.l	audio_irq,a2                        	; 255b8
 	move.l	a0,-(a7)
@@ -56,41 +58,44 @@ audio_init:
 
 ; level 4 handler for all four channels, installed directly at $70
 audio_irq:
-	btst	#$7,$dff01f.l                       	; 255dc
+	btst	#$7,(custom+intreqr+1).l            	; 255dc
 	bne.w	audio_irq_ch0                           	; 255e4
 
 loc_255e8:
-	btst	#$0,$dff01e.l                       	; 255e8
+	btst	#$0,(custom+intreqr).l              	; 255e8
 	bne.w	audio_irq_ch1                           	; 255f0
 
 loc_255f4:
-	btst	#$1,$dff01e.l                       	; 255f4
+	btst	#$1,(custom+intreqr).l              	; 255f4
 	bne.w	audio_irq_ch2                           	; 255fc
 
 loc_25600:
-	btst	#$2,$dff01e.l                       	; 25600
+	btst	#$2,(custom+intreqr).l              	; 25600
 	bne.w	audio_irq_ch3                           	; 25608
 
 loc_2560c:
 	rte	                                    	; 2560c
 
+; Clears the script, volume 63. Also stops the interrupts and DMA of all four channels
 audio_reset_ch0:
 	clr.l	ch0_script_start                           	; 2560e
 	clr.l	ch0_script_pos                           	; 25614
 	clr.w	ch0_next_period                           	; 2561a
 	move.w	#$3f,ch0_volume                      	; 25620
-	move.w	#$780,$dff09a.l                     	; 25628
-	move.w	#$f,$dff096.l                       	; 25630
+	move.w	#$780,(custom+intena).l             	; 25628
+	move.w	#$f,(custom+dmacon).l               	; 25630
 	rts	                                    	; 25638
 
+; Plays script A2, unless the channel is still busy
 sfx_ch0_if_free:
 	tst.w	ch0_busy                           	; 2563a
 	beq.w	sfx_ch0                             	; 25640
 	rts	                                    	; 25644
 
+; Starts script A2 on channel 0, cutting off what is playing. Nothing if sound is off
 sfx_ch0:
-	move.w	#$1,$dff096.l                       	; 25646
-	move.w	#$1,$dff0a6.l                       	; 2564e
+	move.w	#$1,(custom+dmacon).l               	; 25646
+	move.w	#$1,(custom+aud0per).l              	; 2564e
 	tst.w	sound_off                           	; 25656
 	bne.w	loc_256b6                           	; 2565c
 	movem.l	d0-d3/a0-a2,-(a7)                   	; 25660
@@ -101,33 +106,37 @@ sfx_ch0:
 	clr.w	ch0_ended                           	; 2567c
 	move.w	#$96,ch0_next_period                      	; 25682
 	move.w	#$3f,ch0_volume                      	; 2568a
-	move.w	#$80,$dff09c.l                      	; 25692
-	move.w	#$8080,$dff09a.l                    	; 2569a
-	move.w	#$8080,$dff09c.l                    	; 256a2
+	move.w	#$80,(custom+intreq).l              	; 25692
+	move.w	#$8080,(custom+intena).l            	; 2569a
+	move.w	#$8080,(custom+intreq).l            	; 256a2
 	move.w	#$1,ch0_busy                       	; 256aa
 	movem.l	(a7)+,d0-d3/a0-a2                   	; 256b2
 
 loc_256b6:
 	rts	                                    	; 256b6
-	move.w	#$1,$dff096.l                       	; 256b8
+
+; Not used. Ends the script of channel 0
+stop_ch0:
+	move.w	#$1,(custom+dmacon).l               	; 256b8
 	clr.l	ch0_script_start                           	; 256c0
 	clr.l	ch0_script_pos                           	; 256c6
 	clr.w	ch0_busy                           	; 256cc
 	rts	                                    	; 256d2
 
+; The sample has started: sets up what comes next, or ends the sound
 audio_irq_ch0:
 	tst.w	ch0_ended                           	; 256d4
 	bne.w	loc_256fa                           	; 256da
-	move.w	ch0_next_period,$dff0a6.l                 	; 256de
+	move.w	ch0_next_period,(custom+aud0per).l  	; 256de
 	jsr	script_step_ch0                           	; 256e8
-	move.w	#$80,$dff09c.l                      	; 256ee
+	move.w	#$80,(custom+intreq).l              	; 256ee
 	jmp	loc_255e8(pc)                       	; 256f6
 
 loc_256fa:
 	clr.w	ch0_busy                           	; 256fa
-	move.w	#$80,$dff09a.l                      	; 25700
-	move.w	#$80,$dff09c.l                      	; 25708
-	move.w	#$1,$dff096.l                       	; 25710
+	move.w	#$80,(custom+intena).l              	; 25700
+	move.w	#$80,(custom+intreq).l              	; 25708
+	move.w	#$1,(custom+dmacon).l               	; 25710
 	jmp	loc_255e8(pc)                       	; 25718
 
 ; next word of the script: 0 end, 1-99 sample, 101-129 sample at the set pitch, 130-199 volume, 200+ pitch, negative = repeat (docs/AUDIO.md)
@@ -177,12 +186,12 @@ loc_2578a:
 	move.w	ch0_set_period,ch0_next_period                 	; 257a0
 	move.l	$2(a0),d0                           	; 257aa
 	lsr.l	#$1,d0                              	; 257ae
-	move.w	d0,$dff0a4.l                        	; 257b0
+	move.w	d0,(custom+aud0len).l               	; 257b0
 	addq.l	#$6,a0                              	; 257b6
-	move.l	a0,$dff0a0.l                        	; 257b8
-	move.w	ch0_volume,$dff0a8.l                 	; 257be
-	move.w	#$ff,$dff09e.l                      	; 257c8
-	move.w	#$8201,$dff096.l                    	; 257d0
+	move.l	a0,(custom+aud0lc).l                	; 257b8
+	move.w	ch0_volume,(custom+aud0vol).l       	; 257be
+	move.w	#$ff,(custom+adkcon).l              	; 257c8
+	move.w	#$8201,(custom+dmacon).l            	; 257d0
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 257d8
 	rts	                                    	; 257dc
 
@@ -195,12 +204,12 @@ loc_257de:
 	move.w	(a0),ch0_next_period                      	; 257f2
 	move.l	$2(a0),d0                           	; 257f8
 	lsr.l	#$1,d0                              	; 257fc
-	move.w	d0,$dff0a4.l                        	; 257fe
+	move.w	d0,(custom+aud0len).l               	; 257fe
 	addq.l	#$6,a0                              	; 25804
-	move.l	a0,$dff0a0.l                        	; 25806
-	move.w	ch0_volume,$dff0a8.l                 	; 2580c
-	move.w	#$ff,$dff09e.l                      	; 25816
-	move.w	#$8201,$dff096.l                    	; 2581e
+	move.l	a0,(custom+aud0lc).l                	; 25806
+	move.w	ch0_volume,(custom+aud0vol).l       	; 2580c
+	move.w	#$ff,(custom+adkcon).l              	; 25816
+	move.w	#$8201,(custom+dmacon).l            	; 2581e
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 25826
 	rts	                                    	; 2582a
 
@@ -213,21 +222,26 @@ loc_25838:
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 2583e
 	rts	                                    	; 25842
 
+; Clears the script, volume 63. Also stops the interrupts and DMA of all four channels
 audio_reset_ch1:
 	clr.l	ch1_script_start                           	; 25844
 	clr.l	ch1_script_pos                           	; 2584a
 	clr.w	ch1_next_period                           	; 25850
 	move.w	#$3f,ch1_volume                      	; 25856
-	move.w	#$780,$dff09a.l                     	; 2585e
-	move.w	#$f,$dff096.l                       	; 25866
+	move.w	#$780,(custom+intena).l             	; 2585e
+	move.w	#$f,(custom+dmacon).l               	; 25866
 	rts	                                    	; 2586e
+
+; Not used. Plays script A2, unless the channel is still busy
+sfx_ch1_if_free:
 	tst.w	ch1_busy                           	; 25870
 	beq.w	sfx_ch1                             	; 25876
 	rts	                                    	; 2587a
 
+; Starts script A2 on channel 1, cutting off what is playing. Nothing if sound is off
 sfx_ch1:
-	move.w	#$2,$dff096.l                       	; 2587c
-	move.w	#$1,$dff0b6.l                       	; 25884
+	move.w	#$2,(custom+dmacon).l               	; 2587c
+	move.w	#$1,(custom+aud1per).l              	; 25884
 	tst.w	sound_off                           	; 2588c
 	bne.w	loc_258ec                           	; 25892
 	movem.l	d0-d3/a0-a2,-(a7)                   	; 25896
@@ -238,35 +252,40 @@ sfx_ch1:
 	clr.w	ch1_ended                           	; 258b2
 	move.w	#$96,ch1_next_period                      	; 258b8
 	move.w	#$3f,ch1_volume                      	; 258c0
-	move.w	#$100,$dff09c.l                     	; 258c8
-	move.w	#$8100,$dff09a.l                    	; 258d0
-	move.w	#$8100,$dff09c.l                    	; 258d8
+	move.w	#$100,(custom+intreq).l             	; 258c8
+	move.w	#$8100,(custom+intena).l            	; 258d0
+	move.w	#$8100,(custom+intreq).l            	; 258d8
 	move.w	#$1,ch1_busy                       	; 258e0
 	movem.l	(a7)+,d0-d3/a0-a2                   	; 258e8
 
 loc_258ec:
 	rts	                                    	; 258ec
-	move.w	#$2,$dff096.l                       	; 258ee
+
+; Not used. Ends the script of channel 1
+stop_ch1:
+	move.w	#$2,(custom+dmacon).l               	; 258ee
 	clr.l	ch1_script_start                           	; 258f6
 	clr.l	ch1_script_pos                           	; 258fc
 	clr.w	ch1_busy                           	; 25902
 	rts	                                    	; 25908
 
+; The sample has started: sets up what comes next, or ends the sound
 audio_irq_ch1:
 	tst.w	ch1_ended                           	; 2590a
 	bne.w	loc_25930                           	; 25910
-	move.w	ch1_next_period,$dff0b6.l                 	; 25914
+	move.w	ch1_next_period,(custom+aud1per).l  	; 25914
 	jsr	script_step_ch1                           	; 2591e
-	move.w	#$100,$dff09c.l                     	; 25924
+	move.w	#$100,(custom+intreq).l             	; 25924
 	jmp	loc_255f4(pc)                       	; 2592c
 
 loc_25930:
 	clr.w	ch1_busy                           	; 25930
-	move.w	#$100,$dff09a.l                     	; 25936
-	move.w	#$100,$dff09c.l                     	; 2593e
-	move.w	#$2,$dff096.l                       	; 25946
+	move.w	#$100,(custom+intena).l             	; 25936
+	move.w	#$100,(custom+intreq).l             	; 2593e
+	move.w	#$2,(custom+dmacon).l               	; 25946
 	jmp	loc_255f4(pc)                       	; 2594e
 
+; script_step_ch0 for channel 1
 script_step_ch1:
 	movem.l	d0-d2/a0-a2,-(a7)                   	; 25952
 
@@ -313,12 +332,12 @@ loc_259c0:
 	move.w	ch1_set_period,ch1_next_period                 	; 259d6
 	move.l	$2(a0),d0                           	; 259e0
 	lsr.l	#$1,d0                              	; 259e4
-	move.w	d0,$dff0b4.l                        	; 259e6
+	move.w	d0,(custom+aud1len).l               	; 259e6
 	addq.l	#$6,a0                              	; 259ec
-	move.l	a0,$dff0b0.l                        	; 259ee
-	move.w	ch1_volume,$dff0b8.l                 	; 259f4
-	move.w	#$ff,$dff09e.l                      	; 259fe
-	move.w	#$8202,$dff096.l                    	; 25a06
+	move.l	a0,(custom+aud1lc).l                	; 259ee
+	move.w	ch1_volume,(custom+aud1vol).l       	; 259f4
+	move.w	#$ff,(custom+adkcon).l              	; 259fe
+	move.w	#$8202,(custom+dmacon).l            	; 25a06
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 25a0e
 	rts	                                    	; 25a12
 
@@ -331,12 +350,12 @@ loc_25a14:
 	move.w	(a0),ch1_next_period                      	; 25a28
 	move.l	$2(a0),d0                           	; 25a2e
 	lsr.l	#$1,d0                              	; 25a32
-	move.w	d0,$dff0b4.l                        	; 25a34
+	move.w	d0,(custom+aud1len).l               	; 25a34
 	addq.l	#$6,a0                              	; 25a3a
-	move.l	a0,$dff0b0.l                        	; 25a3c
-	move.w	ch1_volume,$dff0b8.l                 	; 25a42
-	move.w	#$ff,$dff09e.l                      	; 25a4c
-	move.w	#$8202,$dff096.l                    	; 25a54
+	move.l	a0,(custom+aud1lc).l                	; 25a3c
+	move.w	ch1_volume,(custom+aud1vol).l       	; 25a42
+	move.w	#$ff,(custom+adkcon).l              	; 25a4c
+	move.w	#$8202,(custom+dmacon).l            	; 25a54
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 25a5c
 	rts	                                    	; 25a60
 
@@ -349,21 +368,26 @@ loc_25a6e:
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 25a74
 	rts	                                    	; 25a78
 
+; Clears the script, volume 63. Also stops the interrupts and DMA of all four channels
 audio_reset_ch2:
 	clr.l	ch2_script_start                           	; 25a7a
 	clr.l	ch2_script_pos                           	; 25a80
 	clr.w	ch2_next_period                           	; 25a86
 	move.w	#$3f,ch2_volume                      	; 25a8c
-	move.w	#$780,$dff09a.l                     	; 25a94
-	move.w	#$f,$dff096.l                       	; 25a9c
+	move.w	#$780,(custom+intena).l             	; 25a94
+	move.w	#$f,(custom+dmacon).l               	; 25a9c
 	rts	                                    	; 25aa4
+
+; Not used. Plays script A2, unless the channel is still busy
+sfx_ch2_if_free:
 	tst.w	ch2_busy                           	; 25aa6
 	beq.w	sfx_ch2                             	; 25aac
 	rts	                                    	; 25ab0
 
+; Starts script A2 on channel 2, cutting off what is playing. Nothing if sound is off
 sfx_ch2:
-	move.w	#$4,$dff096.l                       	; 25ab2
-	move.w	#$1,$dff0c6.l                       	; 25aba
+	move.w	#$4,(custom+dmacon).l               	; 25ab2
+	move.w	#$1,(custom+aud2per).l              	; 25aba
 	tst.w	sound_off                           	; 25ac2
 	bne.w	loc_25b22                           	; 25ac8
 	movem.l	d0-d3/a0-a2,-(a7)                   	; 25acc
@@ -374,35 +398,40 @@ sfx_ch2:
 	clr.w	ch2_ended                           	; 25ae8
 	move.w	#$96,ch2_next_period                      	; 25aee
 	move.w	#$3f,ch2_volume                      	; 25af6
-	move.w	#$200,$dff09c.l                     	; 25afe
-	move.w	#$8200,$dff09a.l                    	; 25b06
-	move.w	#$8200,$dff09c.l                    	; 25b0e
+	move.w	#$200,(custom+intreq).l             	; 25afe
+	move.w	#$8200,(custom+intena).l            	; 25b06
+	move.w	#$8200,(custom+intreq).l            	; 25b0e
 	move.w	#$1,ch2_busy                       	; 25b16
 	movem.l	(a7)+,d0-d3/a0-a2                   	; 25b1e
 
 loc_25b22:
 	rts	                                    	; 25b22
-	move.w	#$4,$dff096.l                       	; 25b24
+
+; Not used. Ends the script of channel 2
+stop_ch2:
+	move.w	#$4,(custom+dmacon).l               	; 25b24
 	clr.l	ch2_script_start                           	; 25b2c
 	clr.l	ch2_script_pos                           	; 25b32
 	clr.w	ch2_busy                           	; 25b38
 	rts	                                    	; 25b3e
 
+; The sample has started: sets up what comes next, or ends the sound
 audio_irq_ch2:
 	tst.w	ch2_ended                           	; 25b40
 	bne.w	loc_25b66                           	; 25b46
-	move.w	ch2_next_period,$dff0c6.l                 	; 25b4a
+	move.w	ch2_next_period,(custom+aud2per).l  	; 25b4a
 	jsr	script_step_ch2                           	; 25b54
-	move.w	#$200,$dff09c.l                     	; 25b5a
+	move.w	#$200,(custom+intreq).l             	; 25b5a
 	jmp	loc_25600(pc)                       	; 25b62
 
 loc_25b66:
 	clr.w	ch2_busy                           	; 25b66
-	move.w	#$200,$dff09a.l                     	; 25b6c
-	move.w	#$200,$dff09c.l                     	; 25b74
-	move.w	#$4,$dff096.l                       	; 25b7c
+	move.w	#$200,(custom+intena).l             	; 25b6c
+	move.w	#$200,(custom+intreq).l             	; 25b74
+	move.w	#$4,(custom+dmacon).l               	; 25b7c
 	jmp	loc_25600(pc)                       	; 25b84
 
+; script_step_ch0 for channel 2
 script_step_ch2:
 	movem.l	d0-d2/a0-a2,-(a7)                   	; 25b88
 
@@ -449,12 +478,12 @@ loc_25bf6:
 	move.w	ch2_set_period,ch2_next_period                 	; 25c0c
 	move.l	$2(a0),d0                           	; 25c16
 	lsr.l	#$1,d0                              	; 25c1a
-	move.w	d0,$dff0c4.l                        	; 25c1c
+	move.w	d0,(custom+aud2len).l               	; 25c1c
 	addq.l	#$6,a0                              	; 25c22
-	move.l	a0,$dff0c0.l                        	; 25c24
-	move.w	ch2_volume,$dff0c8.l                 	; 25c2a
-	move.w	#$ff,$dff09e.l                      	; 25c34
-	move.w	#$8204,$dff096.l                    	; 25c3c
+	move.l	a0,(custom+aud2lc).l                	; 25c24
+	move.w	ch2_volume,(custom+aud2vol).l       	; 25c2a
+	move.w	#$ff,(custom+adkcon).l              	; 25c34
+	move.w	#$8204,(custom+dmacon).l            	; 25c3c
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 25c44
 	rts	                                    	; 25c48
 
@@ -467,12 +496,12 @@ loc_25c4a:
 	move.w	(a0),ch2_next_period                      	; 25c5e
 	move.l	$2(a0),d0                           	; 25c64
 	lsr.l	#$1,d0                              	; 25c68
-	move.w	d0,$dff0c4.l                        	; 25c6a
+	move.w	d0,(custom+aud2len).l               	; 25c6a
 	addq.l	#$6,a0                              	; 25c70
-	move.l	a0,$dff0c0.l                        	; 25c72
-	move.w	ch2_volume,$dff0c8.l                 	; 25c78
-	move.w	#$ff,$dff09e.l                      	; 25c82
-	move.w	#$8204,$dff096.l                    	; 25c8a
+	move.l	a0,(custom+aud2lc).l                	; 25c72
+	move.w	ch2_volume,(custom+aud2vol).l       	; 25c78
+	move.w	#$ff,(custom+adkcon).l              	; 25c82
+	move.w	#$8204,(custom+dmacon).l            	; 25c8a
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 25c92
 	rts	                                    	; 25c96
 
@@ -485,21 +514,26 @@ loc_25ca4:
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 25caa
 	rts	                                    	; 25cae
 
+; Clears the script, volume 63. Also stops the interrupts and DMA of all four channels
 audio_reset_ch3:
 	clr.l	ch3_script_start                           	; 25cb0
 	clr.l	ch3_script_pos                           	; 25cb6
 	clr.w	ch3_next_period                           	; 25cbc
 	move.w	#$3f,ch3_volume                      	; 25cc2
-	move.w	#$780,$dff09a.l                     	; 25cca
-	move.w	#$f,$dff096.l                       	; 25cd2
+	move.w	#$780,(custom+intena).l             	; 25cca
+	move.w	#$f,(custom+dmacon).l               	; 25cd2
 	rts	                                    	; 25cda
+
+; Not used. Plays script A2, unless the channel is still busy
+sfx_ch3_if_free:
 	tst.w	ch3_busy                           	; 25cdc
 	beq.w	sfx_ch3                             	; 25ce2
 	rts	                                    	; 25ce6
 
+; Starts script A2 on channel 3, cutting off what is playing. Nothing if sound is off
 sfx_ch3:
-	move.w	#$8,$dff096.l                       	; 25ce8
-	move.w	#$1,$dff0d6.l                       	; 25cf0
+	move.w	#$8,(custom+dmacon).l               	; 25ce8
+	move.w	#$1,(custom+aud3per).l              	; 25cf0
 	tst.w	sound_off                           	; 25cf8
 	bne.w	loc_25d58                           	; 25cfe
 	movem.l	d0-d3/a0-a2,-(a7)                   	; 25d02
@@ -510,35 +544,40 @@ sfx_ch3:
 	clr.w	ch3_ended                           	; 25d1e
 	move.w	#$96,ch3_next_period                      	; 25d24
 	move.w	#$3f,ch3_volume                      	; 25d2c
-	move.w	#$400,$dff09c.l                     	; 25d34
-	move.w	#$8400,$dff09a.l                    	; 25d3c
-	move.w	#$8400,$dff09c.l                    	; 25d44
+	move.w	#$400,(custom+intreq).l             	; 25d34
+	move.w	#$8400,(custom+intena).l            	; 25d3c
+	move.w	#$8400,(custom+intreq).l            	; 25d44
 	move.w	#$1,ch3_busy                       	; 25d4c
 	movem.l	(a7)+,d0-d3/a0-a2                   	; 25d54
 
 loc_25d58:
 	rts	                                    	; 25d58
-	move.w	#$8,$dff096.l                       	; 25d5a
+
+; Not used. Ends the script of channel 3
+stop_ch3:
+	move.w	#$8,(custom+dmacon).l               	; 25d5a
 	clr.l	ch3_script_start                           	; 25d62
 	clr.l	ch3_script_pos                           	; 25d68
 	clr.w	ch3_busy                           	; 25d6e
 	rts	                                    	; 25d74
 
+; The sample has started: sets up what comes next, or ends the sound
 audio_irq_ch3:
 	tst.w	ch3_ended                           	; 25d76
 	bne.w	loc_25d9c                           	; 25d7c
-	move.w	ch3_next_period,$dff0d6.l                 	; 25d80
+	move.w	ch3_next_period,(custom+aud3per).l  	; 25d80
 	jsr	script_step_ch3                           	; 25d8a
-	move.w	#$400,$dff09c.l                     	; 25d90
+	move.w	#$400,(custom+intreq).l             	; 25d90
 	jmp	loc_2560c(pc)                       	; 25d98
 
 loc_25d9c:
 	clr.w	ch3_busy                           	; 25d9c
-	move.w	#$400,$dff09a.l                     	; 25da2
-	move.w	#$400,$dff09c.l                     	; 25daa
-	move.w	#$8,$dff096.l                       	; 25db2
+	move.w	#$400,(custom+intena).l             	; 25da2
+	move.w	#$400,(custom+intreq).l             	; 25daa
+	move.w	#$8,(custom+dmacon).l               	; 25db2
 	jmp	loc_2560c(pc)                       	; 25dba
 
+; script_step_ch0 for channel 3
 script_step_ch3:
 	movem.l	d0-d2/a0-a2,-(a7)                   	; 25dbe
 
@@ -585,12 +624,12 @@ loc_25e2c:
 	move.w	ch3_set_period,ch3_next_period                 	; 25e42
 	move.l	$2(a0),d0                           	; 25e4c
 	lsr.l	#$1,d0                              	; 25e50
-	move.w	d0,$dff0d4.l                        	; 25e52
+	move.w	d0,(custom+aud3len).l               	; 25e52
 	addq.l	#$6,a0                              	; 25e58
-	move.l	a0,$dff0d0.l                        	; 25e5a
-	move.w	ch3_volume,$dff0d8.l                 	; 25e60
-	move.w	#$ff,$dff09e.l                      	; 25e6a
-	move.w	#$8208,$dff096.l                    	; 25e72
+	move.l	a0,(custom+aud3lc).l                	; 25e5a
+	move.w	ch3_volume,(custom+aud3vol).l       	; 25e60
+	move.w	#$ff,(custom+adkcon).l              	; 25e6a
+	move.w	#$8208,(custom+dmacon).l            	; 25e72
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 25e7a
 	rts	                                    	; 25e7e
 
@@ -603,12 +642,12 @@ loc_25e80:
 	move.w	(a0),ch3_next_period                      	; 25e94
 	move.l	$2(a0),d0                           	; 25e9a
 	lsr.l	#$1,d0                              	; 25e9e
-	move.w	d0,$dff0d4.l                        	; 25ea0
+	move.w	d0,(custom+aud3len).l               	; 25ea0
 	addq.l	#$6,a0                              	; 25ea6
-	move.l	a0,$dff0d0.l                        	; 25ea8
-	move.w	ch3_volume,$dff0d8.l                 	; 25eae
-	move.w	#$ff,$dff09e.l                      	; 25eb8
-	move.w	#$8208,$dff096.l                    	; 25ec0
+	move.l	a0,(custom+aud3lc).l                	; 25ea8
+	move.w	ch3_volume,(custom+aud3vol).l       	; 25eae
+	move.w	#$ff,(custom+adkcon).l              	; 25eb8
+	move.w	#$8208,(custom+dmacon).l            	; 25ec0
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 25ec8
 	rts	                                    	; 25ecc
 
@@ -620,6 +659,12 @@ loc_25eda:
 	addq.w	#$1,ch3_ended                       	; 25eda
 	movem.l	(a7)+,d0-d2/a0-a2                   	; 25ee0
 	rts	                                    	; 25ee4
+
+; Not used. Stops the program
+sound_error:
 	jmp	fatal_exit                          	; 25ee6
+
+; Not used
+sound_error_2:
 	jmp	fatal_exit                          	; 25eec
 	dc.w	$0000                               	; 25ef2

@@ -19,6 +19,7 @@ loc_1e1ce:
 	dbra	d0,loc_1e1ce
 	rts
 
+; D2 = character, returns its number in the font: A-Z 0-25, 0-9 26-35, then font_symbols. Unknown ones give 54
 font_index:
 	cmpi.w	#$41,d2
 	blt.w	loc_1e1ec
@@ -79,24 +80,24 @@ glyph_set_plane:
 	adda.l	d1,a0
 	swap	d0
 	move.w	d0,d4
-	lea.l	$dff000.l,a3
-	move.l	a0,$54(a3)
-	move.l	a0,$48(a3)
-	move.l	a1,$50(a3)
-	move.w	#$9c,$66(a3)
-	move.w	#$9c,$60(a3)
-	move.w	#$24,$64(a3)
-	clr.w	$46(a3)
-	move.w	#$ffff,$44(a3)
+	lea.l	custom.l,a3
+	move.l	a0,bltdpt(a3)
+	move.l	a0,bltcpt(a3)
+	move.l	a1,bltapt(a3)
+	move.w	#$9c,bltdmod(a3)
+	move.w	#$9c,bltcmod(a3)
+	move.w	#$24,bltamod(a3)
+	clr.w	bltalwm(a3)
+	move.w	#$ffff,bltafwm(a3)
 	ror.w	#$4,d4
 	ori.w	#$bfa,d4
-	move.w	d4,$40(a3)
-	clr.w	$42(a3)
-	move.w	#$402,$58(a3)
+	move.w	d4,bltcon0(a3)
+	clr.w	bltcon1(a3)
+	move.w	#$402,bltsize(a3)
 
-	tst.b	$2(a3)					; the busy flag can lag BLTSIZE: read once and ignore
+	tst.b	dmaconr(a3)                         	; the busy flag can lag BLTSIZE: read once and ignore
 loc_1e2ac:
-	btst	#$e,$2(a3)
+	btst	#$e,dmaconr(a3)
 	bne.s	loc_1e2ac
 	movem.l	(a7)+,d0-d2/d4/d7/a0-a3
 
@@ -129,24 +130,24 @@ glyph_clear_plane:
 	adda.l	d1,a0
 	swap	d0
 	move.w	d0,d4
-	lea.l	$dff000.l,a3
-	move.l	a0,$54(a3)
-	move.l	a0,$48(a3)
-	move.l	a1,$50(a3)
-	move.w	#$9c,$66(a3)
-	move.w	#$9c,$60(a3)
-	move.w	#$24,$64(a3)
-	clr.w	$46(a3)
-	move.w	#$ffff,$44(a3)
+	lea.l	custom.l,a3
+	move.l	a0,bltdpt(a3)
+	move.l	a0,bltcpt(a3)
+	move.l	a1,bltapt(a3)
+	move.w	#$9c,bltdmod(a3)
+	move.w	#$9c,bltcmod(a3)
+	move.w	#$24,bltamod(a3)
+	clr.w	bltalwm(a3)
+	move.w	#$ffff,bltafwm(a3)
 	ror.w	#$4,d4
 	ori.w	#$b0a,d4
-	move.w	d4,$40(a3)
-	clr.w	$42(a3)
-	move.w	#$402,$58(a3)
+	move.w	d4,bltcon0(a3)
+	clr.w	bltcon1(a3)
+	move.w	#$402,bltsize(a3)
 
-	tst.b	$2(a3)					; the busy flag can lag BLTSIZE: read once and ignore
+	tst.b	dmaconr(a3)                         	; the busy flag can lag BLTSIZE: read once and ignore
 loc_1e342:
-	btst	#$e,$2(a3)
+	btst	#$e,dmaconr(a3)
 	bne.s	loc_1e342
 	movem.l	(a7)+,d0-d2/d4/d7/a0-a3
 
@@ -179,24 +180,24 @@ glyph_xor_plane:
 	adda.l	d1,a0
 	swap	d0
 	move.w	d0,d4
-	lea.l	$dff000.l,a3
-	move.l	a0,$54(a3)
-	move.l	a0,$48(a3)
-	move.l	a1,$50(a3)
-	move.w	#$9c,$66(a3)
-	move.w	#$9c,$60(a3)
-	move.w	#$24,$64(a3)
-	clr.w	$46(a3)
-	move.w	#$ffff,$44(a3)
+	lea.l	custom.l,a3
+	move.l	a0,bltdpt(a3)
+	move.l	a0,bltcpt(a3)
+	move.l	a1,bltapt(a3)
+	move.w	#$9c,bltdmod(a3)
+	move.w	#$9c,bltcmod(a3)
+	move.w	#$24,bltamod(a3)
+	clr.w	bltalwm(a3)
+	move.w	#$ffff,bltafwm(a3)
 	ror.w	#$4,d4
 	ori.w	#$b5a,d4
-	move.w	d4,$40(a3)
-	clr.w	$42(a3)
-	move.w	#$402,$58(a3)
+	move.w	d4,bltcon0(a3)
+	clr.w	bltcon1(a3)
+	move.w	#$402,bltsize(a3)
 
-	tst.b	$2(a3)					; the busy flag can lag BLTSIZE: read once and ignore
+	tst.b	dmaconr(a3)                         	; the busy flag can lag BLTSIZE: read once and ignore
 loc_1e3d8:
-	btst	#$e,$2(a3)
+	btst	#$e,dmaconr(a3)
 	bne.s	loc_1e3d8
 	movem.l	(a7)+,d0-d2/d4/d7/a0-a3
 
@@ -239,6 +240,7 @@ loc_1e428:
 	dbra	d4,loc_1e41c
 	rts
 
+; Prints character D0 at print_x, print_y in print_style and moves print_x on. The high byte of the style picks the font
 print_char:
 	movem.l	d0-d7/a0-a6,-(a7)
 	move.b	print_style,d1
@@ -254,6 +256,7 @@ print_char:
 	beq.w	print_to_memory
 	jmp	fatal_exit
 
+; Font 0: 6 pixels, XOR
 print_small:
 	move.w	d0,d2
 	jsr	font_index(pc)
@@ -281,6 +284,7 @@ loc_1e4be:
 	movem.l	(a7)+,d0-d7/a0-a6
 	rts
 
+; Font 1: 12 pixels
 print_wide:
 	move.w	d0,d2
 	jsr	font_index(pc)
@@ -307,6 +311,7 @@ loc_1e518:
 	movem.l	(a7)+,d0-d7/a0-a6
 	rts
 
+; Font 2: 12 x 32, from two pictures
 print_tall:
 	move.w	d0,d2
 	jsr	font_index(pc)
@@ -353,6 +358,7 @@ loc_1e5ba:
 	movem.l	(a7)+,d0-d7/a0-a6
 	rts
 
+; Font 3: to the Atari ST's printer. The code is still here but skipped
 print_st_printer:
 	bra.w	loc_1e5dc
 		; skipped by the BRA above. Atari ST: GEMDOS function 5 (Cprnout) sends the character to the printer
@@ -370,6 +376,7 @@ loc_1e5dc:
 loc_1e5e2:
 	jmp	fatal_exit
 
+; Font 4: stores the character at A3 and moves A3 on
 print_to_memory:
 	move.b	d0,(a3)+
 	move.l	a3,print_memory_pos
@@ -377,6 +384,7 @@ print_to_memory:
 	movea.l	print_memory_pos,a3
 	rts
 
+; Prints the text at A4 up to the 0. Returns A4 after it
 print_string:
 	move.w	d0,-(a7)
 
@@ -391,6 +399,7 @@ loc_1e60c:
 	move.w	(a7)+,d0
 	rts
 
+; Prints D0, up to 5 digits. The high half of the style's low byte is the least number of digits
 print_number:
 	move.b	print_style,d4
 	ext.w	d4
@@ -441,6 +450,9 @@ get_text:
 	movea.l	(a3,d0.w),a4
 	movem.l	(a7)+,d0/a3
 	rts
+
+; Not used. Like pixel_xor, but two pixels wide
+pixel_pair_xor:
 	tst.w	d0
 	blt.w	loc_1e6da
 	cmpi.w	#$140,d0
@@ -475,6 +487,7 @@ loc_1e6d2:
 loc_1e6da:
 	rts
 
+; Flips the pixel at D0, D1 in the planes set in D2. Outside 320 x 256 does nothing
 pixel_xor:
 	tst.w	d0
 	blt.w	loc_1e72c
@@ -510,6 +523,7 @@ loc_1e724:
 loc_1e72c:
 	rts
 
+; Horizontal line of D3 pixels from D0, D1, planes D2. One pixel at a time
 hline_xor:
 	movem.w	d0-d4,-(a7)
 	subq.w	#$1,d3
@@ -523,6 +537,7 @@ loc_1e734:
 	movem.w	(a7)+,d0-d4
 	rts
 
+; Vertical line of D3 pixels
 vline_xor:
 	movem.w	d0-d4,-(a7)
 	subq.w	#$1,d3
@@ -536,6 +551,7 @@ loc_1e754:
 	movem.w	(a7)+,d0-d4
 	rts
 
+; Box at D0, D1, width D3, height D4, planes D2. A second call removes it
 box_draw_xor:
 	movem.l	d0-d7/a0-a6,-(a7)
 	jsr	hline_xor(pc)
@@ -550,11 +566,15 @@ box_draw_xor:
 	movem.l	(a7)+,d0-d7/a0-a6
 	rts
 
-loc_1e792:
+; Not used. Stops with $FF88EE8F in D0, a number to look for in a debugger
+debug_stop:
 	move.l	#$ff88ee8f,d0
 	jmp	fatal_exit
 	dc.w	$0000,$4ef9
 	dc.l	scroll_test
+
+; Not used. The same as wait_26_frames
+wait_26_frames_2:
 	movem.l	d0-d7/a0-a6,-(a7)
 	move.w	#$19,d0
 
