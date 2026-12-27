@@ -4,8 +4,7 @@ What has been done is in [ENHANCEMENTS.md](ENHANCEMENTS.md). When something here
 
 ## Now
 
-- [ ] **Extra Time on one disk** (branch `extra-time`, `ExtraTime_enhanced.adf`): start-up, a match and a league save in
-      WinUAE as an A500 and an A1200
+- [x] **Extra Time on one disk** (`ExtraTime_enhanced.adf`): tested by Mark in WinUAE, 27 December 2026
 
 Nothing is waiting for a test in Kick Off itself. Mark tested the hardware loader in WinUAE as an A500 and an A1200 on 24 December 2026, and
 it is merged.
@@ -55,6 +54,7 @@ Nothing here is started or decided.
 | Cheaper player stage | 85% of the work: many repeated distance and direction calculations, a divide-based square root and random ranges | Medium | Medium: must not change play |
 | Masked, double-buffered players | XOR gives wrong colours where players overlap. Needs about 30K for a second playfield. Do the two above first | High | Medium |
 | Extra Time's features as options: pitch surfaces, wind strength, after-touch, shot power, goal kick control, more formations and referees | The author's own numbers and code are now known, see `../original/docs/EXPANSIONS.md`. Surfaces and wind first | Low to medium each | Options, off by default |
+| Extra Time: a pitch colour for each surface | The original looks the same on all five, see `../original/docs/EXPANSIONS.md`. Change `copper_pitch_colours` by `surface` when a match starts | Low | Low: colours only |
 | Better computer players | Aim away from the goalkeeper, choose formations by the score, see `../original/docs/AI.md` | Low each | Changes the difficulty, so make it optional |
 
 The game already updates at 50 Hz, so a frame-rate rewrite would gain almost nothing.

@@ -58,6 +58,9 @@ Two numbers for the ball and two for the players:
 | Wet | 3/4 | 1/64 | -10 | |
 | Soggy | 1/2 | 1/4 | -10 | -5 |
 
+**The pitch looks the same on every surface.** The surface is only read for these four numbers. The pitch colours come
+from `FBGRAPH4.IFF`, once, at start-up, and nothing changes them for the match.
+
 ### Shot power
 
 The strength of a shot depends on how soon after touching the ball you press FIRE: 600 at once, falling through 440

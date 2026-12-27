@@ -50,4 +50,4 @@ with 512K chip and 512K slow memory (menus, a match, a league save). In a 68000 
 five pitches with shot power and after touch on. The game uses 292,310 bytes for graphics and sound, the same as Kick
 Off.
 
-**Not yet tested with a Commodore ROM.** AROS does not show every problem.
+Mark tested it in WinUAE on 27 December 2026: it works.
