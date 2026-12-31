@@ -38,6 +38,9 @@ The changes made to Kick Off (see `../kick-off/enhanced/ENHANCEMENTS.md`) were m
   Kick Off's (`.LGE`), because the league level and ball control are saved too, so the two games cannot read each
   other's.
 
+* **Switchable features**, in the ENHANCEMENTS menu: changing player looks at the ball, and each kind of pitch has its own
+  colours. See [Features at a glance](../kick-off/enhanced/ENHANCEMENTS.md#features-at-a-glance).
+
 Everything else is Extra Time as it was, its bugs included.
 
 The start-up, file and disk code are not copied: `enhanced/build.sh` takes them from `../kick-off/enhanced/src` and

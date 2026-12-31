@@ -572,6 +572,7 @@ loc_1f0e2:
 	move.w	(a2)+,(a3)
 	addq.l	#$4,a3
 	dbra	d3,loc_1f0e2
+	jsr	pitch_colours_set			; new
 	move.w	#$7,d3
 	lea.l	copper_panel_colours,a3
 	lea.l	panel_palette,a2
@@ -732,3 +733,27 @@ loc_1f362:
 	subi.l	#$c00000,draw_offset_x
 	subi.l	#$500000,draw_offset_y
 	rts
+
+; New. Gives the grass the colours of the pitch type, if the feature is on. Everything else on the pitch keeps its colour
+pitch_colours_set:
+	movem.l	d0/a0,-(a7)
+	tst.w	feature_pitch_colours
+	beq.s	.done
+	move.w	surface,d0
+	beq.s	.done				; normal: as in the file
+	mulu.w	#6,d0
+	lea	grass_colours-6,a0
+	adda.w	d0,a0
+	move.w	(a0)+,copper_pitch_colours+4*4
+	move.w	(a0)+,copper_pitch_colours+6*4
+	move.w	(a0)+,copper_pitch_colours+7*4
+.done:
+	movem.l	(a7)+,d0/a0
+	rts
+
+; New. Colours 4, 6 and 7 of the pitch for each surface from artificial on: the two shades of the grass, and the dark spots
+grass_colours:
+	dc.w	$2a5,$3b5,$174			; artificial: bluish plastic green
+	dc.w	$992,$9a2,$671			; hard: dry, yellow
+	dc.w	$384,$494,$263			; wet: dark
+	dc.w	$662,$762,$441			; soggy: mud

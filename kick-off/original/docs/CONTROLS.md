@@ -83,7 +83,8 @@ You never choose a player directly. The game looks every frame and may change hi
 | Otherwise, stick centred | Sometimes the nearest one |
 
 "Sometimes" is a bug in the original, and one reason changing player feels erratic: the game means to check whether
-you are running towards the ball, but compares with a left-over number (see the end of PLAY.md).
+you are running towards the ball, but compares with a left-over number (see the end of PLAY.md). The enhanced version
+fixes this, and a menu can switch the fix off.
 
 It never gives you the goalkeeper.
 

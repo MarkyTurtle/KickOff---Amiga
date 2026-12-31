@@ -4,10 +4,10 @@ What has been done is in [ENHANCEMENTS.md](ENHANCEMENTS.md). When something here
 
 ## Now
 
-- [x] **Extra Time on one disk** (`ExtraTime_enhanced.adf`): tested by Mark in WinUAE, 27 December 2026
+- [ ] **Features and their menu** (branch `enhanced/features`, both disks): the ENHANCEMENTS menu, changing player with the
+      feature on and off, and Extra Time's pitch colours
 
-Nothing is waiting for a test in Kick Off itself. Mark tested the hardware loader in WinUAE as an A500 and an A1200 on 24 December 2026, and
-it is merged.
+Everything else is tested and merged.
 
 ## Not tested yet
 
@@ -29,12 +29,11 @@ it is merged.
 
 ## Bugs in the original
 
-Found while documenting the code (`../original/docs/PLAY.md`). Both change how the game plays, so nothing is fixed without
-a decision.
+Found while documenting the code (`../original/docs/PLAY.md`). It changes how the game plays, so it needs
+a decision. A fix would get its own switch in the ENHANCEMENTS menu. (Changing player is done, see ENHANCEMENTS.md.)
 
 | Bug | Fix | Effort |
 |---|---|---|
-| Changing player: the test for "is he running towards the ball?" uses left-over values instead of the ball's position | Load the ball's position first, two instructions. Changing player should become more predictable. Try it and compare | Low |
 | League matches between computer teams: the number of steps uses a left-over value instead of the second random number | Add the right register. Changes how many goals those matches have | Low |
 
 ## Ideas
@@ -54,7 +53,8 @@ Nothing here is started or decided.
 | Cheaper player stage | 85% of the work: many repeated distance and direction calculations, a divide-based square root and random ranges | Medium | Medium: must not change play |
 | Masked, double-buffered players | XOR gives wrong colours where players overlap. Needs about 30K for a second playfield. Do the two above first | High | Medium |
 | Extra Time's features as options: pitch surfaces, wind strength, after-touch, shot power, goal kick control, more formations and referees | The author's own numbers and code are now known, see `../original/docs/EXPANSIONS.md`. Surfaces and wind first | Low to medium each | Options, off by default |
-| Extra Time: a pitch colour for each surface | The original looks the same on all five, see `../original/docs/EXPANSIONS.md`. Change `copper_pitch_colours` by `surface` when a match starts | Low | Low: colours only |
+| Steadier player change in a crowd | With several of your players within 24 pixels of a loose ball, control jumps between them, sometimes every frame. Change only when another is clearly nearer | Low | Changes the feel: part of NEW PLAYER CHANGE, or a switch of its own |
+| Remember the ENHANCEMENTS choices | Save them in a small file on the game's disk | Low | Low |
 | Better computer players | Aim away from the goalkeeper, choose formations by the score, see `../original/docs/AI.md` | Low each | Changes the difficulty, so make it optional |
 
 The game already updates at 50 Hz, so a frame-rate rewrite would gain almost nothing.

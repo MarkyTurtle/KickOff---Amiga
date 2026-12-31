@@ -125,8 +125,10 @@ menu_language:
 
 ; Six choices, see menu_actions
 menu_main:
-	dc.w	$0000,$ffff,$0000,$0102,$0000,$04ff,$0201,$ff03	; 27256
+	dc.w	$0000,$ffff,$0000,$0102,$0000,$05ff,$0201,$ff03	; 27256
 	dc.w	$02ff,$0403,$ff05,$04ff,$0605       	; 27266
+	dc.b	-1,7,TXT_FEATURES			; new: ENHANCEMENTS
+	even
 
 ; What the choices of menu_main do
 menu_actions:
@@ -135,6 +137,7 @@ menu_actions:
 	dc.l	menu_single_game                           	; 27278
 	dc.l	menu_league                           	; 2727c
 	dc.l	menu_match_length                           	; 27280
+	dc.l	menu_features				; new
 
 ; Up pitch, down pitch, exit
 menu_practice:

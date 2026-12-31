@@ -26,6 +26,7 @@ PROGRAM_DISK_2	equ	'A TI'
 	include	"game/amiga/startup.s"	; new: take over the machine, whichever it is
 	include	"game/frontend/menus.s"	; start-up, main menu, single game, options, team stats, wind
 	include	"game/frontend/scoreboard.s"	; menu scoreboard screen, menu selection, toss, referee and formation screens
+	include	"game/frontend/features.s"	; new: the ENHANCEMENTS menu
 	include	"game/frontend/league.s"	; league competition: tables, fixtures, results, load and save
 	include	"game/engine/match.s"	; engine entry points and the 50 Hz match loop
 	include	"game/engine/sprites.s"	; XOR player and ball drawing, sprite sheet loading
@@ -46,6 +47,7 @@ PROGRAM_DISK_2	equ	'A TI'
 	include	"game/amiga/system.s"	; screens, IFF unpacking, keyboard, random numbers
 	include	"game/data/frontend_data.s"	; menus, team classes, referees, file names, fixtures, countries
 	include	"game/data/engine_vars.s"	; floppy variables, left-over data, shared game block
+	include	"game/data/features_data.s"	; new: switches and texts of the ENHANCEMENTS menu
 	include	"game/data/text.s"	; the five languages
 	include	"game/data/match_data.s"	; file names, copper lists, animation, formation and sound tables
 	include	"game/data/vars.s"	; variables stored in the file

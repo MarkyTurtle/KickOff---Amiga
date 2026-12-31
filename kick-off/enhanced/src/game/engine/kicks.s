@@ -1206,7 +1206,7 @@ choose_controlled_player:
 	tst.l	pl_blit(a5)                         	; 22332
 	bne.w	control_shown                           	; 22336
 	movea.l	tm_nearest(a0),a4                   	; 2233a
-	tst.w	pl_blit(a4)                         	; 2233e
+	tst.l	pl_blit(a4)                         	; 2233e
 	bne.w	control_nearest                           	; 22342
 	bra.w	control_by_stick                           	; 22346
 
@@ -1220,7 +1220,12 @@ control_shown:
 	movea.l	tm_joystick(a0),a2                  	; 22362
 	tst.w	js_fire(a2)                         	; 22366
 	bmi.w	control_nearest                           	; 2236a
-		; bug: nothing loads D0,D1 (the ball was surely meant). They still hold the pattern of the bar under the player
+		; the original loads nothing: D0,D1 still hold the pattern of the bar under the player
+	tst.w	feature_player_change
+	beq.s	.as_1989
+	move.w	ball_x,d0			; new: the ball, which was surely meant
+	move.w	ball_y,d1
+.as_1989:
 	jsr	direction_to(pc)                    	; 2236e
 	sub.w	pl_heading(a5),d4                   	; 22372
 	bpl.w	loc_2237e                           	; 22376

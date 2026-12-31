@@ -2,18 +2,81 @@
 
 What the enhanced version changes, and why, newest first. What is still to do is in [TODO.md](TODO.md).
 
+## Features at a glance
+
+**Switches.** ENHANCEMENTS, the last choice of the main menu, turns each of these on or off with FIRE. They are on when the
+game starts, and the choice is forgotten when the Amiga is reset. With all of them off the match plays as in 1989.
+
+| Feature | Kick Off | Extra Time | On | Off |
+|---|---|---|---|---|
+| NEW PLAYER CHANGE | yes | yes | The game hands you another player with the stick only when yours runs away from the ball | As in 1989: at odd moments, decided by a left-over number |
+| PITCH COLOURS | no, it has one kind of pitch | yes | Artificial is bluish green, hard is dry yellow, wet is dark green, soggy is muddy | All pitches look like the normal one |
+
+**Always there**, in both games:
+
+* One bootable AmigaDOS disk. Extra Time needs no disk swapping
+* Runs on any Amiga with enough memory, AGA machines included
+* Rob Northen's hardware loader instead of AmigaDOS
+* Leagues saved as ordinary files, with a reason when a save fails
+* Black screen while loading
+* Fixed: a write into low memory when a player takes a loose ball
+
+## All changes
+
 Status: **Waiting** = on a branch, for Mark to test in WinUAE. **Done** = tested by Mark and merged to `main`.
 
 | # | Enhancement | Status | Branch or merge |
 |---|---|---|---|
-| 6 | Extra Time on one disk ([`extra-time/`](../../extra-time)) | Waiting | `extra-time` |
+| 9 | ENHANCEMENTS menu: features on or off | Waiting | `enhanced/features` |
+| 8 | Extra Time: a colour for each kind of pitch | Waiting | `enhanced/features` |
+| 7 | Changing player looks at the ball | Waiting | `enhanced/features` |
+| 6 | Extra Time on one disk ([`extra-time/`](../../extra-time)) | Done 27 Dec 2026 | `284493b` |
 | 5 | Leagues saved as AmigaDOS files | Done 24 Dec 2026 | `4b15e22` |
 | 4 | Rob Northen's loader, system switched off | Done 24 Dec 2026 | `4b15e22` |
 | 3 | Black screen while loading | Done 23 Dec 2026 | `92417fc` |
 | 2 | Runs on any Amiga with enough memory | Done 23 Dec 2026 | `92417fc` |
 | 1 | Playable AmigaDOS disk | Done 23 Dec 2026 | `c1b00b2` |
 
-The game plays as it did in 1989: nothing here changes the match.
+Only number 7 changes the match, and the menu can turn it off.
+
+## 9. ENHANCEMENTS menu
+
+A sixth choice in the main menu of both games. FIRE on a feature switches it and shows the menu again; EXIT goes back.
+
+* Texts are in all five languages of each game.
+* **To add a feature:** a word in `feature_flags`, one more in `FEATURES` and two texts (off, on), all in
+  `src/game/data/features_data.s`, the texts' numbers in the tables of `text.s`, and a `tst.w feature_...` in the code.
+* Code: `src/game/frontend/features.s`, shared by both games. `features_data.s` is each game's own.
+
+## 8. A colour for each kind of pitch (Extra Time)
+
+The original looks the same on all five surfaces. Three of the eight pitch colours are the grass; they now depend on the
+surface. Lines, boards and shadows keep theirs. It works in single games, practice, and leagues, where the surface is
+random.
+
+* Code: `pitch_colours_set` and the table `grass_colours` at the end of `extra-time/enhanced/src/game/engine/scroll.s`.
+
+## 7. Changing player looks at the ball
+
+| Original | Now |
+|---|---|
+| Asks "is your player running away from the ball?" but never loads the ball's position. It compares with the pattern of the bar under the player, so the answer has nothing to do with the ball | Loads the ball's position first |
+| Tests half of an address to see whether a player is on the screen. Right at the original's fixed address, wrong if the enhanced version's screen is in the first 64K of memory | Tests all of it. Not switchable |
+
+Measured in a 68000 simulator, about two minutes of a match for each line, with a joystick that always pushes towards
+the ball and never fires:
+
+| | Not running away, but the test said change | Running away, but the test said keep | Changes made for the wrong reason |
+|---|---|---|---|
+| Kick Off, off | 199 of 1,209 frames | 60 of 66 | 11 |
+| Kick Off, on | 0 of 1,497 | 0 of 29 | 0 |
+| Extra Time, off | 303 of 857 | 39 of 43 | 23 |
+| Extra Time, on | 0 of 1,406 | 0 of 91 | 0 |
+
+The other rules are as they were: FIRE, or your player within 24 pixels of the ball, gives you the nearest one. So with
+several of your players crowded round a loose ball it still changes quickly between them.
+
+* Code: `control_shown` in `src/game/engine/kicks.s`, in both games.
 
 ## 5. Leagues saved as AmigaDOS files
 

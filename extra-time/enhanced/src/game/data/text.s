@@ -108,6 +108,11 @@ texts_english:
 	dc.l	txt_en_criscros
 	dc.l	txt_en_insert
 	dc.l	txt_en_extra_time
+	dc.l	txt_en_features
+	dc.l	txt_en_player_change_off
+	dc.l	txt_en_player_change_on
+	dc.l	txt_en_pitch_colours_off
+	dc.l	txt_en_pitch_colours_on
 
 ; 36-40, the names of the languages, point at text 41: the language menu only ever appears in English
 texts_spanish:
@@ -209,6 +214,11 @@ texts_spanish:
 	dc.l	txt_es_criscros
 	dc.l	txt_es_insert
 	dc.l	txt_es_extra_time
+	dc.l	txt_es_features
+	dc.l	txt_es_player_change_off
+	dc.l	txt_es_player_change_on
+	dc.l	txt_es_pitch_colours_off
+	dc.l	txt_es_pitch_colours_on
 
 ; As texts_spanish
 texts_french:
@@ -310,6 +320,11 @@ texts_french:
 	dc.l	txt_fr_criscros
 	dc.l	txt_fr_insert
 	dc.l	txt_fr_extra_time
+	dc.l	txt_fr_features
+	dc.l	txt_fr_player_change_off
+	dc.l	txt_fr_player_change_on
+	dc.l	txt_fr_pitch_colours_off
+	dc.l	txt_fr_pitch_colours_on
 
 ; As texts_spanish
 texts_german:
@@ -411,6 +426,11 @@ texts_german:
 	dc.l	txt_de_criscros
 	dc.l	txt_de_insert
 	dc.l	txt_de_extra_time
+	dc.l	txt_de_features
+	dc.l	txt_de_player_change_off
+	dc.l	txt_de_player_change_on
+	dc.l	txt_de_pitch_colours_off
+	dc.l	txt_de_pitch_colours_on
 
 ; As texts_spanish
 texts_italian:
@@ -512,6 +532,11 @@ texts_italian:
 	dc.l	txt_it_criscros
 	dc.l	txt_it_insert
 	dc.l	txt_it_extra_time
+	dc.l	txt_it_features
+	dc.l	txt_it_player_change_off
+	dc.l	txt_it_player_change_on
+	dc.l	txt_it_pitch_colours_off
+	dc.l	txt_it_pitch_colours_on
 
 ; text 0
 txt_en_kick_off:

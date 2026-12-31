@@ -76,6 +76,9 @@ texts_english:
 	dc.l	txt_en_2_x_20_minutes                           	; 28fea
 	dc.l	txt_en_2_x_30_minutes                           	; 28fee
 	dc.l	txt_en_2_x_45_minutes                           	; 28ff2
+	dc.l	txt_en_features
+	dc.l	txt_en_player_change_off
+	dc.l	txt_en_player_change_on
 
 ; 36-40, the names of the languages, point at text 41: the language menu only ever appears in English
 texts_dutch:
@@ -144,6 +147,9 @@ texts_dutch:
 	dc.l	txt_nl_2_x_20_minutes                           	; 290ee
 	dc.l	txt_nl_2_x_30_minutes                           	; 290f2
 	dc.l	txt_nl_2_x_45_minutes                           	; 290f6
+	dc.l	txt_nl_features
+	dc.l	txt_nl_player_change_off
+	dc.l	txt_nl_player_change_on
 
 ; As texts_dutch
 texts_french:
@@ -212,6 +218,9 @@ texts_french:
 	dc.l	txt_fr_2_x_20_minutes                           	; 291f2
 	dc.l	txt_fr_2_x_30_minutes                           	; 291f6
 	dc.l	txt_fr_2_x_45_minutes                           	; 291fa
+	dc.l	txt_fr_features
+	dc.l	txt_fr_player_change_off
+	dc.l	txt_fr_player_change_on
 
 ; As texts_dutch. Texts 6 and 7 are the wrong way round
 texts_german:
@@ -280,6 +289,9 @@ texts_german:
 	dc.l	txt_de_2_x_20_minutes                           	; 292f6
 	dc.l	txt_de_2_x_30_minutes                           	; 292fa
 	dc.l	txt_de_2_x_45_minutes                           	; 292fe
+	dc.l	txt_de_features
+	dc.l	txt_de_player_change_off
+	dc.l	txt_de_player_change_on
 
 ; As texts_dutch
 texts_italian:
@@ -348,6 +360,9 @@ texts_italian:
 	dc.l	txt_it_2_x_20_minutes                           	; 293fa
 	dc.l	txt_it_2_x_30_minutes                           	; 293fe
 	dc.l	txt_it_2_x_45_minutes                           	; 29402
+	dc.l	txt_it_features
+	dc.l	txt_it_player_change_off
+	dc.l	txt_it_player_change_on
 
 ; text 0
 txt_en_kick_off:
