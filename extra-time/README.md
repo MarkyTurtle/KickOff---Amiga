@@ -27,7 +27,7 @@ To see what the author changed, compare a file here with the same file in `../ki
 
 ## The enhanced version
 
-The changes made to Kick Off (see `../kick-off/enhanced/ENHANCEMENTS.md`) were merged into Extra Time's source:
+The changes made to Kick Off (see [ENHANCEMENTS.md](../ENHANCEMENTS.md)) were merged into Extra Time's source:
 
 * **One disk.** The six files that came from the Kick Off disk are on it: pitch map and tiles, panel, both player
   sheets, fonts. The prompts to change disks and the disk checks are gone, and so is the text INSERT KICK-OFF in the
@@ -39,7 +39,7 @@ The changes made to Kick Off (see `../kick-off/enhanced/ENHANCEMENTS.md`) were m
   other's.
 
 * **Switchable features**, in the ENHANCEMENTS menu: changing player looks at the ball, and each kind of pitch has its own
-  colours. See [Features at a glance](../kick-off/enhanced/ENHANCEMENTS.md#features-at-a-glance).
+  colours. See the [list](../ENHANCEMENTS.md).
 
 Everything else is Extra Time as it was, its bugs included.
 

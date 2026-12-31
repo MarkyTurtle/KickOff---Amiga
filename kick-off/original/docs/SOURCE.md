@@ -5,6 +5,7 @@ Time, and for the original and the enhanced version of each.
 
 * [INDEX.md](INDEX.md) lists every routine and data item of Kick Off with what it does;
   [the same for Extra Time](../../../extra-time/original/INDEX.md).
+* [SUBSYSTEMS.md](SUBSYSTEMS.md) shows the parts and how they connect, [ALGORITHMS.md](ALGORITHMS.md) how they calculate.
 * [GAME.md](GAME.md), [PLAY.md](PLAY.md), [AI.md](AI.md), [CONTROLS.md](CONTROLS.md), [DISPLAY.md](DISPLAY.md),
   [AUDIO.md](AUDIO.md) and [IO.md](IO.md) explain how the parts work together, [DATA.md](DATA.md) the records.
 

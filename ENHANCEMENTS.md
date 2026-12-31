@@ -1,25 +1,35 @@
 # Enhancements
 
-What the enhanced version changes, and why, newest first. What is still to do is in [TODO.md](TODO.md).
+What the enhanced versions of Kick Off and Extra Time do that the originals do not. What is still to do is in
+[TODO.md](TODO.md). Kept up to date with every change: see [the rules](BUILDING.md#keeping-the-documents-up-to-date).
 
-## Features at a glance
+## Both games
 
-**Switches.** ENHANCEMENTS, the last choice of the main menu, turns each of these on or off with FIRE. They are on when the
-game starts, and the choice is forgotten when the Amiga is reset. With all of them off the match plays as in 1989.
+**You can switch it** in the ENHANCEMENTS menu, the last choice of the main menu:
 
-| Feature | Kick Off | Extra Time | On | Off |
-|---|---|---|---|---|
-| NEW PLAYER CHANGE | yes | yes | The game hands you another player with the stick only when yours runs away from the ball | As in 1989: at odd moments, decided by a left-over number |
-| PITCH COLOURS | no, it has one kind of pitch | yes | Artificial is bluish green, hard is dry yellow, wet is dark green, soggy is muddy | All pitches look like the normal one |
+* **New player change**: the stick hands you another player only when yours runs away from the ball. In 1989 it
+  happened at odd moments, decided by a left-over number
 
-**Always there**, in both games:
+**Always there:**
 
-* One bootable AmigaDOS disk. Extra Time needs no disk swapping
-* Runs on any Amiga with enough memory, AGA machines included
-* Rob Northen's hardware loader instead of AmigaDOS
-* Leagues saved as ordinary files, with a reason when a save fails
-* Black screen while loading
+* Runs on any Amiga with enough memory, A500 to A4000, not only where one fixed address is free
+* One bootable AmigaDOS disk
+* Loads with Rob Northen's hardware loader; the operating system is switched off
+* Leagues are saved as ordinary files, on the game's disk or any other AmigaDOS (OFS) disk
+* A failed save says why
+* Black screen while loading, instead of Workbench's colour
+* Formations stay in memory: no disk access at kick-off
+* The ENHANCEMENTS menu, in all five languages
 * Fixed: a write into low memory when a player takes a loose ball
+
+## Extra Time only
+
+* **Pitch colours** (switch): artificial is bluish green, hard dry yellow, wet dark green, soggy muddy. In 1989 all
+  looked like the normal one
+* No disk swapping: the files it needs from the Kick Off disk are on its own
+
+The switches are on when the game starts, and are forgotten when the Amiga is reset. With all of them off the match plays
+as in 1989.
 
 ## All changes
 
@@ -30,7 +40,7 @@ Status: **Waiting** = on a branch, for Mark to test in WinUAE. **Done** = tested
 | 9 | ENHANCEMENTS menu: features on or off | Waiting | `enhanced/features` |
 | 8 | Extra Time: a colour for each kind of pitch | Waiting | `enhanced/features` |
 | 7 | Changing player looks at the ball | Waiting | `enhanced/features` |
-| 6 | Extra Time on one disk ([`extra-time/`](../../extra-time)) | Done 27 Dec 2026 | `284493b` |
+| 6 | Extra Time on one disk ([`extra-time/`](extra-time)) | Done 27 Dec 2026 | `284493b` |
 | 5 | Leagues saved as AmigaDOS files | Done 24 Dec 2026 | `4b15e22` |
 | 4 | Rob Northen's loader, system switched off | Done 24 Dec 2026 | `4b15e22` |
 | 3 | Black screen while loading | Done 23 Dec 2026 | `92417fc` |
@@ -46,7 +56,7 @@ A sixth choice in the main menu of both games. FIRE on a feature switches it and
 * Texts are in all five languages of each game.
 * **To add a feature:** a word in `feature_flags`, one more in `FEATURES` and two texts (off, on), all in
   `src/game/data/features_data.s`, the texts' numbers in the tables of `text.s`, and a `tst.w feature_...` in the code.
-* Code: `src/game/frontend/features.s`, shared by both games. `features_data.s` is each game's own.
+* Code: `kick-off/enhanced/src/game/frontend/features.s`, shared by both games. `features_data.s` is each game's own.
 
 ## 8. A colour for each kind of pitch (Extra Time)
 
@@ -90,7 +100,7 @@ several of your players crowded round a loose ball it still changes quickly betw
 * The name was the author's idea: an unused string in the game reads `A:\*.LGE`, left from a version that saved files.
 * **Cost:** leagues saved to raw sectors by the original cannot be read.
 * DOSIO reports success on an FFS disk but writes a file AmigaDOS cannot read, so the game looks at the disk first.
-* Code: `src/game/frontend/league.s` from `league_disk_init`; `check_disk` in `src/game/amiga/files.s`.
+* Code: `kick-off/enhanced/src/game/frontend/league.s` from `league_disk_init`; `check_disk` in `src/game/amiga/files.s`.
 
 ## 4. Rob Northen's loader, system switched off
 
@@ -106,9 +116,9 @@ several of your players crowded round a loose ball it still changes quickly betw
 * **Why:** no Kickstart code runs during the game, so differences between Kickstarts can no longer hang it.
 * **Cost:** start-up takes about 30 seconds on an emulated A1200 (22 with AmigaDOS), and the game cannot run from a hard
   disk.
-* DOSIO takes about a second to find a file, so the small files are packed together (`tools/pack_files.py`).
+* DOSIO takes about a second to find a file, so the small files are packed together (`kick-off/enhanced/tools/pack_files.py`).
 * The loader is changed in one place: it leaves the motor running, and the game stops it.
-* Code: `src/game/amiga/startup.s`, `src/game/amiga/files.s`, `src/rnc/`.
+* Code: `kick-off/enhanced/src/game/amiga/startup.s`, `src/game/amiga/files.s`, `src/rnc/`.
 
 ## 3. Black screen while loading
 

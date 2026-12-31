@@ -7,6 +7,8 @@ Dino Dini / Anco, 1989, version 1.1.
 | [`original/`](original) | The original game as source that assembles byte-identical, the disk's files, and the extracted graphics and sounds |
 | [`original/docs/DISK.md`](original/docs/DISK.md) | The disk and its file formats, and the deleted file still on it |
 | [`original/docs/GAME.md`](original/docs/GAME.md) | How the game was made and how it works |
+| [`original/docs/SUBSYSTEMS.md`](original/docs/SUBSYSTEMS.md) | **The parts of the game** and how they connect |
+| [`original/docs/ALGORITHMS.md`](original/docs/ALGORITHMS.md) | **How it calculates things**: ball, directions, passes, shots, goalkeepers, scrolling, league |
 | [`original/docs/SOURCE.md`](original/docs/SOURCE.md) | **How to read the source**, and the [index](original/docs/INDEX.md) of every routine and data item |
 | [`original/docs/CONTROLS.md`](original/docs/CONTROLS.md) | **How to play it**: joystick, FIRE, set pieces, keys and menus, and the code behind them |
 | [`original/docs/PLAY.md`](original/docs/PLAY.md) | How a match is played: phases, player and goalkeeper states |
@@ -16,7 +18,7 @@ Dino Dini / Anco, 1989, version 1.1.
 | [`original/docs/AUDIO.md`](original/docs/AUDIO.md) | Samples, the sound scripts, and which event plays what |
 | [`original/docs/IO.md`](original/docs/IO.md) | Joystick and keyboard hardware, files, floppy driver, interrupts |
 | [`original/docs/DATA.md`](original/docs/DATA.md) | The records and tables: players, teams, ball, referees, team classes, league, menus |
-| [`enhanced/`](enhanced) | The game started from a normal AmigaDOS disk, with leagues saved as files, for the A500 up to the A4000; [what has changed](enhanced/ENHANCEMENTS.md), [what is next](enhanced/TODO.md) |
+| [`enhanced/`](enhanced) | The game started from a normal AmigaDOS disk, with leagues saved as files, for the A500 up to the A4000; [what has changed](../ENHANCEMENTS.md), [what is next](../TODO.md) |
 
 ```
 kick-off/original/build.sh    # check everything against the original

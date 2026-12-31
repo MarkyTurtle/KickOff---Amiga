@@ -33,7 +33,7 @@ There is **one buffer of each**: no double buffering. That works because of XOR 
 |---|---|
 | Pitch | What the game thinks in. (0, 0) is the top left corner of the field of play |
 | Map | Pitch + (176, 64). (0, 0) is the corner of the 1280 x 1536 tile map. `view_x`, `view_y` are the top left of the screen |
-| Players layer | Pitch - `draw_offset`. 16 pixels of margin at the left and top, so things can be partly off the screen |
+| Players layer | Pitch minus `draw_offset_x`, `draw_offset_y`. 16 pixels of margin at the left and top, so things can be partly off the screen |
 
 ## Scrolling
 
@@ -81,8 +81,8 @@ image. When the two nearly touch, one image shows both.
 | `player_..._draw` | Images |
 |---|---|
 | `run` | 8 for each direction, picked through `run_frames` by a counter that goes up with his speed |
-| `throw`, `tackle`, `header`, `fall`, `get_up` | 1 to 4 for each direction |
-| `keeper_run`, `keeper_carry`, `keeper_jump`, dives | Own images |
+| Throw, tackle, header, fall, get up | 1 to 4 for each direction |
+| Goalkeeper: run, carry, jump, dives | Own images |
 
 Each of these also moves the player: position += direction x speed. The second kit is image number + 100
 (`kit_frame_offset`). The colour of each shirt is one register: colour 12 for team A, colour 10 for team B.

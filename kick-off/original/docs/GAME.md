@@ -1,9 +1,11 @@
 # How the game was made and how it works
 
-This is the overview. Each part has its own document:
+How it was made, and the match in short. Each part has its own document:
 
 | | | Source |
 |---|---|---|
+| [SUBSYSTEMS.md](SUBSYSTEMS.md) | All the parts and how they connect | everything |
+| [ALGORITHMS.md](ALGORITHMS.md) | How the calculations work | mostly `engine/` |
 | [CONTROLS.md](CONTROLS.md) | Joystick, FIRE and keys: how to play, and how the code decides | `engine/players.s`, `input.s`, `kicks.s` |
 | [AI.md](AI.md) | How the computer plays, how well, and its weak points | `engine/players.s`, `kicks.s`, `keeper.s` |
 | [PLAY.md](PLAY.md) | Match phases, player and goalkeeper states | `engine/rules.s`, `players.s`, `keeper.s`, `kicks.s` |

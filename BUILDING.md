@@ -42,3 +42,24 @@ pictures and sounds; `kick-off/original/tools/ilbm2png.py kick-off/original/data
 The same again: `extra-time/original/build.sh` checks the source, `extra-time/original/generate.sh` regenerates it from its own
 `tools/annotations.txt`, and `extra-time/enhanced/build.sh` makes `extra-time/enhanced/build/ExtraTime_enhanced.adf`. They use
 tools and source from `kick-off/`.
+
+## Keeping the documents up to date
+
+Part of every change, in the same commit:
+
+| Changed | Update |
+|---|---|
+| Anything a player or user can notice in an enhanced version | [ENHANCEMENTS.md](ENHANCEMENTS.md): the list at the top, a row in "All changes", and a section with why and where |
+| A routine moved, added or replaced, or who calls whom | [SUBSYSTEMS.md](kick-off/original/docs/SUBSYSTEMS.md) |
+| A formula, a table or a number that decides something | [ALGORITHMS.md](kick-off/original/docs/ALGORITHMS.md), and the document of that part |
+| Something finished, found or thought of | [TODO.md](TODO.md) |
+
+`python3 tools/check_docs.py` catches what a program can. GitHub runs it on every push:
+
+* every routine, table, field and file that a document names exists in the source;
+* every link leads somewhere, the heading included;
+* every source file is in SUBSYSTEMS.md;
+* every switch in `feature_flags` is in ENHANCEMENTS.md, by the name the menu shows, and "All changes" has a section or
+  a link for each number.
+
+It cannot tell whether an explanation is still right. That is what the table above is for.
